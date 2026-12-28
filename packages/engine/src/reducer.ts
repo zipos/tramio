@@ -25,6 +25,7 @@ import type {
   IdleState,
   MediaCatalog,
   PlayingSegment,
+  QueuedTrigger,
   StandbyState,
   TourSession,
   TourState,
@@ -148,7 +149,7 @@ function reduceActive(state: ActiveState, event: EngineEvent, now: number): Redu
   // AudioFinished: mark POI consumed, clear playing (Req 1.4)
   if (event.kind === 'AudioFinished') {
     const nextSession = handleAudioFinished(state.session, event.segmentId);
-    return { state: { phase: 'Active', session: nextSession }, commands: [] };
+    return playQueuedTrigger(nextSession, now);
   }
 
   // LocationAccepted: update lastAccepted on session
@@ -455,87 +456,123 @@ function handleGeofenceDwell(state: ActiveState, poiId: string, now: number): Re
     return { state, commands: [] };
   }
 
-  // Single-segment invariant: if something is already playing, skip (Req 1.3)
+  // Single-segment invariant (Req 1.3): never talk over the current segment.
+  // Keep the trigger so it can play next.
   if (session.playing) {
-    return { state, commands: [] };
+    if (session.playing.poiId === poiId) return { state, commands: [] };
+    return {
+      state: { phase: 'Active', session: queueTrigger(session, poiId, now) },
+      commands: [],
+    };
   }
 
-  // Priority comparator: resolve overlapping triggers (Req 1.6)
-  // If we have a last known position, check for overlapping geofences and
-  // select the highest-priority POI. Lower-priority overlapping POIs are
-  // marked as skipped (added to consumed set).
-  let winnerPoiId = poiId;
-  let skippedIds: readonly string[] = [];
+  const { winnerPoiId, consumed } = resolveWinner(session, poiId);
+  return firePoi(session, winnerPoiId, consumed, now);
+}
 
-  if (session.lastAccepted) {
-    const resolution = resolveOverlappingTriggers(
-      poiId,
-      session.geofences,
-      session.lastAccepted.smoothed,
-      session.consumed,
-    );
-    winnerPoiId = resolution.winnerId;
-    skippedIds = resolution.skippedIds;
+/** How far the vehicle may travel past a queued trigger before it is stale. */
+export const MAX_QUEUED_TRIGGER_DISTANCE_M = 400;
+/** Age limit for a queued trigger when no along-route distance is known. */
+export const MAX_QUEUED_TRIGGER_AGE_MS = 45_000;
+
+/**
+ * Remember a trigger that fired during playback. Only the latest is kept: it is
+ * the one closest to what the rider sees when the voice falls silent. A trigger
+ * it replaces counts as consumed.
+ */
+function queueTrigger(session: TourSession, poiId: string, now: number): TourSession {
+  const along = session.lastAccepted?.alongRouteM;
+  const queued: QueuedTrigger = {
+    poiId,
+    queuedAtMs: now,
+    ...(along !== undefined ? { alongRouteM: along } : {}),
+  };
+  if (session.queued === undefined || session.queued.poiId === poiId) {
+    return { ...session, queued };
   }
+  return { ...session, queued, consumed: new Set([...session.consumed, session.queued.poiId]) };
+}
 
-  // Build the new consumed set with skipped POIs added
+/** Play the queued trigger, or drop it when the vehicle has left it behind. */
+function playQueuedTrigger(session: TourSession, now: number): ReducerResult {
+  if (session.queued === undefined || session.playing || session.deviationPending) {
+    return { state: { phase: 'Active', session }, commands: [] };
+  }
+  const { queued, ...rest } = session;
+  const along = session.lastAccepted?.alongRouteM;
+  const stale =
+    queued.alongRouteM !== undefined && along !== undefined
+      ? along - queued.alongRouteM > MAX_QUEUED_TRIGGER_DISTANCE_M
+      : now - queued.queuedAtMs > MAX_QUEUED_TRIGGER_AGE_MS;
+  const consumed = new Set(rest.consumed);
+  if (consumed.has(queued.poiId)) {
+    return { state: { phase: 'Active', session: rest }, commands: [] };
+  }
+  if (stale) {
+    consumed.add(queued.poiId);
+    return { state: { phase: 'Active', session: { ...rest, consumed } }, commands: [] };
+  }
+  return firePoi(rest, queued.poiId, consumed, now);
+}
+
+/**
+ * Priority comparator (Req 1.6): among overlapping geofences the most important
+ * POI wins and the others are marked consumed.
+ */
+function resolveWinner(
+  session: TourSession,
+  poiId: string,
+): { winnerPoiId: string; consumed: Set<string> } {
   const consumed = new Set(session.consumed);
-  for (const skipped of skippedIds) {
-    consumed.add(skipped);
-  }
+  if (!session.lastAccepted) return { winnerPoiId: poiId, consumed };
+  const resolution = resolveOverlappingTriggers(
+    poiId,
+    session.geofences,
+    session.lastAccepted.smoothed,
+    session.consumed,
+  );
+  for (const skipped of resolution.skippedIds) consumed.add(skipped);
+  return { winnerPoiId: resolution.winnerId, consumed };
+}
 
-  // Fire the winning POI: set playing, emit PlaySegment command.
-  // Audio source selection: when mediaCatalog is present, resolve via
-  // selectAudioSource() fallback chain. When absent (embedded/demo),
-  // emit TTS with conventional segmentId for backward compatibility.
+/**
+ * Start a POI's segment. With a `mediaCatalog` the source comes from the
+ * `selectAudioSource()` fallback chain; without one (legacy embedded tours) the
+ * reducer emits TTS with the conventional `{poiId}:{lang}` segment id.
+ */
+function firePoi(
+  session: TourSession,
+  poiId: string,
+  consumed: Set<string>,
+  now: number,
+): ReducerResult {
   const catalog = session.mediaCatalog;
-  let segmentId: string;
-  let playCmd: EngineCommand;
+  let language = session.currentLanguage;
+  let source: 'audio' | 'tts' = 'tts';
+  let assetPath = `${poiId}:${language}`;
 
   if (catalog) {
-    const poiEntry = catalog.pois[winnerPoiId];
-    const audioResult = selectAudioSource(
-      winnerPoiId,
+    const entry = catalog.pois[poiId];
+    const chosen = selectAudioSource(
+      poiId,
       session.currentLanguage,
       catalog.defaultLanguage,
-      poiEntry?.narratives ?? {},
-      poiEntry?.audio,
+      entry?.narratives ?? {},
+      entry?.audio,
     );
-
-    if (audioResult.source === 'unavailable') {
-      // No content exists for this POI — skip it (add to consumed so it
-      // doesn't strand the engine in a loop).
-      consumed.add(winnerPoiId);
-      const nextSession: TourSession = { ...session, consumed };
-      return { state: { phase: 'Active', session: nextSession }, commands: [] };
+    if (chosen.source === 'unavailable') {
+      // No content exists for this POI. Consume it so the engine moves on.
+      consumed.add(poiId);
+      return { state: { phase: 'Active', session: { ...session, consumed } }, commands: [] };
     }
-
-    segmentId = `${winnerPoiId}:${audioResult.language}`;
-    playCmd = {
-      kind: 'PlaySegment',
-      segmentId,
-      source: audioResult.source,
-      language: audioResult.language,
-      assetPath: audioResult.assetPath,
-    };
-  } else {
-    // Legacy/demo path: no catalog, emit TTS with conventional id.
-    segmentId = `${winnerPoiId}:${session.currentLanguage}`;
-    playCmd = {
-      kind: 'PlaySegment',
-      segmentId,
-      source: 'tts',
-      language: session.currentLanguage,
-      assetPath: segmentId,
-    };
+    ({ language, source, assetPath } = chosen);
   }
 
-  const playing: PlayingSegment = { segmentId, poiId: winnerPoiId, startedAtMs: now };
-  const nextSession: TourSession = { ...session, playing, consumed };
-
+  const segmentId = `${poiId}:${language}`;
+  const playing: PlayingSegment = { segmentId, poiId, startedAtMs: now };
   return {
-    state: { phase: 'Active', session: nextSession },
-    commands: [playCmd],
+    state: { phase: 'Active', session: { ...session, playing, consumed } },
+    commands: [{ kind: 'PlaySegment', segmentId, source, language, assetPath }],
   };
 }
 
@@ -569,84 +606,16 @@ function handleGeofenceDwellFromStandby(
     commands.push({ kind: 'StopAudio' });
   }
 
-  // Single-segment invariant: if something is already playing, just transition
+  // Single-segment invariant: if something is already playing, queue this one.
   if (session.playing) {
-    return {
-      state: { phase: 'Active', session },
-      commands,
-    };
+    const nextSession =
+      session.playing.poiId === poiId ? session : queueTrigger(session, poiId, now);
+    return { state: { phase: 'Active', session: nextSession }, commands };
   }
 
-  // Priority comparator: resolve overlapping triggers (Req 1.6)
-  let winnerPoiId = poiId;
-  let skippedIds: readonly string[] = [];
-
-  if (session.lastAccepted) {
-    const resolution = resolveOverlappingTriggers(
-      poiId,
-      session.geofences,
-      session.lastAccepted.smoothed,
-      session.consumed,
-    );
-    winnerPoiId = resolution.winnerId;
-    skippedIds = resolution.skippedIds;
-  }
-
-  // Build the new consumed set with skipped POIs added
-  const consumed = new Set(session.consumed);
-  for (const skipped of skippedIds) {
-    consumed.add(skipped);
-  }
-
-  // Fire the winning POI — same audio source selection as handleGeofenceDwell.
-  const catalog = session.mediaCatalog;
-  let segmentId: string;
-  let playCmd: EngineCommand;
-
-  if (catalog) {
-    const poiEntry = catalog.pois[winnerPoiId];
-    const audioResult = selectAudioSource(
-      winnerPoiId,
-      session.currentLanguage,
-      catalog.defaultLanguage,
-      poiEntry?.narratives ?? {},
-      poiEntry?.audio,
-    );
-
-    if (audioResult.source === 'unavailable') {
-      consumed.add(winnerPoiId);
-      const nextSession: TourSession = { ...session, consumed };
-      return { state: { phase: 'Active', session: nextSession }, commands };
-    }
-
-    segmentId = `${winnerPoiId}:${audioResult.language}`;
-    playCmd = {
-      kind: 'PlaySegment',
-      segmentId,
-      source: audioResult.source,
-      language: audioResult.language,
-      assetPath: audioResult.assetPath,
-    };
-  } else {
-    segmentId = `${winnerPoiId}:${session.currentLanguage}`;
-    playCmd = {
-      kind: 'PlaySegment',
-      segmentId,
-      source: 'tts',
-      language: session.currentLanguage,
-      assetPath: segmentId,
-    };
-  }
-
-  const playing: PlayingSegment = { segmentId, poiId: winnerPoiId, startedAtMs: now };
-  const nextSession: TourSession = { ...session, playing, consumed };
-
-  commands.push(playCmd);
-
-  return {
-    state: { phase: 'Active', session: nextSession },
-    commands,
-  };
+  const { winnerPoiId, consumed } = resolveWinner(session, poiId);
+  const fired = firePoi(session, winnerPoiId, consumed, now);
+  return { state: fired.state, commands: [...commands, ...fired.commands] };
 }
 
 // ─── Focus Loss / Regain helpers ────────────────────────────────────────────
@@ -751,7 +720,7 @@ function handleFocusRegain(
   const consumed = session.playing
     ? new Set([...session.consumed, session.playing.poiId])
     : session.consumed;
-  const { focusLostAtMs: _, pausedOffsetMs: __, playing: ___, ...rest } = session;
+  const { focusLostAtMs: _, pausedOffsetMs: __, playing: ___, queued: ____, ...rest } = session;
   const nextSession: TourSession = { ...rest, consumed };
 
   if (phase === 'Standby') {
@@ -820,7 +789,7 @@ function handleFocusRegainDeadReckoning(state: DeadReckoningState, now: number):
   const consumed = session.playing
     ? new Set([...session.consumed, session.playing.poiId])
     : session.consumed;
-  const { focusLostAtMs: _, pausedOffsetMs: __, playing: ___, ...rest } = session;
+  const { focusLostAtMs: _, pausedOffsetMs: __, playing: ___, queued: ____, ...rest } = session;
   const nextSession: TourSession = { ...rest, consumed };
   return {
     state: { phase: 'DeadReckoning', session: nextSession, enteredAtMs: state.enteredAtMs },

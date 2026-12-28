@@ -27,6 +27,7 @@ export type {
   MediaCatalog,
   PlayingSegment,
   PoiMediaEntry,
+  QueuedTrigger,
   StandbyState,
   TourSession,
   TourState,
@@ -58,7 +59,12 @@ export type {
   RouteProjection,
 } from './pipeline';
 
-export { INITIAL_STATE, reduce } from './reducer';
+export {
+  INITIAL_STATE,
+  MAX_QUEUED_TRIGGER_AGE_MS,
+  MAX_QUEUED_TRIGGER_DISTANCE_M,
+  reduce,
+} from './reducer';
 export type { ReducerResult, StartTourConfig } from './reducer';
 
 export { comparePriority, resolveOverlappingTriggers } from './priority';

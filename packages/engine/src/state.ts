@@ -75,6 +75,19 @@ export interface PlayingSegment {
 }
 
 /**
+ * A POI trigger that arrived while another segment was playing. The pipeline
+ * fires each POI once, so dropping the trigger would lose the landmark for the
+ * whole ride. The reducer keeps the latest one and plays it when the current
+ * segment ends, unless the vehicle has moved on by then.
+ */
+export interface QueuedTrigger {
+  poiId: string;
+  queuedAtMs: number;
+  /** Distance along the route when the trigger fired, if a fix was known. */
+  alongRouteM?: number;
+}
+
+/**
  * Per-session context the reducer carries across every non-Idle phase.
  * Lifted out of the per-phase variants because every phase except
  * `Idle` shares it; this avoids restating the shape in five places.
@@ -90,6 +103,8 @@ export interface TourSession {
   consumed: ReadonlySet<string>;
   /** At most one segment may be playing at any time (Req 1.3). */
   playing?: PlayingSegment;
+  /** Trigger waiting for the current segment to finish. */
+  queued?: QueuedTrigger;
   /** Most recent accepted (smoothed, projected) location update, if any. */
   lastAccepted?: AcceptedUpdate;
   /** Last entitlement snapshot pushed via `EntitlementsChanged` (Req 13.2, 14.2). */

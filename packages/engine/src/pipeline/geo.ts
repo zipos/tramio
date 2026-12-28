@@ -64,6 +64,8 @@ export interface RouteProjection {
   readonly alongRouteM: number;
   /** Bearing of the polyline segment containing the projection (start->end of that segment), in degrees. */
   readonly tangentDeg: number;
+  /** Straight-line distance from the coordinate to the polyline, in meters. */
+  readonly offsetM: number;
 }
 
 /**
@@ -139,7 +141,7 @@ export function projectOnRoute(route: readonly LatLng[], coord: LatLng): RoutePr
   for (let i = 0; i < bestSegIdx; i++) cum += segLengthsM[i] as number;
   cum += bestT * (segLengthsM[bestSegIdx] as number);
   const tangentDeg = bearingDeg(route[bestSegIdx] as LatLng, route[bestSegIdx + 1] as LatLng);
-  return { alongRouteM: cum, tangentDeg };
+  return { alongRouteM: cum, tangentDeg, offsetM: Math.sqrt(bestDistSq) };
 }
 
 /**
