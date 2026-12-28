@@ -39,7 +39,7 @@ interface FakeStatus {
   error: string | null;
   currentTime: number;
   duration: number;
-  interruption?: 'transient' | 'lost' | 'noisy';
+  interruption?: 'transient' | 'lost' | 'noisy' | 'button' | 'resumed';
 }
 
 function createFakePlayer(uri: string): FakePlayer {
@@ -366,6 +366,25 @@ describe('ExpoAudioPlaybackAdapter', () => {
     player.emitStatus({ playing: true });
     player.emitStatus({ playing: false, interruption: 'noisy' });
     expect(log).toEqual(['start', 'call', 'resumed', 'other-app', 'resumed', 'headphones']);
+  });
+
+  it('follows the buttons on the headphones, also after a pause in the app', () => {
+    const log: string[] = [];
+    adapter.play('/audio/a.m4a', {
+      onInterrupted: (by) => log.push(by),
+      onResumed: () => log.push('resumed'),
+    });
+    const player = players[0]!;
+    player.emitStatus({ playing: true });
+    player.emitStatus({ playing: false, interruption: 'button' });
+    player.emitStatus({ playing: true, interruption: 'resumed' });
+    player.emitStatus({ playing: true });
+    expect(log).toEqual(['button', 'resumed']);
+    adapter.pause();
+    player.emitStatus({ playing: true }); // sent just before the pause
+    expect(log).toEqual(['button', 'resumed']);
+    player.emitStatus({ playing: true, interruption: 'resumed' });
+    expect(log).toEqual(['button', 'resumed', 'resumed']);
   });
 
   it('reports a story that had to wait for a call before its first word', () => {

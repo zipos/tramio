@@ -861,8 +861,9 @@ export class TourRuntime {
    *
    * After a call the player goes on by itself. When another app keeps the
    * output, checkAudioStall drops the story after a while so that the ride goes
-   * on. Unplugged headphones hold everything until the rider presses resume, so
-   * nothing plays aloud on the bus.
+   * on. Unplugged headphones hold everything until they are back or the rider
+   * presses resume, so nothing plays aloud on the bus. A pause pressed on the
+   * headphones holds everything too, like the one in the app.
    */
   private interruptionCallbacks(gen: number): AudioPlaybackCallbacks {
     return {
@@ -873,7 +874,8 @@ export class TourRuntime {
           this.stopAllPlayback();
           return;
         }
-        this.interruption = kind === 'headphones' ? null : { kind, atMs: Date.now() };
+        this.interruption =
+          kind === 'headphones' || kind === 'button' ? null : { kind, atMs: Date.now() };
         this.setPaused(true);
       },
       onResumed: () => {

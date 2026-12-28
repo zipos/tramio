@@ -21,10 +21,15 @@ silent in the rider's pocket.
 
 - A story that starts during a phone call waits for the call to end. The library
   noticed that Android had delayed the audio focus and played anyway.
-- Unplugged or switched-off headphones pause playback. Without this the story
-  goes on from the phone's loudspeaker.
-- `playbackStatusUpdate` has an `interruption` field (`transient`, `lost` or
-  `noisy`) when the system pauses playback, so the tour knows whether to wait.
+- Unplugged or switched-off headphones pause playback, also when they go away
+  during a call. Without this the story goes on from the phone's loudspeaker.
+  Once headphones are connected again, the story goes on by itself.
+- Pause and play on the headphones reach the player without passing through the
+  library. The tour now hears about them, and play asks for the audio focus, so
+  a later call can put the story on hold.
+- `playbackStatusUpdate` has an `interruption` field when something other than
+  the app stops or starts playback: `transient`, `lost`, `noisy`, `button` or
+  `resumed`.
 
 ## Building
 

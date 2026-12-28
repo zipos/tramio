@@ -12,9 +12,11 @@
  * Why the phone, not the app, put a recording on hold.
  * - `call`: a phone call or a voice message. Playback goes on by itself after it.
  * - `other-app`: another player took over the audio output for good.
- * - `headphones`: headphones were unplugged or switched off.
+ * - `headphones`: headphones were unplugged or switched off. Playback goes on by
+ *   itself once they are back.
+ * - `button`: the rider pressed pause on the headphones, or took one out.
  */
-export type AudioInterruption = 'call' | 'other-app' | 'headphones';
+export type AudioInterruption = 'call' | 'other-app' | 'headphones' | 'button';
 
 /**
  * Lifecycle events reported by the audio playback port.

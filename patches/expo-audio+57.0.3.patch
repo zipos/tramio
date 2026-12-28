@@ -1,8 +1,63 @@
 diff --git a/node_modules/expo-audio/android/src/main/java/expo/modules/audio/AudioModule.kt b/node_modules/expo-audio/android/src/main/java/expo/modules/audio/AudioModule.kt
-index 992239b..d23476b 100644
+index 992239b..a8234d6 100644
 --- a/node_modules/expo-audio/android/src/main/java/expo/modules/audio/AudioModule.kt
 +++ b/node_modules/expo-audio/android/src/main/java/expo/modules/audio/AudioModule.kt
-@@ -82,7 +82,15 @@ class AudioModule : Module() {
+@@ -6,10 +6,14 @@ import android.content.Context
+ import android.content.IntentFilter
+ import android.content.pm.PackageManager
+ import android.media.AudioAttributes
++import android.media.AudioDeviceCallback
++import android.media.AudioDeviceInfo
+ import android.media.AudioFocusRequest
+ import android.media.AudioManager
+ import android.net.Uri
+ import android.os.Build
++import android.os.Handler
++import android.os.Looper
+ import android.util.Log
+ import androidx.core.content.ContextCompat
+ import androidx.core.net.toUri
+@@ -38,6 +42,7 @@ import expo.modules.kotlin.modules.ModuleDefinition
+ import kotlinx.coroutines.DelicateCoroutinesApi
+ import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.GlobalScope
++import kotlinx.coroutines.delay
+ import kotlinx.coroutines.launch
+ import kotlinx.coroutines.runBlocking
+ import okhttp3.OkHttpClient
+@@ -76,13 +81,47 @@ class AudioModule : Module() {
+     }
+   }
+ 
++  /** Tramio patch: a story stopped by a lost headphone connection goes on once it is back. */
++  private val headphonesCallback = object : AudioDeviceCallback() {
++    override fun onAudioDevicesAdded(added: Array<out AudioDeviceInfo>) {
++      if (added.none { isHeadphones(it) }) return
++      appContext.mainQueue.launch {
++        // Android announces the device before it moves the sound over to it.
++        delay(HEADPHONES_ROUTE_MS)
++        val connected = audioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS).any { isHeadphones(it) }
++        if (!connected || !audioEnabled || !shouldPlayInSilentMode()) return@launch
++        players.values.filter { it.heldForHeadphones }.forEach { startPlaying(it) }
++      }
++    }
++  }
++
++  private fun isHeadphones(device: AudioDeviceInfo): Boolean = device.isSink && device.type in HEADPHONES
++
++  /** Tramio patch: during a call the player waits, instead of talking over it. */
++  private fun startPlaying(player: AudioPlayer) {
++    if (focusAcquired || requestAudioFocus()) {
++      player.isPaused = false
++      player.play()
++    } else {
++      player.waitForFocus()
++    }
++  }
++
+   private var audioFocusRequest: AudioFocusRequest? = null
+   private val audioFocusChangeListener = AudioManager.OnAudioFocusChangeListener { focusChange ->
+     appContext.mainQueue.launch {
        when (focusChange) {
          AudioManager.AUDIOFOCUS_LOSS -> {
            focusAcquired = false
@@ -19,7 +74,7 @@ index 992239b..d23476b 100644
          }
  
          AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> {
-@@ -91,6 +99,7 @@ class AudioModule : Module() {
+@@ -91,6 +130,7 @@ class AudioModule : Module() {
              if (playable.isPlaying) {
                playable.isPaused = true
                playable.pause()
@@ -27,7 +82,15 @@ index 992239b..d23476b 100644
              }
            }
          }
-@@ -127,6 +136,11 @@ class AudioModule : Module() {
+@@ -117,6 +157,7 @@ class AudioModule : Module() {
+           focusAcquired = true
+ 
+           if (!shouldPlayInSilentMode()) {
++            releaseAudioFocus()
+             return@launch
+           }
+ 
+@@ -127,6 +168,11 @@ class AudioModule : Module() {
                playable.play()
              }
            }
@@ -39,7 +102,7 @@ index 992239b..d23476b 100644
          }
        }
      }
-@@ -140,9 +154,10 @@ class AudioModule : Module() {
+@@ -140,9 +186,10 @@ class AudioModule : Module() {
      return playsInSilentMode || audioManager.ringerMode == AudioManager.RINGER_MODE_NORMAL
    }
  
@@ -52,7 +115,7 @@ index 992239b..d23476b 100644
      }
  
      val result = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-@@ -181,6 +196,7 @@ class AudioModule : Module() {
+@@ -181,6 +228,7 @@ class AudioModule : Module() {
      } else {
        Log.e(TAG, "Audio focus request failed with: $result")
      }
@@ -60,30 +123,98 @@ index 992239b..d23476b 100644
    }
  
    private fun releaseAudioFocus() {
-@@ -473,15 +489,20 @@ class AudioModule : Module() {
+@@ -206,6 +254,7 @@ class AudioModule : Module() {
+     OnCreate {
+       audioManager = appContext.reactContext?.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+       context.registerReceiver(ringerModeReceiver, IntentFilter(AudioManager.RINGER_MODE_CHANGED_ACTION))
++      audioManager.registerAudioDeviceCallback(headphonesCallback, Handler(Looper.getMainLooper()))
+     }
+ 
+     AsyncFunction("setAudioModeAsync") { mode: AudioMode ->
+@@ -333,6 +382,7 @@ class AudioModule : Module() {
+ 
+     OnDestroy {
+       context.unregisterReceiver(ringerModeReceiver)
++      audioManager.unregisterAudioDeviceCallback(headphonesCallback)
+       GlobalScope.launch(Dispatchers.Main) {
+         releaseAudioFocus()
+         players.values.forEach {
+@@ -367,6 +417,15 @@ class AudioModule : Module() {
+               releaseAudioFocus()
+             }
+           }
++          // Tramio patch: the play button on the headphones starts the player without asking
++          // for the audio focus, so a call could not put the story on hold.
++          player.onButtonPlay = {
++            if (focusAcquired || requestAudioFocus()) {
++              player.reportInterruption("resumed")
++            } else {
++              player.waitForFocus()
++            }
++          }
+           players[player.id] = player
+           player
+         }
+@@ -473,16 +532,13 @@ class AudioModule : Module() {
            return@Function
          }
          runOnMain {
 -          if (!focusAcquired) {
 -            requestAudioFocus()
-+          // Tramio patch: during a call the player waits, instead of talking over it.
-+          val mayPlay = focusAcquired || requestAudioFocus()
-+          player.isPaused = !mayPlay
-+          if (mayPlay) {
-+            player.ref.play()
-+          } else {
-+            player.reportInterruption("transient")
-           }
+-          }
 -          player.ref.play()
++          startPlaying(player)
          }
        }
  
        Function("pause") { player: AudioPlayer ->
          runOnMain {
-+          player.isPaused = false
-           player.ref.pause()
+-          player.ref.pause()
++          player.pauseForGood()
          }
        }
+ 
+@@ -500,7 +556,7 @@ class AudioModule : Module() {
+                 if (!focusAcquired) {
+                   requestAudioFocus()
+                 }
+-                player.ref.play()
++                player.play()
+               }
+             }
+           }
+@@ -796,13 +852,13 @@ class AudioModule : Module() {
+           if (!focusAcquired) {
+             requestAudioFocus()
+           }
+-          playlist.ref.play()
++          playlist.play()
+         }
+       }
+ 
+       Function("pause") { playlist: AudioPlaylist ->
+         runOnMain {
+-          playlist.ref.pause()
++          playlist.pauseForGood()
+         }
+       }
+ 
+@@ -948,5 +1004,15 @@ class AudioModule : Module() {
+ 
+   companion object {
+     val TAG: String = AudioModule::class.java.simpleName
++    private const val HEADPHONES_ROUTE_MS = 1000L
++    private val HEADPHONES = setOf(
++      AudioDeviceInfo.TYPE_WIRED_HEADSET,
++      AudioDeviceInfo.TYPE_WIRED_HEADPHONES,
++      AudioDeviceInfo.TYPE_BLUETOOTH_A2DP,
++      AudioDeviceInfo.TYPE_BLE_HEADSET,
++      AudioDeviceInfo.TYPE_HEARING_AID,
++      AudioDeviceInfo.TYPE_USB_HEADSET,
++      AudioDeviceInfo.TYPE_USB_DEVICE
++    )
+   }
+ }
 diff --git a/node_modules/expo-audio/android/src/main/java/expo/modules/audio/AudioPlayer.kt b/node_modules/expo-audio/android/src/main/java/expo/modules/audio/AudioPlayer.kt
 index c76a9fd..91a4a0d 100644
 --- a/node_modules/expo-audio/android/src/main/java/expo/modules/audio/AudioPlayer.kt
@@ -97,29 +228,113 @@ index c76a9fd..91a4a0d 100644
      .setSeekForwardIncrementMs(SEEK_JUMP_INTERVAL_MS)
      .setSeekBackIncrementMs(SEEK_JUMP_INTERVAL_MS)
      .apply {
+diff --git a/node_modules/expo-audio/android/src/main/java/expo/modules/audio/AudioPlaylist.kt b/node_modules/expo-audio/android/src/main/java/expo/modules/audio/AudioPlaylist.kt
+index f3536d5..ab36fb7 100644
+--- a/node_modules/expo-audio/android/src/main/java/expo/modules/audio/AudioPlaylist.kt
++++ b/node_modules/expo-audio/android/src/main/java/expo/modules/audio/AudioPlaylist.kt
+@@ -150,7 +150,7 @@ class AudioPlaylist(
+   }
+ 
+   fun clear() {
+-    ref.pause()
++    pauseForGood()
+     ref.clearMediaItems()
+     sources.clear()
+ 
 diff --git a/node_modules/expo-audio/android/src/main/java/expo/modules/audio/BaseAudioPlayer.kt b/node_modules/expo-audio/android/src/main/java/expo/modules/audio/BaseAudioPlayer.kt
-index 149e907..246f96b 100644
+index 149e907..e5a9dc0 100644
 --- a/node_modules/expo-audio/android/src/main/java/expo/modules/audio/BaseAudioPlayer.kt
 +++ b/node_modules/expo-audio/android/src/main/java/expo/modules/audio/BaseAudioPlayer.kt
-@@ -74,8 +74,18 @@ abstract class BaseAudioPlayer(
+@@ -49,6 +49,44 @@ abstract class BaseAudioPlayer(
+   private var playing = false
+   private var updateJob: Job? = null
+ 
++  // Tramio patch: `expected` tells the app's own play and pause from the buttons on
++  // the headphones, which reach the player directly through the media session.
++  private var expected = false
++  private var wanted = false
++  var heldForHeadphones = false
++    private set
++  var onButtonPlay: (() -> Unit)? = null
++
++  override fun play() {
++    wanted = true
++    heldForHeadphones = false
++    expected = true
++    ref.play()
++  }
++
++  override fun pause() {
++    expected = false
++    ref.pause()
++  }
++
++  /** The app no longer wants this to sound, so nothing may start it again. */
++  fun pauseForGood() {
++    wanted = false
++    heldForHeadphones = false
++    isPaused = false
++    pause()
++  }
++
++  /** A call holds the output. AUDIOFOCUS_GAIN starts the player. */
++  fun waitForFocus() {
++    wanted = true
++    heldForHeadphones = false
++    isPaused = true
++    // Clears the reason of an earlier noisy pause, or a second one would go unreported.
++    pause()
++    reportInterruption("transient")
++  }
++
+   protected fun startUpdating() {
+     updateJob?.cancel()
+     updateJob = flow {
+@@ -74,8 +112,34 @@ abstract class BaseAudioPlayer(
      emit(statusEventName, body)
    }
  
 +  override fun reportInterruption(kind: String) {
-+    sendStatusUpdate(mapOf("playing" to false, "interruption" to kind))
++    sendStatusUpdate(mapOf("playing" to ref.playWhenReady, "interruption" to kind))
 +  }
 +
    protected fun installPlayerListeners() {
      val listener = object : Player.Listener {
 +      override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
-+        if (!playWhenReady && reason == Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_BECOMING_NOISY) {
-+          reportInterruption("noisy")
++        if (reason == Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_BECOMING_NOISY) {
++          expected = false
++          // Unplugged during a call: its end must not bring the voice back on the loudspeaker.
++          isPaused = false
++          if (wanted) {
++            heldForHeadphones = true
++            reportInterruption("noisy")
++          }
++        } else if (playWhenReady != expected) {
++          expected = playWhenReady
++          heldForHeadphones = false
++          isPaused = false
++          if (playWhenReady) {
++            wanted = true
++            onButtonPlay?.invoke()
++          } else {
++            reportInterruption("button")
++          }
 +        }
 +      }
 +
        override fun onIsPlayingChanged(isPlaying: Boolean) {
          playing = isPlaying
          onPlaybackStateChange?.invoke(isPlaying)
+@@ -89,7 +153,8 @@ abstract class BaseAudioPlayer(
+         if (isTransient) {
+           return
+         }
+-        sendStatusUpdate(mapOf("playing" to isPlaying))
++        // The player's own state: onButtonPlay may have paused it again already.
++        sendStatusUpdate(mapOf("playing" to ref.isPlaying))
+       }
+ 
+       override fun onIsLoadingChanged(isLoading: Boolean) {
 diff --git a/node_modules/expo-audio/android/src/main/java/expo/modules/audio/Playable.kt b/node_modules/expo-audio/android/src/main/java/expo/modules/audio/Playable.kt
 index a67e785..86c0f9b 100644
 --- a/node_modules/expo-audio/android/src/main/java/expo/modules/audio/Playable.kt

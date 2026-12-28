@@ -314,6 +314,36 @@ describe('TourRuntime — a simulated ride', () => {
     expect(audio.played).toEqual([ALL[0], ALL[2]]);
   });
 
+  it('goes on by itself when the headphones are back', async () => {
+    await startRide();
+    await drive(130);
+    audio.pause();
+    audio.callbacks?.onInterrupted?.('headphones');
+    await drive(400);
+    audio.resume();
+    audio.callbacks?.onResumed?.();
+    expect(runtime.isPaused()).toBe(false);
+    await drive(1240);
+    await wait(SEGMENT_SEC);
+    // The second place is far behind by the time the first story ends.
+    expect(audio.played).toEqual([ALL[0], ALL[2]]);
+  });
+
+  it('waits as long as the rider keeps the headphones on pause', async () => {
+    await startRide();
+    await drive(130);
+    audio.pause();
+    audio.callbacks?.onInterrupted?.('button');
+    await wait(AUDIO_STALL_MS / 1000 + 60);
+    expect(runtime.isPaused()).toBe(true);
+    expect(playing(runtime.getState())).toBe('p100');
+    audio.resume();
+    audio.callbacks?.onResumed?.();
+    await wait(SEGMENT_SEC);
+    expect(playing(runtime.getState())).toBeNull();
+    expect(audio.played).toEqual(ALL.slice(0, 1));
+  });
+
   it('pushes a recording that did not begin', async () => {
     await startRide();
     audio.frozen = true;

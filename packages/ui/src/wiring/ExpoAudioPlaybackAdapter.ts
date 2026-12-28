@@ -56,14 +56,15 @@ interface ExpoAudioStatus {
   readonly currentTime: number;
   readonly duration: number;
   /** Added by patches/expo-audio, Android only. */
-  readonly interruption?: 'transient' | 'lost' | 'noisy';
+  readonly interruption?: keyof typeof INTERRUPTIONS | 'resumed';
 }
 
-const INTERRUPTIONS: Record<NonNullable<ExpoAudioStatus['interruption']>, AudioInterruption> = {
+const INTERRUPTIONS = {
   transient: 'call',
   lost: 'other-app',
   noisy: 'headphones',
-};
+  button: 'button',
+} as const satisfies Record<string, AudioInterruption>;
 
 /** Subset of expo-audio AudioPlayer we use at runtime. */
 interface ExpoAudioPlayer {
@@ -191,6 +192,12 @@ export class ExpoAudioPlaybackAdapter implements AudioPlaybackPort {
       return;
     }
 
+    // The play button on the headphones, also after a pause pressed in the app.
+    if (status.interruption === 'resumed') {
+      this.interrupted = false;
+      this.callbacks.onResumed?.();
+      return;
+    }
     if (status.interruption) {
       this.interrupted = true;
       this.callbacks.onInterrupted?.(INTERRUPTIONS[status.interruption]);
