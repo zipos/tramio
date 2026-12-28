@@ -10,6 +10,15 @@ Each folder in `routes/` is one tour that ships inside the app.
 
 `node tooling/content/check.mjs <routeId>` prints the timeline and every problem. A tour must have zero errors.
 
+From text to app:
+
+1. Edit `tour.json`, then `npm run content:check`.
+2. `python3 tooling/voice/render.py` records what changed ([voices and keys](../tooling/voice/README.md)).
+3. `npm run content:build` writes `packages/ui/src/routes/generated`, which the app imports.
+4. `npx jest --selectProjects @tramio/ui` rides every tour against its timetable.
+
+A new line starts in `tooling/content/routes.config.mjs`; `extract-gtfs.mjs` then pulls its stops and geometry from the ZTM feed.
+
 ## tour.json
 
 ```jsonc

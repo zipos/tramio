@@ -174,6 +174,7 @@ export function RideScreen(props: RideScreenProps): ReactElement {
             route={route}
             pois={markers}
             initialZoom={15.5}
+            recenterLabel={strings.recenter}
           />
         ) : (
           <RoutePolylinePreview
@@ -235,7 +236,11 @@ export function RideScreen(props: RideScreenProps): ReactElement {
               <Text style={[styles.kicker, { color: theme.muted }]}>{strings.next}</Text>
               <View style={styles.nextRow}>
                 <Text
-                  style={[playing ? styles.nextSmall : styles.place, { color: theme.ink }]}
+                  style={[
+                    styles.nextName,
+                    playing ? styles.nextSmall : styles.place,
+                    { color: theme.ink },
+                  ]}
                   numberOfLines={2}
                 >
                   {next.name}
@@ -350,11 +355,12 @@ const styles = StyleSheet.create({
   },
   block: { gap: 2 },
   kicker: { fontSize: 13, fontWeight: '700', letterSpacing: 0.4 },
-  place: { flex: 1, fontSize: 23, lineHeight: 28, fontWeight: '800', letterSpacing: -0.4 },
+  place: { fontSize: 23, lineHeight: 28, fontWeight: '800', letterSpacing: -0.4 },
   captionBox: { maxHeight: 156, marginTop: 6 },
   caption: { fontSize: 17, lineHeight: 25 },
   nextRow: { flexDirection: 'row', alignItems: 'baseline', gap: 12 },
-  nextSmall: { flex: 1, fontSize: 17, lineHeight: 22, fontWeight: '600' },
+  nextName: { flex: 1 },
+  nextSmall: { fontSize: 17, lineHeight: 22, fontWeight: '600' },
   distance: { fontSize: 17, fontWeight: '600', fontVariant: ['tabular-nums'] },
   status: { fontSize: 15, lineHeight: 21 },
   controls: { flexDirection: 'row', gap: 8 },

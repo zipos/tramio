@@ -4,13 +4,9 @@ Captured from the first physical ride notes (embassy corridor / Plac na Rozdroż
 
 ## Current focus (do now)
 
-1. **Location battery optimization** — cruise vs approach sampling; honour `RequestLocationMode`; keep-awake only while foregrounded. (done; iOS auto-pause off)
-2. **Poco-first desk testing** — `__DEV__` Desk replay + **Next POI** / trip-speed controls on playback. Share diagnostics stays in release. Voice speed collapsed under Narration settings.
+Ride the built-in tours with the phone locked and note what is not visible from the window. Everything below that was done on 2026-12-28 is marked.
 
-## Recently fixed from desk ride
-
-- False **“GPS data arriving but accuracy poor”** banner was wired to “no recent _accepted_ fix,” not real accuracy rejects — hung UI near Trzech Krzyży often meant rejects or stale lastAccepted (distance frozen). Banner now uses reject streak.
-- Desk replay default length extended through Trzech Krzyży (8 POIs).
+Done on 2026-12-28: recorded voices in both languages (synthetic, ElevenLabs is one command away), real offline map, ZTM shapes and timetables, texts between stops on Aleje Ujazdowskie, southbound 180, map-first ride screen, preview at home.
 
 ## Deferred — preserve entirely
 
@@ -69,16 +65,12 @@ See [HANDOFF.md](../HANDOFF.md) “Suggested Next Steps”: full-route field cal
 
 ## Sequencing reminder (after current focus)
 
-1. ~~Map overlays + ride map UI~~ (route / POIs / rider wired; real corridor tiles still TODO)
-2. Voice bake-off + pre-render hero 180 segments
-3. Real corridor vector tiles (replace placeholder `.pbf`)
-4. Corridor POI pass (embassy stretch) → then GTFS shapes
-5. DB-on-close fix from screenshot
-6. Interest tags + density + onboarding
-7. Rename when shortlist ready
-8. Draft agent behind fact-check gate → London/Stockholm
-9. Live Activities
-10. LLM drill-down / car corridor mode
+1. DB-on-close fix from screenshot
+2. Interest tags + density + onboarding
+3. Rename when shortlist ready
+4. Draft agent behind fact-check gate → London/Stockholm
+5. Live Activities
+6. LLM drill-down / car corridor mode
 
 ## Source notes (essence)
 

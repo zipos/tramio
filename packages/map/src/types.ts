@@ -58,6 +58,8 @@ export interface MapColors {
  * Props for the OfflineMap component.
  */
 export interface OfflineMapProps {
+  /** Screen-reader name of the button that returns to the rider's position. */
+  recenterLabel?: string;
   /**
    * Style shipped inside the app, for example `asset://map/style-light.json`.
    * Takes precedence over `tilePack`. Its tiles and fonts must be local too.

@@ -195,6 +195,7 @@ export default function App(): ReactElement {
       <StatusBar style={statusBarStyle(theme)} />
       <View style={[styles.root, { backgroundColor: theme.background }]}>
         <ErrorBoundary
+          strings={strings}
           onTourCleanup={() => {
             endTour();
             goHome();

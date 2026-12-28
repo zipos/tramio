@@ -108,6 +108,7 @@ export function OfflineMap({
   route,
   pois,
   userPosition,
+  recenterLabel = 'Recenter map on your position',
 }: OfflineMapProps): React.JSX.Element {
   const overlay = useMemo(() => overlayStyles({ ...DEFAULT_COLORS, ...colors }), [colors]);
   const [followUser, setFollowUser] = useState(true);
@@ -271,7 +272,7 @@ export function OfflineMap({
           style={styles.recenterButton}
           onPress={() => setFollowUser(true)}
           accessibilityRole="button"
-          accessibilityLabel="Recenter map on your position"
+          accessibilityLabel={recenterLabel}
         >
           <Text style={styles.recenterText}>◎</Text>
         </TouchableOpacity>

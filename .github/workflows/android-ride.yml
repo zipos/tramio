@@ -18,6 +18,12 @@ jobs:
   ride:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        # 16 began counting background jobs against a quota, 17 began limiting
+        # background audio. Both can silence a locked phone.
+        android: ['36', '37.0']
     steps:
       - uses: actions/checkout@v4
 
@@ -43,6 +49,7 @@ jobs:
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 36
+          system-image-api-level: ${{ matrix.android }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
@@ -55,6 +62,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ride
+          name: ride-android-${{ matrix.android }}
           path: ride
           retention-days: 14

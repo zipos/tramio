@@ -19,7 +19,7 @@ Tramio turns ordinary city buses and trams into GPS-narrated audio tours, fully 
 
 ---
 
-You board a real city route, start a tour, and narration fires as you pass landmarks — offline tiles, signed content packs, and a pure TypeScript tour engine deciding what plays next.
+You board a real city route, start a tour, lock the phone, and narration plays as you pass landmarks. Seven Warsaw rides ship inside the app in Polish and English, with recordings, map and timetable geometry, so nothing needs a network.
 
 > Spec-driven portfolio MVP (Expo bare / React Native). Strong copyleft: **[AGPL-3.0-or-later](LICENSE)** — not for closed-source products. Engineering depth lives in [HANDOFF.md](HANDOFF.md).
 
@@ -30,7 +30,8 @@ Most “tour apps” are map pins plus a media player. Tramio is a **ride-time c
 - **Pure Tour Engine** — geofence pipeline, priority, dwell, focus loss/regain, and audio commands as a testable reducer (no React Native in the core).
 - **Offline-first** — MapLibre GL Native with local vector tiles; no Google Maps / Mapbox commercial tile dependency for the tour map.
 - **Signed content** — route bundles verified with Ed25519 before load; authoring validator with review gates and `--strict` fact-check rules.
-- **Deterministic simulation** — replayable GPS traces through the real `step()` / `reduce()` path (`npm run simulate:180`).
+- **Sourced narration** — every claim in the built-in tours carries a source, and a checker rejects a "left" that is really on the right ([content/](content/README.md)).
+- **Rides without a bus** — every tour is simulated against its real timetable in the tests, and an emulator rides a whole line with the screen off after each APK build.
 - **Monorepo boundaries** — engine, storage, clients, map, UI, backend, and authoring are separate packages with clear ownership.
 
 ## How it fits together
@@ -77,11 +78,21 @@ Root = Expo bare app (`App.tsx`, `app.config.ts`). `ios/` and `android/` are **g
 
 Specs and design notes: [`.kiro/specs/urban-narrative-mvp/`](.kiro/specs/urban-narrative-mvp/). Day-to-day engineering context: [HANDOFF.md](HANDOFF.md).
 
+## Built-in rides
+
+| Line          | Ride                                     |
+| ------------- | ---------------------------------------- |
+| Bus 713 · 716 | Cm. Wolski ↔ Karolin (both directions)  |
+| Tram 13       | Cm. Wolski → Kawęczyńska-Bazylika        |
+| Tram 11       | Cm. Wolski → Sielce                      |
+| Bus 180       | Wilanów ↔ PKP Powązki (both directions) |
+| Bus 175       | Lotnisko Chopina → Pl. Piłsudskiego      |
+
 ## Status (honest)
 
-Working demo path: select a route, run a tour with GPS (or desk replay), hear TTS/narration as geofences fire, show offline map shell.
+Android works end to end: pick a ride, lock the phone, listen. iOS builds from the same code but has not been tested, and shows a sketch instead of the map.
 
-Intentionally incomplete or deferred vs a store product: some engine modes (dead reckoning / deviation / standby scheduling) are stubbed; map route/POI/user overlays are typed but not fully rendered; custom turbo modules are not the live path; content packs need human review for `--strict` release.
+The recordings use an open-source synthetic voice; [switching to ElevenLabs](tooling/voice/README.md) is one command. The texts are checked against sources but not yet signed off by a person. Some engine modes (dead reckoning, deviation, standby scheduling) are stubs, and the custom turbo modules are not the live path.
 
 ## Quick start
 

@@ -10,5 +10,17 @@ See LICENSE for the full license text.
 Third-party components in dependencies are licensed under their respective
 terms; see node_modules and package metadata for details.
 
+Map data in assets/map: (c) OpenStreetMap contributors, Open Database License,
+extracted from the Protomaps basemap (https://protomaps.com). Map styles derive
+from @protomaps/basemaps (BSD-3-Clause). Noto Sans fonts: SIL Open Font License
+1.1, see assets/map/fonts/OFL.txt.
+
+Route geometry, stops and timetables in content/routes: Zarząd Transportu
+Miejskiego w Warszawie (ZTM), public GTFS feed.
+
+Narration recordings in content/routes are synthetic speech made with the model
+named in each voice.json file. Supertonic 3 is released by Supertone Inc. under
+an OpenRAIL-M licence.
+
 The "Tramio" name and branding are not licensed for use as a trademark
 without separate permission.

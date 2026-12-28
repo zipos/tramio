@@ -10,11 +10,13 @@
 import { Component } from 'react';
 import type { ErrorInfo, ReactNode } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import type { Strings } from '../i18n/strings';
 
 export interface ErrorBoundaryProps {
   children: ReactNode;
   /** Called when an error is caught and a tour may be in progress. */
   onTourCleanup?: () => void;
+  strings: Pick<Strings, 'crashTitle' | 'crashBody' | 'crashRetry'>;
 }
 
 interface ErrorBoundaryState {
@@ -45,18 +47,16 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       return (
         <View style={styles.container}>
           <Text style={styles.title} accessibilityRole="header">
-            Something went wrong
+            {this.props.strings.crashTitle}
           </Text>
-          <Text style={styles.body}>
-            The app encountered an unexpected error. Your tour has been stopped to save battery.
-          </Text>
+          <Text style={styles.body}>{this.props.strings.crashBody}</Text>
           <TouchableOpacity
             style={styles.retryButton}
             onPress={this.handleRetry}
             accessibilityRole="button"
-            accessibilityLabel="Try again"
+            accessibilityLabel={this.props.strings.crashRetry}
           >
-            <Text style={styles.retryButtonText}>Try Again</Text>
+            <Text style={styles.retryButtonText}>{this.props.strings.crashRetry}</Text>
           </TouchableOpacity>
         </View>
       );

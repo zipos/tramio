@@ -27,7 +27,7 @@ const pl = {
   onThisRide: 'Co usłyszysz',
   batteryTitle: 'Telefon Xiaomi, Redmi lub Poco',
   batteryBody:
-    'System potrafi uśpić aplikację w kieszeni. W ustawieniach aplikacji wybierz Oszczędzanie baterii → Bez ograniczeń.',
+    'System potrafi uśpić aplikację w kieszeni. W ustawieniach aplikacji wejdź w sekcję o baterii i wybierz opcję bez ograniczeń.',
   openSettings: 'Otwórz ustawienia',
   credits: (voice: string) =>
     `Głos: synteza mowy (${voice || 'telefon'}), nie lektor. Mapa: © OpenStreetMap. Trasa i rozkład: ZTM Warszawa.`,
@@ -51,7 +51,6 @@ const pl = {
   endBody: 'Opowieść ucichnie, a GPS się wyłączy.',
   keepRiding: 'Jadę dalej',
   previewBadge: 'Podgląd',
-  previewSpeed: 'Tempo',
   previewNext: 'Następne miejsce',
   endedTitle: 'Koniec trasy',
   endedBody: 'Dziękuję za wspólną jazdę. GPS jest już wyłączony.',
@@ -67,6 +66,9 @@ const pl = {
   packStart: 'Zaczynam jazdę',
   packFailed: 'Nie udało się otworzyć trasy. Pobierz ją ponownie.',
   recenter: 'Wróć do mojej pozycji',
+  crashTitle: 'Coś poszło nie tak',
+  crashBody: 'Aplikacja natrafiła na błąd. Trasa została zatrzymana, a GPS wyłączony.',
+  crashRetry: 'Spróbuj ponownie',
 };
 
 export type Strings = typeof pl;
@@ -87,7 +89,7 @@ const en: Strings = {
   onThisRide: 'What you will hear',
   batteryTitle: 'Xiaomi, Redmi or Poco phone',
   batteryBody:
-    'The system may put the app to sleep in your pocket. In the app settings choose Battery saver → No restrictions.',
+    'The system may put the app to sleep in your pocket. In the app settings, open the battery section and choose the unrestricted option.',
   openSettings: 'Open settings',
   credits: (voice) =>
     `Voice: synthetic speech (${voice || 'your phone'}), not a human narrator. Map: © OpenStreetMap. Route and timetable: ZTM Warszawa.`,
@@ -111,7 +113,6 @@ const en: Strings = {
   endBody: 'Narration stops and GPS turns off.',
   keepRiding: 'Keep riding',
   previewBadge: 'Preview',
-  previewSpeed: 'Pace',
   previewNext: 'Next place',
   endedTitle: 'End of the route',
   endedBody: 'Thanks for riding along. GPS is off now.',
@@ -128,6 +129,9 @@ const en: Strings = {
   packStart: 'Start the ride',
   packFailed: 'Could not open this tour. Download it again.',
   recenter: 'Back to my position',
+  crashTitle: 'Something went wrong',
+  crashBody: 'The app ran into an error. The tour was stopped and GPS turned off.',
+  crashRetry: 'Try again',
 };
 
 const STRINGS: Readonly<Record<TourLanguage, Strings>> = { pl, en };

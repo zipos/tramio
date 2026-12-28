@@ -198,10 +198,17 @@ def encode(source: Path, target: Path) -> float:
     return round(float(probe.stdout), 2)
 
 
-def render(provider, job: dict, listen: bool, good_enough: float) -> dict:
+def render(provider, job: dict, listen: bool, good_enough: float) -> dict | None:
+    """Record one text. Returns None if an existing recording could not be beaten."""
     raw, lang = job["raw"], job["lang"]
     best = None
     with tempfile.TemporaryDirectory(prefix="tramio-voice-") as tmp:
+        if job["improve"]:
+            heard = transcribe(job["target"], lang)
+            wer = word_error_rate(raw, heard) if heard else 1.0
+            if wer <= good_enough:
+                return None
+            best = (wer, None, heard)
         for take in range(provider.takes if listen else 1):
             source = provider.speak(
                 spoken(raw), lang, job["memorial"], take, Path(tmp) / f"take{take}"
@@ -212,6 +219,8 @@ def render(provider, job: dict, listen: bool, good_enough: float) -> dict:
                 best = (wer, source, heard)
             if wer is None or wer <= good_enough:
                 break
+        if best[1] is None:
+            return None
         seconds = encode(best[1], job["target"])
     return {"seconds": seconds, "wer": best[0], "heard": best[2]}
 
@@ -224,6 +233,11 @@ def main() -> None:
     parser.add_argument("--jobs", type=int, default=2)
     parser.add_argument("--threads", type=int, default=3, help="CPU threads per job")
     parser.add_argument("--good-enough", type=float, default=0.04, help="stop at this word error rate")
+    parser.add_argument(
+        "--improve",
+        action="store_true",
+        help="listen to existing recordings too and replace the ones a new take beats",
+    )
     parser.add_argument("--no-listen", action="store_true", help="skip the speech recogniser check")
     parser.add_argument("--list", action="store_true", help="only say what would be recorded")
     args = parser.parse_args()
@@ -252,12 +266,13 @@ def main() -> None:
                 raw = poi["narratives"][lang]
                 target = folder / "audio" / lang / f"{poi['id']}.m4a"
                 have = ledger.get(f"{poi['id']}:{lang}")
-                if (
+                current = bool(
                     have
                     and target.exists()
                     and have["text"] == text_hash(spoken(raw))
                     and have["voice"] == voice_key
-                ):
+                )
+                if current and not args.improve:
                     continue
                 jobs.append(
                     {
@@ -267,6 +282,7 @@ def main() -> None:
                         "raw": raw,
                         "memorial": poi["tone"] == "memorial",
                         "target": target,
+                        "improve": current,
                     }
                 )
 
@@ -278,6 +294,8 @@ def main() -> None:
         return
 
     listen = not args.no_listen and shutil.which("hex") is not None
+    if args.improve and not listen:
+        sys.exit("--improve needs hex to compare takes.")
     if not listen:
         print("Recordings are not checked by a speech recogniser. Listen to them yourself.")
     writing = threading.Lock()
@@ -285,6 +303,9 @@ def main() -> None:
 
     def run(job: dict) -> None:
         result = render(provider, job, listen, args.good_enough)
+        if result is None:
+            print(f"{job['route']} {job['poi']} {job['lang']}: kept", flush=True)
+            return
         with writing:
             ledger = ledgers[job["route"]]
             ledger[f"{job['poi']}:{job['lang']}"] = {

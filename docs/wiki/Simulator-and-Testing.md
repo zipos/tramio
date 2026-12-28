@@ -7,7 +7,9 @@
 - Trace events (`src/trace.ts`): `GpsFix`, `AppBackground`, `AppForeground`, `UserCommand`, `TtsUnavailable`, `TtsAvailable`, `AudioInterrupted`.
 - `src/generators.ts` builds synthetic traces. `src/readiness.ts` reports narrative coverage per POI.
 - CLI: `npm run simulate:180` replays the Warsaw 180 route and exits non-zero on failed assertions.
-- The app has a desk-replay debug mode with a speed slider (10 to 300 km/h) that feeds a recorded trace into the live runtime.
+- The app can preview any built-in ride at 1× to 8× without GPS, through the live runtime.
+- `packages/ui/src/routes/embeddedRoutes.test.ts` rides every built-in tour against its ZTM timetable in both languages.
+- `tooling/e2e/ride.py` rides bus 713/716 on an emulator with the screen off. It runs after every APK build (`.github/workflows/android-ride.yml`) and leaves screenshots and logs as artifacts.
 
 ## Tests
 

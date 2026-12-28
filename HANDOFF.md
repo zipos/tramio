@@ -45,9 +45,9 @@ own `package.json`, `tsconfig.json`, and Jest config.
 - `packages/backend/` — Self-hosted Fastify backend with all API endpoints + Ed25519 signing
 - `packages/native/` — Custom turbo modules: Location_Service, Audio_Service, TTS_Engine (iOS + Android). **NOT wired into the build — see "Runtime Architecture".**
 - `packages/capability/` — OS_MATRIX, runtime probes, `useCapabilities()` hook, flag-driven command translators
-- `packages/map/` — MapLibre GL Native offline tile component (`OfflineMap`); type-level support for route-polyline, POI, and user-position overlays (props declared but rendering not yet wired)
+- `packages/map/` — MapLibre GL Native offline map (`OfflineMap`) with route, POI and rider overlays; uses the map bundled in the app or the tiles of a pack
 - `packages/branding/` — Brand config (display name, domains, bundle IDs)
-- `packages/ui/` — Screens (route selection, tour playback) + wiring layer (TourRuntime, useTourEngine, locationAdapter)
+- `packages/ui/` — Screens (home, route, ride, ended), built-in routes, Polish and English strings + wiring layer (TourRuntime, useTourEngine, locationAdapter)
 
 ### Simulator (`packages/simulator/src/`)
 
@@ -114,15 +114,19 @@ for these exist; the logic is stubbed/partial.
 
 ### UI + Wiring (`packages/ui/src/`)
 
-- `screens/RouteSelectionScreen.tsx` — lists embedded demo routes, route preview, Start Tour
-- `screens/TourPlaybackScreen.tsx` — phase + route title + now-playing segment + captions + speed + End Tour
-- `components/RoutePolylinePreview.tsx` — tile-free route sketch for demo routes
-- `wiring/demoRoute.ts` — embedded demo geometry + metadata (Option C: no on-device pack)
-- `wiring/TourRuntime.ts` — command translator (engine ↔ expo modules)
-- `wiring/useTourEngine.ts` — React hook exposing `{ state, caption, playbackSpeed, startTour, endTour }`
+- `screens/HomeScreen.tsx` — built-in routes, language switch, packs from a catalogue when one answers
+- `screens/RouteScreen.tsx` — map of the whole route, list of stories, Start and Preview
+- `screens/RideScreen.tsx` — map, current story with its text, next place; GPS, wrong-direction and off-route notices
+- `screens/EndedScreen.tsx` — end of the ride, return route, ride report
+- `routes/embeddedRoutes.ts` — the tours that ship in the app; `routes/generated/` is written by `npm run content:build`
+- `i18n/` — interface strings and the remembered language
+- `wiring/TourRuntime.ts` — command translator (engine ↔ expo modules), pause, skip, stalled-audio check, arrival
+- `wiring/useTourEngine.ts` — React hook over `TourRuntime`
+- `wiring/ridePreview.ts` — simulated ride along the real route, started only on request
+- `wiring/rideLog.ts` — `[tramio] event {json}` lines in the system log, without coordinates
 - `wiring/locationAdapter.ts` — drives the JS geofence pipeline from expo-location fixes
 - `wiring/backgroundLocationTask.ts` — TaskManager background location task
-- `wiring/sampleNarratives.ts` — embedded demo narrative text (PL/EN)
+- `wiring/warsaw180*.ts` — source of the signed 1.0.0 demo pack and of the simulator; the app no longer reads them
 
 ---
 
@@ -134,16 +138,16 @@ location, speech, keep-awake, and background tasks. Custom turbo modules under
 cherry-picked per-platform plumbing when Expo is not production-ready for a
 specific requirement.
 
-| Concern         | Module (shipping)                     | Wiring file                                              |
-| --------------- | ------------------------------------- | -------------------------------------------------------- |
-| Location        | `expo-location` + `expo-task-manager` | `locationAdapter.ts`, `backgroundLocationTask.ts`        |
-| TTS             | `expo-speech`                         | `TourRuntime.ts`                                         |
-| Audio playback  | `expo-audio` (SDK 57)                 | `ExpoAudioPlaybackAdapter.ts`, `TourRuntime.ts`          |
-| Keep-awake      | `expo-keep-awake`                     | `TourRuntime.ts` — **foreground only** while tour active |
-| Location power  | `locationPowerPolicy.ts`              | Cruise 4s/25m vs approach 1s/5m; adaptive near geofences |
-| Desk GPS replay | `gpsReplay.ts` + `__DEV__` UI button  | Inject Warsaw 180 prefix on Poco without live GNSS       |
-| Storage         | `expo-sqlite` + `expo-file-system`    | `openDeviceStorage()`, `usePackManager`, `loadPackTour`  |
-| Map (offline)   | `@maplibre/maplibre-react-native`     | `OfflineMap` on `TourPlaybackScreen` when pack installed |
+| Concern        | Module (shipping)                     | Wiring file                                              |
+| -------------- | ------------------------------------- | -------------------------------------------------------- |
+| Location       | `expo-location` + `expo-task-manager` | `locationAdapter.ts`, `backgroundLocationTask.ts`        |
+| TTS            | `expo-speech`                         | `TourRuntime.ts`                                         |
+| Audio playback | `expo-audio` (SDK 57)                 | `ExpoAudioPlaybackAdapter.ts`, `TourRuntime.ts`          |
+| Keep-awake     | `expo-keep-awake`                     | `TourRuntime.ts` — **foreground only** while tour active |
+| Location power | `locationPowerPolicy.ts`              | iOS: cruise/approach bands. Android: one steady 1 s rate |
+| Ride preview   | `ridePreview.ts`, `gpsReplay.ts`      | Any built-in route without GPS, 1× to 8×                 |
+| Storage        | `expo-sqlite` + `expo-file-system`    | `openDeviceStorage()`, `usePackManager`, `loadPackTour`  |
+| Map (offline)  | `@maplibre/maplibre-react-native`     | `OfflineMap`; `assets/map` bundled by `withOfflineMap`   |
 
 ### Native cherry-pick candidates (not wired unless needed)
 
@@ -159,65 +163,62 @@ facades from app code (`TurboModuleRegistry.getEnforcing()` throws at load).
 
 `locationAdapter.ts` feeds real GPS fixes through the **existing, tested JS
 geofence pipeline** (`packages/engine/src/pipeline`). `TourRuntime` executes
-engine commands against Expo modules. Narrative text comes from
-`packages/ui/src/wiring/sampleNarratives.ts` (embedded for the demo; the real
-path reads Markdown from a downloaded Offline_Pack via Storage_Manager).
+engine commands against Expo modules. Narration comes from the built-in tours
+(recordings and texts from `content/routes`) or from an installed pack.
+
+### Background rides on Android: rules that must hold
+
+Each of these was a way for a locked phone to go silent.
+
+1. **The location service starts once, while the app is visible, and is never
+   restarted during a ride.** Android refuses to start it from the background.
+   The old switch between cruise and approach sampling restarted it, which ended
+   tracking at the first approach after the screen went off.
+2. **Fixes bypass JobScheduler.** `patches/expo-location+*.patch` hands them to JS
+   directly and holds a wake lock for the ride. See `patches/README.md`.
+3. **No work is deferred to timers or `InteractionManager`** between a fix and the
+   narration. JS timers may stop with the screen off, so watchdogs run on
+   location callbacks.
+4. **The service declares `location|mediaPlayback`** so audio may start from the
+   background on Android 17
+   ([background audio rules](https://developer.android.com/about/versions/17/changes/bg-audio)).
+5. Only the while-in-use location permission is needed. The app never asks for
+   "always", and a refused notification permission does not stop tracking.
+
+`tooling/e2e/ride.py` checks all of this on an emulator with the screen off.
 
 ### Known limitations of the current runtime
 
-1. **Background location requires permission** — when the user grants background
-   location, `expo-location` + `expo-task-manager` keep GPS fixes flowing via a
-   foreground-service notification (Android) while pocketed. If background
-   permission is denied, the tour falls back to a foreground-only watch and
-   pauses when the screen locks. Cherry-pick `packages/native/` Location_Service
-   only if this path is still insufficient in field testing.
-2. **Map on playback** — `OfflineMap` renders when a pack-backed tour starts
-   (tiles from `${docs}/packs/{bundleId}/{version}/tiles/`). Dev pack tile is a
-   placeholder `.pbf`; replace with a real OSM corridor extract for cartography.
-3. **Caption UI** — pack narratives load from installed Offline_Pack Markdown;
-   embedded `sampleNarratives.ts` remains fallback when catalog is unreachable.
-4. **Catalog required for full flow** — run `npm run backend:dev` and
-   `npm run pack:build-warsaw` before device download. Embedded demo route still
-   works offline without a pack.
-5. **Stop-interpolated route geometry** — POI centres are real OSM stop
-   platforms, but the route polyline interpolates straight lines stop-to-stop
-   rather than following the road. Good enough for along-route projection and
-   the preview sketch; replace with ZTM GTFS `shapes.txt` for true geometry.
-   No GTFS API key is required for stop positions — Overpass is keyless.
+1. **iOS is untested.** The bundled map is Android only (iOS shows a plain sketch
+   of the route), and background behaviour has not been checked there.
+2. **Standby, Dead Reckoning and Deviation** are still mostly stubs in the engine.
+   The ride screen itself says when the rider is off the route or going the
+   other way.
+3. **Tunnels have no GPS.** Triggers must stay out of them.
+4. **Packs need a catalogue server.** The built-in tours do not.
 
 ---
 
-## Demo Content
+## Content
 
-Demo routes live in **`packages/ui/src/wiring/demoRoute.ts`** (registry) with the
-flagship route defined in **`packages/ui/src/wiring/warsaw180.ts`** (stops,
-POIs, geofences) and its copy in
-**`packages/ui/src/wiring/warsaw180Narratives.ts`**.
+**Built-in tours** live in `content/routes/<id>/`: geometry and timetable from the
+ZTM feed, texts with a source for every claim, and recordings. How to write,
+check, record and build them: [content/README.md](content/README.md).
 
-Currently one route: **Warsaw Bus 180 — northbound** — Wilanów → Żoliborz:
+Every claim was checked against its source by a second reader, but no person has
+signed the texts off yet. That review is still needed before a store release.
 
-- 36 stops (OSM relation 15885943, stops 0–35: Wilanów → PKP Powązki), 24 authored POIs, PL + EN
-- Coordinates are **real surveyed stop platforms** pulled from the public
-  Overpass API (no key required) — see the provenance block at the top of
-  `warsaw180.ts` for the exact query
-- Catalog pack: `packages/backend/data/packs/warsaw-bus-180-north/1.0.0/` (build via `npm run pack:build-warsaw`)
-- `RouteSelectionScreen`: Download Pack → Start Tour when catalog is up; embedded fallback if offline
+**The signed demo pack** `warsaw-bus-180-north/1.0.0` (built from
+`packages/ui/src/wiring/warsaw180*.ts` by `npm run pack:build-warsaw`) shows the
+catalogue path and feeds the simulator. Its texts are older than the built-in 180.
 
-**Northbound only.** The southbound relation (15885944) serves the opposite
-kerb, which inverts every "on your left / on your right" cue, so it must ship
-as a separate bundle with its own narratives. `Geofence.directionFilter` is
-deliberately left unset until it is validated on a real ride — an untested
-filter silently suppresses every trigger.
-
-**The retired route.** `warsaw-tram-22-east` has been deleted (embedded route,
-pack, and manifest). It described the summer-shortened tram 22, which reverted
-to its normal alignment in early August 2026, so both its narration and its
-terminus POI were about to become false. Bus 180 is a permanent year-round
-line, which makes it safe to author against.
+The two directions of a line are separate tours, because the other kerb inverts
+every "on your left". `Geofence.directionFilter` stays unset: an untested filter
+silently suppresses every trigger.
 
 ### Content authoring rules
 
-Encoded as tests in `packages/ui/src/wiring/warsaw180.test.ts` (19 assertions),
+Checked by `tooling/content/check.mjs` (and `warsaw180.test.ts` for the demo pack),
 because each of these was a real bug in the first draft:
 
 1. One idea per stop, inside a spoken-duration budget — centre-city stops are
@@ -277,16 +278,6 @@ npm run pack:build-warsaw   # writes packages/backend/data/packs/...
 npm run backend:dev         # http://127.0.0.1:8080 — set CATALOG_BASE_URL to LAN IP on physical device
 npx expo prebuild --clean   # after adding MapLibre native dep
 ```
-
-### What happens on a real Warsaw bus right now
-
-Board the 180 at Wilanów → Start Tour → permission prompt → GPS watch begins →
-fixes run through the geofence pipeline → TTS narration fires when the smoothed
-position dwells 3 s inside one of the 24 authored POI circles. Memorial
-segments are spoken at a reduced rate. Between POIs the screen shows
-"Active — Listening for POIs / Waiting for next POI...". With background
-location permission granted, fixes continue while the screen is locked;
-without it, updates pause when the app backgrounds (limitation #1 above).
 
 ---
 
@@ -406,44 +397,21 @@ timers to validate these scenarios deterministically without a device.
 > **Product / field-ride backlog:** [docs/field-ride-backlog.md](docs/field-ride-backlog.md)
 > parks voice, corridor POIs, map/UI, rename, interests, draft agents, Live
 > Activities, and related notes so they survive context-limited sessions.
-> **Current engineering focus:** map overlays + desk replay are in; next is
-> voice bake / real corridor tiles / full-route field calibration.
+> **Current focus:** a full ride with a locked phone on each built-in route.
 
-1. **Full-route field test bus 180 northbound end to end** — ride Wilanów → Żoliborz with
-   the screen locked and log which of the 24 POIs fire. Initial 3-stop physical test ride passed; full 24-POI ride remains for final calibration.
-
-2. **Enable `directionFilter`** on the 180 bundle — the filter is implemented
-   in the geofence pipeline (Stage 5, `pipeline.ts`), but left unset on the
-   authored geofences because an untested filter would silently suppress every
-   trigger. Enable it only after field data shows a safe tolerance.
-3. **GTFS ingest** — replace the interpolated polyline with ZTM `shapes.txt`
-   and add `scheduledOffsetSec` per stop (currently `null`). The parser in
-   `packages/storage/src/gtfs/` already exists.
-4. **Author the southbound 180 bundle** — the southbound relation (15885944)
-   serves the opposite kerb, which inverts every left/right cue. It must ship
-   as a separate bundle with its own narratives.
-5. **Real vector tiles** — replace the placeholder `.pbf` in the dev pack with
-   an OSM corridor extract (tippecanoe / Planetiler) buffered along the 180
-   alignment. Overlays already render without tiles.
-6. **Map overlays** — ✅ Done. `OfflineMap` renders route LineLayer, POI CircleLayers
-   (ahead / next / consumed), rider position, camera follow + Recenter, and a static
-   © OpenStreetMap attribution label (no network). Playback screen wires live tour state.
-7. **OSM attribution overlay** — ✅ Done (static in-map label; MapLibre built-in attribution stays off during tours).
-8. **Pre-rendered audio** — ✅ **Done (Wave 3).** The engine's `selectAudioSource()` fallback chain
-   is now wired end-to-end: pack loader verifies audio files against the signed lock,
-   builds a `MediaCatalog`, and the reducer dispatches `PlaySegment` with `source: 'audio'`
-   and the verified `assetPath`. `TourRuntime` plays local files through an injectable
-   `AudioPlaybackPort` (production: `ExpoAudioPlaybackAdapter` using expo-audio SDK 57).
-   TTS remains the fallback. Render each segment with a cloud voice, normalise to ~−16 LUFS
-   mono, ship as AAC/Opus in the bundle.
-9. **High-accuracy indicator** — `TourPlaybackScreen` does not yet show when
-   the location mode is `tour-approach` or `reconcile`.
-10. **Deviation prompt UI** — engine hooks exist; classification is not yet
-    wired in `reduceActive`. The 5-minute auto-end timer works.
-11. **Remaining engine property tests** — P4 (priority), P9 (audio source),
-    P10 (focus), P18 (capability fallback), P20 (Device_Id) are unwritten.
-12. **Entitlement-aware playback filtering** — the reducer does not yet gate
-    segments by entitlement tier or emit B2B disclosure pre-rolls.
+1. **Ride the built-in routes** with the screen locked. Compare what plays with
+   `node tooling/content/check.mjs --timeline <routeId>`, and check by eye that
+   each thing is visible from the side the text names.
+2. **Human sign-off** of the texts.
+3. **ElevenLabs voices** — `tooling/voice/README.md`.
+4. **Enable `directionFilter`** once field data shows a safe tolerance.
+5. **iOS**: bundle the map, test background rides.
+6. **Deviation prompt UI** — engine hooks exist; classification is not yet
+   wired in `reduceActive`. The 5-minute auto-end timer works.
+7. **Remaining engine property tests** — P4 (priority), P9 (audio source),
+   P10 (focus), P18 (capability fallback), P20 (Device_Id) are unwritten.
+8. **Entitlement-aware playback filtering** — the reducer does not yet gate
+   segments by entitlement tier or emit B2B disclosure pre-rolls.
 
 ---
 
@@ -473,6 +441,10 @@ timers to validate these scenarios deterministically without a device.
 | Route 180 stops/POIs/geofences       | `packages/ui/src/wiring/warsaw180.ts`                                     |
 | Route 180 narratives + tone          | `packages/ui/src/wiring/warsaw180Narratives.ts`                           |
 | Content authoring guards             | `packages/ui/src/wiring/warsaw180.test.ts`                                |
+| Built-in tours: content and tools    | `content/`, `tooling/content/`, `tooling/voice/`                          |
+| Built-in tours in the app            | `packages/ui/src/routes/`                                                 |
+| Bundled map                          | `assets/map/`, `tooling/map/`, `plugins/withOfflineMap.js`                |
+| Emulator ride test                   | `tooling/e2e/ride.py`, `.github/workflows/android-ride.yml`               |
 | Dev pack builder                     | `tooling/build-warsaw-dev-pack.mjs`                                       |
 | Background location task             | `packages/ui/src/wiring/backgroundLocationTask.ts`                        |
 | Custom native (not wired)            | `packages/native/`                                                        |
@@ -505,6 +477,13 @@ npm test --workspace=packages/engine      # one package
 ```bash
 npx tsc --noEmit
 ```
+
+### Build the Android APK on GitHub
+
+Pushing a branch named `overnight/**` runs `.github/workflows/android-apk.yml`:
+one APK for phones (artifact `tramio-apk-arm64-v8a`), one for the emulator, and
+then a ride on Android 16 and 17 with the screen off. Use this on machines
+without the Android SDK, such as ARM Linux.
 
 ### Build the Android APK (local, no EAS)
 
