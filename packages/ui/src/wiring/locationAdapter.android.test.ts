@@ -17,6 +17,8 @@ const mockLocation = {
   running: false,
   failuresLeft: 0,
   backgroundRequests: 0,
+  on: true,
+  accuracyDialogs: 0,
 };
 jest.mock('expo-location', () => ({
   requestForegroundPermissionsAsync: () => Promise.resolve({ status: 'granted' }),
@@ -25,7 +27,17 @@ jest.mock('expo-location', () => ({
     return Promise.resolve({ status: 'denied' });
   },
   getBackgroundPermissionsAsync: () => Promise.resolve({ status: 'denied' }),
-  watchPositionAsync: () => Promise.resolve({ remove: () => {} }),
+  watchPositionAsync: (options: { mayShowUserSettingsDialog?: boolean }) =>
+    // The library waits for the rider's answer unless told not to ask.
+    options.mayShowUserSettingsDialog === false
+      ? Promise.resolve({ remove: () => {} })
+      : new Promise(() => {}),
+  hasServicesEnabledAsync: () => Promise.resolve(mockLocation.on),
+  /** A dialog that nobody answers. */
+  enableNetworkProviderAsync: () => {
+    mockLocation.accuracyDialogs++;
+    return new Promise(() => {});
+  },
   hasStartedLocationUpdatesAsync: () => Promise.resolve(mockLocation.running),
   startLocationUpdatesAsync: () => {
     mockLocation.starts++;
@@ -58,6 +70,7 @@ jest.mock('./androidPermissions', () => ({
 
 import type { LocationObject } from 'expo-location';
 import type { BackgroundStatus } from './TourRuntime';
+import type * as AdapterModule from './locationAdapter';
 import { LocationAdapter } from './locationAdapter';
 
 const ROUTE: Array<[number, number]> = [
@@ -89,6 +102,8 @@ describe('LocationAdapter on Android', () => {
       running: false,
       failuresLeft: 0,
       backgroundRequests: 0,
+      on: true,
+      accuracyDialogs: 0,
     });
     Object.assign(mockDialog, { shown: 0, openMs: 0 });
     statuses = [];
@@ -170,6 +185,61 @@ describe('LocationAdapter on Android', () => {
     expect(mockDialog.shown).toBe(1);
     expect(mockLocation.starts).toBe(1);
     expect(mockLocation.running).toBe(true);
+  });
+
+  it('tracks while the location accuracy dialog waits for an answer, and asks only once', async () => {
+    let Fresh = LocationAdapter; // as after a new launch
+    jest.isolateModules(() => {
+      Fresh = jest.requireActual<typeof AdapterModule>('./locationAdapter').LocationAdapter;
+    });
+    const ride = (): LocationAdapter =>
+      new Fresh(ROUTE, [FENCE], {
+        onAccepted: () => {},
+        onGeofenceDwell: () => {},
+        onPermissionDenied: () => {},
+      });
+    adapter = ride();
+    await start();
+    expect(mockLocation.running).toBe(true);
+    expect(mockLocation.accuracyDialogs).toBe(1);
+    adapter.stop();
+    await jest.advanceTimersByTimeAsync(100);
+    adapter = ride();
+    await start();
+    expect(mockLocation.running).toBe(true);
+    expect(mockLocation.accuracyDialogs).toBe(1);
+  });
+
+  it('says that location is off and picks up when it is switched on', async () => {
+    const seen: string[] = [];
+    adapter.subscribeDeliveryStatus((status) => seen.push(status));
+    mockLocation.on = false;
+    await start();
+    expect(mockLocation.running).toBe(true);
+    expect(mockLocation.accuracyDialogs).toBe(1);
+    await jest.advanceTimersByTimeAsync(90_000);
+    expect(seen).toEqual(['off']);
+    mockLocation.on = true;
+    await jest.advanceTimersByTimeAsync(2500);
+    expect(seen).toEqual(['off', 'acquiring']);
+    adapter.handleRawDelivery({
+      timestamp: Date.now(),
+      coords: { latitude: 52.23, longitude: 20.9, accuracy: 8 },
+    } as LocationObject);
+    expect(seen).toEqual(['off', 'acquiring', 'live']);
+  });
+
+  it('keeps trying after the rider opened the app during a stall', async () => {
+    const seen: string[] = [];
+    await start();
+    adapter.subscribeDeliveryStatus((status) => seen.push(status));
+    await jest.advanceTimersByTimeAsync(16_000);
+    expect(seen).toEqual(['recovering', 'stalled']);
+    adapter.requestImmediateRecovery();
+    await jest.advanceTimersByTimeAsync(100);
+    const before = mockLocation.starts;
+    await jest.advanceTimersByTimeAsync(120_000);
+    expect(mockLocation.starts).toBeGreaterThan(before);
   });
 
   it('keeps the new ride running when the rider switches direction', async () => {

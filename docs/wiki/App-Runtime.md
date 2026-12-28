@@ -50,6 +50,6 @@ sequenceDiagram
 ## Map
 
 - `packages/map/src/OfflineMap.tsx` uses `@maplibre/maplibre-react-native`.
-- Built-in rides use the map in `assets/map`, copied into the APK by `plugins/withOfflineMap.js`: a Protomaps extract (`warsaw.pmtiles`), light and dark styles, fonts.
+- Built-in rides use the map in `assets/map`, copied into the APK by `plugins/withOfflineMap.js`: a Protomaps extract (`warsaw.pmtiles`, unpacked into plain tiles during the build because MapLibre on Android cannot read the archive from app assets), light and dark styles, fonts.
 - Packs use their own tiles: `tileSource.ts` points at `file://.../packs/{bundleId}/{version}/tiles/{z}/{x}/{y}.pbf`.
 - OpenStreetMap attribution is always visible.

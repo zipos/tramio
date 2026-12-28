@@ -12,6 +12,8 @@ At one fix a second a long ride can use the quota up, and then the tour goes
 silent in the rider's pocket.
 
 - While the foreground service runs, fixes go straight to JS.
+- The task subscribes to GPS even when location is switched off at the start.
+  The library gave up for good, so switching it on later changed nothing.
 - The service holds a partial wake lock for the length of the ride, three hours
   at most, so the CPU does not sleep between a fix and the narration it starts.
 

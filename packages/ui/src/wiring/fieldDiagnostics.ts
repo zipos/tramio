@@ -41,7 +41,7 @@ export type LifecycleTransition =
   | 'watchdog_reset';
 
 /** Fixed enum of delivery status states. */
-export type DeliveryStatusEvent = 'acquiring' | 'live' | 'recovering' | 'stalled';
+export type DeliveryStatusEvent = 'acquiring' | 'live' | 'recovering' | 'stalled' | 'off';
 
 /** A single lifecycle ring entry — enum + quantized elapsed ms. */
 export interface LifecycleEntry {

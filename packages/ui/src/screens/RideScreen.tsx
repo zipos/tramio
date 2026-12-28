@@ -4,7 +4,16 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import type { ReactElement } from 'react';
-import { Alert, BackHandler, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+  Alert,
+  BackHandler,
+  Linking,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { LatLng, TourSession } from '../../../engine/src';
 import { OfflineMap, type TilePackRef } from '../../../map/src';
@@ -127,7 +136,29 @@ export function RideScreen(props: RideScreenProps): ReactElement {
   if (props.voiceMissing) {
     notice = <Notice theme={theme}>{strings.recordingMissing}</Notice>;
   } else if (!preview) {
-    if (props.deliveryStatus === 'stalled' || props.deliveryStatus === 'recovering') {
+    if (props.deliveryStatus === 'off') {
+      notice = (
+        <Notice
+          theme={theme}
+          action={
+            Platform.OS === 'android' ? (
+              <Button
+                theme={theme}
+                kind="secondary"
+                label={strings.turnOnLocation}
+                onPress={() =>
+                  void Linking.sendIntent('android.settings.LOCATION_SOURCE_SETTINGS').catch(
+                    () => undefined,
+                  )
+                }
+              />
+            ) : null
+          }
+        >
+          {strings.locationOff}
+        </Notice>
+      );
+    } else if (props.deliveryStatus === 'stalled' || props.deliveryStatus === 'recovering') {
       notice = <Notice theme={theme}>{strings.gpsStalled}</Notice>;
     } else if (props.poorAccuracy) {
       notice = <Notice theme={theme}>{strings.gpsPoor}</Notice>;

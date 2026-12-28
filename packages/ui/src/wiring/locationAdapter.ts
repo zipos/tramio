@@ -60,8 +60,9 @@ export type { LocationAdapterEvents };
  * - `live`: callbacks arriving (regardless of pipeline acceptance).
  * - `recovering`: no callback within threshold, restart in progress.
  * - `stalled`: recovery attempted but no callback arrived yet after restart.
+ * - `off`: location is switched off in the phone's settings.
  */
-export type LocationDeliveryStatus = 'acquiring' | 'live' | 'recovering' | 'stalled';
+export type LocationDeliveryStatus = 'acquiring' | 'live' | 'recovering' | 'stalled' | 'off';
 
 /** Which channel is currently active. */
 export type LocationChannel = 'foreground' | 'background' | 'replay';
@@ -107,6 +108,11 @@ const DEFAULT_STALL_THRESHOLD_MS = 15_000;
 const DEFAULT_MAX_BACKOFF_MS = 60_000;
 const DEFAULT_BACKOFF_MULTIPLIER = 2;
 const DEFAULT_MAX_RECOVERY_COUNT = 99;
+/** How often to look whether the rider has switched location on. */
+const SERVICES_POLL_MS = 2_000;
+
+/** Asked once per launch: a rider who said no should not be asked on every ride. */
+let betterAccuracyOffered = false;
 
 /**
  * Drives the engine geofence pipeline from real expo-location fixes.
@@ -137,6 +143,7 @@ export class LocationAdapter {
   private deliveryStatusListeners = new Set<DeliveryStatusListener>();
   private activeChannel: LocationChannel = 'foreground';
   private watchdogTimer: unknown = null;
+  private servicesTimer: unknown = null;
   private currentStallThreshold: number;
   private recoveryCount = 0;
   private recovering = false;
@@ -241,7 +248,7 @@ export class LocationAdapter {
       // rider opening the app is the moment to try again.
       void this.tryEnableBackgroundUpdates();
     }
-    if (this.deliveryStatus !== 'stalled' && this.deliveryStatus !== 'recovering') return;
+    if (this.deliveryStatus === 'live' || this.deliveryStatus === 'acquiring') return;
     // Reuse the scheduled recovery path — cancel current timer and trigger now.
     this.clearWatchdog();
     void this.attemptRecovery();
@@ -306,6 +313,48 @@ export class LocationAdapter {
 
     // Background is optional; never tear down a working foreground watch on failure.
     await this.tryEnableBackgroundUpdates();
+    if (this.cancelled) return;
+
+    void this.offerToTurnOnLocation();
+  }
+
+  /**
+   * Android's own dialog for switching on location, or the Wi-Fi and network
+   * help that finds the first position faster. It comes last and nothing waits
+   * for it: a rider may lock the phone without answering, and GPS alone will do.
+   */
+  private async offerToTurnOnLocation(): Promise<void> {
+    if (!IS_ANDROID) return;
+    const on = await this.checkLocationServices();
+    if (this.cancelled || (on && betterAccuracyOffered)) return;
+    betterAccuracyOffered = true;
+    try {
+      await Location.enableNetworkProviderAsync();
+    } catch {
+      // Declined, or no Google services on this phone. GPS works without it.
+    }
+  }
+
+  /** Tells the rider when location is off, and keeps looking until it is back. */
+  private async checkLocationServices(): Promise<boolean> {
+    let on = true;
+    try {
+      on = await Location.hasServicesEnabledAsync();
+    } catch {
+      // Unknown counts as on: the stall notice covers the rest.
+    }
+    if (this.cancelled) return on;
+    if (on) {
+      if (this.deliveryStatus === 'off') this.setDeliveryStatus('acquiring');
+    } else {
+      this.setDeliveryStatus('off');
+      if (this.servicesTimer !== null) this.clock.clearTimeout(this.servicesTimer);
+      this.servicesTimer = this.clock.setTimeout(() => {
+        this.servicesTimer = null;
+        if (!this.cancelled && this.deliveryStatus === 'off') void this.checkLocationServices();
+      }, SERVICES_POLL_MS);
+    }
+    return on;
   }
 
   /**
@@ -344,6 +393,10 @@ export class LocationAdapter {
     this.foregroundWatchGeneration++;
     this.clearWatchdog();
     this.clearPendingApply();
+    if (this.servicesTimer !== null) {
+      this.clock.clearTimeout(this.servicesTimer);
+      this.servicesTimer = null;
+    }
     if (this.watch) {
       this.watch.remove();
       this.watch = null;
@@ -366,7 +419,7 @@ export class LocationAdapter {
 
   private noteRawDelivery(accuracyM: number | null): void {
     if (this.cancelled) return;
-    const recovered = this.deliveryStatus === 'recovering' || this.deliveryStatus === 'stalled';
+    const recovered = this.deliveryStatus !== 'live' && this.deliveryStatus !== 'acquiring';
 
     // Privacy-safe metadata only: no coordinate or provider timestamp.
     this.events.onDelivered?.({ accuracyM });
@@ -475,7 +528,8 @@ export class LocationAdapter {
           accuracy: sampling.accuracy as Location.Accuracy,
           timeInterval: sampling.timeInterval,
           distanceInterval: sampling.distanceInterval,
-          mayShowUserSettingsDialog: true,
+          // The dialog would hold GPS back until answered: see offerToTurnOnLocation().
+          mayShowUserSettingsDialog: false,
         },
         (loc) => {
           if (this.foregroundWatchGeneration !== watchGen) return;
@@ -537,7 +591,7 @@ export class LocationAdapter {
 
   private handleStall(): void {
     if (this.cancelled) return;
-    this.setDeliveryStatus('recovering');
+    if (this.deliveryStatus !== 'off') this.setDeliveryStatus('recovering');
     void this.attemptRecovery();
   }
 
@@ -562,16 +616,22 @@ export class LocationAdapter {
     }
 
     // After recovery attempt, if still no delivery, go to stalled + backoff.
-    if (this.cancelled || this.generation !== gen) return;
-    if (this.deliveryStatus === 'recovering') {
-      this.setDeliveryStatus('stalled');
-      // Increase backoff.
-      this.currentStallThreshold = Math.min(
-        this.currentStallThreshold * this.recoveryOpts.backoffMultiplier,
-        this.recoveryOpts.maxBackoffMs,
-      );
-      this.armWatchdog();
+    if (this.cancelled || this.generation !== gen || this.isLive()) return;
+    if (await this.checkLocationServices()) {
+      if (this.cancelled || this.generation !== gen || this.isLive()) return;
+      if (this.deliveryStatus === 'recovering') this.setDeliveryStatus('stalled');
     }
+    if (this.cancelled) return;
+    // Increase backoff.
+    this.currentStallThreshold = Math.min(
+      this.currentStallThreshold * this.recoveryOpts.backoffMultiplier,
+      this.recoveryOpts.maxBackoffMs,
+    );
+    this.armWatchdog();
+  }
+
+  private isLive(): boolean {
+    return this.deliveryStatus === 'live';
   }
 
   private async recoverForegroundChannel(gen: number): Promise<void> {

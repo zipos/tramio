@@ -184,6 +184,9 @@ Each of these was a way for a locked phone to go silent.
    ([background audio rules](https://developer.android.com/about/versions/17/changes/bg-audio)).
 5. Only the while-in-use location permission is needed. The app never asks for
    "always", and a refused notification permission does not stop tracking.
+6. **Tracking never waits for Google's "Location Accuracy" dialog.** The service
+   starts first and the dialog comes last, so a rider may lock the phone without
+   answering. If location is off, the app says so and picks up once it is on.
 
 `tooling/e2e/ride.py` checks all of this on an emulator with the screen off.
 

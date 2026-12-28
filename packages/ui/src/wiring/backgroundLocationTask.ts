@@ -253,8 +253,8 @@ async function startUpdates(sampling: LocationSamplingOptions): Promise<void> {
     distanceInterval: sampling.distanceInterval,
     pausesUpdatesAutomatically: sampling.pausesUpdatesAutomatically,
     activityType: sampling.activityType as Location.ActivityType,
-    // Prefer fused Wi‑Fi / cell assist when the user allows improved accuracy.
-    mayShowUserSettingsDialog: true,
+    // LocationAdapter offers better accuracy itself, once the ride is running.
+    mayShowUserSettingsDialog: false,
     foregroundService: {
       notificationTitle: 'Tramio',
       notificationBody: 'Opowieść w trasie · Tour in progress',

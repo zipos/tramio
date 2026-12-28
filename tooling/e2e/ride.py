@@ -8,6 +8,10 @@ real permission dialogs, feeds GPS fixes along the route and turns the screen
 off. A phone call comes in on the way. The app reports what it does as
 `[tramio] event {json}` lines in logcat. Fails unless every story plays, in
 order, with the screen off, and nothing is told during the call.
+
+Google's "Location Accuracy" dialog opens after the start. On Android 17 the
+rider accepts it. On Android 16 location is off to begin with, the rider leaves
+the dialog alone, switches location on in the quick settings and locks the phone.
 """
 
 import json
@@ -231,9 +235,17 @@ def allow_permissions() -> None:
     tap(f"{controller}_button", 10, optional=True)
 
 
+def set_location(on: bool) -> None:
+    adb("shell", "cmd", "location", "set-location-enabled", "true" if on else "false")
+
+
 def ride(pois: list[str], vehicle: Vehicle) -> None:
     say("Live ride")
-    vehicle.report(0, 0)
+    careless = int(adb("shell", "getprop", "ro.build.version.sdk")) < 37
+    if careless:
+        set_location(False)
+    else:
+        vehicle.report(0, 0)
     check(scroll_to(f"route-{ROUTE}"), "the route is listed again")
     tap(f"route-{ROUTE}")
     mark = len(events)
@@ -243,6 +255,17 @@ def ride(pois: list[str], vehicle: Vehicle) -> None:
         wait_for("background", mark, 30, mode="background") is not None,
         "the location service is running",
     )
+    if careless:
+        check(wait_for("gps", mark, 30, status="off") is not None, "the app sees that GPS is off")
+        time.sleep(3)
+        screenshot("5-location-off")
+        set_location(True)
+        check(
+            wait_for("gps", mark, 30, status="acquiring") is not None,
+            "the app sees that GPS is on again",
+        )
+    else:
+        tap("Turn on", 20)
     locked_at = []
     call = {"from": 0.0, "to": 0.0, "mark": 0}
 
@@ -310,6 +333,9 @@ def ride(pois: list[str], vehicle: Vehicle) -> None:
     adb("shell", "input", "keyevent", "KEYCODE_WAKEUP")
     adb("shell", "wm", "dismiss-keyguard")
     time.sleep(3)
+    if careless:
+        tap("No thanks", 10, optional=True)
+        time.sleep(2)
     screenshot("6-ended")
 
 

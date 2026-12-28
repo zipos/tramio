@@ -64,7 +64,7 @@ index 0019485..258ed5d 100644
        "expo.modules.location.foreground_service_icon"
    }
 diff --git a/node_modules/expo-location/android/src/main/java/expo/modules/location/taskConsumers/LocationTaskConsumer.kt b/node_modules/expo-location/android/src/main/java/expo/modules/location/taskConsumers/LocationTaskConsumer.kt
-index b4f6c06..06d26e3 100644
+index b4f6c06..edef5c1 100644
 --- a/node_modules/expo-location/android/src/main/java/expo/modules/location/taskConsumers/LocationTaskConsumer.kt
 +++ b/node_modules/expo-location/android/src/main/java/expo/modules/location/taskConsumers/LocationTaskConsumer.kt
 @@ -114,18 +114,7 @@ class LocationTaskConsumer(context: Context, taskManagerUtils: TaskManagerUtilsI
@@ -87,7 +87,20 @@ index b4f6c06..06d26e3 100644
  
      // Returning `true` indicates that the job is still running, but in async mode.
      // In that case we're obligated to call `jobService.jobFinished` as soon as the async block finishes.
-@@ -262,10 +251,39 @@ class LocationTaskConsumer(context: Context, taskManagerUtils: TaskManagerUtilsI
+@@ -139,9 +128,10 @@ class LocationTaskConsumer(context: Context, taskManagerUtils: TaskManagerUtilsI
+       return
+     }
+ 
++    // Tramio patch: subscribe even while location is switched off. The provider
++    // keeps the request and reports as soon as the rider switches it on.
+     if (!LocationHelpers.isAnyProviderAvailable(context)) {
+-      Log.w(TAG, "There is no location provider available")
+-      return
++      Log.w(TAG, "There is no location provider available yet")
+     }
+     val task = mTask ?: run {
+       Log.w(TAG, "Could not find a location task for the location update")
+@@ -262,10 +252,39 @@ class LocationTaskConsumer(context: Context, taskManagerUtils: TaskManagerUtilsI
      }
      if (data.isNotEmpty()) {
        mLastReportedLocation = lastReported
@@ -127,7 +140,7 @@ index b4f6c06..06d26e3 100644
    private fun deferLocations(locations: List<Location>) {
      val size = mDeferredLocations.size
      var lastLocation = if (size > 0) mDeferredLocations[size - 1] else mLastReportedLocation
-@@ -302,7 +320,7 @@ class LocationTaskConsumer(context: Context, taskManagerUtils: TaskManagerUtilsI
+@@ -302,7 +321,7 @@ class LocationTaskConsumer(context: Context, taskManagerUtils: TaskManagerUtilsI
        mDeferredLocations.clear()
  
        // Schedule new job.

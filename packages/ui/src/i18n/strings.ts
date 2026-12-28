@@ -37,6 +37,8 @@ const pl = {
   waitingForGps: 'Szukam sygnału GPS…',
   gpsPoor: 'Słaby sygnał GPS. Usiądź bliżej okna.',
   gpsStalled: 'Telefon przestał podawać pozycję. Próbuję ponownie.',
+  locationOff: 'Lokalizacja w telefonie jest wyłączona. Włącz ją, a opowieść ruszy sama.',
+  turnOnLocation: 'Włącz lokalizację',
   offRoute: (distance: string) =>
     `Jesteś ${distance} od trasy. Opowieść ruszy, gdy znajdziesz się na niej.`,
   wrongWay: 'Wygląda na to, że jedziesz w przeciwną stronę.',
@@ -99,6 +101,8 @@ const en: Strings = {
   waitingForGps: 'Looking for a GPS signal…',
   gpsPoor: 'Weak GPS signal. Try sitting closer to a window.',
   gpsStalled: 'The phone stopped reporting its position. Trying again.',
+  locationOff: 'Location is off on this phone. Turn it on and the narration starts by itself.',
+  turnOnLocation: 'Turn on location',
   offRoute: (distance) =>
     `You are ${distance} from the route. The story starts once you are on it.`,
   wrongWay: 'It looks like you are riding the other way.',
