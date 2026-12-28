@@ -1,0 +1,292 @@
+#!/usr/bin/env python3
+"""Ride a bus on an Android emulator, with the phone locked in a pocket.
+
+    python3 tooling/e2e/ride.py app.apk out/
+
+Installs the release APK, checks a preview, then starts a live ride through the
+real permission dialogs, feeds GPS fixes along the route and turns the screen
+off. The app reports what it does as `[tramio] event {json}` lines in logcat.
+Fails unless every story plays, in order, with the screen off.
+"""
+
+import json
+import math
+import random
+import re
+import subprocess
+import sys
+import threading
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+PACKAGE = "app.tramio.client"
+ROUTE = "warsaw-bus-713-716-west"
+SPEED_MPS = 11.0
+STOP_SEC = 10
+
+apk, out = Path(sys.argv[1]), Path(sys.argv[2])
+out.mkdir(parents=True, exist_ok=True)
+started = time.time()
+events: list[dict] = []
+failures: list[str] = []
+
+
+def say(message: str) -> None:
+    print(f"[{time.time() - started:6.1f}] {message}", flush=True)
+
+
+def adb(*args: str, timeout: float = 60, check: bool = False) -> str:
+    done = subprocess.run(["adb", *args], capture_output=True, timeout=timeout, check=check)
+    return done.stdout.decode(errors="replace")
+
+
+def check(ok: bool, message: str) -> bool:
+    say(("ok    " if ok else "FAIL  ") + message)
+    if not ok:
+        failures.append(message)
+    return ok
+
+
+# ── Log ───────────────────────────────────────────────────────────────────────
+
+
+def follow_log() -> None:
+    adb("logcat", "-c")
+    process = subprocess.Popen(["adb", "logcat", "-v", "time"], stdout=subprocess.PIPE)
+    with (out / "logcat.txt").open("wb") as full:
+        for line in process.stdout:
+            full.write(line)
+            hit = re.search(rb"\[tramio\] (\S+) ?(\{.*\})?", line)
+            if hit:
+                event = {"event": hit[1].decode(), "at": time.time() - started}
+                event |= json.loads(hit[2]) if hit[2] else {}
+                events.append(event)
+                say(f"  app: {hit[1].decode()} {(hit[2] or b'').decode()}")
+
+
+def wait_for(name: str, since: int = 0, timeout: float = 60, **fields) -> dict | None:
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        for event in events[since:]:
+            if event["event"] == name and all(event.get(k) == v for k, v in fields.items()):
+                return event
+        time.sleep(0.3)
+    return None
+
+
+# ── Screen ────────────────────────────────────────────────────────────────────
+
+
+def screenshot(name: str) -> None:
+    png = subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=30)
+    (out / f"{name}.png").write_bytes(png.stdout)
+
+
+def nodes() -> list[dict]:
+    dump = adb("exec-out", "uiautomator", "dump", "/dev/tty", timeout=40)
+    end = dump.rfind("</hierarchy>")
+    if end < 0:
+        return []
+    root = ET.fromstring(dump[dump.index("<?xml") : end + len("</hierarchy>")])
+    return [n.attrib for n in root.iter("node")]
+
+
+def find(pattern: str, timeout: float = 20) -> dict | None:
+    """A visible element whose id or text matches."""
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        for node in nodes():
+            if any(re.fullmatch(pattern, node.get(k, "")) for k in ("resource-id", "text")):
+                return node
+        time.sleep(0.5)
+    return None
+
+
+def tap(pattern: str, timeout: float = 20, optional: bool = False) -> bool:
+    node = find(pattern, timeout)
+    if node is None:
+        if not optional:
+            screenshot(f"missing-{re.sub(r'[^a-z0-9]+', '-', pattern.lower())[:40]}")
+            check(False, f"could not find {pattern!r} on the screen")
+        return False
+    x1, y1, x2, y2 = map(int, re.findall(r"\d+", node["bounds"]))
+    adb("shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
+    return True
+
+
+def scroll_to(pattern: str) -> bool:
+    for _ in range(12):
+        if find(pattern, timeout=2):
+            return True
+        adb("shell", "input", "swipe", "540", "1900", "540", "1100", "300")
+        time.sleep(0.8)
+    return False
+
+
+# ── Vehicle ───────────────────────────────────────────────────────────────────
+
+
+def metres(a, b) -> float:
+    dy = (b[0] - a[0]) * 111_320
+    dx = (b[1] - a[1]) * 111_320 * math.cos(math.radians(a[0]))
+    return math.hypot(dx, dy)
+
+
+class Vehicle:
+    def __init__(self, route: dict):
+        self.line = route["polyline"]
+        self.stops = [stop["alongRouteM"] for stop in route["stops"]]
+        self.cum = [0.0]
+        for a, b in zip(self.line, self.line[1:]):
+            self.cum.append(self.cum[-1] + metres(a, b))
+
+    def at(self, along: float):
+        i = next((i for i, c in enumerate(self.cum) if c >= along), len(self.cum) - 1)
+        if i == 0:
+            return self.line[0]
+        span = self.cum[i] - self.cum[i - 1] or 1
+        t = min(1, max(0, (along - self.cum[i - 1]) / span))
+        a, b = self.line[i - 1], self.line[i]
+        return [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]
+
+    def report(self, along: float, speed: float) -> None:
+        lat, lon = self.at(along)
+        lat += random.gauss(0, 3) / 111_320
+        lon += random.gauss(0, 3) / 68_000
+        knots = speed * 1.944
+        adb("emu", "geo", "fix", f"{lon:.7f}", f"{lat:.7f}", "110", "9", f"{knots:.1f}")
+
+    def drive(self, tick) -> None:
+        along, waiting, next_stop = 0.0, 0, 1
+        while along < self.cum[-1]:
+            began = time.time()
+            if waiting > 0:
+                waiting -= 1
+            else:
+                along = min(self.cum[-1], along + SPEED_MPS)
+                if next_stop < len(self.stops) and along >= self.stops[next_stop]:
+                    next_stop, waiting = next_stop + 1, STOP_SEC
+            self.report(along, 0 if waiting else SPEED_MPS)
+            tick(along)
+            time.sleep(max(0, 1 - (time.time() - began)))
+
+
+# ── The test ──────────────────────────────────────────────────────────────────
+
+
+def preview(pois: list[str]) -> None:
+    say("Preview")
+    check(find("home", 60) is not None, "the home screen opens")
+    tap("language-pl")
+    time.sleep(1)
+    screenshot("1-home")
+    check(scroll_to(f"route-{ROUTE}"), "the route is listed")
+    tap(f"route-{ROUTE}")
+    time.sleep(4)
+    screenshot("2-route")
+    check(scroll_to("preview-ride"), "the route offers a preview")
+    mark = len(events)
+    tap("preview-ride")
+    first = wait_for("play", mark, 60)
+    check(first is not None and first["source"] == "audio", "the preview plays a recording")
+    time.sleep(6)
+    screenshot("3-preview")
+    if tap("preview-next", optional=True):
+        check(wait_for("play", mark, 45, segment=f"{pois[1]}:pl") is not None, "it can jump ahead")
+        time.sleep(3)
+        screenshot("4-preview-next")
+    adb("shell", "input", "keyevent", "KEYCODE_BACK")
+    tap("Zakończ|ZAKOŃCZ")
+    check(wait_for("end", mark, 15) is not None, "the preview can be ended")
+    tap("ended-home")
+
+
+def allow_permissions() -> None:
+    controller = "com.android.permissioncontroller:id/permission_allow"
+    tap(f"{controller}_foreground_only_button", 20)
+    tap(f"{controller}_button", 10, optional=True)
+
+
+def ride(pois: list[str], vehicle: Vehicle) -> None:
+    say("Live ride")
+    vehicle.report(0, 0)
+    check(scroll_to(f"route-{ROUTE}"), "the route is listed again")
+    tap(f"route-{ROUTE}")
+    mark = len(events)
+    tap("start-ride")
+    allow_permissions()
+    check(
+        wait_for("background", mark, 30, mode="background") is not None,
+        "the location service is running",
+    )
+    locked_at = []
+
+    def tick(along: float) -> None:
+        if along > 150 and not locked_at:
+            screenshot("5-ride")
+            adb("shell", "dumpsys", "battery", "unplug")
+            adb("shell", "input", "keyevent", "KEYCODE_SLEEP")
+            time.sleep(1)
+            power = adb("shell", "dumpsys", "power")
+            check("mWakefulness=Awake" not in power, "the screen is off")
+            check("tramio:ride" in power, "the ride holds a wake lock")
+            adb("shell", "dumpsys", "deviceidle", "force-idle", "light")
+            locked_at.append(len(events))
+
+    vehicle.drive(tick)
+    say("At the terminus")
+    end = time.time() + 150
+    while time.time() < end and wait_for("end", mark, 0.1) is None:
+        vehicle.report(vehicle.cum[-1], 0)
+        time.sleep(1)
+
+    seen = events[mark:]
+    played = [e["segment"].split(":")[0] for e in seen if e["event"] == "play"]
+    finished = [e["segment"].split(":")[0] for e in seen if e["event"] == "done"]
+    check(played == pois, f"every story started, in order ({len(played)} of {len(pois)})")
+    check(finished == pois, f"every story played to its end ({len(finished)} of {len(pois)})")
+    check(not [e for e in seen if e["event"] in ("audio-error", "stalled")], "no audio problems")
+    dark = [e for e in events[locked_at[0] :] if e["event"] == "trigger"]
+    check(
+        len(dark) >= len(pois) - 2 and all(e["appState"] != "active" for e in dark),
+        f"{len(dark)} stories were triggered with the screen off",
+    )
+    check(wait_for("arrived", mark, 1) is not None, "the ride ends by itself at the terminus")
+    time.sleep(3)
+    check("tramio:ride" not in adb("shell", "dumpsys", "power"), "the wake lock is released")
+
+    adb("shell", "dumpsys", "deviceidle", "unforce")
+    adb("shell", "dumpsys", "battery", "reset")
+    adb("shell", "input", "keyevent", "KEYCODE_WAKEUP")
+    adb("shell", "wm", "dismiss-keyguard")
+    time.sleep(3)
+    screenshot("6-ended")
+
+
+def main() -> None:
+    folder = ROOT / "content" / "routes" / ROUTE
+    route = json.loads((folder / "route.json").read_text())
+    data = ROOT / "packages/ui/src/routes/generated" / f"{ROUTE}.json"
+    pois = [poi["id"] for poi in json.loads(data.read_text())["pois"]]
+
+    adb("install", "-r", str(apk), timeout=240, check=True)
+    adb("shell", "settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
+    threading.Thread(target=follow_log, daemon=True).start()
+    time.sleep(1)
+    adb("shell", "monkey", "-p", PACKAGE, "-c", "android.intent.category.LAUNCHER", "1")
+    preview(pois)
+    ride(pois, Vehicle(route))
+
+    log = (out / "logcat.txt").read_text(errors="replace")
+    check("FATAL EXCEPTION" not in log, "no crash")
+    (out / "events.json").write_text(json.dumps(events, indent=1, ensure_ascii=False))
+    say(f"{len(failures)} failure(s)")
+    for failure in failures:
+        say(f"  {failure}")
+    sys.exit(1 if failures else 0)
+
+
+if __name__ == "__main__":
+    main()

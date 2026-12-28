@@ -1,9 +1,10 @@
 // A trigger that lands during narration must not be lost: the pipeline fires
 // each POI once per ride, so the reducer is the only place that can keep it.
 
-import type { ActiveState, StartTourConfig, TourState } from './index';
-import { INITIAL_STATE, MAX_QUEUED_TRIGGER_DISTANCE_M, reduce } from './index';
 import type { EngineEvent } from './events';
+import { INITIAL_STATE, MAX_QUEUED_TRIGGER_DISTANCE_M, reduce } from './reducer';
+import type { StartTourConfig } from './reducer';
+import type { ActiveState, TourState } from './state';
 
 const T0 = 1_700_000_000_000;
 

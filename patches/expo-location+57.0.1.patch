@@ -1,0 +1,138 @@
+diff --git a/node_modules/expo-location/android/src/main/java/expo/modules/location/services/LocationTaskService.kt b/node_modules/expo-location/android/src/main/java/expo/modules/location/services/LocationTaskService.kt
+index 0019485..258ed5d 100644
+--- a/node_modules/expo-location/android/src/main/java/expo/modules/location/services/LocationTaskService.kt
++++ b/node_modules/expo-location/android/src/main/java/expo/modules/location/services/LocationTaskService.kt
+@@ -14,6 +14,7 @@ import android.os.Binder
+ import android.os.Build
+ import android.os.Bundle
+ import android.os.IBinder
++import android.os.PowerManager
+ 
+ class LocationTaskService : Service() {
+   private var mChannelId: String? = null
+@@ -22,6 +23,9 @@ class LocationTaskService : Service() {
+   private val mServiceId = sServiceId++
+   private val mBinder: IBinder = ServiceBinder()
+ 
++  // Tramio patch: keep the CPU awake between a GPS fix and the narration it starts.
++  private var mWakeLock: PowerManager.WakeLock? = null
++
+   inner class ServiceBinder : Binder() {
+     val service: LocationTaskService
+       get() = this@LocationTaskService
+@@ -48,6 +52,7 @@ class LocationTaskService : Service() {
+   }
+ 
+   fun stop() {
++    releaseWakeLock()
+     stopForeground(true)
+     stopSelf()
+   }
+@@ -62,6 +67,26 @@ class LocationTaskService : Service() {
+   fun startForeground(serviceOptions: Bundle) {
+     val notification = buildServiceNotification(serviceOptions)
+     startForeground(mServiceId, notification)
++    acquireWakeLock()
++  }
++
++  override fun onDestroy() {
++    releaseWakeLock()
++    super.onDestroy()
++  }
++
++  private fun acquireWakeLock() {
++    if (mWakeLock?.isHeld == true) return
++    val powerManager = getSystemService(Context.POWER_SERVICE) as? PowerManager ?: return
++    mWakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "tramio:ride").apply {
++      setReferenceCounted(false)
++      acquire(MAX_RIDE_MS)
++    }
++  }
++
++  private fun releaseWakeLock() {
++    mWakeLock?.let { if (it.isHeld) it.release() }
++    mWakeLock = null
+   }
+ 
+   //region private
+@@ -144,6 +169,7 @@ class LocationTaskService : Service() {
+ 
+   companion object {
+     private var sServiceId = 481756
++    private const val MAX_RIDE_MS = 3 * 60 * 60 * 1000L
+     const val META_DATA_FOREGROUND_SERVICE_ICON_KEY: String =
+       "expo.modules.location.foreground_service_icon"
+   }
+diff --git a/node_modules/expo-location/android/src/main/java/expo/modules/location/taskConsumers/LocationTaskConsumer.kt b/node_modules/expo-location/android/src/main/java/expo/modules/location/taskConsumers/LocationTaskConsumer.kt
+index b4f6c06..06d26e3 100644
+--- a/node_modules/expo-location/android/src/main/java/expo/modules/location/taskConsumers/LocationTaskConsumer.kt
++++ b/node_modules/expo-location/android/src/main/java/expo/modules/location/taskConsumers/LocationTaskConsumer.kt
+@@ -114,18 +114,7 @@ class LocationTaskConsumer(context: Context, taskManagerUtils: TaskManagerUtilsI
+ 
+   override fun didExecuteJob(jobService: JobService, params: JobParameters): Boolean {
+     val data = taskManagerUtils.extractDataFromJobParams(params)
+-    val locationBundles = ArrayList<Bundle>()
+-    for (persistableLocationBundle in data) {
+-      val locationBundle = Bundle()
+-      val coordsBundle = Bundle()
+-      if (persistableLocationBundle != null) {
+-        coordsBundle.putAll(persistableLocationBundle.getPersistableBundle("coords"))
+-        locationBundle.putAll(persistableLocationBundle)
+-        locationBundle.putBundle("coords", coordsBundle)
+-        locationBundles.add(locationBundle)
+-      }
+-    }
+-    executeTaskWithLocationBundles(locationBundles) { jobService.jobFinished(params, false) }
++    executeTaskWithLocationBundles(toLocationBundles(data)) { jobService.jobFinished(params, false) }
+ 
+     // Returning `true` indicates that the job is still running, but in async mode.
+     // In that case we're obligated to call `jobService.jobFinished` as soon as the async block finishes.
+@@ -262,10 +251,39 @@ class LocationTaskConsumer(context: Context, taskManagerUtils: TaskManagerUtilsI
+     }
+     if (data.isNotEmpty()) {
+       mLastReportedLocation = lastReported
++      deliverLocations(context, data)
++    }
++  }
++
++  /**
++   * Tramio patch: while the foreground service runs, the process is alive and may
++   * work, so hand the fixes to JS right away. JobScheduler would add a delay and,
++   * since Android 16, charge every fix to the app's daily job quota even though a
++   * foreground service is running. Once that is used up, fixes stop arriving.
++   */
++  private fun deliverLocations(context: Context, data: List<PersistableBundle>) {
++    if (mService != null) {
++      executeTaskWithLocationBundles(toLocationBundles(data)) {}
++    } else {
+       taskManagerUtils.scheduleJob(context, mTask, data)
+     }
+   }
+ 
++  private fun toLocationBundles(data: List<PersistableBundle?>): ArrayList<Bundle> {
++    val locationBundles = ArrayList<Bundle>()
++    for (persistableLocationBundle in data) {
++      if (persistableLocationBundle != null) {
++        val coordsBundle = Bundle()
++        coordsBundle.putAll(persistableLocationBundle.getPersistableBundle("coords"))
++        val locationBundle = Bundle()
++        locationBundle.putAll(persistableLocationBundle)
++        locationBundle.putBundle("coords", coordsBundle)
++        locationBundles.add(locationBundle)
++      }
++    }
++    return locationBundles
++  }
++
+   private fun deferLocations(locations: List<Location>) {
+     val size = mDeferredLocations.size
+     var lastLocation = if (size > 0) mDeferredLocations[size - 1] else mLastReportedLocation
+@@ -302,7 +320,7 @@ class LocationTaskConsumer(context: Context, taskManagerUtils: TaskManagerUtilsI
+       mDeferredLocations.clear()
+ 
+       // Schedule new job.
+-      taskManagerUtils.scheduleJob(context, mTask, data)
++      deliverLocations(context, data)
+     }
+   }
+ 

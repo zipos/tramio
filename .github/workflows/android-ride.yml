@@ -1,0 +1,60 @@
+name: Android ride
+
+# Rides a bus route on an emulator with the screen off (tooling/e2e/ride.py).
+# Runs after every APK build. A push that only touches the test itself reuses
+# the newest x86_64 APK of the branch.
+
+on:
+  workflow_call:
+  push:
+    branches: ['overnight/**']
+    paths: ['tooling/e2e/**', '.github/workflows/android-ride.yml']
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  ride:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id="${{ github.run_id }}"
+          if ! gh run download "$run_id" -n tramio-apk-x86_64 -D apk; then
+            run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=tramio-apk-x86_64&per_page=50" \
+              --jq "[.artifacts[] | select(.workflow_run.head_branch == \"$GITHUB_REF_NAME\")][0].workflow_run.id")
+            gh run download "$run_id" -n tramio-apk-x86_64 -D apk
+          fi
+          ls -la apk
+
+      - name: Allow hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Ride
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          cores: 4
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: python3 tooling/e2e/ride.py apk/*.apk ride
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ride
+          path: ride
+          retention-days: 14

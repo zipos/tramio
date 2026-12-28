@@ -32,7 +32,8 @@
     "backend:dev": "node packages/backend/bin/serve.js",
     "pack:build-warsaw": "node tooling/build-warsaw-dev-pack.mjs",
     "keys:generate-dev": "node tooling/generate-dev-catalog-key.mjs",
-    "prepare": "husky"
+    "prepare": "husky",
+    "postinstall": "patch-package"
   },
   "dependencies": {
     "@fastify/sensible": "^6.0.4",
@@ -77,6 +78,7 @@
     "husky": "9.1.7",
     "jest": "29.7.0",
     "lint-staged": "15.2.10",
+    "patch-package": "^8.0.1",
     "prettier": "3.3.3",
     "react-test-renderer": "19.2.3",
     "ts-jest": "29.2.5",
@@ -88,6 +90,13 @@
       "exclude": [
         "typescript"
       ]
+    },
+    "autolinking": {
+      "android": {
+        "buildFromSource": [
+          "expo-location"
+        ]
+      }
     }
   },
   "lint-staged": {
