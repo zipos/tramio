@@ -211,15 +211,31 @@ const FOREGROUND_SERVICE_RETRIES = 6;
 const FOREGROUND_SERVICE_RETRY_MS = 500;
 
 /**
+ * Starting and stopping the service run one after the other. When the rider
+ * switches direction, the old ride's stop must not end the new ride's service.
+ */
+let serviceQueue: Promise<unknown> = Promise.resolve();
+
+function inOrder<T>(step: () => Promise<T>): Promise<T> {
+  const run = serviceQueue.then(step);
+  serviceQueue = run.catch(() => undefined);
+  return run;
+}
+
+/**
  * Start background location updates (also delivers while foregrounded).
  *
  * On Android this starts a foreground service, which needs only the
  * while-in-use location permission but must be started with the app visible.
  * Callers must not restart it from the background: see `ANDROID_TOUR_SAMPLING`.
  */
-export async function startBackgroundLocationUpdates(
+export function startBackgroundLocationUpdates(
   sampling: LocationSamplingOptions = CRUISE_SAMPLING,
 ): Promise<void> {
+  return inOrder(() => startUpdates(sampling));
+}
+
+async function startUpdates(sampling: LocationSamplingOptions): Promise<void> {
   ensureLocationTaskDefined();
   const android = Platform.OS === 'android';
 
@@ -261,11 +277,13 @@ export async function startBackgroundLocationUpdates(
   }
 }
 
-export async function stopBackgroundLocationUpdates(): Promise<void> {
-  const running = await Location.hasStartedLocationUpdatesAsync(LOCATION_TASK_NAME);
-  if (running) {
-    await Location.stopLocationUpdatesAsync(LOCATION_TASK_NAME);
-  }
+export function stopBackgroundLocationUpdates(): Promise<void> {
+  return inOrder(async () => {
+    const running = await Location.hasStartedLocationUpdatesAsync(LOCATION_TASK_NAME);
+    if (running) {
+      await Location.stopLocationUpdatesAsync(LOCATION_TASK_NAME);
+    }
+  });
 }
 
 ensureLocationTaskDefined();

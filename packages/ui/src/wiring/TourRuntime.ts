@@ -13,11 +13,13 @@
 // Narrative text for each POI is supplied via a `narrativeResolver` so
 // the runtime stays decoupled from bundle storage.
 //
-// BUG 2 FIX: Deliberate-stop tracking. Every Speech.stop() we initiate
-// sets `deliberateStop = true`; the onStopped callback checks this flag.
-// OS-level interruptions (phone calls, Siri, audio focus loss) arrive as
-// non-deliberate stops and dispatch FocusLoss instead of AudioFinished,
-// leaving the POI unconsumed so it can replay.
+// BUG 2 FIX: Every utterance has a number, and every stop or new utterance
+// moves the counter on. A callback with an old number belongs to speech we
+// ended ourselves and is ignored. An onStopped with the current number is an
+// OS-level interruption (phone call, Siri, audio focus loss) and dispatches
+// FocusLoss instead of AudioFinished, leaving the POI unconsumed so it can
+// replay. Android reports a stop late, after the next utterance was queued,
+// so a plain flag is not enough.
 //
 // BUG 5 FIX: After a pipeline fire, we advance the stored pipeline state's
 // consumed set so the pipeline short-circuits that POI on subsequent fixes.
@@ -27,6 +29,7 @@ import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { AppState, type NativeEventSubscription } from 'react-native';
 
 import type {
+  AcceptedUpdate,
   EngineCommand,
   EngineEvent,
   StartTourConfig,
@@ -37,7 +40,11 @@ import { INITIAL_STATE, reduce, projectOnRoute } from '../../../engine/src';
 import { LocationAdapter, type LocationDeliveryStatus } from './locationAdapter';
 import { DEFAULT_PLAYBACK_SPEED, type PlaybackSpeed } from './playbackSpeed';
 import { configureTourAudioSession, releaseTourAudioSession } from './audioSession';
-import type { AudioPlaybackPort, AudioPlaybackCallbacks } from './AudioPlaybackPort';
+import type {
+  AudioInterruption,
+  AudioPlaybackCallbacks,
+  AudioPlaybackPort,
+} from './AudioPlaybackPort';
 import { FieldDiagnosticsRecorder } from './fieldDiagnostics';
 import { rideLog } from './rideLog';
 import {
@@ -134,6 +141,12 @@ export interface StartTourRuntimeOptions {
  * silent for the rest of the ride.
  */
 export const AUDIO_STALL_MS = 30_000;
+/** A story waits this long for a phone call to end. */
+export const CALL_LIMIT_MS = 10 * 60_000;
+/** A recording that has not begun after this long gets a second push. */
+const AUDIO_RETRY_MS = 5_000;
+/** How often a preview looks for stalled audio. A live ride does so on every fix. */
+const PREVIEW_STALL_CHECK_MS = 5_000;
 
 /** Within this distance of the end of the route the ride counts as arrived. */
 const ARRIVAL_ZONE_M = 80;
@@ -142,6 +155,10 @@ const MIN_RIDE_M = 300;
 /** Quiet time at the terminus before the tour ends and stops using GPS. */
 const ARRIVAL_WAIT_MS = 45_000;
 const PREVIEW_ARRIVAL_WAIT_MS = 4_000;
+/** The same, when the rider left a story paused. */
+const PAUSED_ARRIVAL_WAIT_MS = 5 * 60_000;
+/** A fix this far from the line says nothing about arriving. */
+const ARRIVAL_MAX_OFFSET_M = 250;
 
 /** No onStart inside this window ⇒ no usable TTS engine on this device. */
 const SPEECH_START_TIMEOUT_MS = 4_000;
@@ -161,13 +178,8 @@ export class TourRuntime {
   private playbackSpeed: PlaybackSpeed = DEFAULT_PLAYBACK_SPEED;
   private playbackSpeedListeners = new Set<(speed: PlaybackSpeed) => void>();
 
-  // ─── BUG 2: deliberate-stop tracking ──────────────────────────────
-  // When WE initiate a Speech.stop(), we set this flag BEFORE the call.
-  // The onStopped callback checks and clears it. If the flag is NOT set,
-  // the stop was an OS interruption → dispatch FocusLoss, not AudioFinished.
-  private deliberateStop = false;
-  // Track if we are inside PauseAudio handling to prevent recursion.
-  private isPausingAudio = false;
+  // BUG 2: the number of the current utterance. See the note at the top.
+  private speechGeneration = 0;
   // The segmentId currently being spoken (needed for onStopped/onDone routing).
   private currentSegmentId: string | null = null;
   // Track focus-loss state so we know when to dispatch FocusRegain.
@@ -176,13 +188,18 @@ export class TourRuntime {
   private appStateSubscription: NativeEventSubscription | null = null;
   private preview: RidePreview | null = null;
   private previewSpeed: PreviewSpeed = DEFAULT_PREVIEW_SPEED;
-  /** The rider paused the voice. Triggers keep queueing meanwhile. */
+  private previewStallCheck: ReturnType<typeof setInterval> | null = null;
+  /** The voice is on hold, by the rider or by the phone. Triggers keep queueing. */
   private paused = false;
+  /** Set while a call or another player holds the audio output. */
+  private interruption: { kind: AudioInterruption; atMs: number } | null = null;
+  /** A story already told is being repeated. The engine does not know about it. */
+  private replaying = false;
   private pausedListeners = new Set<(paused: boolean) => void>();
   /** Last observed playback position, for the stalled-audio check. */
-  private audioProgress = { positionSec: -1, atMs: 0 };
+  private audioProgress = { positionSec: -1, atMs: 0, retried: false };
   private routeLengthM = 0;
-  private firstAlongRouteM: number | null = null;
+  private lowestAlongRouteM: number | null = null;
   private arrivedAtMs: number | null = null;
   private endReason: EndReason = 'rider';
   private tourKeepAwakeActive = false;
@@ -265,13 +282,12 @@ export class TourRuntime {
     this.lastFixAtMs = null;
     this.notifyLastFix();
     this.focusLost = false;
-    this.deliberateStop = false;
     this.clearSpeechWatchdogs();
-    this.speechStatus = { available: true };
+    this.setSpeechStatus({ available: true });
     this.stopPreview();
     this.setPaused(false);
     this.previewSpeed = options?.previewSpeed ?? DEFAULT_PREVIEW_SPEED;
-    this.firstAlongRouteM = null;
+    this.lowestAlongRouteM = null;
     this.arrivedAtMs = null;
     const terminus = config.route[config.route.length - 1];
     this.routeLengthM =
@@ -326,7 +342,7 @@ export class TourRuntime {
         this.setPoorAccuracy(false);
         this.accuracyRejectStreak = 0;
         this.dispatch({ kind: 'LocationAccepted', update });
-        this.checkArrival(update.alongRouteM);
+        this.checkArrival(update);
       },
       onGeofenceDwell: (poiId) => {
         this.diagnosticsRecorder?.recordGeofenceFire();
@@ -495,9 +511,7 @@ export class TourRuntime {
   /** Stop the current narration. A queued one starts right away. */
   skipSegment(): void {
     const playing = this.getPlayingSegment();
-    if (!playing) return;
-    this.setPaused(false);
-    this.finishSegment(playing.segmentId, 'skipped');
+    if (playing) this.finishSegment(playing.segmentId, 'skipped');
   }
 
   isPaused(): boolean {
@@ -514,13 +528,15 @@ export class TourRuntime {
   /** Pause or resume recorded narration. Device speech cannot resume mid-sentence. */
   togglePause(): void {
     if (!this.activeSourceIsAudio || !this.audioPort || !this.getPlayingSegment()) return;
+    this.interruption = null;
     if (this.paused) {
-      this.audioProgress = { positionSec: -1, atMs: Date.now() };
+      this.audioProgress = { positionSec: -1, atMs: Date.now(), retried: false };
+      this.setPaused(false);
       this.audioPort.resume();
     } else {
       this.audioPort.pause();
+      this.setPaused(true);
     }
-    this.setPaused(!this.paused);
   }
 
   getBackgroundStatus(): BackgroundStatus {
@@ -577,11 +593,11 @@ export class TourRuntime {
       this.currentSegmentId = engineSegmentId;
     }
 
-    // Stop any in-flight playback first, deliberately.
     this.stopAllPlayback();
+    this.replaying = engineSegmentId === null;
 
     this.setPaused(false);
-    this.audioProgress = { positionSec: -1, atMs: Date.now() };
+    this.audioProgress = { positionSec: -1, atMs: Date.now(), retried: false };
 
     if (this.lastSource === 'audio' && this.audioPort && this.lastAudioAssetPath) {
       // Replay pre-rendered audio.
@@ -589,8 +605,10 @@ export class TourRuntime {
       const assetPath = this.lastAudioAssetPath;
       const gen = this.audioPlayGeneration;
       const callbacks: AudioPlaybackCallbacks = {
+        ...this.interruptionCallbacks(gen),
         onComplete: () => {
           if (this.audioPlayGeneration !== gen) return;
+          this.replaying = false;
           if (engineSegmentId === null) return;
           if (this.currentSegmentId !== engineSegmentId) return;
           this.currentSegmentId = null;
@@ -611,8 +629,9 @@ export class TourRuntime {
               this.lastSpokenRate,
               engineSegmentId,
             );
-          } else if (engineSegmentId !== null) {
-            if (this.currentSegmentId !== engineSegmentId) return;
+          } else {
+            this.replaying = false;
+            if (engineSegmentId === null || this.currentSegmentId !== engineSegmentId) return;
             this.currentSegmentId = null;
             this.dispatch({ kind: 'AudioFinished', segmentId: engineSegmentId });
           }
@@ -672,23 +691,11 @@ export class TourRuntime {
         this.handlePlaySegment(cmd);
         break;
       case 'StopAudio':
-        // Deliberate stop — do not treat the resulting onStopped as a focus loss.
         this.stopAllPlayback();
         break;
       case 'PauseAudio':
-        // Guard: if we're already in a PauseAudio handler (from a FocusLoss
-        // dispatch that itself was triggered by a non-deliberate onStopped),
-        // don't call Speech.stop again — it would create a recursive loop.
-        if (!this.isPausingAudio) {
-          this.isPausingAudio = true;
-          if (this.activeSourceIsAudio && this.audioPort) {
-            this.audioPort.pause();
-          } else {
-            this.deliberateStop = true;
-            void Speech.stop().catch(() => undefined);
-          }
-          this.isPausingAudio = false;
-        }
+        if (this.activeSourceIsAudio && this.audioPort) this.audioPort.pause();
+        else this.stopSpeech();
         break;
       case 'ResumeAudio':
         // BUG 2 FIX: Re-speak the currently-playing segment from the start.
@@ -719,7 +726,7 @@ export class TourRuntime {
     const { segmentId, source, language, assetPath } = cmd;
     rideLog('play', { segment: segmentId, source });
     this.setPaused(false);
-    this.audioProgress = { positionSec: -1, atMs: Date.now() };
+    this.audioProgress = { positionSec: -1, atMs: Date.now(), retried: false };
 
     // Stop any in-flight source to preserve the single-segment invariant.
     this.stopAllPlayback();
@@ -743,9 +750,7 @@ export class TourRuntime {
 
       const gen = this.audioPlayGeneration;
       const callbacks: AudioPlaybackCallbacks = {
-        onStart: () => {
-          // Optional: could notify UI.
-        },
+        ...this.interruptionCallbacks(gen),
         onComplete: () => {
           if (this.audioPlayGeneration !== gen) return;
           if (this.currentSegmentId !== segmentId) return;
@@ -834,15 +839,51 @@ export class TourRuntime {
   private stopAllPlayback(): void {
     // Increment generation to invalidate any pending audio callbacks.
     this.audioPlayGeneration++;
+    this.interruption = null;
+    this.replaying = false;
     // Stop pre-rendered audio player if active.
     if (this.activeSourceIsAudio && this.audioPort) {
       this.audioPort.stop();
       this.activeSourceIsAudio = false;
     }
-    // Stop TTS.
-    this.deliberateStop = true;
-    void Speech.stop().catch(() => undefined);
+    this.stopSpeech();
+  }
+
+  /** Stop device speech. Late callbacks of the stopped utterance are ignored. */
+  private stopSpeech(): void {
+    this.speechGeneration++;
     this.clearSpeechWatchdogs();
+    void Speech.stop().catch(() => undefined);
+  }
+
+  /**
+   * What to do when the phone takes the audio output away from a recording.
+   *
+   * After a call the player goes on by itself. When another app keeps the
+   * output, checkAudioStall drops the story after a while so that the ride goes
+   * on. Unplugged headphones hold everything until the rider presses resume, so
+   * nothing plays aloud on the bus.
+   */
+  private interruptionCallbacks(gen: number): AudioPlaybackCallbacks {
+    return {
+      onInterrupted: (kind) => {
+        if (this.audioPlayGeneration !== gen) return;
+        rideLog('interrupted', { by: kind });
+        if (this.replaying) {
+          this.stopAllPlayback();
+          return;
+        }
+        this.interruption = kind === 'headphones' ? null : { kind, atMs: Date.now() };
+        this.setPaused(true);
+      },
+      onResumed: () => {
+        if (this.audioPlayGeneration !== gen) return;
+        rideLog('resumed');
+        this.interruption = null;
+        this.audioProgress = { positionSec: -1, atMs: Date.now(), retried: false };
+        this.setPaused(false);
+      },
+    };
   }
 
   /**
@@ -893,9 +934,13 @@ export class TourRuntime {
     engineSegmentId: string | null,
   ): void {
     this.clearSpeechWatchdogs();
+    const gen = ++this.speechGeneration;
 
     const settle = (reason: 'done' | 'error' | 'no-engine' | 'failed'): void => {
+      if (this.speechGeneration !== gen) return;
+      this.speechGeneration++;
       this.clearSpeechWatchdogs();
+      this.replaying = false;
       if (reason === 'no-engine' || reason === 'failed') {
         this.setSpeechStatus({ available: false, reason });
       }
@@ -914,6 +959,7 @@ export class TourRuntime {
       language,
       rate,
       onStart: () => {
+        if (this.speechGeneration !== gen) return;
         if (this.speechStartTimer !== null) {
           clearTimeout(this.speechStartTimer);
           this.speechStartTimer = null;
@@ -929,13 +975,9 @@ export class TourRuntime {
       },
       onDone: () => settle('done'),
       onStopped: () => {
+        if (this.speechGeneration !== gen) return; // we stopped it ourselves
         this.clearSpeechWatchdogs();
-        if (this.deliberateStop) {
-          // We caused this stop (PauseAudio, StopAudio, replay, destroy).
-          // The state change that caused it already happened.
-          this.deliberateStop = false;
-          return;
-        }
+        this.replaying = false;
         // OS-level interruption (phone call, Siri, another app taking audio).
         // Dispatch FocusLoss — the reducer pauses and leaves the POI
         // UNCONSUMED so it can be resumed or replayed.
@@ -944,9 +986,6 @@ export class TourRuntime {
       },
       onError: () => settle('error'),
     });
-
-    // Invariant: starting an utterance always clears `deliberateStop`.
-    this.deliberateStop = false;
   }
 
   private setSpeechStatus(next: SpeechStatus): void {
@@ -1039,6 +1078,7 @@ export class TourRuntime {
 
   private finishSegment(segmentId: string, reason: 'skipped' | 'stalled'): void {
     rideLog(reason, { segment: segmentId });
+    this.setPaused(false);
     this.stopAllPlayback();
     this.currentSegmentId = null;
     this.dispatch({ kind: 'AudioFinished', segmentId });
@@ -1046,31 +1086,56 @@ export class TourRuntime {
 
   private checkAudioStall(): void {
     const playing = this.getPlayingSegment();
-    if (!playing || !this.activeSourceIsAudio || !this.audioPort || this.paused) return;
-    const { positionSec } = this.audioPort.getStatus();
+    if ((!playing && !this.replaying) || !this.activeSourceIsAudio || !this.audioPort) return;
+    const giveUp = (): void => {
+      if (playing) this.finishSegment(playing.segmentId, 'stalled');
+      else this.stopAllPlayback();
+    };
     const now = Date.now();
-    if (positionSec !== this.audioProgress.positionSec) {
-      this.audioProgress = { positionSec, atMs: now };
-    } else if (now - this.audioProgress.atMs >= AUDIO_STALL_MS) {
-      this.finishSegment(playing.segmentId, 'stalled');
+    if (this.interruption) {
+      const limitMs = this.interruption.kind === 'call' ? CALL_LIMIT_MS : AUDIO_STALL_MS;
+      if (now - this.interruption.atMs >= limitMs) giveUp();
+      return;
+    }
+    if (this.paused) return;
+    const { positionSec } = this.audioPort.getStatus();
+    const { audioProgress } = this;
+    const stillMs = now - audioProgress.atMs;
+    if (positionSec !== audioProgress.positionSec) {
+      this.audioProgress = { ...audioProgress, positionSec, atMs: now };
+    } else if (stillMs >= AUDIO_STALL_MS) {
+      giveUp();
+    } else if (positionSec === 0 && stillMs >= AUDIO_RETRY_MS && !audioProgress.retried) {
+      this.audioProgress = { ...audioProgress, retried: true };
+      rideLog('audio-retry');
+      this.audioPort.resume();
     }
   }
 
   /** End the tour once the vehicle has reached the terminus and the voice is done. */
-  private checkArrival(alongRouteM: number): void {
+  private checkArrival({ smoothed, alongRouteM }: AcceptedUpdate): void {
     const session = this.getSession();
-    if (!session) return;
-    this.firstAlongRouteM ??= alongRouteM;
+    if (!session || !this.config) return;
+    const nearRoute = projectOnRoute(this.config.route, smoothed).offsetM <= ARRIVAL_MAX_OFFSET_M;
+    // The lowest point, not the first: a tour can be started on the way to the
+    // first stop, anywhere along the line.
+    if (nearRoute) {
+      this.lowestAlongRouteM = Math.min(this.lowestAlongRouteM ?? alongRouteM, alongRouteM);
+    }
     const arrived =
-      alongRouteM - this.firstAlongRouteM >= MIN_RIDE_M &&
+      nearRoute &&
+      this.lowestAlongRouteM !== null &&
+      alongRouteM - this.lowestAlongRouteM >= MIN_RIDE_M &&
       alongRouteM >= this.routeLengthM - ARRIVAL_ZONE_M;
-    if (!arrived || session.playing || session.queued) {
+    const talking = session.playing !== undefined || session.queued !== undefined || this.replaying;
+    if (!arrived || (talking && !this.paused)) {
       this.arrivedAtMs = null;
       return;
     }
     const now = Date.now();
     this.arrivedAtMs ??= now;
-    const waitMs = this.preview ? PREVIEW_ARRIVAL_WAIT_MS : ARRIVAL_WAIT_MS;
+    let waitMs = this.preview ? PREVIEW_ARRIVAL_WAIT_MS : ARRIVAL_WAIT_MS;
+    if (talking) waitMs = PAUSED_ARRIVAL_WAIT_MS;
     if (now - this.arrivedAtMs >= waitMs) {
       rideLog('arrived');
       this.endReason = 'arrived';
@@ -1128,6 +1193,8 @@ export class TourRuntime {
   private stopPreview(): void {
     this.preview?.stop();
     this.preview = null;
+    if (this.previewStallCheck !== null) clearInterval(this.previewStallCheck);
+    this.previewStallCheck = null;
   }
 
   private beginPreview(config: StartTourConfig): void {
@@ -1138,6 +1205,8 @@ export class TourRuntime {
       speed: this.previewSpeed,
       onFix: (fix) => adapter.feedReplayFix(fix as never),
     });
+    // The vehicle waits while a story is queued, and then no fixes arrive.
+    this.previewStallCheck = setInterval(() => this.checkAudioStall(), PREVIEW_STALL_CHECK_MS);
   }
 
   private setPoorAccuracy(poor: boolean): void {

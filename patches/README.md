@@ -15,6 +15,17 @@ silent in the rider's pocket.
 - The service holds a partial wake lock for the length of the ride, three hours
   at most, so the CPU does not sleep between a fix and the narration it starts.
 
-The package also ships prebuilt. `expo.autolinking.android.buildFromSource` in
+## expo-audio 57.0.3 (Android)
+
+- A story that starts during a phone call waits for the call to end. The library
+  noticed that Android had delayed the audio focus and played anyway.
+- Unplugged or switched-off headphones pause playback. Without this the story
+  goes on from the phone's loudspeaker.
+- `playbackStatusUpdate` has an `interruption` field (`transient`, `lost` or
+  `noisy`) when the system pauses playback, so the tour knows whether to wait.
+
+## Building
+
+Both packages also ship prebuilt. `expo.autolinking.android.buildFromSource` in
 `package.json` makes Gradle compile the patched source instead. When upgrading,
-recreate the patch: edit the files, then `npx patch-package expo-location`.
+recreate the patch: edit the files, then `npx patch-package <package>`.

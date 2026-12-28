@@ -216,50 +216,62 @@ export function RideScreen(props: RideScreenProps): ReactElement {
           },
         ]}
       >
-        {notice}
+        <ScrollView
+          style={styles.info}
+          contentContainerStyle={styles.infoContent}
+          alwaysBounceVertical={false}
+        >
+          {notice}
 
-        {playing ? (
+          {playing ? (
+            <View style={styles.block}>
+              <Text style={[styles.kicker, { color: theme.accent }]}>{strings.nowPlaying}</Text>
+              <Text style={[styles.place, { color: theme.ink }]} accessibilityRole="header">
+                {labels.get(playing.poiId) ?? ''}
+              </Text>
+              <ScrollView
+                // A new story starts at its first line.
+                key={playing.segmentId}
+                style={styles.captionBox}
+                nestedScrollEnabled
+                testID="caption"
+              >
+                <Text style={[styles.caption, { color: theme.ink }]}>{props.caption ?? ''}</Text>
+              </ScrollView>
+            </View>
+          ) : null}
+
           <View style={styles.block}>
-            <Text style={[styles.kicker, { color: theme.accent }]}>{strings.nowPlaying}</Text>
-            <Text style={[styles.place, { color: theme.ink }]} accessibilityRole="header">
-              {labels.get(playing.poiId) ?? ''}
-            </Text>
-            <ScrollView style={styles.captionBox} testID="caption">
-              <Text style={[styles.caption, { color: theme.ink }]}>{props.caption ?? ''}</Text>
-            </ScrollView>
-          </View>
-        ) : null}
-
-        <View style={styles.block}>
-          {next && (preview || rider !== undefined) ? (
-            <>
-              <Text style={[styles.kicker, { color: theme.muted }]}>{strings.next}</Text>
-              <View style={styles.nextRow}>
-                <Text
-                  style={[
-                    styles.nextName,
-                    playing ? styles.nextSmall : styles.place,
-                    { color: theme.ink },
-                  ]}
-                  numberOfLines={2}
-                >
-                  {next.name}
-                </Text>
-                {!offRoute ? (
-                  <Text style={[styles.distance, { color: theme.muted }]}>
-                    {distance(next.distanceM)}
+            {next && (preview || rider !== undefined) ? (
+              <>
+                <Text style={[styles.kicker, { color: theme.muted }]}>{strings.next}</Text>
+                <View style={styles.nextRow}>
+                  <Text
+                    style={[
+                      styles.nextName,
+                      playing ? styles.nextSmall : styles.place,
+                      { color: theme.ink },
+                    ]}
+                    numberOfLines={2}
+                  >
+                    {next.name}
                   </Text>
-                ) : null}
-              </View>
-            </>
-          ) : null}
-          {!next && !playing && rider !== undefined ? (
-            <Text style={[styles.status, { color: theme.muted }]}>{strings.allPlayed}</Text>
-          ) : null}
-          {!preview && !gpsLive && notice === null ? (
-            <Text style={[styles.status, { color: theme.muted }]}>{strings.waitingForGps}</Text>
-          ) : null}
-        </View>
+                  {!offRoute ? (
+                    <Text style={[styles.distance, { color: theme.muted }]}>
+                      {distance(next.distanceM)}
+                    </Text>
+                  ) : null}
+                </View>
+              </>
+            ) : null}
+            {!next && !playing && consumed.size > 0 && !offRoute ? (
+              <Text style={[styles.status, { color: theme.muted }]}>{strings.allPlayed}</Text>
+            ) : null}
+            {!preview && !gpsLive && notice === null ? (
+              <Text style={[styles.status, { color: theme.muted }]}>{strings.waitingForGps}</Text>
+            ) : null}
+          </View>
+        </ScrollView>
 
         <View style={styles.controls}>
           {playing ? (
@@ -330,7 +342,7 @@ export function RideScreen(props: RideScreenProps): ReactElement {
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  map: { flex: 1, minHeight: 220 },
+  map: { flexGrow: 1, flexShrink: 1, flexBasis: 0, minHeight: 140 },
   header: {
     position: 'absolute',
     left: 12,
@@ -344,8 +356,9 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
   headerTitle: { flex: 1, fontSize: 15, fontWeight: '600' },
-  headerEnd: { width: 104, flexDirection: 'row' },
+  headerEnd: { minWidth: 104, flexDirection: 'row' },
   panel: {
+    flexShrink: 1,
     borderTopWidth: 1,
     borderTopLeftRadius: 22,
     borderTopRightRadius: 22,
@@ -353,6 +366,8 @@ const styles = StyleSheet.create({
     paddingTop: 16,
     gap: 12,
   },
+  info: { flexGrow: 0, flexShrink: 1 },
+  infoContent: { gap: 12 },
   block: { gap: 2 },
   kicker: { fontSize: 13, fontWeight: '700', letterSpacing: 0.4 },
   place: { fontSize: 23, lineHeight: 28, fontWeight: '800', letterSpacing: -0.4 },

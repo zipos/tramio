@@ -20,11 +20,13 @@ interface FakePlayer {
   currentTime: number;
   duration: number;
   removed: boolean;
+  released: boolean;
   statusHandler: ((status: FakeStatus) => void) | null;
   subscriptionRemoved: boolean;
   play(): void;
   pause(): void;
   remove(): void;
+  release(): void;
   addListener(event: string, handler: (status: FakeStatus) => void): { remove(): void };
   // Test helpers
   emitStatus(status: Partial<FakeStatus>): void;
@@ -37,6 +39,7 @@ interface FakeStatus {
   error: string | null;
   currentTime: number;
   duration: number;
+  interruption?: 'transient' | 'lost' | 'noisy';
 }
 
 function createFakePlayer(uri: string): FakePlayer {
@@ -46,6 +49,7 @@ function createFakePlayer(uri: string): FakePlayer {
     currentTime: 0,
     duration: 30,
     removed: false,
+    released: false,
     statusHandler: null,
     subscriptionRemoved: false,
     play() {
@@ -55,7 +59,11 @@ function createFakePlayer(uri: string): FakePlayer {
       this.playing = false;
     },
     remove() {
+      // As on Android: this alone does not stop the sound.
       this.removed = true;
+    },
+    release() {
+      this.released = true;
     },
     addListener(_event: string, handler: (status: FakeStatus) => void) {
       this.statusHandler = handler;
@@ -323,5 +331,52 @@ describe('ExpoAudioPlaybackAdapter', () => {
     expect(players).toHaveLength(2);
     players[1]!.emitStatus({ isLoaded: true, playing: true });
     expect(log).toEqual(['complete', 'b-start']);
+  });
+
+  it('silences and frees the player on stop, replacement and completion', () => {
+    adapter.play('/audio/a.m4a', {});
+    expect(players[0]!.playing).toBe(true);
+    adapter.stop();
+    expect(players[0]).toMatchObject({ playing: false, removed: true, released: true });
+
+    adapter.play('/audio/b.m4a', {});
+    adapter.play('/audio/c.m4a', {});
+    expect(players[1]).toMatchObject({ playing: false, removed: true, released: true });
+    expect(players[2]).toMatchObject({ playing: true, removed: false });
+
+    players[2]!.emitStatus({ didJustFinish: true });
+    expect(players[2]).toMatchObject({ removed: true, released: true });
+  });
+
+  it('reports what interrupted playback, and when it goes on', () => {
+    const log: string[] = [];
+    const callbacks: AudioPlaybackCallbacks = {
+      onStart: () => log.push('start'),
+      onInterrupted: (by) => log.push(by),
+      onResumed: () => log.push('resumed'),
+    };
+    adapter.play('/audio/a.m4a', callbacks);
+    const player = players[0]!;
+    player.emitStatus({ playing: true });
+    player.emitStatus({ playing: false, interruption: 'transient' });
+    player.emitStatus({ playing: false });
+    player.emitStatus({ playing: true });
+    player.emitStatus({ playing: true });
+    player.emitStatus({ playing: false, interruption: 'lost' });
+    player.emitStatus({ playing: true });
+    player.emitStatus({ playing: false, interruption: 'noisy' });
+    expect(log).toEqual(['start', 'call', 'resumed', 'other-app', 'resumed', 'headphones']);
+  });
+
+  it('reports a story that had to wait for a call before its first word', () => {
+    const log: string[] = [];
+    adapter.play('/audio/a.m4a', {
+      onStart: () => log.push('start'),
+      onInterrupted: (by) => log.push(by),
+      onResumed: () => log.push('resumed'),
+    });
+    players[0]!.emitStatus({ playing: false, interruption: 'transient' });
+    players[0]!.emitStatus({ playing: true });
+    expect(log).toEqual(['call', 'resumed', 'start']);
   });
 });

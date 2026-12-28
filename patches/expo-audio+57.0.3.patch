@@ -1,0 +1,136 @@
+diff --git a/node_modules/expo-audio/android/src/main/java/expo/modules/audio/AudioModule.kt b/node_modules/expo-audio/android/src/main/java/expo/modules/audio/AudioModule.kt
+index 992239b..d23476b 100644
+--- a/node_modules/expo-audio/android/src/main/java/expo/modules/audio/AudioModule.kt
++++ b/node_modules/expo-audio/android/src/main/java/expo/modules/audio/AudioModule.kt
+@@ -82,7 +82,15 @@ class AudioModule : Module() {
+       when (focusChange) {
+         AudioManager.AUDIOFOCUS_LOSS -> {
+           focusAcquired = false
+-          allPlayables.forEach { it.pause() }
++          allPlayables.forEach { playable ->
++            // Tramio patch: no AUDIOFOCUS_GAIN follows, so nothing may wait for it.
++            val interrupted = playable.isPlaying || playable.isPaused
++            playable.isPaused = false
++            playable.pause()
++            if (interrupted) {
++              playable.reportInterruption("lost")
++            }
++          }
+         }
+ 
+         AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> {
+@@ -91,6 +99,7 @@ class AudioModule : Module() {
+             if (playable.isPlaying) {
+               playable.isPaused = true
+               playable.pause()
++              playable.reportInterruption("transient")
+             }
+           }
+         }
+@@ -127,6 +136,11 @@ class AudioModule : Module() {
+               playable.play()
+             }
+           }
++
++          // Tramio patch: the player that waited for this focus may be gone by now.
++          if (allPlayables.none { it.player.playWhenReady }) {
++            releaseAudioFocus()
++          }
+         }
+       }
+     }
+@@ -140,9 +154,10 @@ class AudioModule : Module() {
+     return playsInSilentMode || audioManager.ringerMode == AudioManager.RINGER_MODE_NORMAL
+   }
+ 
+-  private fun requestAudioFocus() {
++  /** Tramio patch: returns false while a phone call holds the output. AUDIOFOCUS_GAIN follows. */
++  private fun requestAudioFocus(): Boolean {
+     if (focusAcquired || !audioEnabled || interruptionMode == InterruptionMode.MIX_WITH_OTHERS) {
+-      return
++      return true
+     }
+ 
+     val result = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+@@ -181,6 +196,7 @@ class AudioModule : Module() {
+     } else {
+       Log.e(TAG, "Audio focus request failed with: $result")
+     }
++    return result != AudioManager.AUDIOFOCUS_REQUEST_DELAYED
+   }
+ 
+   private fun releaseAudioFocus() {
+@@ -473,15 +489,20 @@ class AudioModule : Module() {
+           return@Function
+         }
+         runOnMain {
+-          if (!focusAcquired) {
+-            requestAudioFocus()
++          // Tramio patch: during a call the player waits, instead of talking over it.
++          val mayPlay = focusAcquired || requestAudioFocus()
++          player.isPaused = !mayPlay
++          if (mayPlay) {
++            player.ref.play()
++          } else {
++            player.reportInterruption("transient")
+           }
+-          player.ref.play()
+         }
+       }
+ 
+       Function("pause") { player: AudioPlayer ->
+         runOnMain {
++          player.isPaused = false
+           player.ref.pause()
+         }
+       }
+diff --git a/node_modules/expo-audio/android/src/main/java/expo/modules/audio/AudioPlayer.kt b/node_modules/expo-audio/android/src/main/java/expo/modules/audio/AudioPlayer.kt
+index c76a9fd..91a4a0d 100644
+--- a/node_modules/expo-audio/android/src/main/java/expo/modules/audio/AudioPlayer.kt
++++ b/node_modules/expo-audio/android/src/main/java/expo/modules/audio/AudioPlayer.kt
+@@ -37,6 +37,8 @@ class AudioPlayer(
+   player = ExoPlayer.Builder(context)
+     .setLooper(context.mainLooper)
+     .setAudioAttributes(AudioAttributes.DEFAULT, false)
++    // Tramio patch: unplugged headphones must not turn into a loudspeaker.
++    .setHandleAudioBecomingNoisy(true)
+     .setSeekForwardIncrementMs(SEEK_JUMP_INTERVAL_MS)
+     .setSeekBackIncrementMs(SEEK_JUMP_INTERVAL_MS)
+     .apply {
+diff --git a/node_modules/expo-audio/android/src/main/java/expo/modules/audio/BaseAudioPlayer.kt b/node_modules/expo-audio/android/src/main/java/expo/modules/audio/BaseAudioPlayer.kt
+index 149e907..246f96b 100644
+--- a/node_modules/expo-audio/android/src/main/java/expo/modules/audio/BaseAudioPlayer.kt
++++ b/node_modules/expo-audio/android/src/main/java/expo/modules/audio/BaseAudioPlayer.kt
+@@ -74,8 +74,18 @@ abstract class BaseAudioPlayer(
+     emit(statusEventName, body)
+   }
+ 
++  override fun reportInterruption(kind: String) {
++    sendStatusUpdate(mapOf("playing" to false, "interruption" to kind))
++  }
++
+   protected fun installPlayerListeners() {
+     val listener = object : Player.Listener {
++      override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
++        if (!playWhenReady && reason == Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_BECOMING_NOISY) {
++          reportInterruption("noisy")
++        }
++      }
++
+       override fun onIsPlayingChanged(isPlaying: Boolean) {
+         playing = isPlaying
+         onPlaybackStateChange?.invoke(isPlaying)
+diff --git a/node_modules/expo-audio/android/src/main/java/expo/modules/audio/Playable.kt b/node_modules/expo-audio/android/src/main/java/expo/modules/audio/Playable.kt
+index a67e785..86c0f9b 100644
+--- a/node_modules/expo-audio/android/src/main/java/expo/modules/audio/Playable.kt
++++ b/node_modules/expo-audio/android/src/main/java/expo/modules/audio/Playable.kt
+@@ -43,6 +43,9 @@ interface Playable {
+     }
+   }
+ 
++  // Tramio patch: tell JS that the system, not the app, paused playback.
++  fun reportInterruption(kind: String) {}
++
+   fun setPlaybackRate(rate: Float)
+   fun currentStatus(): Map<String, Any?>
+ }

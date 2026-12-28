@@ -5,6 +5,7 @@ jest.mock('expo-audio', () => ({
   setIsAudioActiveAsync: jest.fn().mockResolvedValue(undefined),
 }));
 
+import type * as AudioSession from './audioSession';
 import { configureTourAudioSession, releaseTourAudioSession } from './audioSession';
 
 describe('configureTourAudioSession', () => {
@@ -102,5 +103,25 @@ describe('releaseTourAudioSession', () => {
     await releaseTourAudioSession();
     // releaseTourAudioSession swallows errors from the dynamic import
     // inside its implementation — this verifies it resolves without throwing.
+  });
+
+  it('leaves audio on when one tour ends and the next starts in the same moment', async () => {
+    jest.resetModules();
+    const calls: string[] = [];
+    const slowly = (name: string) => async (): Promise<void> => {
+      await new Promise((resolve) => setTimeout(resolve, 5));
+      calls.push(name);
+    };
+    jest.doMock('expo-audio', () => ({
+      setAudioModeAsync: ({ shouldPlayInBackground }: { shouldPlayInBackground: boolean }) =>
+        slowly(shouldPlayInBackground ? 'tour mode' : 'default mode')(),
+      setIsAudioActiveAsync: (active: boolean) => slowly(active ? 'on' : 'off')(),
+    }));
+    // eslint-disable-next-line @typescript-eslint/no-var-requires -- fresh module after resetModules
+    const mod = require('./audioSession') as typeof AudioSession;
+    await mod.configureTourAudioSession();
+    void mod.releaseTourAudioSession();
+    await mod.configureTourAudioSession();
+    expect(calls).toEqual(['on', 'tour mode', 'default mode', 'off', 'on', 'tour mode']);
   });
 });

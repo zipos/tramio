@@ -46,8 +46,14 @@ jest.mock('expo-location', () => ({
   PermissionStatus: { GRANTED: 'granted' },
 }));
 jest.mock('expo-task-manager', () => ({ isTaskDefined: () => true, defineTask: () => {} }));
+/** A notification permission dialog that stays open for a while and is declined. */
+const mockDialog = { shown: 0, openMs: 0 };
 jest.mock('./androidPermissions', () => ({
-  ensureAndroidPostNotificationsPermission: () => Promise.resolve(false),
+  ensureAndroidPostNotificationsPermission: async () => {
+    mockDialog.shown++;
+    await new Promise((resolve) => setTimeout(resolve, mockDialog.openMs));
+    return false;
+  },
 }));
 
 import type { LocationObject } from 'expo-location';
@@ -84,6 +90,7 @@ describe('LocationAdapter on Android', () => {
       failuresLeft: 0,
       backgroundRequests: 0,
     });
+    Object.assign(mockDialog, { shown: 0, openMs: 0 });
     statuses = [];
     fired = [];
     adapter = new LocationAdapter(ROUTE, [FENCE], {
@@ -151,5 +158,34 @@ describe('LocationAdapter on Android', () => {
     await jest.advanceTimersByTimeAsync(1000);
     expect(mockLocation.running).toBe(true);
     expect(statuses[statuses.length - 1]).toEqual({ mode: 'background' });
+  });
+
+  it('shows the notification dialog once, although closing it reopens the app', async () => {
+    mockDialog.openMs = 2000;
+    const started = adapter.start();
+    await jest.advanceTimersByTimeAsync(1990);
+    adapter.requestImmediateRecovery(); // the app becomes active just before the answer arrives
+    await jest.advanceTimersByTimeAsync(5000);
+    await started;
+    expect(mockDialog.shown).toBe(1);
+    expect(mockLocation.starts).toBe(1);
+    expect(mockLocation.running).toBe(true);
+  });
+
+  it('keeps the new ride running when the rider switches direction', async () => {
+    mockDialog.openMs = 1000;
+    void adapter.start();
+    await jest.advanceTimersByTimeAsync(500);
+    adapter.stop(); // while the first service is still starting
+    adapter = new LocationAdapter(ROUTE, [FENCE], {
+      onAccepted: () => {},
+      onGeofenceDwell: () => {},
+      onPermissionDenied: () => {},
+    });
+    await start();
+    expect(mockLocation.running).toBe(true);
+    adapter.stop();
+    await jest.advanceTimersByTimeAsync(100);
+    expect(mockLocation.running).toBe(false);
   });
 });

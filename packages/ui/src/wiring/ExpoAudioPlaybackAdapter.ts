@@ -35,6 +35,7 @@
 //   release().
 
 import type {
+  AudioInterruption,
   AudioPlaybackCallbacks,
   AudioPlaybackPort,
   AudioPlaybackStatus,
@@ -54,7 +55,15 @@ interface ExpoAudioStatus {
   readonly error: string | null;
   readonly currentTime: number;
   readonly duration: number;
+  /** Added by patches/expo-audio, Android only. */
+  readonly interruption?: 'transient' | 'lost' | 'noisy';
 }
+
+const INTERRUPTIONS: Record<NonNullable<ExpoAudioStatus['interruption']>, AudioInterruption> = {
+  transient: 'call',
+  lost: 'other-app',
+  noisy: 'headphones',
+};
 
 /** Subset of expo-audio AudioPlayer we use at runtime. */
 interface ExpoAudioPlayer {
@@ -64,6 +73,8 @@ interface ExpoAudioPlayer {
   play(): void;
   pause(): void;
   remove(): void;
+  /** SharedObject.release: frees the native player now, not at garbage collection. */
+  release?(): void;
   setPlaybackRate?(rate: number): void;
   addListener(
     event: 'playbackStatusUpdate',
@@ -103,6 +114,7 @@ export class ExpoAudioPlaybackAdapter implements AudioPlaybackPort {
   private released = false;
   private startFired = false;
   private terminalFired = false;
+  private interrupted = false;
 
   /** Optional injected factory for testing without native modules. */
   private readonly createPlayerFn: CreateAudioPlayerFn | null;
@@ -146,11 +158,7 @@ export class ExpoAudioPlaybackAdapter implements AudioPlaybackPort {
 
       // Second stale check after synchronous player creation.
       if (this.released || this.generation !== gen) {
-        try {
-          player.remove();
-        } catch {
-          /* already disposed */
-        }
+        silence(player);
         return;
       }
 
@@ -181,6 +189,16 @@ export class ExpoAudioPlaybackAdapter implements AudioPlaybackPort {
     if (status.didJustFinish) {
       this.fireTerminal('complete', undefined, gen);
       return;
+    }
+
+    if (status.interruption) {
+      this.interrupted = true;
+      this.callbacks.onInterrupted?.(INTERRUPTIONS[status.interruption]);
+      return;
+    }
+    if (this.interrupted && status.playing) {
+      this.interrupted = false;
+      this.callbacks.onResumed?.();
     }
 
     // Fire onStart exactly once when loaded and playing.
@@ -261,6 +279,7 @@ export class ExpoAudioPlaybackAdapter implements AudioPlaybackPort {
     this.callbacks = {};
     this.startFired = false;
     this.terminalFired = false;
+    this.interrupted = false;
   }
 
   private releaseSubscription(): void {
@@ -271,13 +290,22 @@ export class ExpoAudioPlaybackAdapter implements AudioPlaybackPort {
   }
 
   private releasePlayer(): void {
-    if (this.player) {
-      try {
-        this.player.remove();
-      } catch {
-        /* Player may already be disposed. */
-      }
-      this.player = null;
+    const player = this.player;
+    this.player = null;
+    if (player) silence(player);
+  }
+}
+
+/**
+ * Stop a player and free it. On Android `remove()` only drops it from the
+ * module's list: the sound goes on until the object is garbage collected.
+ */
+function silence(player: ExpoAudioPlayer): void {
+  for (const step of ['pause', 'remove', 'release'] as const) {
+    try {
+      player[step]?.();
+    } catch {
+      /* Player may already be disposed. */
     }
   }
 }

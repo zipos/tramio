@@ -116,6 +116,7 @@ const DEFAULT_MAX_RECOVERY_COUNT = 99;
  */
 export class LocationAdapter {
   private watch: Location.LocationSubscription | null = null;
+  private enablingBackground: Promise<void> | null = null;
   private readonly route: readonly LatLng[];
   private readonly geofences: readonly Geofence[];
   private readonly events: LocationAdapterExtendedEvents;
@@ -630,7 +631,15 @@ export class LocationAdapter {
     this.onPowerBandChange?.(this.appliedBand);
   }
 
-  private async tryEnableBackgroundUpdates(): Promise<void> {
+  /** One attempt at a time: a permission dialog also reports the app as reopened. */
+  private tryEnableBackgroundUpdates(): Promise<void> {
+    this.enablingBackground ??= this.enableBackgroundUpdates().finally(() => {
+      this.enablingBackground = null;
+    });
+    return this.enablingBackground;
+  }
+
+  private async enableBackgroundUpdates(): Promise<void> {
     try {
       if (this.cancelled) return;
 
@@ -659,11 +668,8 @@ export class LocationAdapter {
       const sampling = this.appliedSampling ?? this.currentSampling();
       await startBackgroundLocationUpdates(sampling);
 
-      // BUG 4 FIX: if cancelled while starting background updates, stop them.
-      if (this.cancelled) {
-        void stopBackgroundLocationUpdates().catch(() => undefined);
-        return;
-      }
+      // Cancelled meanwhile: stop() has queued its own stop behind this start.
+      if (this.cancelled) return;
 
       // Background updates are running — remove the foreground watch to avoid
       // duplicate fixes (background delivery also fires while foregrounded).

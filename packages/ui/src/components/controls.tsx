@@ -47,6 +47,7 @@ export function Button({
           { color: primary ? theme.onPrimary : theme.ink },
         ]}
         numberOfLines={2}
+        {...(compact ? { maxFontSizeMultiplier: 1.4 } : {})}
       >
         {label}
       </Text>

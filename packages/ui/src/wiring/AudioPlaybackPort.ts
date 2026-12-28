@@ -9,6 +9,14 @@
 // (see audioSession.ts).
 
 /**
+ * Why the phone, not the app, put a recording on hold.
+ * - `call`: a phone call or a voice message. Playback goes on by itself after it.
+ * - `other-app`: another player took over the audio output for good.
+ * - `headphones`: headphones were unplugged or switched off.
+ */
+export type AudioInterruption = 'call' | 'other-app' | 'headphones';
+
+/**
  * Lifecycle events reported by the audio playback port.
  */
 export interface AudioPlaybackCallbacks {
@@ -18,6 +26,10 @@ export interface AudioPlaybackCallbacks {
   onComplete?: () => void;
   /** Playback failed with an error. */
   onError?: (message: string) => void;
+  /** The phone put playback on hold. */
+  onInterrupted?: (by: AudioInterruption) => void;
+  /** Playback went on after `onInterrupted`. */
+  onResumed?: () => void;
 }
 
 /**
