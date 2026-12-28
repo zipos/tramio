@@ -19,6 +19,12 @@ Done on 2026-12-28: recorded voices in both languages (synthetic, ElevenLabs is 
 - Near-term: voice bake-off (3–5 voices × hard Polish name samples) → pick default → LUFS-normalise (~−16) AAC/Opus into pack.
 - Add pronunciation glossary / phonetic rewrites for Polish toponyms when using EN narration.
 
+### Playback edge cases (2026-12-28)
+
+- Unplugging headphones pauses the story that is playing until they are back. If they come out between two stories, the next one still plays on the phone speaker.
+- Only one story waits in the queue. If a third place comes up before the first story ends, the middle one is skipped. The built-in tours are spaced so this needs about 58 km/h.
+- Both 180 tours follow the diversion of 4 December 2026 to 6 January 2027. What to change back is in `content/routes/warsaw-bus-180-north/regular-alignment.json`.
+
 ### Trigger model / content density
 
 - Engine is geofence POIs, not stop-only — but Aleje Ujazdowskie felt like ~400 m of embassy silence between stop-tied cues.

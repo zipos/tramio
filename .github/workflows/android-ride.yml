@@ -15,7 +15,25 @@ permissions:
   contents: read
 
 jobs:
+  # A push that builds a new APK gets its ride from that build. Riding here as
+  # well would test the previous APK and report bugs that are already fixed.
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      ride: ${{ steps.plan.outputs.ride }}
+    steps:
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 10
+          builds=$(gh run list -R "$GITHUB_REPOSITORY" --workflow android-apk.yml --commit "$GITHUB_SHA" \
+            --json databaseId --jq "[.[] | select(.databaseId != $GITHUB_RUN_ID)] | length")
+          echo "ride=$([ "$builds" = 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
   ride:
+    needs: plan
+    if: needs.plan.outputs.ride == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:

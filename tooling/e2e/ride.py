@@ -5,9 +5,10 @@
 
 Installs the release APK, checks a preview, then starts a live ride through the
 real permission dialogs, feeds GPS fixes along the route and turns the screen
-off. A phone call comes in on the way. The app reports what it does as
-`[tramio] event {json}` lines in logcat. Fails unless every story plays, in
-order, with the screen off, and nothing is told during the call.
+off. On the way a phone call comes in, and later the rider presses pause on the
+headphones for a while. The app reports what it does as `[tramio] event {json}`
+lines in logcat. Fails unless every story plays, in order, with the screen off,
+and nothing is told during the call or the pause.
 
 Google's "Location Accuracy" dialog opens after the start. On Android 17 the
 rider accepts it. On Android 16 location is off to begin with, the rider leaves
@@ -30,7 +31,7 @@ PACKAGE = "app.tramio.client"
 ROUTE = "warsaw-bus-713-716-west"
 SPEED_MPS = 11.0
 STOP_SEC = 10
-CALL_SEC = 45  # longer than the app waits for a recording that stopped by itself
+HOLD_SEC = 45  # longer than the app waits for a recording that stopped by itself
 
 apk, out = Path(sys.argv[1]), Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
@@ -267,28 +268,32 @@ def ride(pois: list[str], vehicle: Vehicle) -> None:
     else:
         tap("Turn on", 20)
     locked_at = []
-    call = {"from": 0.0, "to": 0.0, "mark": 0}
+    call = {"what": "the call", "from": 0.0, "to": 0.0, "mark": 0}
+    button = {"what": "the pause button", "from": 0.0, "to": 0.0, "mark": 0}
 
-    def phone_call() -> None:
-        """Ring in the middle of a story and hang up after CALL_SEC."""
+    def hold(it: dict, begin: list[str], end: list[str]) -> None:
+        """Interrupt the middle of a story and let it go on after HOLD_SEC."""
         now = time.time()
         telling = next((e for e in reversed(events) if e["event"] in ("play", "done")), None)
-        if not call["from"]:
+        if not it["from"]:
             story_age = time.time() - started - telling["at"] if telling else 0
             if locked_at and telling and telling["event"] == "play" and 5 < story_age < 12:
-                call.update({"from": now, "mark": len(events)})
-                vehicle.held = True  # so that no landmark is missed because of the call
-                adb("emu", "gsm", "call", "5551234")
-                say("the phone rings")
-        elif not call["to"] and now - call["from"] > CALL_SEC:
-            adb("emu", "gsm", "cancel", "5551234")
-            call["to"] = now
+                it.update({"from": now, "mark": len(events)})
+                vehicle.held = True  # so that no landmark is missed meanwhile
+                adb(*begin)
+                say(f"{it['what']} begins")
+        elif not it["to"] and now - it["from"] > HOLD_SEC:
+            adb(*end)
+            it["to"] = now
             vehicle.held = False
-            say("the caller hangs up")
+            say(f"{it['what']} ends")
 
     def tick(along: float) -> None:
         if along > 900:
-            phone_call()
+            hold(call, ["emu", "gsm", "call", "5551234"], ["emu", "gsm", "cancel", "5551234"])
+        if call["to"] and along > 2000:
+            press = ["shell", "cmd", "media_session", "dispatch"]
+            hold(button, [*press, "pause"], [*press, "play"])
         if along > 150 and not locked_at:
             screenshot("5-ride")
             adb("shell", "dumpsys", "battery", "unplug")
@@ -314,11 +319,14 @@ def ride(pois: list[str], vehicle: Vehicle) -> None:
     check(finished == pois, f"every story played to its end ({len(finished)} of {len(pois)})")
     problems = [e for e in seen if e["event"] in ("audio-error", "audio-retry", "stalled")]
     check(not problems, "no audio problems")
-    since_call = events[call["mark"] :]
-    during = [e for e in since_call if e["at"] + started < call["to"] - 1]
-    check("interrupted" in [e["event"] for e in during], "the call puts the story on hold")
-    check("play" not in [e["event"] for e in during], "no new story starts during the call")
-    check("resumed" in [e["event"] for e in since_call], "the story goes on after the call")
+    for it in (call, button):
+        since = events[it["mark"] :]
+        during = [e["event"] for e in since if e["at"] + started < it["to"] - 1]
+        check("interrupted" in during, f"{it['what']} puts the story on hold")
+        check("play" not in during, f"no new story starts during {it['what']}")
+        check("stalled" not in during, f"no story is lost to {it['what']}")
+        after = [e["event"] for e in since if e["at"] + started >= it["to"] - 1]
+        check("resumed" in after, f"the story goes on after {it['what']}")
     dark = [e for e in events[locked_at[0] :] if e["event"] == "trigger"]
     check(
         len(dark) >= len(pois) - 2 and all(e["appState"] != "active" for e in dark),
