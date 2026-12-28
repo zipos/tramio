@@ -1,0 +1,122 @@
+{
+  "poi-chopin-karczma:en": {
+    "label": "Supertonic 3",
+    "seconds": 27.9,
+    "text": "f14a237068c39610",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-chopin-karczma:pl": {
+    "label": "Supertonic 3",
+    "seconds": 33.8,
+    "text": "33f43df158851047",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-cieplownia-wola:en": {
+    "label": "Supertonic 3",
+    "seconds": 25.2,
+    "text": "dd69c9d741cc6f84",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-cieplownia-wola:pl": {
+    "label": "Supertonic 3",
+    "seconds": 28.0,
+    "text": "6cd343e2ecc62918",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-dostawcza:en": {
+    "label": "Supertonic 3",
+    "seconds": 27.7,
+    "text": "4a662845e5ef3105",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-dostawcza:pl": {
+    "label": "Supertonic 3",
+    "seconds": 32.1,
+    "text": "58a0fccc6ae2ff21",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-fort-wola:en": {
+    "label": "Supertonic 3",
+    "seconds": 26.0,
+    "text": "65854221a2be34c2",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-fort-wola:pl": {
+    "label": "Supertonic 3",
+    "seconds": 27.3,
+    "text": "475a0dea75bb299d",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-glinianki-jelonek:en": {
+    "label": "Supertonic 3",
+    "seconds": 23.7,
+    "text": "ce4e4b3efbf6f4bb",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-glinianki-jelonek:pl": {
+    "label": "Supertonic 3",
+    "seconds": 30.3,
+    "text": "5bbaf862f508e172",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-jelonki-1944:en": {
+    "label": "Supertonic 3",
+    "seconds": 28.9,
+    "text": "4dcbf292637bd60a",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-jelonki-1944:pl": {
+    "label": "Supertonic 3",
+    "seconds": 34.9,
+    "text": "6111c22f34f61d80",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-mariawici:en": {
+    "label": "Supertonic 3",
+    "seconds": 25.6,
+    "text": "57f04b10540ecd05",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-mariawici:pl": {
+    "label": "Supertonic 3",
+    "seconds": 28.5,
+    "text": "d391a01f57220bf7",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-metro-karolin:en": {
+    "label": "Supertonic 3",
+    "seconds": 29.3,
+    "text": "ddb5a3b95f881a24",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-metro-karolin:pl": {
+    "label": "Supertonic 3",
+    "seconds": 34.5,
+    "text": "b048b6b4b300a7b5",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-mis:en": {
+    "label": "Supertonic 3",
+    "seconds": 28.4,
+    "text": "e6393b2616beec6f",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-mis:pl": {
+    "label": "Supertonic 3",
+    "seconds": 29.7,
+    "text": "be2d9c957aea99be",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-petla-cm-wolski:en": {
+    "label": "Supertonic 3",
+    "seconds": 26.9,
+    "text": "a5a0e33359e7a522",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-petla-cm-wolski:pl": {
+    "label": "Supertonic 3",
+    "seconds": 33.7,
+    "text": "7726dd486af8e61e",
+    "voice": "supertonic-3/M2"
+  }
+}

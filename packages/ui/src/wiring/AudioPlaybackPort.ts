@@ -46,7 +46,8 @@ export interface AudioPlaybackStatus {
 export interface AudioPlaybackPort {
   /**
    * Load and start playing a local file.
-   * @param fileUri Absolute file URI (e.g. `file:///.../*.m4a`).
+   * @param fileUri Absolute file URI (e.g. `file:///.../*.m4a`), or a locator the
+   *   implementation knows how to resolve, such as an asset bundled in the app.
    * @param callbacks Lifecycle callbacks for this playback session.
    */
   play(fileUri: string, callbacks: AudioPlaybackCallbacks): void;
@@ -59,6 +60,9 @@ export interface AudioPlaybackPort {
 
   /** Stop playback (resets position). Does not release resources. */
   stop(): void;
+
+  /** Playback rate with pitch preserved. Applies to the current and later files. */
+  setRate?(rate: number): void;
 
   /** Get current playback status. */
   getStatus(): AudioPlaybackStatus;

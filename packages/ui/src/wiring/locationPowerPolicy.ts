@@ -84,6 +84,24 @@ export const APPROACH_SAMPLING: LocationSamplingOptions = Object.freeze({
   activityType: ExpoActivityType.OtherNavigation,
 });
 
+/**
+ * Android samples at one steady rate for the whole tour.
+ *
+ * Changing the rate means calling `startLocationUpdatesAsync` again, and
+ * expo-location refuses that call while the app is in the background. A band
+ * switch with the phone locked therefore used to stop tracking for the rest of
+ * the ride. The distance filter stays at zero because a vehicle waiting at a
+ * stop must keep producing fixes: the dwell timer and the stall watchdog both
+ * depend on them. The cost is about an hour of 1 Hz GPS on a long route.
+ */
+export const ANDROID_TOUR_SAMPLING: LocationSamplingOptions = Object.freeze({
+  accuracy: ExpoAccuracy.High,
+  timeInterval: 1_000,
+  distanceInterval: 0,
+  pausesUpdatesAutomatically: false,
+  activityType: ExpoActivityType.OtherNavigation,
+});
+
 /** Engine mode → default band before adaptive distance override. */
 export function bandForEngineMode(mode: LocationMode): LocationPowerBand {
   if (mode === 'tour-approach' || mode === 'reconcile') return 'approach';

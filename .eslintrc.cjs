@@ -57,6 +57,11 @@ module.exports = {
       },
     },
     {
+      // Command-line tools talk to the terminal.
+      files: ['tooling/**/*.mjs'],
+      rules: { 'no-console': 'off' },
+    },
+    {
       files: ['*.cjs', '*.js'],
       rules: {
         '@typescript-eslint/no-var-requires': 'off',

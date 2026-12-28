@@ -18,7 +18,7 @@
 // Also drop the fired POI's dwell entry. Pure value update — no engine
 // mutation.
 
-import { InteractionManager, Platform } from 'react-native';
+import { Platform } from 'react-native';
 import * as Location from 'expo-location';
 import * as TaskManager from 'expo-task-manager';
 import {
@@ -120,10 +120,6 @@ export function resyncLocationSessionAt(coord: LatLng, accuracyM = 8): void {
   };
 }
 
-function runOnMainThread(fn: () => void): void {
-  InteractionManager.runAfterInteractions(fn);
-}
-
 function ingestLocation(loc: Location.LocationObject): void {
   if (session === null || !session.isActive()) return;
 
@@ -162,22 +158,20 @@ function ingestLocation(loc: Location.LocationObject): void {
 
   boundSession.pipeline = nextPipeline;
 
-  const fire = out.fire;
-  runOnMainThread(() => {
-    if (session !== boundSession || !boundSession.isActive()) return;
-    events.onAccepted({
-      ts: raw.ts,
-      coord: raw.coord,
-      accuracyM: raw.accuracyM,
-      smoothed: out.accepted.smoothed,
-      alongRouteM: out.accepted.alongRouteM,
-      ...(raw.speedMps != null ? { speedMps: raw.speedMps } : {}),
-      ...(raw.headingDeg != null ? { headingDeg: raw.headingDeg } : {}),
-    });
-    if (fire !== undefined) {
-      events.onGeofenceDwell(fire);
-    }
+  // Deliver synchronously. Work deferred to a timer or to InteractionManager
+  // may not run until the screen comes back on.
+  events.onAccepted({
+    ts: raw.ts,
+    coord: raw.coord,
+    accuracyM: raw.accuracyM,
+    smoothed: out.accepted.smoothed,
+    alongRouteM: out.accepted.alongRouteM,
+    ...(raw.speedMps != null ? { speedMps: raw.speedMps } : {}),
+    ...(raw.headingDeg != null ? { headingDeg: raw.headingDeg } : {}),
   });
+  if (out.fire !== undefined && session === boundSession && boundSession.isActive()) {
+    events.onGeofenceDwell(out.fire);
+  }
 }
 
 /** Ingest a single location fix through the bound session pipeline. */
@@ -212,21 +206,28 @@ export function ensureLocationTaskDefined(): void {
 import type { LocationSamplingOptions } from './locationPowerPolicy';
 import { CRUISE_SAMPLING } from './locationPowerPolicy';
 
-/** Start background location updates (also delivers while foregrounded). */
+/** Android refuses the service for a moment after a permission dialog closes. */
+const FOREGROUND_SERVICE_RETRIES = 6;
+const FOREGROUND_SERVICE_RETRY_MS = 500;
+
+/**
+ * Start background location updates (also delivers while foregrounded).
+ *
+ * On Android this starts a foreground service, which needs only the
+ * while-in-use location permission but must be started with the app visible.
+ * Callers must not restart it from the background: see `ANDROID_TOUR_SAMPLING`.
+ */
 export async function startBackgroundLocationUpdates(
   sampling: LocationSamplingOptions = CRUISE_SAMPLING,
 ): Promise<void> {
   ensureLocationTaskDefined();
+  const android = Platform.OS === 'android';
 
-  if (Platform.OS === 'android') {
-    const notificationsOk = await ensureAndroidPostNotificationsPermission();
-    if (!notificationsOk) {
-      throw new Error('POST_NOTIFICATIONS required for background location on Android');
-    }
-  }
-
-  const alreadyRunning = await Location.hasStartedLocationUpdatesAsync(LOCATION_TASK_NAME);
-  if (alreadyRunning) {
+  if (android) {
+    // Without this grant Android hides the notification but still runs the
+    // service, so a refusal is no reason to give up on background tracking.
+    await ensureAndroidPostNotificationsPermission().catch(() => false);
+  } else if (await Location.hasStartedLocationUpdatesAsync(LOCATION_TASK_NAME)) {
     await Location.stopLocationUpdatesAsync(LOCATION_TASK_NAME);
   }
 
@@ -239,9 +240,9 @@ export async function startBackgroundLocationUpdates(
     // Prefer fused Wi‑Fi / cell assist when the user allows improved accuracy.
     mayShowUserSettingsDialog: true,
     foregroundService: {
-      notificationTitle: 'Tramio tour in progress',
-      notificationBody: 'Playing landmark narration along your route',
-      notificationColor: '#2563eb',
+      notificationTitle: 'Tramio',
+      notificationBody: 'Opowieść w trasie · Tour in progress',
+      notificationColor: '#0f3d3e',
     },
   };
 
@@ -249,7 +250,15 @@ export async function startBackgroundLocationUpdates(
     options.showsBackgroundLocationIndicator = true;
   }
 
-  await Location.startLocationUpdatesAsync(LOCATION_TASK_NAME, options);
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await Location.startLocationUpdatesAsync(LOCATION_TASK_NAME, options);
+      return;
+    } catch (err: unknown) {
+      if (!android || attempt >= FOREGROUND_SERVICE_RETRIES) throw err;
+      await new Promise((resolve) => setTimeout(resolve, FOREGROUND_SERVICE_RETRY_MS));
+    }
+  }
 }
 
 export async function stopBackgroundLocationUpdates(): Promise<void> {

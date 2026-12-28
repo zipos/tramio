@@ -1,191 +1,210 @@
-// App.tsx — Tramio entry point.
-//
-// FIX 6: ErrorBoundary wraps all content to catch render crashes.
-// Threads poiNames, backgroundStatus, lastFixAtMs, replayLastSegment,
-// and routePolyline down to the playback screen (FIX 1, 2, 5, 7, 8).
+// App.tsx — Tramio entry point: pick a route, ride it, done.
 
-import { useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { ReactElement } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { BackHandler, StyleSheet, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import type { LatLng, StartTourConfig } from './packages/engine/src';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import type { LatLng } from './packages/engine/src';
 import type { PackRef } from './packages/storage/src/paths';
-import { useTourEngine } from './packages/ui/src/wiring/useTourEngine';
-import { findDemoRoute } from './packages/ui/src/wiring/demoRoute';
-import { RouteSelectionScreen } from './packages/ui/src/screens/RouteSelectionScreen';
-import {
-  TourPlaybackScreen,
-  type MapPlaybackContext,
-} from './packages/ui/src/screens/TourPlaybackScreen';
 import { ErrorBoundary } from './packages/ui/src/components/ErrorBoundary';
-import { IS_DESK_DEBUG } from './packages/ui/src/wiring/deskDebug';
+import type { PackStart } from './packages/ui/src/components/PackSection';
+import { loadLanguage, saveLanguage } from './packages/ui/src/i18n/language';
+import { stringsFor } from './packages/ui/src/i18n/strings';
+import {
+  embeddedCaptions,
+  embeddedSpeech,
+  embeddedTones,
+  embeddedTourConfig,
+  findReverseRoute,
+  type EmbeddedRoute,
+  type TourLanguage,
+} from './packages/ui/src/routes/embeddedRoutes';
+import { EMBEDDED_AUDIO } from './packages/ui/src/routes/generated/audio';
+import { EndedScreen } from './packages/ui/src/screens/EndedScreen';
+import { HomeScreen } from './packages/ui/src/screens/HomeScreen';
+import { RideScreen } from './packages/ui/src/screens/RideScreen';
+import { RouteScreen } from './packages/ui/src/screens/RouteScreen';
+import { statusBarStyle, useTheme } from './packages/ui/src/theme';
+import { useTourEngine } from './packages/ui/src/wiring/useTourEngine';
+
+/** What the ride screen needs besides the engine state. */
+interface Ride {
+  readonly title: string;
+  readonly route: readonly LatLng[];
+  readonly labels: ReadonlyMap<string, string>;
+  /** Null for a downloaded pack. */
+  readonly embedded: EmbeddedRoute | null;
+  readonly tilePack: { readonly docsDir: string; readonly pack: PackRef } | null;
+  readonly preview: boolean;
+}
+
+type Screen =
+  | { readonly name: 'home' }
+  | { readonly name: 'route'; readonly route: EmbeddedRoute }
+  | { readonly name: 'ride'; readonly ride: Ride };
+
+const HOME: Screen = { name: 'home' };
 
 export default function App(): ReactElement {
-  const {
-    state,
-    caption,
-    playbackSpeed,
-    setPlaybackSpeed,
-    startTour,
-    endTour,
-    replayLastSegment,
-    backgroundStatus,
-    lastFixAtMs,
-    locationDeliveryStatus,
-    poorAccuracy,
-    shareFieldDiagnostics,
-    deskDebug,
-  } = useTourEngine();
-  const [activeRouteTitle, setActiveRouteTitle] = useState<string | null>(null);
-  const [mapContext, setMapContext] = useState<MapPlaybackContext | null>(null);
-  const [poiNames, setPoiNames] = useState<ReadonlyMap<string, string>>(new Map());
-  const [routePolyline, setRoutePolyline] = useState<readonly LatLng[]>([]);
+  const theme = useTheme();
+  const engine = useTourEngine();
+  const { state, startTour, endTour } = engine;
+  const [language, setLanguage] = useState<TourLanguage>(loadLanguage);
+  const [screen, setScreen] = useState<Screen>(HOME);
+  const strings = useMemo(() => stringsFor(language), [language]);
 
-  const handleStartTour = (
-    config: StartTourConfig,
-    meta?: {
-      title?: string;
-      docsDir?: string;
-      pack?: PackRef;
-      narratives?: Readonly<Record<string, string>>;
-      tones?: Readonly<Record<string, 'standard' | 'memorial'>>;
-      deskGpsReplay?: boolean;
-    },
-  ) => {
-    setActiveRouteTitle(meta?.title ?? findDemoRoute(config.bundle.bundleId)?.title ?? null);
+  const goHome = useCallback(() => setScreen(HOME), []);
 
-    // Build the poiId → human name map from the demo route or the pack metadata.
-    const demoRoute = findDemoRoute(config.bundle.bundleId);
-    const names = new Map<string, string>();
-    if (demoRoute) {
-      for (const poi of demoRoute.pois) {
-        names.set(poi.poiId, poi.label);
-      }
-    }
-    setPoiNames(names);
-    setRoutePolyline(config.route);
+  const changeLanguage = (next: TourLanguage): void => {
+    setLanguage(next);
+    saveLanguage(next);
+  };
 
-    if (meta?.docsDir && meta?.pack) {
-      const center = config.route[0];
-      setMapContext({
-        docsDir: meta.docsDir,
-        tilePack: meta.pack,
-        ...(center ? { initialCenter: center } : {}),
-      });
-    } else {
-      setMapContext(null);
-    }
-    startTour(config, {
-      ...(meta?.narratives ? { narratives: meta.narratives } : {}),
-      ...(meta?.tones ? { tones: meta.tones } : {}),
-      ...(IS_DESK_DEBUG && meta?.deskGpsReplay ? { deskGpsReplay: true } : {}),
+  const startEmbedded = (route: EmbeddedRoute, preview: boolean): void => {
+    startTour(embeddedTourConfig(route, language, EMBEDDED_AUDIO), {
+      captions: embeddedCaptions(route),
+      speech: embeddedSpeech(route),
+      tones: embeddedTones(route),
+      preview,
+    });
+    setScreen({
+      name: 'ride',
+      ride: {
+        title: route.subtitle[language],
+        route: route.route,
+        labels: new Map(route.pois.map((p) => [p.id, p.label[language]])),
+        embedded: route,
+        tilePack: null,
+        preview,
+      },
     });
   };
 
-  const handleEndTour = () => {
-    setMapContext(null);
-    endTour();
+  const startPack = (start: PackStart): void => {
+    startTour(start.config, {
+      captions: start.narratives,
+      speech: start.narratives,
+      tones: start.tones,
+    });
+    setScreen({
+      name: 'ride',
+      ride: {
+        title: start.title,
+        route: start.config.route,
+        labels: new Map(),
+        embedded: null,
+        tilePack: { docsDir: start.docsDir, pack: start.pack },
+        preview: false,
+      },
+    });
   };
 
-  const content = (() => {
-    switch (state.phase) {
-      case 'Idle':
-        return <RouteSelectionScreen onStartTour={handleStartTour} />;
-      case 'Active':
-      case 'Standby':
-      case 'DeadReckoning':
-      case 'Deviation':
-        return (
-          <TourPlaybackScreen
-            state={state}
-            routeTitle={activeRouteTitle}
-            caption={caption}
-            mapContext={mapContext}
-            playbackSpeed={playbackSpeed}
-            onPlaybackSpeedChange={setPlaybackSpeed}
-            onEndTour={handleEndTour}
-            onReplayLastSegment={replayLastSegment}
-            backgroundStatus={backgroundStatus}
-            lastFixAtMs={lastFixAtMs}
-            poiNames={poiNames}
-            routePolyline={routePolyline}
-            locationDeliveryStatus={locationDeliveryStatus}
-            poorAccuracy={poorAccuracy}
-            onShareFieldDiagnostics={shareFieldDiagnostics}
-            deskDebug={
-              IS_DESK_DEBUG
-                ? {
-                    tripSpeed: deskDebug.tripSpeed,
-                    onTripSpeedChange: deskDebug.setTripSpeed,
-                    onSkipToNextPoi: deskDebug.skipToNextPoi,
-                    replayComplete: deskDebug.replayComplete,
-                  }
-                : null
-            }
-          />
-        );
-      case 'Ended':
-        return (
-          <View style={styles.endedContainer}>
-            <Text style={styles.endedText} accessibilityRole="header">
-              Tour ended
-            </Text>
-            <Text style={styles.endedSubtext}>Tour resources have been released.</Text>
-            <TouchableOpacity
-              style={styles.diagnosticsButton}
-              onPress={() => void shareFieldDiagnostics()}
-              accessibilityRole="button"
-              accessibilityLabel="Share field diagnostics"
-            >
-              <Text style={styles.diagnosticsButtonText}>Share diagnostics</Text>
-            </TouchableOpacity>
-          </View>
-        );
+  useEffect(() => {
+    if (screen.name !== 'route') return undefined;
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      goHome();
+      return true;
+    });
+    return () => subscription.remove();
+  }, [screen.name, goHome]);
+
+  const content = ((): ReactElement => {
+    if (screen.name === 'home') {
+      return (
+        <HomeScreen
+          theme={theme}
+          strings={strings}
+          language={language}
+          onChangeLanguage={changeLanguage}
+          onOpenRoute={(route) => setScreen({ name: 'route', route })}
+          onStartPack={startPack}
+        />
+      );
     }
+    if (screen.name === 'route') {
+      return (
+        <RouteScreen
+          key={screen.route.id}
+          theme={theme}
+          strings={strings}
+          language={language}
+          route={screen.route}
+          onBack={goHome}
+          onOpenRoute={(route) => setScreen({ name: 'route', route })}
+          onStart={({ preview }) => startEmbedded(screen.route, preview)}
+        />
+      );
+    }
+
+    const { ride } = screen;
+    const reverse = ride.embedded ? findReverseRoute(ride.embedded) : undefined;
+    if (state.phase === 'Idle' || state.phase === 'Ended') {
+      return (
+        <EndedScreen
+          theme={theme}
+          strings={strings}
+          language={language}
+          reason={engine.endReason()}
+          reverse={reverse}
+          onHome={goHome}
+          onOpenRoute={(route) => setScreen({ name: 'route', route })}
+          onShare={() => void engine.shareFieldDiagnostics()}
+        />
+      );
+    }
+    return (
+      <RideScreen
+        key={ride.embedded?.id ?? ride.title}
+        theme={theme}
+        strings={strings}
+        language={language}
+        session={state.session}
+        route={ride.route}
+        title={ride.title}
+        lines={ride.embedded?.lines ?? []}
+        labels={ride.labels}
+        caption={engine.caption}
+        tilePack={ride.tilePack}
+        preview={ride.preview}
+        paused={engine.paused}
+        canPause={engine.canPause}
+        voiceMissing={!engine.speechStatus.available}
+        lastFixAtMs={engine.lastFixAtMs}
+        deliveryStatus={engine.locationDeliveryStatus}
+        poorAccuracy={engine.poorAccuracy}
+        backgroundStatus={engine.backgroundStatus}
+        reverse={reverse}
+        onSwitchToReverse={() => {
+          if (!reverse) return;
+          endTour();
+          startEmbedded(reverse, false);
+        }}
+        onTogglePause={engine.togglePause}
+        onSkip={engine.skipSegment}
+        onReplay={engine.replayLastSegment}
+        onEnd={endTour}
+        onPreviewSpeed={engine.setPreviewSpeed}
+        onPreviewNext={engine.skipToNextPoi}
+      />
+    );
   })();
 
   return (
-    <View style={styles.root}>
-      <StatusBar style="auto" />
-      <ErrorBoundary onTourCleanup={handleEndTour}>{content}</ErrorBoundary>
-    </View>
+    <SafeAreaProvider>
+      <StatusBar style={statusBarStyle(theme)} />
+      <View style={[styles.root, { backgroundColor: theme.background }]}>
+        <ErrorBoundary
+          onTourCleanup={() => {
+            endTour();
+            goHome();
+          }}
+        >
+          {content}
+        </ErrorBoundary>
+      </View>
+    </SafeAreaProvider>
   );
 }
 
-const styles = StyleSheet.create({
-  root: {
-    flex: 1,
-  },
-  endedContainer: {
-    flex: 1,
-    backgroundColor: '#ffffff',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 24,
-  },
-  endedText: {
-    fontSize: 24,
-    fontWeight: '700',
-    color: '#1a1a1a',
-    marginBottom: 8,
-  },
-  endedSubtext: {
-    fontSize: 15,
-    color: '#374151',
-  },
-  diagnosticsButton: {
-    minHeight: 44,
-    marginTop: 20,
-    paddingHorizontal: 18,
-    paddingVertical: 12,
-    borderWidth: 1,
-    borderColor: '#6b7280',
-    borderRadius: 8,
-    justifyContent: 'center',
-  },
-  diagnosticsButtonText: {
-    color: '#374151',
-    fontSize: 15,
-    fontWeight: '600',
-  },
-});
+const styles = StyleSheet.create({ root: { flex: 1 } });

@@ -1,0 +1,122 @@
+{
+  "id": "warsaw-bus-713-716-west",
+  "lines": ["713", "716"],
+  "mode": "bus",
+  "provenance": {
+    "feed": "https://mkuran.pl/gtfs/warsaw.zip",
+    "feedVersion": "2026-12-28 00:15:16",
+    "gtfsRouteId": "716",
+    "shapeId": "3:1310",
+    "headsign": "Piastów Ogińskiego"
+  },
+  "lengthM": 3781,
+  "stops": [
+    {
+      "id": "stop-0",
+      "gtfsStopId": "501106",
+      "name": "Cm. Wolski",
+      "coord": [52.22495, 20.93073],
+      "alongRouteM": 0,
+      "scheduledOffsetSec": 0
+    },
+    {
+      "id": "stop-1",
+      "gtfsStopId": "502102",
+      "name": "Fort Wola",
+      "coord": [52.2231, 20.92843],
+      "alongRouteM": 467,
+      "scheduledOffsetSec": 60
+    },
+    {
+      "id": "stop-2",
+      "gtfsStopId": "500102",
+      "name": "P+R Połczyńska",
+      "coord": [52.22165, 20.92238],
+      "alongRouteM": 909,
+      "scheduledOffsetSec": 120
+    },
+    {
+      "id": "stop-3",
+      "gtfsStopId": "501204",
+      "name": "Ciepłownia Wola",
+      "coord": [52.22099, 20.91951],
+      "alongRouteM": 1118,
+      "scheduledOffsetSec": 180
+    },
+    {
+      "id": "stop-4",
+      "gtfsStopId": "501302",
+      "name": "Tkaczy",
+      "coord": [52.21844, 20.90882],
+      "alongRouteM": 1900,
+      "scheduledOffsetSec": 300
+    },
+    {
+      "id": "stop-5",
+      "gtfsStopId": "501402",
+      "name": "Drzeworytników",
+      "coord": [52.21706, 20.90151],
+      "alongRouteM": 2424,
+      "scheduledOffsetSec": 360
+    },
+    {
+      "id": "stop-6",
+      "gtfsStopId": "519202",
+      "name": "Lazurowa",
+      "coord": [52.21656, 20.89532],
+      "alongRouteM": 2850,
+      "scheduledOffsetSec": 420
+    },
+    {
+      "id": "stop-7",
+      "gtfsStopId": "511702",
+      "name": "Dostawcza",
+      "coord": [52.21657, 20.88897],
+      "alongRouteM": 3283,
+      "scheduledOffsetSec": 480
+    },
+    {
+      "id": "stop-8",
+      "gtfsStopId": "501502",
+      "name": "Sochaczewska",
+      "coord": [52.21658, 20.88474],
+      "alongRouteM": 3571,
+      "scheduledOffsetSec": 510
+    },
+    {
+      "id": "stop-9",
+      "gtfsStopId": "509202",
+      "name": "Karolin",
+      "coord": [52.21659, 20.88165],
+      "alongRouteM": 3781,
+      "scheduledOffsetSec": 540
+    }
+  ],
+  "polyline": [
+    [52.22495, 20.93073],
+    [52.22501, 20.93096],
+    [52.22513, 20.93105],
+    [52.22527, 20.93101],
+    [52.22544, 20.93088],
+    [52.22536, 20.93063],
+    [52.22517, 20.9297],
+    [52.22513, 20.9296],
+    [52.225, 20.92948],
+    [52.22467, 20.92943],
+    [52.22438, 20.92933],
+    [52.22424, 20.92934],
+    [52.22402, 20.92942],
+    [52.22341, 20.92986],
+    [52.22305, 20.92852],
+    [52.22071, 20.91856],
+    [52.22022, 20.91661],
+    [52.22009, 20.91596],
+    [52.21764, 20.90566],
+    [52.2173, 20.90399],
+    [52.2171, 20.90243],
+    [52.21668, 20.89817],
+    [52.21658, 20.89683],
+    [52.21655, 20.89505],
+    [52.21655, 20.88165]
+  ]
+}

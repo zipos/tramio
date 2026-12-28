@@ -1,0 +1,515 @@
+{
+  "id": "warsaw-bus-175-centre",
+  "version": "1.0.0",
+  "lines": ["175"],
+  "mode": "bus",
+  "title": { "pl": "175: aleją lotników do miasta", "en": "175: the airmen's road into town" },
+  "subtitle": {
+    "pl": "Lotnisko Chopina → Pl. Piłsudskiego",
+    "en": "Lotnisko Chopina → Pl. Piłsudskiego"
+  },
+  "description": {
+    "pl": "Z lotniska, które miało być tymczasowe, pod trzy arkady pałacu, którego nie ma. Po drodze dwaj lotnicy, sześćdziesięciotonowy głaz i bagaż Chopina.",
+    "en": "From an airport that was meant to be temporary to the three arches of a palace that is gone. On the way: two airmen, a sixty-tonne boulder and Chopin's luggage."
+  },
+  "lengthM": 11475,
+  "minutes": 37,
+  "voice": "",
+  "trigger": { "radiusM": 80, "dwellSec": 3 },
+  "stops": [
+    { "name": "Lotnisko Chopina", "coord": [52.16947, 20.97825], "alongM": 0 },
+    { "name": "Lotnisko Chopina - Przyloty", "coord": [52.17068, 20.97378], "alongM": 942 },
+    { "name": "Terminal Autokarowy", "coord": [52.16809, 20.97519], "alongM": 1268 },
+    { "name": "Bennetta", "coord": [52.16974, 20.97915], "alongM": 1705 },
+    { "name": "Ośrodek Wojskowy", "coord": [52.17525, 20.97949], "alongM": 2332 },
+    { "name": "Komitetu Obrony Robotników", "coord": [52.18066, 20.97822], "alongM": 2941 },
+    { "name": "Sasanki", "coord": [52.18408, 20.97922], "alongM": 3330 },
+    { "name": "Leżajska", "coord": [52.18885, 20.98086], "alongM": 3873 },
+    { "name": "Novotel", "coord": [52.19092, 20.98156], "alongM": 4108 },
+    { "name": "Baleya", "coord": [52.196, 20.98328], "alongM": 4684 },
+    { "name": "Rakowiec", "coord": [52.19899, 20.98434], "alongM": 5025 },
+    { "name": "Pruszkowska", "coord": [52.2016, 20.98523], "alongM": 5322 },
+    { "name": "Uniwersytet Medyczny", "coord": [52.20478, 20.98633], "alongM": 5683 },
+    { "name": "Banacha - Szpital", "coord": [52.21098, 20.9884], "alongM": 6386 },
+    { "name": "Pomnik Lotnika", "coord": [52.21695, 20.99031], "alongM": 7084 },
+    { "name": "Raszyńska", "coord": [52.21981, 20.98986], "alongM": 7406 },
+    { "name": "Pl. Zawiszy", "coord": [52.22501, 20.99064], "alongM": 8035 },
+    { "name": "Pl. Starynkiewicza", "coord": [52.22602, 20.99459], "alongM": 8327 },
+    { "name": "Dw. Centralny", "coord": [52.22789, 21.00375], "alongM": 8987 },
+    { "name": "Centrum", "coord": [52.23143, 21.011], "alongM": 9820 },
+    { "name": "Metro Świętokrzyska", "coord": [52.23416, 21.00939], "alongM": 10142 },
+    { "name": "Królewska", "coord": [52.23853, 21.00794], "alongM": 10706 },
+    { "name": "Zachęta", "coord": [52.23935, 21.01059], "alongM": 10908 },
+    { "name": "Pl. Piłsudskiego", "coord": [52.24248, 21.01327], "alongM": 11402 },
+    { "name": "Pl. Piłsudskiego", "coord": [52.24315, 21.01293], "alongM": 11475 }
+  ],
+  "route": [
+    [52.16948, 20.97818],
+    [52.16978, 20.97814],
+    [52.17002, 20.97822],
+    [52.17026, 20.97811],
+    [52.17162, 20.97869],
+    [52.17265, 20.97904],
+    [52.17274, 20.97911],
+    [52.17277, 20.97927],
+    [52.1729, 20.97943],
+    [52.17306, 20.97939],
+    [52.17316, 20.97918],
+    [52.17317, 20.97901],
+    [52.17312, 20.97885],
+    [52.17303, 20.97875],
+    [52.1729, 20.97874],
+    [52.17279, 20.97861],
+    [52.17223, 20.97701],
+    [52.1721, 20.97655],
+    [52.17209, 20.9762],
+    [52.17211, 20.97598],
+    [52.17208, 20.97575],
+    [52.17157, 20.97421],
+    [52.17006, 20.97346],
+    [52.16981, 20.97362],
+    [52.16916, 20.97418],
+    [52.16876, 20.97438],
+    [52.16864, 20.97439],
+    [52.1685, 20.97451],
+    [52.16824, 20.97489],
+    [52.16801, 20.97558],
+    [52.16797, 20.97593],
+    [52.16798, 20.97638],
+    [52.1682, 20.97724],
+    [52.16847, 20.9777],
+    [52.16884, 20.9781],
+    [52.16889, 20.97822],
+    [52.1689, 20.97849],
+    [52.16887, 20.97859],
+    [52.16876, 20.97868],
+    [52.1687, 20.97892],
+    [52.16876, 20.97915],
+    [52.16884, 20.97922],
+    [52.16895, 20.97921],
+    [52.16914, 20.97904],
+    [52.16945, 20.97903],
+    [52.17067, 20.9793],
+    [52.17227, 20.97976],
+    [52.17259, 20.9798],
+    [52.17275, 20.97971],
+    [52.17294, 20.97943],
+    [52.17308, 20.97936],
+    [52.17363, 20.97958],
+    [52.17392, 20.97963],
+    [52.17426, 20.97963],
+    [52.17474, 20.97954],
+    [52.17953, 20.97833],
+    [52.18051, 20.97813],
+    [52.18112, 20.97814],
+    [52.18257, 20.97862],
+    [52.18353, 20.97908],
+    [52.18395, 20.97914],
+    [52.18491, 20.97944],
+    [52.19135, 20.98165],
+    [52.19284, 20.98211],
+    [52.21006, 20.98807],
+    [52.21109, 20.98837],
+    [52.21214, 20.98877],
+    [52.21292, 20.98889],
+    [52.21435, 20.98873],
+    [52.2148, 20.98878],
+    [52.21512, 20.98897],
+    [52.21539, 20.98921],
+    [52.21611, 20.99016],
+    [52.21629, 20.99029],
+    [52.21661, 20.99029],
+    [52.21807, 20.99007],
+    [52.21902, 20.99013],
+    [52.21967, 20.98985],
+    [52.2201, 20.98977],
+    [52.22297, 20.99015],
+    [52.2233, 20.99015],
+    [52.22365, 20.99004],
+    [52.22451, 20.98957],
+    [52.22464, 20.98956],
+    [52.22511, 20.99077],
+    [52.22525, 20.99123],
+    [52.22602, 20.99435],
+    [52.22727, 21.00015],
+    [52.22734, 21.00057],
+    [52.22747, 21.00205],
+    [52.22771, 21.00286],
+    [52.22847, 21.00574],
+    [52.22927, 21.00947],
+    [52.2295, 21.01068],
+    [52.22955, 21.01188],
+    [52.22969, 21.01226],
+    [52.23, 21.01215],
+    [52.23023, 21.01185],
+    [52.23073, 21.01132],
+    [52.23717, 21.00749],
+    [52.2375, 21.00734],
+    [52.23822, 21.00687],
+    [52.23993, 21.01245],
+    [52.24033, 21.01347],
+    [52.24043, 21.01398],
+    [52.2405, 21.01392],
+    [52.2406, 21.01392],
+    [52.2431, 21.01293]
+  ],
+  "pois": [
+    {
+      "id": "poi-okecie",
+      "label": { "pl": "Lotnisko na Okęciu", "en": "The airport" },
+      "category": "trivia",
+      "priority": 95,
+      "tone": "standard",
+      "alongM": 10,
+      "center": [52.16957, 20.978168],
+      "captions": {
+        "pl": "Okęcie miało być rozwiązaniem tymczasowym. W 1934 roku samoloty pasażerskie przeniesiono tu tylko do czasu, aż powstanie nowe lotnisko na Gocławiu, po drugiej stronie Wisły. Tymczasowość trwa do dziś. Pojedziemy stąd do centrum aleją dwóch lotników, a skończymy na placu, przy którym z całego pałacu zostały trzy arkady.",
+        "en": "This airport was meant to be temporary. In 1934 passenger flights were moved here, to a settlement called Okęcie, only until a new airport could be built on the other side of the river. The arrangement still holds. The bus now takes us into Warsaw along an avenue named after two airmen, and ends at a square where three stone arches are all that is left of a palace."
+      },
+      "spoken": {
+        "pl": "Okęcie miało być rozwiązaniem tymczasowym. W tysiąc dziewięćset trzydziestym czwartym roku samoloty pasażerskie przeniesiono tu tylko do czasu, aż powstanie nowe lotnisko na Gocławiu, po drugiej stronie Wisły. Tymczasowość trwa do dziś. Pojedziemy stąd do centrum aleją dwóch lotników, a skończymy na placu, przy którym z całego pałacu zostały trzy arkady.",
+        "en": "This airport was meant to be temporary. In nineteen thirty-four passenger flights were moved here, to a settlement called Okęcie, only until a new airport could be built on the other side of the river. The arrangement still holds. The bus now takes us into Warsaw along an avenue named after two airmen, and ends at a square where three stone arches are all that is left of a palace."
+      }
+    },
+    {
+      "id": "poi-chopin-przyloty",
+      "label": { "pl": "Imię Chopina", "en": "The name on the airport" },
+      "category": "trivia",
+      "priority": 80,
+      "tone": "standard",
+      "alongM": 1000,
+      "center": [52.170182, 20.973521],
+      "captions": {
+        "pl": "Lotnisko nosi imię Chopina od 2001 roku, ale w Warszawie dalej lata się z Okęcia. Sam patron wyjechał z miasta dyliżansem, w listopadzie 1830 roku. Miał dwadzieścia lat i nie wiedział, że nie wróci. Budynek poczty, na której nadał bagaż, stoi do dziś. Ten autobus kończy trasę tuż obok.",
+        "en": "The airport has carried Chopin's name since 2001, though many people here still call it Okęcie. Chopin himself left Warsaw by mail coach, in November 1830. He was twenty, and did not know that he would never come back. The post office where he handed in his luggage is still standing. This bus ends its route a short walk from it."
+      },
+      "spoken": {
+        "pl": "Lotnisko nosi imię Chopina od dwa tysiące pierwszego roku, ale w Warszawie dalej lata się z Okęcia. Sam patron wyjechał z miasta dyliżansem, w listopadzie tysiąc osiemset trzydziestego roku. Miał dwadzieścia lat i nie wiedział, że nie wróci. Budynek poczty, na której nadał bagaż, stoi do dziś. Ten autobus kończy trasę tuż obok.",
+        "en": "The airport has carried Chopin's name since two thousand and one, though many people here still call it Okęcie. Chopin himself left Warsaw by mail coach, in November eighteen thirty. He was twenty, and did not know that he would never come back. The post office where he handed in his luggage is still standing. This bus ends its route a short walk from it."
+      }
+    },
+    {
+      "id": "poi-bennett",
+      "label": { "pl": "Przystanek Bennetta", "en": "Bennetta, the balloon cup" },
+      "category": "trivia",
+      "priority": 60,
+      "tone": "standard",
+      "alongM": 1560,
+      "center": [52.168748, 20.978726],
+      "captions": {
+        "pl": "Następny przystanek: Bennetta. James Gordon Bennett był właścicielem „New York Heralda” i dał nazwisko zawodom balonowym, w których wygrywa ten, kto doleci najdalej. W latach trzydziestych Polacy zwyciężyli trzy razy z rzędu. Start w 1939 roku wyznaczono we Lwowie, na trzeciego września. Dwa dni wcześniej wybuchła wojna.",
+        "en": "The next stop is Bennetta, after James Gordon Bennett, owner of the New York Herald and sponsor of a balloon race with one simple rule: whoever lands furthest away wins. In the nineteen thirties Polish crews won it three times in a row. The 1939 race was due to start from Lwów, then a Polish city, on the third of September. The war began two days earlier."
+      },
+      "spoken": {
+        "pl": "Następny przystanek: Bennetta. James Gordon Bennett był właścicielem „New York Heralda” i dał nazwisko zawodom balonowym, w których wygrywa ten, kto doleci najdalej. W latach trzydziestych Polacy zwyciężyli trzy razy z rzędu. Start w tysiąc dziewięćset trzydziestym dziewiątym roku wyznaczono we Lwowie, na trzeciego września. Dwa dni wcześniej wybuchła wojna.",
+        "en": "The next stop is Bennetta, after James Gordon Bennett, owner of the New York Herald and sponsor of a balloon race with one simple rule: whoever lands furthest away wins. In the nineteen thirties Polish crews won it three times in a row. The nineteen thirty-nine race was due to start from Lwów, then a Polish city, on the third of September. The war began two days earlier."
+      }
+    },
+    {
+      "id": "poi-garluch",
+      "label": { "pl": "Pomnik pułku „Garłuch”", "en": "Garłuch regiment monument" },
+      "category": "landmark",
+      "priority": 75,
+      "tone": "memorial",
+      "alongM": 2740,
+      "center": [52.178864, 20.978498],
+      "captions": {
+        "pl": "Po lewej pomnik pułku Armii Krajowej „Garłuch”. 1 sierpnia 1944 roku miał on zdobyć lotnisko. Około szesnastej dowódca odwołał natarcie, bo Niemcy byli zbyt silni. Rozkaz nie dotarł do baterii porucznika Romualda Jakubowskiego. Jego żołnierze ruszyli przez otwarte pole. Było ich 180. Zginęło około 120.",
+        "en": "On your left, a monument to the Garłuch regiment of the Home Army, the Polish underground. On the first of August 1944, the first day of the Warsaw Uprising, it was to capture the airfield. The Germans were too strong, and its commander called off the attack. The order did not reach Lieutenant Romuald Jakubowski. His 180 men advanced across open ground. About 120 were killed."
+      },
+      "spoken": {
+        "pl": "Po lewej pomnik pułku Armii Krajowej „Garłuch”. Pierwszego sierpnia tysiąc dziewięćset czterdziestego czwartego roku miał on zdobyć lotnisko. Około szesnastej dowódca odwołał natarcie, bo Niemcy byli zbyt silni. Rozkaz nie dotarł do baterii porucznika Romualda Jakubowskiego. Jego żołnierze ruszyli przez otwarte pole. Było ich stu osiemdziesięciu. Zginęło około stu dwudziestu.",
+        "en": "On your left, a monument to the Garłuch regiment of the Home Army, the Polish underground. On the first of August nineteen forty-four, the first day of the Warsaw Uprising, it was to capture the airfield. The Germans were too strong, and its commander called off the attack. The order did not reach Lieutenant Romuald Jakubowski. His hundred and eighty men advanced across open ground. About a hundred and twenty were killed."
+      }
+    },
+    {
+      "id": "poi-zwirko-wigura",
+      "label": { "pl": "Żwirko i Wigura", "en": "Żwirko and Wigura" },
+      "category": "trivia",
+      "priority": 85,
+      "tone": "standard",
+      "alongM": 3420,
+      "center": [52.184875, 20.979429],
+      "captions": {
+        "pl": "Żwirki i Wigury, czyli dwie osoby. Franciszek Żwirko był pilotem, Stanisław Wigura inżynierem i jednym z konstruktorów samolotu, którym razem latali. W sierpniu 1932 roku wygrali na nim międzynarodowe zawody Challenge, pokonując faworyzowanych Niemców. Dwa tygodnie później, w drodze do Pragi, burza oderwała skrzydło i obaj zginęli. Warszawa nazwała ich imieniem nową drogę na lotnisko.",
+        "en": "The avenue is called Żwirki i Wigury, and that is two people. Franciszek Żwirko was the pilot. Stanisław Wigura was the engineer who helped design their plane. In August 1932 they won Challenge, an international contest for touring aircraft that the Germans were expected to win. Two weeks later, on the way to Prague, a storm tore off a wing and both were killed. The new airport road was given their names."
+      },
+      "spoken": {
+        "pl": "Żwirki i Wigury, czyli dwie osoby. Franciszek Żwirko był pilotem, Stanisław Wigura inżynierem i jednym z konstruktorów samolotu, którym razem latali. W sierpniu tysiąc dziewięćset trzydziestego drugiego roku wygrali na nim międzynarodowe zawody Challenge, pokonując faworyzowanych Niemców. Dwa tygodnie później, w drodze do Pragi, burza oderwała skrzydło i obaj zginęli. Warszawa nazwała ich imieniem nową drogę na lotnisko.",
+        "en": "The avenue is called Żwirki i Wigury, and that is two people. Franciszek Żwirko was the pilot. Stanisław Wigura was the engineer who helped design their plane. In August nineteen thirty-two they won Challenge, an international contest for touring aircraft that the Germans were expected to win. Two weeks later, on the way to Prague, a storm tore off a wing and both were killed. The new airport road was given their names."
+      }
+    },
+    {
+      "id": "poi-lipy",
+      "label": { "pl": "Lipy i latarnie", "en": "Limes and lamps" },
+      "category": "architectural-detail",
+      "priority": 55,
+      "tone": "standard",
+      "alongM": 4680,
+      "center": [52.195969, 20.983193],
+      "captions": {
+        "pl": "Lipy wzdłuż tej alei zaczęto sadzić w latach trzydziestych. Jest ich ponad tysiąc i od 1988 roku mają status pomnika przyrody, wszystkie razem, jako jedna aleja. Latarnie też zaprojektowano wtedy specjalnie dla tej ulicy, drugich takich w Warszawie nie było. Oświetlały jezdnię, a przy okazji pomagały pilotom zorientować się, gdzie są.",
+        "en": "The trees along this avenue are limes, first planted in the nineteen thirties. There are more than a thousand of them, and since 1988 the whole avenue has been protected by law as one natural monument. The street lamps of that time were designed for this road and stood nowhere else in Warsaw. They lit the traffic, and they also helped pilots work out where they were."
+      },
+      "spoken": {
+        "pl": "Lipy wzdłuż tej alei zaczęto sadzić w latach trzydziestych. Jest ich ponad tysiąc i od tysiąc dziewięćset osiemdziesiątego ósmego roku mają status pomnika przyrody, wszystkie razem, jako jedna aleja. Latarnie też zaprojektowano wtedy specjalnie dla tej ulicy, drugich takich w Warszawie nie było. Oświetlały jezdnię, a przy okazji pomagały pilotom zorientować się, gdzie są.",
+        "en": "The trees along this avenue are limes, first planted in the nineteen thirties. There are more than a thousand of them, and since nineteen eighty-eight the whole avenue has been protected by law as one natural monument. The street lamps of that time were designed for this road and stood nowhere else in Warsaw. They lit the traffic, and they also helped pilots work out where they were."
+      }
+    },
+    {
+      "id": "poi-cmentarz-radziecki",
+      "label": { "pl": "Cmentarz żołnierzy radzieckich", "en": "Soviet military cemetery" },
+      "category": "landmark",
+      "priority": 80,
+      "tone": "memorial",
+      "alongM": 5300,
+      "center": [52.201423, 20.985081],
+      "captions": {
+        "pl": "Po prawej cmentarz żołnierzy radzieckich. Leży tu 21 468 żołnierzy, którzy zginęli w walkach o Warszawę w 1944 i 1945 roku. Przeniesiono ich tu z grobów tymczasowych. Pierwotny napis na obelisku głosił wieczną chwałę niezwyciężonej armii. Około 2015 roku zastąpiły go słowa: pamięci żołnierzy.",
+        "en": "On your right, the Soviet military cemetery. 21,468 soldiers are buried here, killed in the fighting for Warsaw in 1944 and 1945. They were moved here from temporary graves. The obelisk was first inscribed to the eternal glory of the invincible Soviet Army. Around 2015 the text was changed. It now begins: in memory of the soldiers."
+      },
+      "spoken": {
+        "pl": "Po prawej cmentarz żołnierzy radzieckich. Leży tu dwadzieścia jeden tysięcy czterystu sześćdziesięciu ośmiu żołnierzy, którzy zginęli w walkach o Warszawę w tysiąc dziewięćset czterdziestym czwartym i czterdziestym piątym roku. Przeniesiono ich tu z grobów tymczasowych. Pierwotny napis na obelisku głosił wieczną chwałę niezwyciężonej armii. Około dwa tysiące piętnastego roku zastąpiły go słowa: pamięci żołnierzy.",
+        "en": "On your right, the Soviet military cemetery. Twenty-one thousand four hundred and sixty-eight soldiers are buried here, killed in the fighting for Warsaw in nineteen forty-four and forty-five. They were moved here from temporary graves. The obelisk was first inscribed to the eternal glory of the invincible Soviet Army. Around twenty fifteen the text was changed. It now begins: in memory of the soldiers."
+      }
+    },
+    {
+      "id": "poi-zwirek-muchomorek",
+      "label": { "pl": "Akademiki Żwirek i Muchomorek", "en": "Żwirek and Muchomorek halls" },
+      "category": "trivia",
+      "priority": 50,
+      "tone": "standard",
+      "alongM": 6280,
+      "center": [52.210045, 20.988065],
+      "captions": {
+        "pl": "Po lewej dwa akademiki Uniwersytetu Warszawskiego. Pierwszy nazywa się Żwirek, drugi Muchomorek, tak jak skrzaty z czechosłowackiej kreskówki, którą polska telewizja zaczęła pokazywać w 1970 roku. Oba stoją przy ulicy Żwirki i Wigury, więc z daleka brzmi to jak hołd dla lotników. Wigura musiał ustąpić miejsca Muchomorkowi.",
+        "en": "On your left are two halls of residence of the University of Warsaw. The first is called Żwirek, the second Muchomorek. Those are two forest gnomes from a Czechoslovak cartoon, shown on Polish television from 1970. The street, remember, is named after Żwirko and Wigura. The pilot has kept most of his name. The engineer has been swapped for a gnome."
+      },
+      "spoken": {
+        "pl": "Po lewej dwa akademiki Uniwersytetu Warszawskiego. Pierwszy nazywa się Żwirek, drugi Muchomorek, tak jak skrzaty z czechosłowackiej kreskówki, którą polska telewizja zaczęła pokazywać w tysiąc dziewięćset siedemdziesiątym roku. Oba stoją przy ulicy Żwirki i Wigury, więc z daleka brzmi to jak hołd dla lotników. Wigura musiał ustąpić miejsca Muchomorkowi.",
+        "en": "On your left are two halls of residence of the University of Warsaw. The first is called Żwirek, the second Muchomorek. Those are two forest gnomes from a Czechoslovak cartoon, shown on Polish television from nineteen seventy. The street, remember, is named after Żwirko and Wigura. The pilot has kept most of his name. The engineer has been swapped for a gnome."
+      }
+    },
+    {
+      "id": "poi-pomnik-lotnika",
+      "label": { "pl": "Pomnik Lotnika", "en": "The Airman" },
+      "category": "landmark",
+      "priority": 75,
+      "tone": "standard",
+      "alongM": 6780,
+      "center": [52.214489, 20.988745],
+      "captions": {
+        "pl": "Po lewej, na rondzie, stoi brązowy lotnik ze śmigłem. To rekonstrukcja. Pierwszy pomnik odsłonięto w 1932 roku na placu Unii Lubelskiej. W czasie okupacji Jan Gut i Jan Bytnar, „Rudy” z „Kamieni na szaniec”, wymalowali na cokole kotwicę, znak Polski Walczącej. W 1944 pomnik zniszczyli Niemcy. Ten patrzy w głąb alei, którą jedziemy.",
+        "en": "Ahead on your left, on the roundabout, stands a bronze airman holding a propeller. He is a reconstruction. The first one was unveiled in another square in 1932. During the occupation two young men painted the sign of the Polish underground, an anchor, on its plinth. In 1944 the Germans destroyed the statue. The new one looks down this avenue, towards whoever is arriving."
+      },
+      "spoken": {
+        "pl": "Po lewej, na rondzie, stoi brązowy lotnik ze śmigłem. To rekonstrukcja. Pierwszy pomnik odsłonięto w tysiąc dziewięćset trzydziestym drugim roku na placu Unii Lubelskiej. W czasie okupacji Jan Gut i Jan Bytnar, „Rudy” z „Kamieni na szaniec”, wymalowali na cokole kotwicę, znak Polski Walczącej. W czterdziestym czwartym pomnik zniszczyli Niemcy. Ten patrzy w głąb alei, którą jedziemy.",
+        "en": "Ahead on your left, on the roundabout, stands a bronze airman holding a propeller. He is a reconstruction. The first one was unveiled in another square in nineteen thirty-two. During the occupation two young men painted the sign of the Polish underground, an anchor, on its plinth. In nineteen forty-four the Germans destroyed the statue. The new one looks down this avenue, towards whoever is arriving."
+      }
+    },
+    {
+      "id": "poi-filtry",
+      "label": { "pl": "Filtry", "en": "The Filters" },
+      "category": "architectural-detail",
+      "priority": 75,
+      "tone": "standard",
+      "alongM": 7180,
+      "center": [52.2178, 20.990111],
+      "captions": {
+        "pl": "Po prawej, za ogrodzeniem, warszawskie Filtry. Najciekawsza część jest przykryta ziemią: ceglane sklepienia na granitowych filarach, a pod nimi piasek. Woda przesącza się przez niego w tempie około dziesięciu centymetrów na godzinę. Pierwsza popłynęła do miasta w lipcu 1886 roku. Po upadku powstania Niemcy urządzili na tych złożach stajnie.",
+        "en": "Behind the fence on your right are the Filters, Warsaw's waterworks, designed by the British engineer William Lindley and his son. The best part is under earth: brick vaults on granite pillars, and beneath them, beds of sand. Water sinks through at about ten centimetres an hour. The first of it reached the city in 1886. After the Uprising of 1944, the Germans stabled horses on the filter beds."
+      },
+      "spoken": {
+        "pl": "Po prawej, za ogrodzeniem, warszawskie Filtry. Najciekawsza część jest przykryta ziemią: ceglane sklepienia na granitowych filarach, a pod nimi piasek. Woda przesącza się przez niego w tempie około dziesięciu centymetrów na godzinę. Pierwsza popłynęła do miasta w lipcu tysiąc osiemset osiemdziesiątego szóstego roku. Po upadku powstania Niemcy urządzili na tych złożach stajnie.",
+        "en": "Behind the fence on your right are the Filters, Warsaw's waterworks, designed by the British engineer William Lindley and his son. The best part is under earth: brick vaults on granite pillars, and beneath them, beds of sand. Water sinks through at about ten centimetres an hour. The first of it reached the city in eighteen eighty-six. After the Uprising of nineteen forty-four, the Germans stabled horses on the filter beds."
+      }
+    },
+    {
+      "id": "poi-nowa-jerozolima",
+      "label": { "pl": "Skąd Aleje Jerozolimskie", "en": "Why Jerusalem Avenue" },
+      "category": "trivia",
+      "priority": 75,
+      "tone": "standard",
+      "alongM": 7790,
+      "center": [52.22325, 20.99015],
+      "captions": {
+        "pl": "Zaraz skręcimy w Aleje Jerozolimskie. Brzmi to biblijnie, a był to po prostu adres. W 1774 roku za dzisiejszym placem Zawiszy powstało żydowskie osiedle Nowa Jerozolima. Żydom nie wolno było wtedy mieszkać ani w Warszawie, ani tuż pod nią, więc magistrat poszedł do sądu. Na początku 1776 roku domy zburzono. Została droga, która do nich prowadziła.",
+        "en": "We are about to turn into Aleje Jerozolimskie, which means Jerusalem Avenue. It sounds biblical, but it was simply an address. In 1774 a Jewish settlement called New Jerusalem was founded beside this junction. Jews were then forbidden to live in Warsaw or close to it, so the city went to court. Early in 1776 the houses were pulled down. The road that led there kept the name."
+      },
+      "spoken": {
+        "pl": "Zaraz skręcimy w Aleje Jerozolimskie. Brzmi to biblijnie, a był to po prostu adres. W tysiąc siedemset siedemdziesiątym czwartym roku za dzisiejszym placem Zawiszy powstało żydowskie osiedle Nowa Jerozolima. Żydom nie wolno było wtedy mieszkać ani w Warszawie, ani tuż pod nią, więc magistrat poszedł do sądu. Na początku siedemdziesiątego szóstego roku domy zburzono. Została droga, która do nich prowadziła.",
+        "en": "We are about to turn into Aleje Jerozolimskie, which means Jerusalem Avenue. It sounds biblical, but it was simply an address. In seventeen seventy-four a Jewish settlement called New Jerusalem was founded beside this junction. Jews were then forbidden to live in Warsaw or close to it, so the city went to court. Early in seventeen seventy-six the houses were pulled down. The road that led there kept the name."
+      }
+    },
+    {
+      "id": "poi-pilecki",
+      "label": { "pl": "Reduta Witolda", "en": "Pilecki's redoubt" },
+      "category": "landmark",
+      "priority": 80,
+      "tone": "memorial",
+      "alongM": 8250,
+      "center": [52.225811, 20.993502],
+      "captions": {
+        "pl": "Po prawej, na rogu placu Starynkiewicza, dawny Dom Turystyczny. W powstaniu 1944 roku bronił go Witold Pilecki i Niemcy go nie zdobyli. Cztery lata wcześniej na ochotnika trafił do Auschwitz. Zorganizował tam konspirację, wysyłał raporty o obozie i w 1943 uciekł. W maju 1948 roku stracono go z wyroku komunistycznego sądu.",
+        "en": "On your right, on the corner of the square, a former hostel for tourists. In the 1944 Uprising Witold Pilecki defended it, and the Germans never took it. Four years earlier he had volunteered to be sent to Auschwitz. He organised a resistance network there, sent out reports on the camp, and escaped in 1943. In May 1948 the communist authorities had him executed."
+      },
+      "spoken": {
+        "pl": "Po prawej, na rogu placu Starynkiewicza, dawny Dom Turystyczny. W powstaniu tysiąc dziewięćset czterdziestego czwartego roku bronił go Witold Pilecki i Niemcy go nie zdobyli. Cztery lata wcześniej na ochotnika trafił do Auschwitz. Zorganizował tam konspirację, wysyłał raporty o obozie i w czterdziestym trzecim uciekł. W maju czterdziestego ósmego roku stracono go z wyroku komunistycznego sądu.",
+        "en": "On your right, on the corner of the square, a former hostel for tourists. In the nineteen forty-four Uprising Witold Pilecki defended it, and the Germans never took it. Four years earlier he had volunteered to be sent to Auschwitz. He organised a resistance network there, sent out reports on the camp, and escaped in nineteen forty-three. In May nineteen forty-eight the communist authorities had him executed."
+      }
+    },
+    {
+      "id": "poi-varso",
+      "label": { "pl": "Varso i głaz", "en": "Varso and the boulder" },
+      "category": "trivia",
+      "priority": 70,
+      "tone": "standard",
+      "alongM": 8500,
+      "center": [52.22658, 20.99695],
+      "captions": {
+        "pl": "Wieża z iglicą po lewej to Varso, 310 metrów, najwyższy budynek Unii Europejskiej. Ostatnie osiemdziesiąt metrów to sama iglica. Jesienią 2017 roku z wykopu pod budowę wyciągnięto głaz ważący około sześćdziesięciu ton. Wstępnie oceniono go na półtora miliarda lat. Przywlókł go tu zapewne lądolód ze Skandynawii. Żeby go stąd wywieźć, zamknięto kawałek Chmielnej.",
+        "en": "The tower with the spire on your left is Varso: 310 metres, the tallest building in the European Union. The last eighty of those are the spire. In 2017, while the foundations were being dug, the builders came upon a boulder of about sixty tonnes. Early estimates made it one and a half billion years old, probably carried from Scandinavia by the ice. Part of a street was closed to drive it away."
+      },
+      "spoken": {
+        "pl": "Wieża z iglicą po lewej to Varso, trzysta dziesięć metrów, najwyższy budynek Unii Europejskiej. Ostatnie osiemdziesiąt metrów to sama iglica. Jesienią dwa tysiące siedemnastego roku z wykopu pod budowę wyciągnięto głaz ważący około sześćdziesięciu ton. Wstępnie oceniono go na półtora miliarda lat. Przywlókł go tu zapewne lądolód ze Skandynawii. Żeby go stąd wywieźć, zamknięto kawałek Chmielnej.",
+        "en": "The tower with the spire on your left is Varso: three hundred and ten metres, the tallest building in the European Union. The last eighty of those are the spire. In twenty seventeen, while the foundations were being dug, the builders came upon a boulder of about sixty tonnes. Early estimates made it one and a half billion years old, probably carried from Scandinavia by the ice. Part of a street was closed to drive it away."
+      }
+    },
+    {
+      "id": "poi-dworzec-centralny",
+      "label": { "pl": "Dworzec Centralny", "en": "Central Station" },
+      "category": "landmark",
+      "priority": 80,
+      "tone": "standard",
+      "alongM": 8800,
+      "center": [52.22739, 21.001141],
+      "captions": {
+        "pl": "Po lewej Dworzec Centralny. Arseniusz Romanowicz kreślił jego kolejne wersje przez ćwierć wieku, a potem zbudowano go w trzy lata, w pośpiechu, bo do Warszawy wybierał się Leonid Breżniew. Na budowie pracowało wojsko, a projekt zmieniano w trakcie. Wcześniej był tu dworzec tymczasowy. Mieścił się w drewnianych pawilonach po kasach wyścigów konnych.",
+        "en": "On your left, Warszawa Centralna, the central station. Its architect, Arseniusz Romanowicz, drew one version after another for twenty-five years. Then it was built in three, in a hurry, because the Soviet leader Leonid Brezhnev was expected in Warsaw. Soldiers worked on the site, and the design kept changing as they built. The temporary station before it made do with wooden betting booths from the racecourse."
+      },
+      "spoken": {
+        "pl": "Po lewej Dworzec Centralny. Arseniusz Romanowicz kreślił jego kolejne wersje przez ćwierć wieku, a potem zbudowano go w trzy lata, w pośpiechu, bo do Warszawy wybierał się Leonid Breżniew. Na budowie pracowało wojsko, a projekt zmieniano w trakcie. Wcześniej był tu dworzec tymczasowy. Mieścił się w drewnianych pawilonach po kasach wyścigów konnych.",
+        "en": "On your left, Warszawa Centralna, the central station. Its architect, Arseniusz Romanowicz, drew one version after another for twenty-five years. Then it was built in three, in a hurry, because the Soviet leader Leonid Brezhnev was expected in Warsaw. Soldiers worked on the site, and the design kept changing as they built. The temporary station before it made do with wooden betting booths from the racecourse."
+      }
+    },
+    {
+      "id": "poi-polonia",
+      "label": { "pl": "Hotel Polonia", "en": "The Polonia" },
+      "category": "landmark",
+      "priority": 65,
+      "tone": "standard",
+      "alongM": 9330,
+      "center": [52.229042, 21.008409],
+      "captions": {
+        "pl": "Po prawej hotel Polonia, otwarty w 1913 roku. W 1945 był jednym z niewielu budynków w okolicy, które przetrwały w dobrym stanie, więc wprowadziły się do niego ambasady. Przez kilka lat Amerykanie, Belgowie, Egipcjanie i dyplomaci kilkunastu innych krajów urzędowali w pokojach przy wspólnych korytarzach. Do Francuzów pukało się pod 22.",
+        "en": "On your right, the Polonia, a hotel opened in 1913 and one of the few buildings around here to come through the war in good condition. In 1945 Warsaw was a capital again, with almost nowhere to put an ambassador. So the embassies moved into the hotel. For a few years the Americans, the Belgians, the Egyptians and more than a dozen others shared its corridors. The French were in room 22."
+      },
+      "spoken": {
+        "pl": "Po prawej hotel Polonia, otwarty w tysiąc dziewięćset trzynastym roku. W czterdziestym piątym był jednym z niewielu budynków w okolicy, które przetrwały w dobrym stanie, więc wprowadziły się do niego ambasady. Przez kilka lat Amerykanie, Belgowie, Egipcjanie i dyplomaci kilkunastu innych krajów urzędowali w pokojach przy wspólnych korytarzach. Do Francuzów pukało się pod dwudziesty drugi.",
+        "en": "On your right, the Polonia, a hotel opened in nineteen thirteen and one of the few buildings around here to come through the war in good condition. In nineteen forty-five Warsaw was a capital again, with almost nowhere to put an ambassador. So the embassies moved into the hotel. For a few years the Americans, the Belgians, the Egyptians and more than a dozen others shared its corridors. The French were in room twenty-two."
+      }
+    },
+    {
+      "id": "poi-palac-kultury",
+      "label": { "pl": "Pałac Kultury", "en": "Palace of Culture" },
+      "category": "landmark",
+      "priority": 90,
+      "tone": "standard",
+      "alongM": 9640,
+      "center": [52.229998, 21.012151],
+      "captions": {
+        "pl": "Po lewej Pałac Kultury. Jego wysokość ustalano na oko. Architekci stanęli na praskim brzegu Wisły, a nad miejscem budowy krążył samolot ciągnący balon: najpierw na stu metrach, potem na stu dziesięciu i stu dwudziestu. Radzieccy projektanci uznali, że wystarczy. Polacy po każdym przelocie wołali: wyżej. Stanęło na 237 metrach, z iglicą.",
+        "en": "On your left, the Palace of Culture, a gift from the Soviet Union, completed in 1955. Its height was settled by eye. The architects stood across the river while a small plane towed a balloon over the site, at a hundred metres, then a hundred and ten, then a hundred and twenty. The Soviets said that was enough. The Poles kept shouting: higher. With its spire it reached 237."
+      },
+      "spoken": {
+        "pl": "Po lewej Pałac Kultury. Jego wysokość ustalano na oko. Architekci stanęli na praskim brzegu Wisły, a nad miejscem budowy krążył samolot ciągnący balon: najpierw na stu metrach, potem na stu dziesięciu i stu dwudziestu. Radzieccy projektanci uznali, że wystarczy. Polacy po każdym przelocie wołali: wyżej. Stanęło na dwustu trzydziestu siedmiu metrach, z iglicą.",
+        "en": "On your left, the Palace of Culture, a gift from the Soviet Union, completed in nineteen fifty-five. Its height was settled by eye. The architects stood across the river while a small plane towed a balloon over the site, at a hundred metres, then a hundred and ten, then a hundred and twenty. The Soviets said that was enough. The Poles kept shouting: higher. With its spire it reached two hundred and thirty-seven."
+      }
+    },
+    {
+      "id": "poi-plac-centralny",
+      "label": { "pl": "Muzeum i plac Centralny", "en": "The museum and the lost streets" },
+      "category": "architectural-detail",
+      "priority": 70,
+      "tone": "standard",
+      "alongM": 9870,
+      "center": [52.231835, 21.010663],
+      "captions": {
+        "pl": "Biały budynek po lewej to Muzeum Sztuki Nowoczesnej, otwarte w 2024 roku. Za nim, w stronę Pałacu Kultury, leży plac Centralny. W jego posadzce zaznaczono przedwojenne ulice i obrysy kamienic, które przy nich stały. Idąc tędy do metra, można przejść przez czyjąś ścianę i wyjść na ulicę Wielką, której w tym miejscu już nie ma.",
+        "en": "The white concrete building on your left is the Museum of Modern Art, opened in 2024. Behind it, towards the Palace of Culture, is a new square. Before the war there were streets here, lined with tenement houses. Their outlines have been set into the paving. People crossing the square on the way to work walk down streets, and through walls, that no longer exist."
+      },
+      "spoken": {
+        "pl": "Biały budynek po lewej to Muzeum Sztuki Nowoczesnej, otwarte w dwa tysiące dwudziestym czwartym roku. Za nim, w stronę Pałacu Kultury, leży plac Centralny. W jego posadzce zaznaczono przedwojenne ulice i obrysy kamienic, które przy nich stały. Idąc tędy do metra, można przejść przez czyjąś ścianę i wyjść na ulicę Wielką, której w tym miejscu już nie ma.",
+        "en": "The white concrete building on your left is the Museum of Modern Art, opened in twenty twenty-four. Behind it, towards the Palace of Culture, is a new square. Before the war there were streets here, lined with tenement houses. Their outlines have been set into the paving. People crossing the square on the way to work walk down streets, and through walls, that no longer exist."
+      }
+    },
+    {
+      "id": "poi-pasta",
+      "label": { "pl": "PAST-a", "en": "The PAST tower" },
+      "category": "landmark",
+      "priority": 75,
+      "tone": "standard",
+      "alongM": 10290,
+      "center": [52.235384, 21.008552],
+      "captions": {
+        "pl": "Po lewej, za biurowcem, pokaże się stara wieża z kotwicą na dachu. To PAST-a, centrala telefoniczna zbudowana przez szwedzką spółkę. Przez mniej więcej rok była najwyższym wysokościowcem w Europie. W powstaniu niemiecka załoga broniła się w niej do 20 sierpnia. Rozstrzygnęła strażacka pompa: powstańcy wlali do środka tysiące litrów ropy z benzyną i ją podpalili.",
+        "en": "On your left, beyond the office block, an older tower comes into view with an anchor on its roof. It is a P and a W joined together, for Fighting Poland, the wartime underground. The tower was a telephone exchange, built by a Swedish company, and for about a year it was the tallest high-rise in Europe. In the Uprising a German garrison held it for almost three weeks, until insurgents pumped in thousands of litres of fuel and lit it."
+      },
+      "spoken": {
+        "pl": "Po lewej, za biurowcem, pokaże się stara wieża z kotwicą na dachu. To Pasta, centrala telefoniczna zbudowana przez szwedzką spółkę. Przez mniej więcej rok była najwyższym wysokościowcem w Europie. W powstaniu niemiecka załoga broniła się w niej do dwudziestego sierpnia. Rozstrzygnęła strażacka pompa: powstańcy wlali do środka tysiące litrów ropy z benzyną i ją podpalili.",
+        "en": "On your left, beyond the office block, an older tower comes into view with an anchor on its roof. It is a P and a W joined together, for Fighting Poland, the wartime underground. The tower was a telephone exchange, built by a Swedish company, and for about a year it was the tallest high-rise in Europe. In the Uprising a German garrison held it for almost three weeks, until insurgents pumped in thousands of litres of fuel and lit it."
+      }
+    },
+    {
+      "id": "poi-zacheta",
+      "label": { "pl": "Zachęta", "en": "Zachęta gallery" },
+      "category": "landmark",
+      "priority": 80,
+      "tone": "standard",
+      "alongM": 10790,
+      "center": [52.238881, 21.009028],
+      "captions": {
+        "pl": "Po prawej Zachęta. 16 grudnia 1922 roku na otwarcie wystawy przyszedł tu Gabriel Narutowicz, pierwszy prezydent Polski, od pięciu dni na urzędzie. Żona brytyjskiego dyplomaty chciała mu pogratulować. Odparł, że prędzej wypadałoby złożyć kondolencje. Chwilę później malarz Eligiusz Niewiadomski strzelił do niego trzy razy. Prezydent zmarł na miejscu.",
+        "en": "On your right, the Zachęta, an art gallery. On the sixteenth of December 1922 Gabriel Narutowicz, the first president of Poland, came here for the opening of an exhibition. He had been in office for five days. The wife of a British diplomat offered him her congratulations. Condolences, he said, would be more fitting. Moments later a painter, Eligiusz Niewiadomski, shot him three times. He died where he fell."
+      },
+      "spoken": {
+        "pl": "Po prawej Zachęta. Szesnastego grudnia tysiąc dziewięćset dwudziestego drugiego roku na otwarcie wystawy przyszedł tu Gabriel Narutowicz, pierwszy prezydent Polski, od pięciu dni na urzędzie. Żona brytyjskiego dyplomaty chciała mu pogratulować. Odparł, że prędzej wypadałoby złożyć kondolencje. Chwilę później malarz Eligiusz Niewiadomski strzelił do niego trzy razy. Prezydent zmarł na miejscu.",
+        "en": "On your right, the Zachęta, an art gallery. On the sixteenth of December nineteen twenty-two Gabriel Narutowicz, the first president of Poland, came here for the opening of an exhibition. He had been in office for five days. The wife of a British diplomat offered him her congratulations. Condolences, he said, would be more fitting. Moments later a painter, Eligiusz Niewiadomski, shot him three times. He died where he fell."
+      }
+    },
+    {
+      "id": "poi-palac-saski",
+      "label": { "pl": "Pałac Saski", "en": "The Saxon Palace" },
+      "category": "landmark",
+      "priority": 90,
+      "tone": "standard",
+      "alongM": 11000,
+      "center": [52.239727, 21.011786],
+      "captions": {
+        "pl": "Po lewej Ogród Saski, a tuż za nim trzy arkady z Grobem Nieznanego Żołnierza. Tyle zostało z Pałacu Saskiego, wysadzonego przez Niemców w grudniu 1944 roku. To tam w 1932 po raz pierwszy złamano szyfr Enigmy. W 2021 Sejm uchwalił odbudowę, z terminem na 2030. Mury albo płot przy arkadach powiedzą państwu, jak idzie.",
+        "en": "On your left is the Saxon Garden, and just past it, three arches sheltering the Tomb of the Unknown Soldier. They are all that is left of the Saxon Palace, blown up by the Germans in December 1944. In 1932 three Polish mathematicians first broke the Enigma cipher there. In 2021 parliament voted to rebuild it by 2030. Walls or a fence beside the arches will tell you how that is going."
+      },
+      "spoken": {
+        "pl": "Po lewej Ogród Saski, a tuż za nim trzy arkady z Grobem Nieznanego Żołnierza. Tyle zostało z Pałacu Saskiego, wysadzonego przez Niemców w grudniu tysiąc dziewięćset czterdziestego czwartego roku. To tam w trzydziestym drugim po raz pierwszy złamano szyfr Enigmy. W dwa tysiące dwudziestym pierwszym Sejm uchwalił odbudowę, z terminem na dwa tysiące trzydziesty. Mury albo płot przy arkadach powiedzą państwu, jak idzie.",
+        "en": "On your left is the Saxon Garden, and just past it, three arches sheltering the Tomb of the Unknown Soldier. They are all that is left of the Saxon Palace, blown up by the Germans in December nineteen forty-four. In nineteen thirty-two three Polish mathematicians first broke the Enigma cipher there. In twenty twenty-one parliament voted to rebuild it by twenty thirty. Walls or a fence beside the arches will tell you how that is going."
+      }
+    },
+    {
+      "id": "poi-poczta-saska",
+      "label": { "pl": "Bagaż Chopina", "en": "Chopin's luggage" },
+      "category": "trivia",
+      "priority": 95,
+      "tone": "standard",
+      "alongM": 11270,
+      "center": [52.241304, 21.013641],
+      "captions": {
+        "pl": "Mały Chopin mieszkał przy tym placu, w Pałacu Saskim, gdzie jego ojciec uczył francuskiego. 2 listopada 1830 roku nadał bagaż na Poczcie Saskiej i wyjechał na zawsze. Dawna poczta jest po prawej od ostatniego przystanku, na końcu krótkiej ulicy Trębackiej. Lotnisko z jego nazwiskiem zostało na drugim końcu trasy, a okienko bagażowe było tutaj.",
+        "en": "As a small boy Chopin lived on this square, in the vanished palace, where his father taught French. On the second of November 1830 he handed in his luggage at the Saxon Post Office and left the city for good. That building is to the right of our last stop, at the end of a short street called Trębacka. The airport with his name on it is at one end of this line. His baggage desk was at the other."
+      },
+      "spoken": {
+        "pl": "Mały Chopin mieszkał przy tym placu, w Pałacu Saskim, gdzie jego ojciec uczył francuskiego. Drugiego listopada tysiąc osiemset trzydziestego roku nadał bagaż na Poczcie Saskiej i wyjechał na zawsze. Dawna poczta jest po prawej od ostatniego przystanku, na końcu krótkiej ulicy Trębackiej. Lotnisko z jego nazwiskiem zostało na drugim końcu trasy, a okienko bagażowe było tutaj.",
+        "en": "As a small boy Chopin lived on this square, in the vanished palace, where his father taught French. On the second of November eighteen thirty he handed in his luggage at the Saxon Post Office and left the city for good. That building is to the right of our last stop, at the end of a short street called Trębacka. The airport with his name on it is at one end of this line. His baggage desk was at the other."
+      }
+    }
+  ]
+}

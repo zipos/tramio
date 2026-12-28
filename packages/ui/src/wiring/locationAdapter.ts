@@ -26,6 +26,7 @@
 // BUG 6 FIX: Track and expose background status so the UI can warn.
 
 import * as Location from 'expo-location';
+import { AppState, Platform } from 'react-native';
 import type { Geofence, LatLng, LocationMode } from '../../../engine/src';
 import {
   bindLocationSession,
@@ -37,6 +38,7 @@ import {
   type LocationAdapterEvents,
 } from './backgroundLocationTask';
 import {
+  ANDROID_TOUR_SAMPLING,
   MODE_RESTART_COOLDOWN_MS,
   resolveAdaptiveBand,
   resolveEffectiveBand,
@@ -100,6 +102,7 @@ export interface LocationAdapterStartOptions {
   readonly source?: LocationSource;
 }
 
+const IS_ANDROID = Platform.OS === 'android';
 const DEFAULT_STALL_THRESHOLD_MS = 15_000;
 const DEFAULT_MAX_BACKOFF_MS = 60_000;
 const DEFAULT_BACKOFF_MULTIPLIER = 2;
@@ -232,6 +235,11 @@ export class LocationAdapter {
   requestImmediateRecovery(): void {
     if (this.cancelled) return;
     if (this.locationSource === 'replay') return;
+    if (IS_ANDROID && this.active && this.activeChannel === 'foreground') {
+      // The foreground service can only start while the app is visible, so the
+      // rider opening the app is the moment to try again.
+      void this.tryEnableBackgroundUpdates();
+    }
     if (this.deliveryStatus !== 'stalled' && this.deliveryStatus !== 'recovering') return;
     // Reuse the scheduled recovery path — cancel current timer and trigger now.
     this.clearWatchdog();
@@ -395,9 +403,10 @@ export class LocationAdapter {
   private async applyEffectiveSampling(opts?: { force?: boolean }): Promise<void> {
     if (this.cancelled || !this.active) return;
     if (this.locationSource === 'replay') return;
+    if (IS_ANDROID) return; // one steady rate, see ANDROID_TOUR_SAMPLING
 
     const band = resolveEffectiveBand(this.engineMode, this.adaptiveBand);
-    const sampling = samplingForBand(band);
+    const sampling = this.currentSampling();
 
     if (
       !opts?.force &&
@@ -440,6 +449,11 @@ export class LocationAdapter {
     if (this.activeChannel === 'foreground') {
       await this.recreateForegroundWatch(sampling);
     }
+  }
+
+  private currentSampling(): LocationSamplingOptions {
+    if (IS_ANDROID) return ANDROID_TOUR_SAMPLING;
+    return samplingForBand(resolveEffectiveBand(this.engineMode, this.adaptiveBand));
   }
 
   private async recreateForegroundWatch(sampling: LocationSamplingOptions): Promise<void> {
@@ -560,7 +574,7 @@ export class LocationAdapter {
   }
 
   private async recoverForegroundChannel(gen: number): Promise<void> {
-    const sampling = samplingForBand(resolveEffectiveBand(this.engineMode, this.adaptiveBand));
+    const sampling = this.currentSampling();
     if (this.watch) {
       this.foregroundWatchGeneration++;
       this.watch.remove();
@@ -571,7 +585,10 @@ export class LocationAdapter {
   }
 
   private async recoverBackgroundChannel(gen: number): Promise<void> {
-    const sampling = samplingForBand(resolveEffectiveBand(this.engineMode, this.adaptiveBand));
+    // Stopping the service with the screen off would make it impossible to
+    // start again. Leave it running: the provider resumes on its own.
+    if (IS_ANDROID && AppState.currentState !== 'active') return;
+    const sampling = this.currentSampling();
     try {
       await stopBackgroundLocationUpdates();
       if (this.cancelled || this.generation !== gen) return;
@@ -603,7 +620,7 @@ export class LocationAdapter {
     if (this.watch) return;
     if (this.cancelled) return;
 
-    const sampling = samplingForBand(resolveEffectiveBand(this.engineMode, this.adaptiveBand));
+    const sampling = this.currentSampling();
     await this.recreateForegroundWatch(sampling);
     if (this.cancelled || !this.watch) return;
 
@@ -617,27 +634,29 @@ export class LocationAdapter {
     try {
       if (this.cancelled) return;
 
-      let bgStatus = (await Location.getBackgroundPermissionsAsync()).status;
+      // Android's foreground service works with the while-in-use permission.
+      // Asking for "Allow all the time" would send the rider to Settings.
+      if (!IS_ANDROID) {
+        let bgStatus = (await Location.getBackgroundPermissionsAsync()).status;
 
-      if (this.cancelled) return;
+        if (this.cancelled) return;
 
-      if (bgStatus !== Location.PermissionStatus.GRANTED) {
-        bgStatus = (await Location.requestBackgroundPermissionsAsync()).status;
+        if (bgStatus !== Location.PermissionStatus.GRANTED) {
+          bgStatus = (await Location.requestBackgroundPermissionsAsync()).status;
+        }
+
+        if (this.cancelled) return;
+
+        if (bgStatus !== Location.PermissionStatus.GRANTED) {
+          this.onBackgroundStatusChange?.({
+            mode: 'foreground-only',
+            reason: 'permission-denied',
+          });
+          return;
+        }
       }
 
-      if (this.cancelled) return;
-
-      if (bgStatus !== Location.PermissionStatus.GRANTED) {
-        this.onBackgroundStatusChange?.({
-          mode: 'foreground-only',
-          reason: 'permission-denied',
-        });
-        return;
-      }
-
-      const sampling =
-        this.appliedSampling ??
-        samplingForBand(resolveEffectiveBand(this.engineMode, this.adaptiveBand));
+      const sampling = this.appliedSampling ?? this.currentSampling();
       await startBackgroundLocationUpdates(sampling);
 
       // BUG 4 FIX: if cancelled while starting background updates, stop them.

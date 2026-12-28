@@ -21,6 +21,8 @@
 // `play(path)` accepts either a bare absolute local path (e.g.
 // `/data/.../audio.m4a`) or a `file://` URI. The value is passed directly to
 // `createAudioPlayer({ uri })` which handles both forms on iOS and Android.
+// Paths that the injected `resolveAsset` recognises play a file bundled in the
+// app instead; expo-audio takes the Metro asset id for those.
 //
 // ## Callback semantics
 //
@@ -62,6 +64,7 @@ interface ExpoAudioPlayer {
   play(): void;
   pause(): void;
   remove(): void;
+  setPlaybackRate?(rate: number): void;
   addListener(
     event: 'playbackStatusUpdate',
     handler: (status: ExpoAudioStatus) => void,
@@ -72,7 +75,10 @@ interface ExpoAudioPlayer {
  * Factory function type for creating an AudioPlayer. Extracted so tests can
  * inject a fake without importing the native expo-audio module.
  */
-export type CreateAudioPlayerFn = (source: { uri: string }) => ExpoAudioPlayer;
+export type CreateAudioPlayerFn = (source: { uri: string } | number) => ExpoAudioPlayer;
+
+/** Maps a playback path to a bundled Metro asset id, or null for a real file path. */
+export type ResolveAudioAsset = (path: string) => number | null;
 
 /** Lazy-loaded createAudioPlayer from expo-audio. */
 let _cachedCreatePlayer: CreateAudioPlayerFn | undefined;
@@ -101,8 +107,17 @@ export class ExpoAudioPlaybackAdapter implements AudioPlaybackPort {
   /** Optional injected factory for testing without native modules. */
   private readonly createPlayerFn: CreateAudioPlayerFn | null;
 
-  constructor(createPlayerFn?: CreateAudioPlayerFn) {
+  private readonly resolveAsset: ResolveAudioAsset;
+  private rate = 1;
+
+  constructor(createPlayerFn?: CreateAudioPlayerFn | null, resolveAsset?: ResolveAudioAsset) {
     this.createPlayerFn = createPlayerFn ?? null;
+    this.resolveAsset = resolveAsset ?? (() => null);
+  }
+
+  setRate(rate: number): void {
+    this.rate = rate;
+    this.player?.setPlaybackRate?.(rate);
   }
 
   play(path: string, callbacks: AudioPlaybackCallbacks): void {
@@ -127,7 +142,7 @@ export class ExpoAudioPlaybackAdapter implements AudioPlaybackPort {
       // Stale check: if generation advanced or released, abandon.
       if (this.released || this.generation !== gen) return;
 
-      const player = createPlayer({ uri: path });
+      const player = createPlayer(this.resolveAsset(path) ?? { uri: path });
 
       // Second stale check after synchronous player creation.
       if (this.released || this.generation !== gen) {
@@ -146,6 +161,7 @@ export class ExpoAudioPlaybackAdapter implements AudioPlaybackPort {
         this.handleStatus(status, gen, player);
       });
 
+      if (this.rate !== 1) player.setPlaybackRate?.(this.rate);
       player.play();
     } catch (err: unknown) {
       if (this.released || this.generation !== gen) return;

@@ -1,0 +1,256 @@
+{
+  "id": "warsaw-tram-13-east",
+  "lines": ["13"],
+  "mode": "tram",
+  "provenance": {
+    "feed": "https://mkuran.pl/gtfs/warsaw.zip",
+    "feedVersion": "2026-12-28 00:15:16",
+    "gtfsRouteId": "13",
+    "shapeId": "0:153",
+    "headsign": "Kawęczyńska - Bazylika"
+  },
+  "lengthM": 10575,
+  "stops": [
+    {
+      "id": "stop-0",
+      "gtfsStopId": "501104",
+      "name": "Cm. Wolski",
+      "coord": [52.22477, 20.93101],
+      "alongRouteM": 0,
+      "scheduledOffsetSec": 0
+    },
+    {
+      "id": "stop-1",
+      "gtfsStopId": "501001",
+      "name": "Sowińskiego",
+      "coord": [52.2256, 20.93718],
+      "alongRouteM": 591,
+      "scheduledOffsetSec": 60
+    },
+    {
+      "id": "stop-2",
+      "gtfsStopId": "500903",
+      "name": "Reduta Wolska",
+      "coord": [52.22635, 20.94186],
+      "alongRouteM": 923,
+      "scheduledOffsetSec": 120
+    },
+    {
+      "id": "stop-3",
+      "gtfsStopId": "500803",
+      "name": "Elekcyjna",
+      "coord": [52.22966, 20.95169],
+      "alongRouteM": 1701,
+      "scheduledOffsetSec": 240
+    },
+    {
+      "id": "stop-4",
+      "gtfsStopId": "500703",
+      "name": "PKP Wola (Wolska)",
+      "coord": [52.23088, 20.95556],
+      "alongRouteM": 1997,
+      "scheduledOffsetSec": 300
+    },
+    {
+      "id": "stop-5",
+      "gtfsStopId": "500603",
+      "name": "Sokołowska",
+      "coord": [52.2323, 20.96041],
+      "alongRouteM": 2364,
+      "scheduledOffsetSec": 360
+    },
+    {
+      "id": "stop-6",
+      "gtfsStopId": "500503",
+      "name": "Metro Płocka",
+      "coord": [52.2337, 20.96726],
+      "alongRouteM": 2858,
+      "scheduledOffsetSec": 420
+    },
+    {
+      "id": "stop-7",
+      "gtfsStopId": "500403",
+      "name": "Zajezdnia Wola",
+      "coord": [52.23527, 20.97432],
+      "alongRouteM": 3370,
+      "scheduledOffsetSec": 540
+    },
+    {
+      "id": "stop-8",
+      "gtfsStopId": "500303",
+      "name": "Okopowa",
+      "coord": [52.23753, 20.98147],
+      "alongRouteM": 3920,
+      "scheduledOffsetSec": 720
+    },
+    {
+      "id": "stop-9",
+      "gtfsStopId": "500203",
+      "name": "Wola - Ratusz",
+      "coord": [52.23958, 20.98662],
+      "alongRouteM": 4339,
+      "scheduledOffsetSec": 780
+    },
+    {
+      "id": "stop-10",
+      "gtfsStopId": "708505",
+      "name": "Kino Femina",
+      "coord": [52.24163, 20.99288],
+      "alongRouteM": 4823,
+      "scheduledOffsetSec": 900
+    },
+    {
+      "id": "stop-11",
+      "gtfsStopId": "709909",
+      "name": "Metro Ratusz Arsenał",
+      "coord": [52.24471, 21.00266],
+      "alongRouteM": 5571,
+      "scheduledOffsetSec": 1020
+    },
+    {
+      "id": "stop-12",
+      "gtfsStopId": "704701",
+      "name": "Stare Miasto",
+      "coord": [52.24678, 21.01556],
+      "alongRouteM": 6502,
+      "scheduledOffsetSec": 1140
+    },
+    {
+      "id": "stop-13",
+      "gtfsStopId": "116302",
+      "name": "Park Praski",
+      "coord": [52.25281, 21.03027],
+      "alongRouteM": 7709,
+      "scheduledOffsetSec": 1260
+    },
+    {
+      "id": "stop-14",
+      "gtfsStopId": "100307",
+      "name": "Dw. Wileński",
+      "coord": [52.25386, 21.03561],
+      "alongRouteM": 8176,
+      "scheduledOffsetSec": 1380
+    },
+    {
+      "id": "stop-15",
+      "gtfsStopId": "100203",
+      "name": "Ząbkowska",
+      "coord": [52.25158, 21.03845],
+      "alongRouteM": 8495,
+      "scheduledOffsetSec": 1440
+    },
+    {
+      "id": "stop-16",
+      "gtfsStopId": "100106",
+      "name": "Kijowska",
+      "coord": [52.25008, 21.04385],
+      "alongRouteM": 8962,
+      "scheduledOffsetSec": 1560
+    },
+    {
+      "id": "stop-17",
+      "gtfsStopId": "102802",
+      "name": "Dw. Wschodni (Kijowska)",
+      "coord": [52.25298, 21.05076],
+      "alongRouteM": 9536,
+      "scheduledOffsetSec": 1620
+    },
+    {
+      "id": "stop-18",
+      "gtfsStopId": "102902",
+      "name": "Zajezdnia Praga",
+      "coord": [52.25605, 21.05279],
+      "alongRouteM": 10026,
+      "scheduledOffsetSec": 1740
+    },
+    {
+      "id": "stop-19",
+      "gtfsStopId": "103002",
+      "name": "Wojnicka",
+      "coord": [52.25702, 21.05514],
+      "alongRouteM": 10238,
+      "scheduledOffsetSec": 1800
+    },
+    {
+      "id": "stop-20",
+      "gtfsStopId": "103103",
+      "name": "Kawęczyńska - Bazylika",
+      "coord": [52.25811, 21.05966],
+      "alongRouteM": 10575,
+      "scheduledOffsetSec": 1860
+    }
+  ],
+  "polyline": [
+    [52.22483, 20.93088],
+    [52.22482, 20.9306],
+    [52.22477, 20.93034],
+    [52.22469, 20.93022],
+    [52.22457, 20.93016],
+    [52.22441, 20.93028],
+    [52.22437, 20.9304],
+    [52.22436, 20.93154],
+    [52.22422, 20.9322],
+    [52.22423, 20.93242],
+    [52.22524, 20.93598],
+    [52.22577, 20.93768],
+    [52.22595, 20.93839],
+    [52.22641, 20.94223],
+    [52.22647, 20.94297],
+    [52.22672, 20.94481],
+    [52.22682, 20.94515],
+    [52.22697, 20.94551],
+    [52.22808, 20.94796],
+    [52.22938, 20.95073],
+    [52.23086, 20.95544],
+    [52.23174, 20.95853],
+    [52.23297, 20.96253],
+    [52.23307, 20.963],
+    [52.23386, 20.96815],
+    [52.23416, 20.96968],
+    [52.23625, 20.97824],
+    [52.23649, 20.97893],
+    [52.23679, 20.97967],
+    [52.23919, 20.98539],
+    [52.24398, 20.99996],
+    [52.24429, 21.00096],
+    [52.24455, 21.00192],
+    [52.24493, 21.00296],
+    [52.24509, 21.00414],
+    [52.24538, 21.00482],
+    [52.24585, 21.00564],
+    [52.24592, 21.00585],
+    [52.24604, 21.00676],
+    [52.24658, 21.01208],
+    [52.24674, 21.01402],
+    [52.24682, 21.01578],
+    [52.24701, 21.01666],
+    [52.25357, 21.03198],
+    [52.25452, 21.03432],
+    [52.25458, 21.03457],
+    [52.25455, 21.03489],
+    [52.25448, 21.03503],
+    [52.25249, 21.03713],
+    [52.25193, 21.03787],
+    [52.25158, 21.03846],
+    [52.25063, 21.04032],
+    [52.24986, 21.04173],
+    [52.24959, 21.0424],
+    [52.24958, 21.04263],
+    [52.24962, 21.04294],
+    [52.25146, 21.04639],
+    [52.25185, 21.04727],
+    [52.25227, 21.04839],
+    [52.25277, 21.04995],
+    [52.25376, 21.05321],
+    [52.25399, 21.05387],
+    [52.25411, 21.05398],
+    [52.25424, 21.05405],
+    [52.25445, 21.05402],
+    [52.25608, 21.05274],
+    [52.25626, 21.05273],
+    [52.25636, 21.05283],
+    [52.25814, 21.05886],
+    [52.25818, 21.05929],
+    [52.25814, 21.05967]
+  ]
+}

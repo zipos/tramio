@@ -26,14 +26,26 @@ import * as Speech from 'expo-speech';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { AppState, type NativeEventSubscription } from 'react-native';
 
-import type { EngineCommand, EngineEvent, TourState, StartTourConfig } from '../../../engine/src';
+import type {
+  EngineCommand,
+  EngineEvent,
+  StartTourConfig,
+  TourSession,
+  TourState,
+} from '../../../engine/src';
 import { INITIAL_STATE, reduce, projectOnRoute } from '../../../engine/src';
 import { LocationAdapter, type LocationDeliveryStatus } from './locationAdapter';
 import { DEFAULT_PLAYBACK_SPEED, type PlaybackSpeed } from './playbackSpeed';
 import { configureTourAudioSession, releaseTourAudioSession } from './audioSession';
 import type { AudioPlaybackPort, AudioPlaybackCallbacks } from './AudioPlaybackPort';
 import { FieldDiagnosticsRecorder } from './fieldDiagnostics';
-import { createDeskDebugSession, IS_DESK_DEBUG, type DeskDebugSession } from './deskDebug';
+import { rideLog } from './rideLog';
+import {
+  DEFAULT_PREVIEW_SPEED,
+  startRidePreview,
+  type PreviewSpeed,
+  type RidePreview,
+} from './ridePreview';
 
 export type StateListener = (state: TourState) => void;
 
@@ -106,16 +118,30 @@ export interface SpeechStatus {
 
 export type SpeechStatusListener = (status: SpeechStatus) => void;
 
+/** Why the last tour ended, so the closing screen can say so. */
+export type EndReason = 'rider' | 'arrived' | 'no-location';
+
 export interface StartTourRuntimeOptions {
-  /**
-   * Desk testing on a physical device (`__DEV__` only). Ignored in production.
-   */
-  readonly deskGpsReplay?: boolean;
-  /** Wall-clock speed for desk replay (default 4). */
-  readonly deskReplaySpeedMultiplier?: number;
-  /** How many leading POIs to include in the desk trace (default 8). */
-  readonly deskReplayPoiCount?: number;
+  /** Drive a simulated vehicle along the route instead of using the phone's GPS. */
+  readonly preview?: boolean;
+  readonly previewSpeed?: PreviewSpeed;
 }
+
+/**
+ * Pre-rendered audio that has not advanced for this long is treated as over.
+ * A phone call or another app can take the audio output and never give it back.
+ * Without this the engine would wait for a segment that cannot finish and stay
+ * silent for the rest of the ride.
+ */
+export const AUDIO_STALL_MS = 30_000;
+
+/** Within this distance of the end of the route the ride counts as arrived. */
+const ARRIVAL_ZONE_M = 80;
+/** The rider must have covered this much before arrival can end the tour. */
+const MIN_RIDE_M = 300;
+/** Quiet time at the terminus before the tour ends and stops using GPS. */
+const ARRIVAL_WAIT_MS = 45_000;
+const PREVIEW_ARRIVAL_WAIT_MS = 4_000;
 
 /** No onStart inside this window ⇒ no usable TTS engine on this device. */
 const SPEECH_START_TIMEOUT_MS = 4_000;
@@ -148,12 +174,18 @@ export class TourRuntime {
   private focusLost = false;
   // AppState subscription for FocusRegain + keep-awake policy.
   private appStateSubscription: NativeEventSubscription | null = null;
-  private deskDebug: DeskDebugSession | null = null;
-  private deskReplayComplete = false;
+  private preview: RidePreview | null = null;
+  private previewSpeed: PreviewSpeed = DEFAULT_PREVIEW_SPEED;
+  /** The rider paused the voice. Triggers keep queueing meanwhile. */
+  private paused = false;
+  private pausedListeners = new Set<(paused: boolean) => void>();
+  /** Last observed playback position, for the stalled-audio check. */
+  private audioProgress = { positionSec: -1, atMs: 0 };
+  private routeLengthM = 0;
+  private firstAlongRouteM: number | null = null;
+  private arrivedAtMs: number | null = null;
+  private endReason: EndReason = 'rider';
   private tourKeepAwakeActive = false;
-  private deskReplaySpeed = 21;
-  private deskReplaySpeedListeners = new Set<(speed: number) => void>();
-  private deskReplayCompleteListeners = new Set<(complete: boolean) => void>();
   /** Consecutive accuracy rejects since last accept — drives poorAccuracy banner. */
   private accuracyRejectStreak = 0;
   private poorAccuracy = false;
@@ -215,7 +247,14 @@ export class TourRuntime {
 
   /** Start a tour. Begins watching location and dispatches start. */
   start(config: StartTourConfig, options?: StartTourRuntimeOptions): void {
+    // The engine returns to Idle two seconds after a tour ends. Starting the
+    // return ride sooner than that must work too.
+    if (this.state.phase === 'Ended') {
+      this.cancelAllTimers();
+      this.state = INITIAL_STATE;
+    }
     this.config = config;
+    this.endReason = 'rider';
 
     // BUG 1 FIX: activate the audio session for background + silent-mode playback.
     void configureTourAudioSession().catch(() => undefined);
@@ -229,12 +268,16 @@ export class TourRuntime {
     this.deliberateStop = false;
     this.clearSpeechWatchdogs();
     this.speechStatus = { available: true };
-    this.stopDeskDebug();
+    this.stopPreview();
+    this.setPaused(false);
+    this.previewSpeed = options?.previewSpeed ?? DEFAULT_PREVIEW_SPEED;
+    this.firstAlongRouteM = null;
+    this.arrivedAtMs = null;
+    const terminus = config.route[config.route.length - 1];
+    this.routeLengthM =
+      terminus && config.route.length > 1 ? projectOnRoute(config.route, terminus).alongRouteM : 0;
     this.accuracyRejectStreak = 0;
     this.setPoorAccuracy(false);
-    this.deskReplaySpeed = options?.deskReplaySpeedMultiplier ?? 21;
-    this.setDeskReplayComplete(false);
-    for (const listener of this.deskReplaySpeedListeners) listener(this.deskReplaySpeed);
 
     // Wave 4: Initialize diagnostics recorder for this tour.
     this.diagnosticsRecorder = new FieldDiagnosticsRecorder();
@@ -243,8 +286,15 @@ export class TourRuntime {
     for (const listener of this.locationDeliveryStatusListeners) listener('acquiring');
 
     // Probe for a usable TTS voice up front. A device with no TTS engine
-    // installed would otherwise fail silently on the first POI.
-    void this.probeSpeechAvailability(config.language);
+    // installed would otherwise fail silently on the first POI. Tours whose
+    // narration is fully recorded do not need one.
+    const catalog = config.mediaCatalog;
+    const fullyRecorded =
+      this.audioPort !== null &&
+      catalog !== undefined &&
+      config.geofences.every((g) => catalog.pois[g.poiId]?.audio[config.language] !== undefined);
+    if (!fullyRecorded) void this.probeSpeechAvailability(config.language);
+    this.audioPort?.setRate?.(this.playbackSpeed);
 
     // Subscribe to AppState for FocusRegain + keep-awake (screen on only).
     this.appStateSubscription?.remove();
@@ -260,8 +310,13 @@ export class TourRuntime {
       }
     });
 
-    // Desk GPS inject is __DEV__-only; production builds never enter replay mode.
-    const deskReplay = IS_DESK_DEBUG && options?.deskGpsReplay === true;
+    const preview = options?.preview === true;
+    rideLog('start', {
+      route: config.bundle.bundleId,
+      language: config.language,
+      preview,
+      recorded: fullyRecorded,
+    });
 
     this.locationAdapter = new LocationAdapter(config.route, config.geofences, {
       onAccepted: (update) => {
@@ -271,17 +326,22 @@ export class TourRuntime {
         this.setPoorAccuracy(false);
         this.accuracyRejectStreak = 0;
         this.dispatch({ kind: 'LocationAccepted', update });
+        this.checkArrival(update.alongRouteM);
       },
       onGeofenceDwell: (poiId) => {
         this.diagnosticsRecorder?.recordGeofenceFire();
+        rideLog('trigger', { poi: poiId, appState: AppState.currentState ?? 'unknown' });
         this.dispatch({ kind: 'GeofenceDwell', poiId });
       },
       onPermissionDenied: () => {
         // Without location we cannot run a tour; end it cleanly.
+        this.endReason = 'no-location';
         this.dispatch({ kind: 'UserCommand', cmd: 'end' });
       },
       onDelivered: (meta) => {
         this.diagnosticsRecorder?.recordDelivery(meta.accuracyM);
+        // Location callbacks keep arriving with the screen off, timers do not.
+        this.checkAudioStall();
       },
       onRejected: (meta) => {
         this.diagnosticsRecorder?.recordRejected(meta.reason);
@@ -295,6 +355,7 @@ export class TourRuntime {
     // Wire background status reporting from the adapter.
     this.locationAdapter.onBackgroundStatusChange = (status) => {
       this.backgroundStatus = status;
+      rideLog('background', { mode: status.mode, reason: status.reason ?? '' });
       if (status.mode === 'foreground-only' && status.reason !== undefined) {
         this.diagnosticsRecorder?.recordChannelTransition('foreground_only_degraded');
       }
@@ -304,6 +365,7 @@ export class TourRuntime {
     // Wave 4: Wire delivery status.
     this.locationAdapter.subscribeDeliveryStatus((status) => {
       this.locationDeliveryStatus = status;
+      rideLog('gps', { status });
       if (status === 'recovering') this.diagnosticsRecorder?.recordStallDetected();
       this.diagnosticsRecorder?.recordDeliveryStatus(status);
       for (const listener of this.locationDeliveryStatusListeners) listener(status);
@@ -328,13 +390,12 @@ export class TourRuntime {
     };
 
     void this.locationAdapter
-      .start(deskReplay ? { source: 'replay' } : { source: 'live' })
+      .start({ source: preview ? 'replay' : 'live' })
       .then(() => {
-        if (deskReplay) {
-          this.beginDeskDebug(options);
-        }
+        if (preview) this.beginPreview(config);
       })
       .catch(() => {
+        this.endReason = 'no-location';
         this.dispatch({ kind: 'UserCommand', cmd: 'end' });
       });
 
@@ -344,6 +405,10 @@ export class TourRuntime {
   /** End the current tour. */
   end(): void {
     this.dispatch({ kind: 'UserCommand', cmd: 'end' });
+  }
+
+  getEndReason(): EndReason {
+    return this.endReason;
   }
 
   getState(): TourState {
@@ -356,6 +421,7 @@ export class TourRuntime {
 
   setPlaybackSpeed(speed: PlaybackSpeed): void {
     this.playbackSpeed = speed;
+    this.audioPort?.setRate?.(speed);
     for (const listener of this.playbackSpeedListeners) listener(speed);
   }
 
@@ -408,77 +474,53 @@ export class TourRuntime {
     };
   }
 
-  isDeskGpsReplayActive(): boolean {
-    return IS_DESK_DEBUG && this.deskDebug?.isActive() === true;
+  isPreview(): boolean {
+    return this.preview !== null;
   }
 
-  isDeskReplayComplete(): boolean {
-    return this.deskReplayComplete;
+  setPreviewSpeed(speed: PreviewSpeed): void {
+    this.previewSpeed = speed;
+    this.preview?.setSpeed(speed);
   }
 
-  getDeskReplaySpeed(): number {
-    return this.deskReplaySpeed;
+  /** Preview only: drop the current narration and drive up to the next POI. */
+  skipToNextPoi(): void {
+    if (this.preview === null) return;
+    this.skipSegment();
+    const session = this.getSession();
+    // Skipping may have started a queued segment. That one is the next POI.
+    if (session && !session.playing) this.preview.jumpToNextPoi(session);
   }
 
-  subscribeDeskReplaySpeed(listener: (speed: number) => void): () => void {
-    this.deskReplaySpeedListeners.add(listener);
-    return () => {
-      this.deskReplaySpeedListeners.delete(listener);
-    };
-  }
-
-  subscribeDeskReplayComplete(listener: (complete: boolean) => void): () => void {
-    this.deskReplayCompleteListeners.add(listener);
-    return () => {
-      this.deskReplayCompleteListeners.delete(listener);
-    };
-  }
-
-  /** `__DEV__` desk control: change GPS trace speed in km/h. */
-  setDeskReplaySpeed(speedKmh: number): void {
-    if (!IS_DESK_DEBUG) return;
-    const next = Math.max(5, Math.min(300, speedKmh));
-    this.deskReplaySpeed = next;
-    this.deskDebug?.setTripSpeed(next);
-    for (const listener of this.deskReplaySpeedListeners) listener(next);
-  }
-
-  /**
-   * `__DEV__` control: skip ahead to the next unconsumed POI and play it now.
-   *
-   * Seeks the desk GPS cursor, snaps the rider on the map, and fires the POI
-   * without waiting on dwell. No-op in production.
-   */
-  debugTriggerNextPoi(): void {
-    if (!IS_DESK_DEBUG) return;
-    if (this.deskDebug?.isActive()) {
-      this.deskDebug.skipToNextPoi();
-      this.setDeskReplayComplete(this.deskDebug.isReplayComplete());
-      return;
-    }
-    // Fallback when desk session is not running (e.g. live GPS + Next POI).
-    if (!this.config) return;
+  /** Stop the current narration. A queued one starts right away. */
+  skipSegment(): void {
     const playing = this.getPlayingSegment();
-    if (playing) {
-      this.stopAllPlayback();
-      this.dispatch({ kind: 'AudioFinished', segmentId: playing.segmentId });
+    if (!playing) return;
+    this.setPaused(false);
+    this.finishSegment(playing.segmentId, 'skipped');
+  }
+
+  isPaused(): boolean {
+    return this.paused;
+  }
+
+  subscribePaused(listener: (paused: boolean) => void): () => void {
+    this.pausedListeners.add(listener);
+    return () => {
+      this.pausedListeners.delete(listener);
+    };
+  }
+
+  /** Pause or resume recorded narration. Device speech cannot resume mid-sentence. */
+  togglePause(): void {
+    if (!this.activeSourceIsAudio || !this.audioPort || !this.getPlayingSegment()) return;
+    if (this.paused) {
+      this.audioProgress = { positionSec: -1, atMs: Date.now() };
+      this.audioPort.resume();
+    } else {
+      this.audioPort.pause();
     }
-    const session =
-      this.state.phase === 'Active' ||
-      this.state.phase === 'Standby' ||
-      this.state.phase === 'DeadReckoning' ||
-      this.state.phase === 'Deviation'
-        ? this.state.session
-        : null;
-    if (!session) return;
-    const currentAlongRouteM = session.lastAccepted?.alongRouteM ?? 0;
-    const next = this.config.geofences.find((g) => {
-      if (g.geometry.kind !== 'circle') return false;
-      const proj = projectOnRoute(this.config!.route, g.geometry.center);
-      return proj.alongRouteM > currentAlongRouteM + 5 && !session.consumed.has(g.poiId);
-    });
-    if (!next) return;
-    this.dispatch({ kind: 'GeofenceDwell', poiId: next.poiId });
+    this.setPaused(!this.paused);
   }
 
   getBackgroundStatus(): BackgroundStatus {
@@ -538,6 +580,9 @@ export class TourRuntime {
     // Stop any in-flight playback first, deliberately.
     this.stopAllPlayback();
 
+    this.setPaused(false);
+    this.audioProgress = { positionSec: -1, atMs: Date.now() };
+
     if (this.lastSource === 'audio' && this.audioPort && this.lastAudioAssetPath) {
       // Replay pre-rendered audio.
       this.activeSourceIsAudio = true;
@@ -591,13 +636,14 @@ export class TourRuntime {
     this.state = result.state;
     this.notifyListeners();
     this.executeCommands(result.commands);
+    this.preview?.setHeld(this.getSession()?.queued !== undefined);
   }
 
   destroy(): void {
     this.appStateSubscription?.remove();
     this.appStateSubscription = null;
     this.clearSpeechWatchdogs();
-    this.stopDeskDebug();
+    this.stopPreview();
     this.locationAdapter?.stop();
     this.locationAdapter = null;
     // Stop all playback and release audio port.
@@ -611,6 +657,7 @@ export class TourRuntime {
     this.listeners.clear();
     this.backgroundStatusListeners.clear();
     this.lastFixListeners.clear();
+    this.pausedListeners.clear();
   }
 
   // ─── Command execution ──────────────────────────────────────────────
@@ -670,6 +717,9 @@ export class TourRuntime {
 
   private handlePlaySegment(cmd: Extract<EngineCommand, { kind: 'PlaySegment' }>): void {
     const { segmentId, source, language, assetPath } = cmd;
+    rideLog('play', { segment: segmentId, source });
+    this.setPaused(false);
+    this.audioProgress = { positionSec: -1, atMs: Date.now() };
 
     // Stop any in-flight source to preserve the single-segment invariant.
     this.stopAllPlayback();
@@ -701,11 +751,13 @@ export class TourRuntime {
           if (this.currentSegmentId !== segmentId) return;
           this.currentSegmentId = null;
           this.activeSourceIsAudio = false;
+          rideLog('done', { segment: segmentId });
           this.dispatch({ kind: 'AudioFinished', segmentId });
         },
-        onError: (_msg: string) => {
+        onError: (msg: string) => {
           if (this.audioPlayGeneration !== gen) return;
           if (this.currentSegmentId !== segmentId) return;
+          rideLog('audio-error', { segment: segmentId, message: msg });
           // Stop the port to release native resources/listeners before fallback.
           this.audioPort!.stop();
           this.activeSourceIsAudio = false;
@@ -977,23 +1029,67 @@ export class TourRuntime {
     this.speakWithWatchdog(text, language, rate, segmentId);
   }
 
+  private getSession(): TourSession | null {
+    return this.state.phase === 'Idle' || this.state.phase === 'Ended' ? null : this.state.session;
+  }
+
   private getPlayingSegment(): { segmentId: string; poiId: string } | null {
-    const s = this.state;
-    if (
-      s.phase === 'Active' ||
-      s.phase === 'Standby' ||
-      s.phase === 'DeadReckoning' ||
-      s.phase === 'Deviation'
-    ) {
-      return s.session.playing ?? null;
+    return this.getSession()?.playing ?? null;
+  }
+
+  private finishSegment(segmentId: string, reason: 'skipped' | 'stalled'): void {
+    rideLog(reason, { segment: segmentId });
+    this.stopAllPlayback();
+    this.currentSegmentId = null;
+    this.dispatch({ kind: 'AudioFinished', segmentId });
+  }
+
+  private checkAudioStall(): void {
+    const playing = this.getPlayingSegment();
+    if (!playing || !this.activeSourceIsAudio || !this.audioPort || this.paused) return;
+    const { positionSec } = this.audioPort.getStatus();
+    const now = Date.now();
+    if (positionSec !== this.audioProgress.positionSec) {
+      this.audioProgress = { positionSec, atMs: now };
+    } else if (now - this.audioProgress.atMs >= AUDIO_STALL_MS) {
+      this.finishSegment(playing.segmentId, 'stalled');
     }
-    return null;
+  }
+
+  /** End the tour once the vehicle has reached the terminus and the voice is done. */
+  private checkArrival(alongRouteM: number): void {
+    const session = this.getSession();
+    if (!session) return;
+    this.firstAlongRouteM ??= alongRouteM;
+    const arrived =
+      alongRouteM - this.firstAlongRouteM >= MIN_RIDE_M &&
+      alongRouteM >= this.routeLengthM - ARRIVAL_ZONE_M;
+    if (!arrived || session.playing || session.queued) {
+      this.arrivedAtMs = null;
+      return;
+    }
+    const now = Date.now();
+    this.arrivedAtMs ??= now;
+    const waitMs = this.preview ? PREVIEW_ARRIVAL_WAIT_MS : ARRIVAL_WAIT_MS;
+    if (now - this.arrivedAtMs >= waitMs) {
+      rideLog('arrived');
+      this.endReason = 'arrived';
+      this.end();
+    }
+  }
+
+  private setPaused(paused: boolean): void {
+    if (this.paused === paused) return;
+    this.paused = paused;
+    for (const listener of this.pausedListeners) listener(paused);
   }
 
   private handleReleaseAll(): void {
+    rideLog('end');
+    this.setPaused(false);
     this.appStateSubscription?.remove();
     this.appStateSubscription = null;
-    this.stopDeskDebug();
+    this.stopPreview();
     this.locationAdapter?.stop();
     this.locationAdapter = null;
     // Stop all playback sources.
@@ -1029,84 +1125,25 @@ export class TourRuntime {
     deactivateKeepAwake('tramio-tour').catch(() => undefined);
   }
 
-  private stopDeskDebug(): void {
-    this.deskDebug?.stop();
-    this.deskDebug = null;
-    this.setDeskReplayComplete(false);
+  private stopPreview(): void {
+    this.preview?.stop();
+    this.preview = null;
   }
 
-  private setDeskReplayComplete(complete: boolean): void {
-    if (this.deskReplayComplete === complete) return;
-    this.deskReplayComplete = complete;
-    for (const listener of this.deskReplayCompleteListeners) listener(complete);
+  private beginPreview(config: StartTourConfig): void {
+    const adapter = this.locationAdapter;
+    if (!adapter || adapter.getLocationSource() !== 'replay') return;
+    this.preview = startRidePreview({
+      config,
+      speed: this.previewSpeed,
+      onFix: (fix) => adapter.feedReplayFix(fix as never),
+    });
   }
 
   private setPoorAccuracy(poor: boolean): void {
     if (this.poorAccuracy === poor) return;
     this.poorAccuracy = poor;
     for (const listener of this.poorAccuracyListeners) listener(poor);
-  }
-
-  private beginDeskDebug(options?: StartTourRuntimeOptions): void {
-    if (!IS_DESK_DEBUG) return;
-    if (!this.locationAdapter || this.locationAdapter.getLocationSource() !== 'replay') return;
-
-    const adapter = this.locationAdapter;
-    this.deskDebug = createDeskDebugSession({
-      injectFix: (loc) => adapter.feedReplayFix(loc as never),
-      resyncPipelineAt: (coord, accuracyM) => adapter.resyncPipelineAt(coord, accuracyM),
-      acceptPosition: (update) => {
-        this.lastFixAtMs = Date.now();
-        this.notifyLastFix();
-        this.dispatch({ kind: 'LocationAccepted', update });
-      },
-      finishPlayingSegment: (segmentId) => {
-        this.stopAllPlayback();
-        this.dispatch({ kind: 'AudioFinished', segmentId });
-      },
-      stopPlayback: () => this.stopAllPlayback(),
-      triggerPoi: (poiId) => this.dispatch({ kind: 'GeofenceDwell', poiId }),
-      getPlayingSegmentId: () => this.getPlayingSegment()?.segmentId ?? null,
-      getConsumed: () => {
-        const s =
-          this.state.phase === 'Active' ||
-          this.state.phase === 'Standby' ||
-          this.state.phase === 'DeadReckoning' ||
-          this.state.phase === 'Deviation'
-            ? this.state.session
-            : null;
-        return s?.consumed ?? new Set();
-      },
-      getAlongRouteM: () => {
-        const s =
-          this.state.phase === 'Active' ||
-          this.state.phase === 'Standby' ||
-          this.state.phase === 'DeadReckoning' ||
-          this.state.phase === 'Deviation'
-            ? this.state.session
-            : null;
-        return s?.lastAccepted?.alongRouteM ?? 0;
-      },
-      getConfig: () => this.config,
-      onTripSpeedChange: (mult) => {
-        this.deskReplaySpeed = mult;
-        for (const listener of this.deskReplaySpeedListeners) listener(mult);
-      },
-      onReplayComplete: () => this.setDeskReplayComplete(true),
-      noteFixWallClock: () => {
-        // Raw delivery may still be spike-rejected; keep UI GPS-liveness warm
-        // from the replay pump itself.
-        this.lastFixAtMs = Date.now();
-        this.notifyLastFix();
-      },
-    });
-
-    const speed = options?.deskReplaySpeedMultiplier ?? this.deskReplaySpeed;
-    this.deskReplaySpeed = speed;
-    this.deskDebug?.start({
-      speedMultiplier: speed,
-      ...(options?.deskReplayPoiCount != null ? { poiCount: options.deskReplayPoiCount } : {}),
-    });
   }
 
   // ─── Timer management ───────────────────────────────────────────────

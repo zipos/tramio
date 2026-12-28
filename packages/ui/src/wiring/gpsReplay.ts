@@ -1,8 +1,9 @@
-// gpsReplay — wall-clock GPS injection for desk testing (__DEV__).
+// gpsReplay — wall-clock GPS injection for preview rides.
 //
 // Features:
 //   - Catch-up batches so high trip speeds (8x) do not stall the timer chain
 //   - seekToCoord so "Next POI" advances the rider on the map, not only audio
+//   - setHeld freezes the vehicle while narration catches up
 //   - Heartbeat after the trace ends so UI does not flip to "Acquiring GPS…"
 
 import type { LatLng } from '../../../engine/src';
@@ -36,6 +37,8 @@ export interface GpsReplayHandle {
   setSpeedMultiplier(mult: number): void;
   /** Jump the cursor to the first fix within radiusM of target; emit it now. */
   seekToCoord(target: LatLng, radiusM?: number): boolean;
+  /** Freeze or release the vehicle. No fixes are emitted while held. */
+  setHeld(held: boolean): void;
   isComplete(): boolean;
   getLastCoord(): LatLng | null;
 }
@@ -84,6 +87,8 @@ export function startGpsReplay(options: StartGpsReplayOptions): GpsReplayHandle 
   let heartbeatTimer: unknown = null;
   let stopped = false;
   let complete = false;
+  /** Trace position (ms) at which the vehicle is frozen, or null while moving. */
+  let heldAtMs: number | null = null;
   let lastFix: ReplayFix | null = fixes[0] ?? null;
   let lastEmittedTs = traceEpoch;
 
@@ -146,7 +151,7 @@ export function startGpsReplay(options: StartGpsReplayOptions): GpsReplayHandle 
   };
 
   const scheduleNext = (): void => {
-    if (stopped) return;
+    if (stopped || heldAtMs !== null) return;
     clearSchedule();
 
     if (index >= fixes.length) {
@@ -205,6 +210,11 @@ export function startGpsReplay(options: StartGpsReplayOptions): GpsReplayHandle 
       if (stopped) return;
       const next = Math.max(0.25, mult);
       if (next === speed) return;
+      if (heldAtMs !== null) {
+        speed = next;
+        options.onSpeedChange?.(speed);
+        return;
+      }
       const now = clock.now();
       const tracePosMs = (now - baseWall) * speed;
       speed = next;
@@ -241,6 +251,7 @@ export function startGpsReplay(options: StartGpsReplayOptions): GpsReplayHandle 
 
       clearSchedule();
       clearHeartbeat();
+      heldAtMs = null;
       complete = false;
       index = found;
       baseWall = clock.now() - fixes[found]!.offsetMs / speed;
@@ -260,6 +271,18 @@ export function startGpsReplay(options: StartGpsReplayOptions): GpsReplayHandle 
       scheduleNext();
       return true;
     },
+    setHeld(held: boolean) {
+      if (stopped || held === (heldAtMs !== null)) return;
+      const now = clock.now();
+      if (held) {
+        heldAtMs = (now - baseWall) * speed;
+        clearSchedule();
+        return;
+      }
+      baseWall = now - heldAtMs! / speed;
+      heldAtMs = null;
+      if (!complete) scheduleNext();
+    },
     isComplete() {
       return complete;
     },
@@ -269,72 +292,48 @@ export function startGpsReplay(options: StartGpsReplayOptions): GpsReplayHandle 
   };
 }
 
-export interface DeskTraceOptions {
-  readonly waypoints: readonly LatLng[];
-  readonly speedMps?: number;
-  readonly fixIntervalMs?: number;
-  readonly accuracyM?: number;
-  readonly dwellMs?: number;
-}
+/** Speed at which preview traces are laid out, in km/h. */
+export const BASE_TRACE_SPEED_KMH = 28.8;
 
-export function buildDeskTrace(options: DeskTraceOptions): ReplayFix[] {
-  const speedMps = options.speedMps ?? 8;
+/**
+ * Lay a constant-speed drive along a route polyline, one fix a second. The
+ * trace follows the real road or track geometry, so preview rides cross the
+ * same trigger circles in the same order as the vehicle does.
+ */
+export function buildRouteTrace(
+  route: readonly LatLng[],
+  options: { readonly accuracyM?: number; readonly fixIntervalMs?: number } = {},
+): ReplayFix[] {
+  const accuracyM = options.accuracyM ?? 8;
   const fixIntervalMs = options.fixIntervalMs ?? 1000;
-  const accuracyM = options.accuracyM ?? 10;
-  const dwellMs = options.dwellMs ?? 4000;
-  const waypoints = options.waypoints;
-  if (waypoints.length === 0) return [];
+  const speedMps = BASE_TRACE_SPEED_KMH / 3.6;
+  const stepM = speedMps * (fixIntervalMs / 1000);
+  const start = route[0];
+  if (!start) return [];
 
-  const fixes: ReplayFix[] = [];
-  let t = 0;
-  let prev = waypoints[0]!;
-
-  const push = (coord: LatLng, extraMs = 0): void => {
-    t += extraMs;
-    let headingDeg: number | undefined;
-    let speedMpsOut: number | undefined;
-    if (fixes.length > 0) {
-      const last = fixes[fixes.length - 1]!;
-      const d = haversine(last.coord, coord);
-      const dt = Math.max(fixIntervalMs, extraMs) / 1000;
-      if (d > 0.5) {
-        headingDeg = bearingDeg(last.coord, coord);
-        speedMpsOut = d / dt;
-      } else {
-        speedMpsOut = 0;
-      }
+  const fixes: ReplayFix[] = [{ coord: start, offsetMs: 0, accuracyM, speedMps }];
+  let untilNext = stepM;
+  for (let i = 1; i < route.length; i++) {
+    const a = route[i - 1]!;
+    const b = route[i]!;
+    const length = haversine(a, b);
+    if (length === 0) continue;
+    const headingDeg = bearingDeg(a, b);
+    let at = untilNext;
+    for (; at <= length; at += stepM) {
+      const t = at / length;
+      fixes.push({
+        coord: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t],
+        offsetMs: fixes.length * fixIntervalMs,
+        accuracyM,
+        speedMps,
+        headingDeg,
+      });
     }
-    fixes.push({
-      coord,
-      offsetMs: t,
-      accuracyM,
-      ...(headingDeg != null ? { headingDeg } : {}),
-      ...(speedMpsOut != null ? { speedMps: speedMpsOut } : {}),
-    });
-  };
-
-  push(prev, 0);
-
-  for (let i = 1; i < waypoints.length; i++) {
-    const next = waypoints[i]!;
-    const dist = haversine(prev, next);
-    const travelMs = Math.max(fixIntervalMs, (dist / speedMps) * 1000);
-    const steps = Math.max(1, Math.ceil(travelMs / fixIntervalMs));
-    for (let s = 1; s <= steps; s++) {
-      const frac = s / steps;
-      const coord: LatLng = [
-        prev[0] + (next[0] - prev[0]) * frac,
-        prev[1] + (next[1] - prev[1]) * frac,
-      ];
-      push(coord, fixIntervalMs);
-    }
-    const dwellSteps = Math.max(1, Math.ceil(dwellMs / fixIntervalMs));
-    for (let d = 0; d < dwellSteps; d++) {
-      push(next, fixIntervalMs);
-    }
-    prev = next;
+    untilNext = at - length;
   }
-
+  const end = route[route.length - 1]!;
+  fixes.push({ coord: end, offsetMs: fixes.length * fixIntervalMs, accuracyM, speedMps: 0 });
   return fixes;
 }
 
@@ -348,10 +347,3 @@ function bearingDeg(a: LatLng, b: LatLng): number {
   const x = Math.cos(φ1) * Math.sin(φ2) - Math.sin(φ1) * Math.cos(φ2) * Math.cos(Δλ);
   return (toDeg(Math.atan2(y, x)) + 360) % 360;
 }
-
-export const BASE_TRACE_SPEED_KMH = 28.8;
-export const DESK_TRIP_KMH_SPEEDS = [18, 21, 26, 35, 60, 100, 300] as const;
-export type DeskTripKmhSpeed = (typeof DESK_TRIP_KMH_SPEEDS)[number];
-/** Legacy multiplier list for backward compatibility. */
-export const DESK_TRIP_SPEEDS = [18, 21, 26, 35, 60, 100, 300] as const;
-export type DeskTripSpeed = (typeof DESK_TRIP_SPEEDS)[number];

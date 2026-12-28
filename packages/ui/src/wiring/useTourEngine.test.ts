@@ -55,6 +55,8 @@ jest.mock('expo-task-manager', () => ({
   defineTask: () => {},
 }));
 
+jest.mock('../routes/generated/audio', () => ({ EMBEDDED_AUDIO: {} }));
+
 jest.mock('./ExpoAudioPlaybackAdapter', () => ({
   ExpoAudioPlaybackAdapter: class MockExpoAudioPlaybackAdapter {
     constructor() {
@@ -143,7 +145,7 @@ describe('useTourEngine production audio wiring', () => {
     expect(mockShare).not.toHaveBeenCalled();
 
     await act(async () => {
-      hookResult!.startTour(DIAGNOSTICS_TEST_CONFIG);
+      hookResult!.startTour(DIAGNOSTICS_TEST_CONFIG, { captions: {}, speech: {}, tones: {} });
       await Promise.resolve();
     });
     expect(mockShare).not.toHaveBeenCalled();

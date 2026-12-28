@@ -1,6 +1,12 @@
 // gpsReplay.test.ts
 
-import { buildDeskTrace, startGpsReplay, type GpsReplayClock, type ReplayFix } from './gpsReplay';
+import {
+  BASE_TRACE_SPEED_KMH,
+  buildRouteTrace,
+  startGpsReplay,
+  type GpsReplayClock,
+  type ReplayFix,
+} from './gpsReplay';
 
 function makeFakeClock(): GpsReplayClock & { advance(ms: number): void; current: number } {
   let current = 0;
@@ -32,19 +38,50 @@ function makeFakeClock(): GpsReplayClock & { advance(ms: number): void; current:
 }
 
 describe('gpsReplay', () => {
-  it('buildDeskTrace dwells at waypoints', () => {
-    const fixes = buildDeskTrace({
-      waypoints: [
-        [52.0, 21.0],
-        [52.001, 21.0],
-      ],
-      speedMps: 8,
-      fixIntervalMs: 1000,
-      dwellMs: 4000,
+  it('buildRouteTrace drives the whole route at bus speed, one fix a second', () => {
+    const route: Array<[number, number]> = [
+      [52.0, 21.0],
+      [52.004, 21.0],
+      [52.004, 21.006],
+    ];
+    const fixes = buildRouteTrace(route);
+    expect(fixes[0]!.coord).toEqual(route[0]);
+    const last = fixes[fixes.length - 1]!;
+    expect(last.coord[0]).toBeCloseTo(52.004, 5);
+    expect(last.coord[1]).toBeCloseTo(21.006, 5);
+    const lengthM = 445 + 411;
+    const seconds = lengthM / (BASE_TRACE_SPEED_KMH / 3.6);
+    expect(fixes.length).toBeGreaterThan(seconds - 3);
+    expect(fixes.length).toBeLessThan(seconds + 4);
+    for (let i = 1; i < fixes.length; i++) {
+      expect(fixes[i]!.offsetMs - fixes[i - 1]!.offsetMs).toBeLessThanOrEqual(1000);
+    }
+  });
+
+  it('setHeld freezes the vehicle and lets it go on from the same place', () => {
+    const clock = makeFakeClock();
+    const fixes: ReplayFix[] = [0, 1, 2, 3].map((i) => ({
+      coord: [52 + i / 1000, 21] as [number, number],
+      offsetMs: i * 1000,
+      accuracyM: 5,
+    }));
+    const received: number[] = [];
+    const handle = startGpsReplay({
+      fixes,
+      speedMultiplier: 1,
+      clock,
+      onFix: (loc) => received.push(loc.coords.latitude),
+      heartbeatIntervalMs: 0,
     });
-    expect(fixes.length).toBeGreaterThan(4);
-    expect(fixes[0]!.offsetMs).toBe(0);
-    expect(fixes[fixes.length - 1]!.offsetMs).toBeGreaterThan(0);
+    clock.advance(0);
+    clock.advance(1000);
+    handle.setHeld(true);
+    clock.advance(10_000);
+    expect(new Set(received)).toEqual(new Set([52, 52.001]));
+    handle.setHeld(false);
+    clock.advance(1000);
+    clock.advance(1000);
+    expect(received[received.length - 1]).toBe(52.003);
   });
 
   it('startGpsReplay delivers fixes in order at accelerated wall time', () => {

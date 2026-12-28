@@ -1,16 +1,19 @@
 // RoutePolylinePreview — lightweight route sketch without map tiles.
 //
-// Renders the demo route polyline and POI markers in a fixed aspect box so
-// recruiters can see geography before a tile pack exists (storage Option C).
+// Used where the bundled map is unavailable: iOS, and packs without tiles.
 
 import type { ReactElement } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import type { LatLng } from '../../../engine/src';
-import type { DemoPoi } from '../wiring/demoRoute';
+
+export interface PreviewPoi {
+  readonly poiId: string;
+  readonly label: string;
+}
 
 export interface RoutePolylinePreviewProps {
   route: readonly LatLng[];
-  pois: readonly DemoPoi[];
+  pois: readonly PreviewPoi[];
   poiCenters: ReadonlyMap<string, LatLng>;
 }
 
@@ -21,7 +24,7 @@ interface PlotPoint {
 
 function projectPoints(
   route: readonly LatLng[],
-  pois: readonly DemoPoi[],
+  pois: readonly PreviewPoi[],
   poiCenters: ReadonlyMap<string, LatLng>,
   width: number,
   height: number,
@@ -108,7 +111,7 @@ export function RoutePolylinePreview({
         ))}
         {poiPts.map((pt) => (
           <View
-            key={pt.label}
+            key={`${pt.label}-${pt.x}`}
             style={[styles.poiDot, { left: pt.x - 5, top: pt.y - 5 }]}
             accessibilityLabel={pt.label}
           />

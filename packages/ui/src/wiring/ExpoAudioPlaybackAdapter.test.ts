@@ -91,8 +91,8 @@ describe('ExpoAudioPlaybackAdapter', () => {
 
   beforeEach(() => {
     players = [];
-    factory = (source: { uri: string }) => {
-      const p = createFakePlayer(source.uri);
+    factory = (source) => {
+      const p = createFakePlayer(typeof source === 'number' ? `asset:${source}` : source.uri);
       players.push(p);
       return p as unknown as ReturnType<CreateAudioPlayerFn>;
     };
@@ -118,6 +118,22 @@ describe('ExpoAudioPlaybackAdapter', () => {
     player.emitStatus({ isLoaded: true, playing: true });
 
     expect(log).toEqual(['start']);
+  });
+
+  it('plays a bundled recording by its asset number and a pack file by its path', () => {
+    const played: Array<{ uri: string } | number> = [];
+    const bundled = new ExpoAudioPlaybackAdapter(
+      (source) => {
+        played.push(source);
+        return createFakePlayer('x') as unknown as ReturnType<CreateAudioPlayerFn>;
+      },
+      (path) => (path === 'embedded:route/poi/pl' ? 42 : null),
+    );
+    bundled.play('embedded:route/poi/pl', {});
+    bundled.play('/packs/a.m4a', {});
+    bundled.release();
+    expect(played[0]).toBe(42);
+    expect(played[1]).toEqual({ uri: expect.stringContaining('/packs/a.m4a') as string });
   });
 
   it('fires onComplete exactly once on didJustFinish', () => {
