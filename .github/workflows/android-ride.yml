@@ -23,7 +23,10 @@ jobs:
       matrix:
         # 16 began counting background jobs against a quota, 17 began limiting
         # background audio. Both can silence a locked phone.
-        android: ['36', '37.0']
+        # The two graphics backends differ too: the map's labels go missing in one.
+        include:
+          - { android: '36', gpu: swangle_indirect }
+          - { android: '37.0', gpu: swiftshader_indirect }
     steps:
       - uses: actions/checkout@v4
 
@@ -56,7 +59,7 @@ jobs:
           ram-size: 4096M
           cores: 4
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -noaudio -no-boot-anim -camera-back none
           script: python3 tooling/e2e/ride.py apk/*.apk ride
 
       - uses: actions/upload-artifact@v4
