@@ -218,4 +218,38 @@ describe('OfflineMap', () => {
     act(() => onRegionWillChange({ properties: { isUserInteraction: true } }));
     expect(camera().centerCoordinate).toBeUndefined();
   });
+
+  it('follows again after a tap on recenter, although the drag is reported late', () => {
+    const now = jest.spyOn(Date, 'now').mockReturnValue(50_000);
+    let tree: ReturnType<typeof create> | undefined;
+    act(() => {
+      tree = create(
+        <OfflineMap
+          bundledStyleUrl="asset://map/style-light.json"
+          userPosition={[52.23, 20.9]}
+          recenterLabel="recenter"
+        />,
+      );
+    });
+    const root = tree!.root;
+    const following = () =>
+      root.findByProps({ testID: 'maplibre-camera' }).props.centerCoordinate !== undefined;
+    const map = root.findByProps({ testID: 'maplibre-mapview' }).props as {
+      onRegionWillChange(feature: unknown): void;
+      onRegionDidChange(feature: unknown): void;
+    };
+    const drag = { properties: { isUserInteraction: true } };
+    act(() => map.onRegionWillChange(drag));
+    const button = root.findAllByProps({ accessibilityLabel: 'recenter' })[0]!.props as {
+      onPress(): void;
+    };
+    act(() => button.onPress());
+    now.mockReturnValue(50_400);
+    act(() => map.onRegionDidChange(drag));
+    expect(following()).toBe(true);
+    now.mockReturnValue(52_000);
+    act(() => map.onRegionWillChange(drag));
+    expect(following()).toBe(false);
+    now.mockRestore();
+  });
 });

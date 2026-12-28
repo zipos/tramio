@@ -34,7 +34,18 @@ const LANDMARK_KINDS = [
   'monument',
 ];
 
-function offlineLayer(layer) {
+/** The base style colours only some kinds and draws the rest in the colour of the land. */
+const landmarkColor = ({ pois }) => [
+  'match',
+  ['get', 'kind'],
+  ['park', 'cemetery'],
+  pois.green,
+  'station',
+  pois.lapis,
+  pois.slategray,
+];
+
+function offlineLayer(layer, flavor) {
   const { layout, ...rest } = layer;
   if (layer.type !== 'symbol') return layer;
   const { 'icon-image': _icon, ...kept } = layout;
@@ -43,7 +54,11 @@ function offlineLayer(layer) {
   return {
     ...rest,
     ...(layer.id === 'pois'
-      ? { minzoom: 14, filter: ['in', ['get', 'kind'], ['literal', LANDMARK_KINDS]] }
+      ? {
+          minzoom: 14,
+          filter: ['in', ['get', 'kind'], ['literal', LANDMARK_KINDS]],
+          paint: { ...rest.paint, 'text-color': landmarkColor(flavor) },
+        }
       : {}),
     layout: {
       ...kept,
@@ -75,7 +90,7 @@ for (const flavor of ['light', 'dark']) {
     glyphs: 'asset://map/fonts/{fontstack}/{range}.pbf',
     layers: layers('protomaps', namedFlavor(flavor), { lang: 'pl' })
       .filter((l) => !DROP.has(l.id))
-      .map(offlineLayer),
+      .map((l) => offlineLayer(l, namedFlavor(flavor))),
   };
   writeFileSync(
     join(out, `style-${flavor}.json`),

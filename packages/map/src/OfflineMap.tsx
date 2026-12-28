@@ -33,6 +33,8 @@ const DEFAULT_COLORS: MapColors = {
 const EMPTY_STYLE = { version: 8, sources: {}, layers: [] };
 /** The bundled tiles start one zoom level below this. */
 const BUNDLED_MIN_ZOOM = 9;
+/** Longer than the 500 ms MapLibre waits before it reports the end of a drag. */
+const RECENTER_GRACE_MS = 1000;
 /** Must match a folder in assets/map/fonts. */
 const LABEL_FONT = ['NotoSans-Medium'];
 
@@ -115,6 +117,7 @@ export function OfflineMap({
   const overlay = useMemo(() => overlayStyles({ ...DEFAULT_COLORS, ...colors }), [colors]);
   const [followUser, setFollowUser] = useState(true);
   const hadUserPosition = React.useRef(false);
+  const recenteredAtMs = React.useRef(0);
 
   const bundleId = tilePack?.bundleId;
   const version = tilePack?.version;
@@ -194,7 +197,9 @@ export function OfflineMap({
   // from under the rider's finger.
   const handleRegionChange = useCallback(
     (feature: GeoJSON.Feature<GeoJSON.Point, { isUserInteraction?: boolean }>) => {
-      if (feature.properties?.isUserInteraction === true) {
+      // The end of a drag is reported late, possibly after a tap on recenter.
+      const late = Date.now() - recenteredAtMs.current < RECENTER_GRACE_MS;
+      if (feature.properties?.isUserInteraction === true && !late) {
         setFollowUser(false);
       }
     },
@@ -278,7 +283,10 @@ export function OfflineMap({
       {showRecenter ? (
         <TouchableOpacity
           style={styles.recenterButton}
-          onPress={() => setFollowUser(true)}
+          onPress={() => {
+            recenteredAtMs.current = Date.now();
+            setFollowUser(true);
+          }}
           accessibilityRole="button"
           accessibilityLabel={recenterLabel}
         >

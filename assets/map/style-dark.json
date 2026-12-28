@@ -1014,50 +1014,13 @@
       ],
       "paint": {
         "text-color": [
-          "case",
-          [
-            "in",
-            ["get", "kind"],
-            ["literal", ["beach", "forest", "marina", "park", "peak", "zoo", "garden", "bench"]]
-          ],
+          "match",
+          ["get", "kind"],
+          ["park", "cemetery"],
           "#30C573",
-          [
-            "in",
-            ["get", "kind"],
-            ["literal", ["aerodrome", "station", "bus_stop", "ferry_terminal"]]
-          ],
+          "station",
           "#2B5CEA",
-          [
-            "in",
-            ["get", "kind"],
-            [
-              "literal",
-              [
-                "stadium",
-                "university",
-                "library",
-                "school",
-                "animal",
-                "toilets",
-                "drinking_water",
-                "post_office",
-                "building",
-                "townhall"
-              ]
-            ]
-          ],
-          "#93939F",
-          [
-            "in",
-            ["get", "kind"],
-            ["literal", ["supermarket", "convenience", "books", "beauty", "electronics", "clothes"]]
-          ],
-          "#4299BB",
-          ["in", ["get", "kind"], ["literal", ["restaurant", "fast_food", "cafe", "bar"]]],
-          "#F19B6E",
-          ["in", ["get", "kind"], ["literal", ["attraction", "museum", "theatre", "artwork"]]],
-          "#EF56BA",
-          "#1f1f1f"
+          "#93939F"
         ],
         "text-halo-color": "#1f1f1f",
         "text-halo-width": 1
