@@ -1,6 +1,7 @@
 /**
  * OfflineMap — React Native component wrapping MapLibre GL Native with
- * offline vector tiles served from Storage_Manager.
+ * offline vector tiles, either bundled in the app or served from
+ * Storage_Manager.
  *
  * Overlays (route polyline, POI markers, user position) are rendered as
  * GeoJSON ShapeSources so the ride UI stays useful even when corridor tiles
@@ -13,62 +14,80 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import MapLibreGL from '@maplibre/maplibre-react-native';
 
-import type { OfflineMapProps } from './types';
+import type { MapColors, OfflineMapProps } from './types';
 import { resolveOfflineTileSource, buildOfflineStyle } from './tileSource';
 import { poisToFeatureCollection, positionToPointFeature, routeToLineStringFeature } from './geo';
 
 MapLibreGL.setAccessToken(null);
 
-const ROUTE_COLOR = '#1e3a5f';
-const POI_AHEAD_COLOR = '#2563eb';
-const POI_NEXT_COLOR = '#c2410c';
-const POI_DONE_COLOR = '#9ca3af';
-const USER_COLOR = '#b91c1c';
-
-const routeLineStyle = {
-  lineColor: ROUTE_COLOR,
-  lineWidth: 4,
-  lineOpacity: 0.9,
-  lineCap: 'round' as const,
-  lineJoin: 'round' as const,
+const DEFAULT_COLORS: MapColors = {
+  route: '#1e3a5f',
+  poi: '#2563eb',
+  poiNext: '#c2410c',
+  poiDone: '#9ca3af',
+  user: '#b91c1c',
+  outline: '#ffffff',
+  label: '#1f2937',
 };
 
-const poiDoneStyle = {
-  circleRadius: 5,
-  circleColor: POI_DONE_COLOR,
-  circleOpacity: 0.75,
-  circleStrokeWidth: 1,
-  circleStrokeColor: '#ffffff',
-};
+const EMPTY_STYLE = { version: 8, sources: {}, layers: [] };
+/** Must match a folder in assets/map/fonts. */
+const LABEL_FONT = ['NotoSans-Medium'];
 
-const poiAheadStyle = {
-  circleRadius: 6,
-  circleColor: POI_AHEAD_COLOR,
-  circleOpacity: 0.9,
-  circleStrokeWidth: 1.5,
-  circleStrokeColor: '#ffffff',
-};
-
-const poiNextStyle = {
-  circleRadius: 8,
-  circleColor: POI_NEXT_COLOR,
-  circleOpacity: 1,
-  circleStrokeWidth: 2,
-  circleStrokeColor: '#ffffff',
-};
-
-const userHaloStyle = {
-  circleRadius: 14,
-  circleColor: USER_COLOR,
-  circleOpacity: 0.2,
-};
-
-const userDotStyle = {
-  circleRadius: 7,
-  circleColor: USER_COLOR,
-  circleStrokeWidth: 2,
-  circleStrokeColor: '#ffffff',
-};
+function overlayStyles(c: MapColors) {
+  return {
+    routeCasing: {
+      lineColor: c.outline,
+      lineWidth: 9,
+      lineOpacity: 0.9,
+      lineCap: 'round',
+      lineJoin: 'round',
+    },
+    routeLine: {
+      lineColor: c.route,
+      lineWidth: 5,
+      lineCap: 'round',
+      lineJoin: 'round',
+    },
+    poiDone: {
+      circleRadius: 5,
+      circleColor: c.poiDone,
+      circleStrokeWidth: 1.5,
+      circleStrokeColor: c.outline,
+    },
+    poiAhead: {
+      circleRadius: 7,
+      circleColor: c.poi,
+      circleStrokeWidth: 2,
+      circleStrokeColor: c.outline,
+    },
+    poiNext: {
+      circleRadius: 10,
+      circleColor: c.poiNext,
+      circleStrokeWidth: 3,
+      circleStrokeColor: c.outline,
+    },
+    poiLabel: {
+      textField: ['get', 'label'],
+      textFont: LABEL_FONT,
+      textSize: 13,
+      textColor: c.label,
+      textHaloColor: c.outline,
+      textHaloWidth: 1.5,
+      textOffset: [0, 1.1],
+      textAnchor: 'top',
+      textMaxWidth: 9,
+      textOptional: true,
+    },
+    userHalo: { circleRadius: 18, circleColor: c.user, circleOpacity: 0.2 },
+    userDot: {
+      circleRadius: 8,
+      circleColor: c.user,
+      circleStrokeWidth: 3,
+      circleStrokeColor: c.outline,
+    },
+  };
+}
 
 /**
  * OfflineMap renders a MapLibre GL Native map view configured to serve
@@ -76,8 +95,11 @@ const userDotStyle = {
  * overlays for route / POIs / rider position.
  */
 export function OfflineMap({
+  bundledStyleUrl,
   tilePack,
   docsDir,
+  colors,
+  bounds,
   style,
   initialCenter,
   initialZoom = 14,
@@ -87,21 +109,20 @@ export function OfflineMap({
   pois,
   userPosition,
 }: OfflineMapProps): React.JSX.Element {
-  const { bundleId, version } = tilePack;
+  const overlay = useMemo(() => overlayStyles({ ...DEFAULT_COLORS, ...colors }), [colors]);
   const [followUser, setFollowUser] = useState(true);
   const hadUserPosition = React.useRef(false);
 
-  const tileSource = useMemo(
-    () => resolveOfflineTileSource(docsDir, { bundleId, version }),
-    [docsDir, bundleId, version],
-  );
-
+  const bundleId = tilePack?.bundleId;
+  const version = tilePack?.version;
   const mapStyle = useMemo(() => {
-    if (!tileSource.valid) {
-      return { version: 8, sources: {}, layers: [] };
+    if (bundledStyleUrl !== undefined) return bundledStyleUrl;
+    if (docsDir === undefined || bundleId === undefined || version === undefined) {
+      return EMPTY_STYLE;
     }
-    return buildOfflineStyle(tileSource.tileUrl);
-  }, [tileSource]);
+    const tileSource = resolveOfflineTileSource(docsDir, { bundleId, version });
+    return tileSource.valid ? buildOfflineStyle(tileSource.tileUrl) : EMPTY_STYLE;
+  }, [bundledStyleUrl, docsDir, bundleId, version]);
 
   const handleMapReady = useCallback(() => {
     onMapReady?.();
@@ -131,15 +152,25 @@ export function OfflineMap({
     }
   }, [userPosition]);
 
-  const cameraDefaults = useMemo(() => {
-    const defaults: { zoomLevel: number; centerCoordinate?: [number, number] } = {
-      zoomLevel: initialZoom,
+  const cameraBounds = useMemo(() => {
+    if (!bounds) return null;
+    const pad = 28;
+    return {
+      ne: [bounds.ne[1], bounds.ne[0]] as [number, number],
+      sw: [bounds.sw[1], bounds.sw[0]] as [number, number],
+      paddingLeft: pad,
+      paddingRight: pad,
+      paddingTop: pad,
+      paddingBottom: pad,
     };
-    if (centerCoordinate) {
-      defaults.centerCoordinate = centerCoordinate;
-    }
-    return defaults;
-  }, [centerCoordinate, initialZoom]);
+  }, [bounds]);
+
+  // The camera reads its defaults once, when the map mounts.
+  const [cameraDefaults] = useState(() =>
+    cameraBounds
+      ? { bounds: cameraBounds }
+      : { zoomLevel: initialZoom, ...(centerCoordinate ? { centerCoordinate } : {}) },
+  );
 
   const routeShape = useMemo(() => {
     if (!route || route.length < 2) return null;
@@ -165,7 +196,7 @@ export function OfflineMap({
     [],
   );
 
-  const showRecenter = userPosition != null && !followUser;
+  const showRecenter = !bounds && userPosition != null && !followUser;
 
   return (
     <View
@@ -180,16 +211,18 @@ export function OfflineMap({
         // Built-in attribution can open network links; use static overlay instead.
         attributionEnabled={false}
         compassEnabled={false}
+        rotateEnabled={false}
+        pitchEnabled={false}
         onDidFinishLoadingMap={handleMapReady}
         onRegionDidChange={handleRegionDidChange}
       >
         <MapLibreGL.Camera
           defaultSettings={cameraDefaults}
-          {...(followUser && centerCoordinate
+          {...(!cameraBounds && followUser && centerCoordinate
             ? {
                 centerCoordinate,
                 zoomLevel: initialZoom,
-                animationDuration: 400,
+                animationDuration: 900,
                 animationMode: 'easeTo',
               }
             : {})}
@@ -197,7 +230,8 @@ export function OfflineMap({
 
         {routeShape ? (
           <MapLibreGL.ShapeSource id="tramio-route" shape={routeShape}>
-            <MapLibreGL.LineLayer id="tramio-route-line" style={routeLineStyle} />
+            <MapLibreGL.LineLayer id="tramio-route-casing" style={overlay.routeCasing} />
+            <MapLibreGL.LineLayer id="tramio-route-line" style={overlay.routeLine} />
           </MapLibreGL.ShapeSource>
         ) : null}
 
@@ -206,25 +240,28 @@ export function OfflineMap({
             <MapLibreGL.CircleLayer
               id="tramio-pois-done"
               filter={['==', ['get', 'consumed'], 1]}
-              style={poiDoneStyle}
+              style={overlay.poiDone}
             />
             <MapLibreGL.CircleLayer
               id="tramio-pois-ahead"
               filter={['all', ['!=', ['get', 'consumed'], 1], ['!=', ['get', 'highlight'], 1]]}
-              style={poiAheadStyle}
+              style={overlay.poiAhead}
             />
             <MapLibreGL.CircleLayer
               id="tramio-pois-next"
               filter={['==', ['get', 'highlight'], 1]}
-              style={poiNextStyle}
+              style={overlay.poiNext}
             />
+            {bundledStyleUrl !== undefined ? (
+              <MapLibreGL.SymbolLayer id="tramio-pois-label" style={overlay.poiLabel} />
+            ) : null}
           </MapLibreGL.ShapeSource>
         ) : null}
 
         {userShape ? (
           <MapLibreGL.ShapeSource id="tramio-user" shape={userShape}>
-            <MapLibreGL.CircleLayer id="tramio-user-halo" style={userHaloStyle} />
-            <MapLibreGL.CircleLayer id="tramio-user-dot" style={userDotStyle} />
+            <MapLibreGL.CircleLayer id="tramio-user-halo" style={overlay.userHalo} />
+            <MapLibreGL.CircleLayer id="tramio-user-dot" style={overlay.userDot} />
           </MapLibreGL.ShapeSource>
         ) : null}
       </MapLibreGL.MapView>
@@ -236,7 +273,7 @@ export function OfflineMap({
           accessibilityRole="button"
           accessibilityLabel="Recenter map on your position"
         >
-          <Text style={styles.recenterText}>Recenter</Text>
+          <Text style={styles.recenterText}>◎</Text>
         </TouchableOpacity>
       ) : null}
 
@@ -256,31 +293,31 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     overflow: 'hidden',
-    borderRadius: 12,
-    backgroundColor: '#f8f4f0',
+    backgroundColor: '#e8e6e1',
   },
   map: {
     flex: 1,
   },
   recenterButton: {
     position: 'absolute',
-    top: 10,
-    right: 10,
-    backgroundColor: '#1e3a5f',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 8,
-    minHeight: 36,
+    bottom: 16,
+    right: 14,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: '#ffffff',
+    alignItems: 'center',
     justifyContent: 'center',
+    elevation: 4,
   },
   recenterText: {
-    color: '#ffffff',
-    fontSize: 13,
-    fontWeight: '600',
+    color: '#0f3d3e',
+    fontSize: 26,
+    lineHeight: 30,
   },
   attribution: {
     position: 'absolute',
-    right: 8,
+    left: 8,
     bottom: 6,
     backgroundColor: 'rgba(255,255,255,0.82)',
     paddingHorizontal: 6,

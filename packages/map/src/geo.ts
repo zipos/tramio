@@ -65,6 +65,7 @@ export interface PoiGeoInput {
   readonly radiusMeters: number;
   readonly consumed?: boolean;
   readonly highlight?: boolean;
+  readonly label?: string;
 }
 
 /**
@@ -81,7 +82,28 @@ export function poisToFeatureCollection(
         radiusMeters: poi.radiusMeters,
         consumed: poi.consumed === true ? 1 : 0,
         highlight: poi.highlight === true ? 1 : 0,
+        label: poi.label ?? '',
       }),
     ),
   };
+}
+
+/** Smallest box around a line, grown by `marginM` on every side. */
+export function boundsOf(
+  route: readonly (readonly [number, number])[],
+  marginM = 150,
+): { sw: [number, number]; ne: [number, number] } | null {
+  const first = route[0];
+  if (!first) return null;
+  let [south, west] = first;
+  let [north, east] = first;
+  for (const [lat, lon] of route) {
+    south = Math.min(south, lat);
+    north = Math.max(north, lat);
+    west = Math.min(west, lon);
+    east = Math.max(east, lon);
+  }
+  const dLat = marginM / 111_200;
+  const dLon = dLat / Math.cos((first[0] * Math.PI) / 180);
+  return { sw: [south - dLat, west - dLon], ne: [north + dLat, east + dLon] };
 }

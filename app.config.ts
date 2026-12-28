@@ -19,7 +19,7 @@ const SCHEME = 'tramio';
 const config = {
   name: 'Tramio',
   slug: 'tramio',
-  version: '0.1.0',
+  version: '0.2.0',
   orientation: 'portrait',
   icon: './assets/icon.png',
   scheme: SCHEME,
@@ -78,8 +78,9 @@ const config = {
       backgroundColor: '#ffffff',
     },
     // Runtime permissions for active-tour functionality (Req 12.2, 12.4).
-    // ACCESS_BACKGROUND_LOCATION pairs with the foreground service to keep
-    // GeofencingClient delivering DWELL events while the app is backgrounded.
+    // Tours use a foreground service started while the app is visible, which
+    // works with the while-in-use grant. ACCESS_BACKGROUND_LOCATION stays
+    // declared for a future geofence wake-up path and is never requested.
     // POST_NOTIFICATIONS is required on Android 13+ so the foreground-service
     // sticky notification can be shown.
     permissions: [
@@ -136,10 +137,11 @@ const config = {
         },
       },
     ],
-    // Local plugin: declares the Android foreground service component used by
-    // Location_Service + Audio_Service to keep the tour alive in the
-    // background (Req 12.1, 12.2).
+    // Local plugin: lets expo-location's foreground service cover narration
+    // playback too, so tours keep running with the phone locked (Req 12.1, 12.2).
     './plugins/withTramioForegroundService',
+    // Local plugin: bundles the offline map of the tour corridors.
+    './plugins/withOfflineMap',
     './plugins/withAndroidLocalProperties',
     // Xcode 27 / iOS 27 SDK requires UIScene lifecycle (TN3187). Remove when Expo ships it.
     './plugins/withIosSceneLifecycle',

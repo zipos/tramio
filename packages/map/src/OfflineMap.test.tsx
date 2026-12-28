@@ -164,4 +164,37 @@ describe('OfflineMap', () => {
     expect(root.findByProps({ testID: 'maplibre-circlelayer-tramio-pois-next' })).toBeTruthy();
     expect(root.findByProps({ testID: 'maplibre-circlelayer-tramio-user-dot' })).toBeTruthy();
   });
+
+  it('uses a style bundled in the app as it is and labels the next place', () => {
+    let tree: ReturnType<typeof create> | undefined;
+    act(() => {
+      tree = create(
+        <OfflineMap
+          bundledStyleUrl="asset://map/style-light.json"
+          bounds={{ ne: [52.24, 20.92], sw: [52.22, 20.87] }}
+          pois={[
+            {
+              poiId: 'fort',
+              center: [52.22, 20.9],
+              radiusMeters: 80,
+              highlight: true,
+              label: 'Fort',
+            },
+          ]}
+        />,
+      );
+    });
+
+    const root = tree!.root;
+    expect(root.findByProps({ testID: 'maplibre-mapview' }).props.mapStyle).toBe(
+      'asset://map/style-light.json',
+    );
+    expect(root.findByProps({ testID: 'maplibre-symbollayer-tramio-pois-label' })).toBeTruthy();
+    const camera = root.findByProps({ testID: 'maplibre-camera' }).props as {
+      defaultSettings: { bounds: { ne: number[]; sw: number[] } };
+    };
+    // MapLibre wants [lon, lat].
+    expect(camera.defaultSettings.bounds.ne).toEqual([20.92, 52.24]);
+    expect(camera.defaultSettings.bounds.sw).toEqual([20.87, 52.22]);
+  });
 });

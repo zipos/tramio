@@ -52,6 +52,13 @@ function CircleLayer(props: Record<string, unknown>) {
   });
 }
 
+function SymbolLayer(props: Record<string, unknown>) {
+  return React.createElement(MockView, {
+    testID: `maplibre-symbollayer-${props.id ?? 'unknown'}`,
+    ...props,
+  });
+}
+
 function setAccessToken(_token: string | null): void {
   // No-op in tests
 }
@@ -62,6 +69,7 @@ const MapLibreGL = {
   ShapeSource,
   LineLayer,
   CircleLayer,
+  SymbolLayer,
   setAccessToken,
 };
 

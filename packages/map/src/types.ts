@@ -34,21 +34,51 @@ export interface PoiMarker {
   consumed?: boolean;
   /** Emphasize the next landmark ahead. */
   highlight?: boolean;
+  /** Name drawn next to the marker. Needs a style with bundled fonts. */
+  label?: string;
+}
+
+/** South-west and north-east corners as [lat, lon]. */
+export interface MapBounds {
+  sw: readonly [number, number];
+  ne: readonly [number, number];
+}
+
+export interface MapColors {
+  route: string;
+  poi: string;
+  poiNext: string;
+  poiDone: string;
+  user: string;
+  outline: string;
+  label: string;
 }
 
 /**
  * Props for the OfflineMap component.
  */
 export interface OfflineMapProps {
+  /**
+   * Style shipped inside the app, for example `asset://map/style-light.json`.
+   * Takes precedence over `tilePack`. Its tiles and fonts must be local too.
+   */
+  bundledStyleUrl?: string;
+
   /** Identifies which offline tile pack to serve tiles from. */
-  tilePack: TilePackRef;
+  tilePack?: TilePackRef;
 
   /**
    * Absolute path to the platform documents directory.
    * On React Native this is typically `FileSystem.documentDirectory`.
    * The tile source resolves to `${docsDir}/packs/{bundleId}/{version}/tiles/`.
    */
-  docsDir: string;
+  docsDir?: string;
+
+  /** Colours for the route, markers and rider. Defaults to the light set. */
+  colors?: Partial<MapColors>;
+
+  /** Frame this area instead of following a position. For route overviews. */
+  bounds?: MapBounds;
 
   /** Optional style applied to the map container view. */
   style?: ViewStyle;

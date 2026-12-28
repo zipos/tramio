@@ -23,6 +23,9 @@
     "test:ci": "jest --ci --runInBand",
     "test:coverage": "jest --ci --runInBand --coverage --selectProjects @tramio/engine",
     "validate:packs": "for d in packages/backend/data/packs/*/*/; do echo \"validating $d\"; node packages/authoring/bin/bundle-validate.js \"$d\" || exit 1; done",
+    "content:check": "node tooling/content/check.mjs",
+    "content:build": "node tooling/content/build.mjs",
+    "content:voice": "python3 tooling/voice/render.py",
     "simulate:180": "ts-node --project tsconfig.test.json packages/simulator/src/cli.ts",
     "validate:packs:strict": "for d in packages/backend/data/packs/*/*/; do echo \"validating (strict) $d\"; node packages/authoring/bin/bundle-validate.js --strict \"$d\" || exit 1; done",
     "expo:check-config": "npx expo config --type public",
@@ -50,10 +53,12 @@
     "fastify": "^5.8.5",
     "fastify-plugin": "^5.1.0",
     "react": "19.2.3",
-    "react-native": "0.86.0"
+    "react-native": "0.86.0",
+    "react-native-safe-area-context": "~5.7.0"
   },
   "devDependencies": {
     "@expo/config-plugins": "~57.0.0",
+    "@protomaps/basemaps": "5.7.2",
     "@types/better-sqlite3": "^7.6.13",
     "@types/jest": "^29.5.13",
     "@types/node": "^20.14.10",

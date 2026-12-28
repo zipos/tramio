@@ -23,12 +23,27 @@ declare module '@maplibre/maplibre-react-native' {
     logoEnabled?: boolean;
     attributionEnabled?: boolean;
     compassEnabled?: boolean;
+    rotateEnabled?: boolean;
+    pitchEnabled?: boolean;
+    scrollEnabled?: boolean;
+    zoomEnabled?: boolean;
     onDidFinishLoadingMap?: () => void;
+    onDidFailLoadingMap?: () => void;
     onRegionDidChange?: (feature: GeoJSON.Feature<GeoJSON.Point, RegionPayload>) => void;
     children?: React.ReactNode;
   }
 
+  interface CameraBounds {
+    ne: [number, number];
+    sw: [number, number];
+    paddingLeft?: number;
+    paddingRight?: number;
+    paddingTop?: number;
+    paddingBottom?: number;
+  }
+
   interface CameraDefaultSettings {
+    bounds?: CameraBounds;
     centerCoordinate?: [number, number];
     zoomLevel?: number;
     heading?: number;
@@ -36,6 +51,7 @@ declare module '@maplibre/maplibre-react-native' {
   }
 
   interface CameraProps {
+    bounds?: CameraBounds;
     defaultSettings?: CameraDefaultSettings;
     centerCoordinate?: [number, number];
     zoomLevel?: number;
@@ -64,12 +80,20 @@ declare module '@maplibre/maplibre-react-native' {
     filter?: unknown[];
   }
 
+  interface SymbolLayerProps {
+    id: string;
+    style?: Record<string, unknown>;
+    filter?: unknown[];
+    minZoomLevel?: number;
+  }
+
   interface MapLibreGL {
     MapView: ComponentType<MapViewProps>;
     Camera: ComponentType<CameraProps>;
     ShapeSource: ComponentType<ShapeSourceProps>;
     LineLayer: ComponentType<LineLayerProps>;
     CircleLayer: ComponentType<CircleLayerProps>;
+    SymbolLayer: ComponentType<SymbolLayerProps>;
     setAccessToken(token: string | null): void;
   }
 

@@ -17,5 +17,13 @@ export {
   routeToLineStringFeature,
   positionToPointFeature,
   poisToFeatureCollection,
+  boundsOf,
 } from './geo';
-export type { OfflineMapProps, TilePackRef, ResolvedTileSource, PoiMarker } from './types';
+export type {
+  MapBounds,
+  MapColors,
+  OfflineMapProps,
+  PoiMarker,
+  ResolvedTileSource,
+  TilePackRef,
+} from './types';
