@@ -62,12 +62,12 @@
       "alongM": 0,
       "center": [52.22495, 20.93073],
       "captions": {
-        "pl": "Pętla, z której ruszamy, leży na ziemi zabranej cmentarzowi. Po wojnie miasto przejęło dużą część działki mariawitów i zbudowało na niej pętlę tramwajową. Zaraz wjedziemy na dawną Szosę Poznańską, która stała się Warszawą dopiero w 1951 roku. Wcześniej było tu to, co zwykle trzyma się za miastem: cmentarze, fort, cegielnie. Po każdej z tych rzeczy coś zostało.",
-        "en": "The loop we start from stands on land taken from a cemetery. After the war the city took over much of a church burial plot here and built a tram terminus on it. In a moment we join the old Poznań road, which has only belonged to Warsaw since 1951. Before that it was lined with the things a city keeps outside: graveyards, a fort, brickworks. Each of them has left something behind."
+        "pl": "Ruszamy z pętli między dwoma cmentarzami. Tramwaje dojechały tu w 1924 roku i przez prawie siedemdziesiąt lat nie jeździły dalej. Dawna Szosa Poznańska, na którą zaraz wjedziemy, należy do Warszawy dopiero od 1951 roku. Stało przy niej to, co miasta wolą mieć na uboczu: cmentarze, fort, cegielnie.",
+        "en": "This loop sits between two cemeteries, one Roman Catholic, the other belonging to a smaller church we are about to pass. Trams reached it in 1924 and for nearly seventy years went no farther. We are about to join the old Poznań road, which has only belonged to Warsaw since 1951. Out here stood the things a city prefers to keep outside: graveyards, a fort, brickworks."
       },
       "spoken": {
-        "pl": "Pętla, z której ruszamy, leży na ziemi zabranej cmentarzowi. Po wojnie miasto przejęło dużą część działki mariawitów i zbudowało na niej pętlę tramwajową. Zaraz wjedziemy na dawną Szosę Poznańską, która stała się Warszawą dopiero w tysiąc dziewięćset pięćdziesiątym pierwszym roku. Wcześniej było tu to, co zwykle trzyma się za miastem: cmentarze, fort, cegielnie. Po każdej z tych rzeczy coś zostało.",
-        "en": "The loop we start from stands on land taken from a cemetery. After the war the city took over much of a church burial plot here and built a tram terminus on it. In a moment we join the old Poznań road, which has only belonged to Warsaw since nineteen fifty-one. Before that it was lined with the things a city keeps outside: graveyards, a fort, brickworks. Each of them has left something behind."
+        "pl": "Ruszamy z pętli między dwoma cmentarzami. Tramwaje dojechały tu w tysiąc dziewięćset dwudziestym czwartym roku i przez prawie siedemdziesiąt lat nie jeździły dalej. Dawna Szosa Poznańska, na którą zaraz wjedziemy, należy do Warszawy dopiero od tysiąc dziewięćset pięćdziesiątego pierwszego roku. Stało przy niej to, co miasta wolą mieć na uboczu: cmentarze, fort, cegielnie.",
+        "en": "This loop sits between two cemeteries, one Roman Catholic, the other belonging to a smaller church we are about to pass. Trams reached it in nineteen twenty-four and for nearly seventy years went no farther. We are about to join the old Poznań road, which has only belonged to Warsaw since nineteen fifty-one. Out here stood the things a city prefers to keep outside: graveyards, a fort, brickworks."
       }
     },
     {
@@ -76,15 +76,15 @@
       "category": "landmark",
       "priority": 75,
       "tone": "standard",
-      "alongM": 340,
-      "center": [52.223605, 20.929719],
+      "alongM": 335,
+      "center": [52.223646, 20.92969],
       "captions": {
-        "pl": "Po lewej nowy kościół mariawitów, a za nim stary. Stary zniszczyła wojna, odbudowano go w 1960 roku, a pokonał go dopiero tramwaj. Gdy na początku lat dziewięćdziesiątych ruszyła linia na Jelonki, mury zaczęły pękać, więc obok stanął większy. Nowy opiera się na betonowych palach, bo przed wojną kopano tu glinę.",
-        "en": "On your left, two churches of the Mariavites, a Polish Catholic movement excommunicated by Rome in 1906. The old one, at the back, was wrecked in the war and rebuilt, then beaten by a tram: a line opened alongside in the early nineteen nineties and the walls began to crack. The new one stands on concrete piles, because this ground was dug up for clay before the war."
+        "pl": "Po lewej nowy kościół mariawitów, a w głębi, za cmentarzem, stary. Zniszczyła go wojna, odbudowano go, a pokonał dopiero tramwaj: gdy na początku lat dziewięćdziesiątych ruszyła linia na Jelonki, mury zaczęły pękać. Nowy stoi na betonowych palach, bo przed wojną kopano tu glinę.",
+        "en": "On your left, two churches of the Mariavites, a Polish Catholic movement excommunicated by Rome in 1906. The old one, across the graveyard, was wrecked in the war, rebuilt, and then beaten by a tram: a line opened alongside in the early nineteen nineties and the walls began to crack. The new one stands on concrete piles, because clay was dug here before the war."
       },
       "spoken": {
-        "pl": "Po lewej nowy kościół mariawitów, a za nim stary. Stary zniszczyła wojna, odbudowano go w tysiąc dziewięćset sześćdziesiątym roku, a pokonał go dopiero tramwaj. Gdy na początku lat dziewięćdziesiątych ruszyła linia na Jelonki, mury zaczęły pękać, więc obok stanął większy. Nowy opiera się na betonowych palach, bo przed wojną kopano tu glinę.",
-        "en": "On your left, two churches of the Mariavites, a Polish Catholic movement excommunicated by Rome in nineteen oh six. The old one, at the back, was wrecked in the war and rebuilt, then beaten by a tram: a line opened alongside in the early nineteen nineties and the walls began to crack. The new one stands on concrete piles, because this ground was dug up for clay before the war."
+        "pl": "Po lewej nowy kościół mariawitów, a w głębi, za cmentarzem, stary. Zniszczyła go wojna, odbudowano go, a pokonał dopiero tramwaj: gdy na początku lat dziewięćdziesiątych ruszyła linia na Jelonki, mury zaczęły pękać. Nowy stoi na betonowych palach, bo przed wojną kopano tu glinę.",
+        "en": "On your left, two churches of the Mariavites, a Polish Catholic movement excommunicated by Rome in nineteen oh six. The old one, across the graveyard, was wrecked in the war, rebuilt, and then beaten by a tram: a line opened alongside in the early nineteen nineties and the walls began to crack. The new one stands on concrete piles, because clay was dug here before the war."
       }
     },
     {
@@ -96,11 +96,11 @@
       "alongM": 535,
       "center": [52.222819, 20.927539],
       "captions": {
-        "pl": "Centrum handlowe po prawej nazywa się Fort Wola, a stoi akurat tam, gdzie fort nie chciał mieć niczego. To jego esplanada: pole przed wałami, puste po to, żeby obrońcy widzieli, do kogo strzelają. Sam fort, część rosyjskiej twierdzy, leżał dalej, w głębi. Rozebrano go, a cegły przydały się między innymi na mur cmentarza Wolskiego.",
+        "pl": "Centrum handlowe po prawej nazywa się Fort Wola, a stoi akurat tam, gdzie fort nie chciał mieć niczego. To jego esplanada: pole przed wałami, puste po to, żeby obrońcy widzieli, do kogo strzelają. Sam fort, część rosyjskiej twierdzy, leżał dalej, w głębi. Rozebrano go, a cegły przydały się między innymi na mur Cmentarza Wolskiego.",
         "en": "The shopping centre on your right is called Fort Wola, and it stands exactly where the fort wanted nothing at all. This was the esplanade, ground kept bare so that the defenders could see whom they were shooting at. The fort itself, part of the Russian fortress around Warsaw, lay farther back. It was pulled down, and some of its bricks went into the wall of the cemetery beside our first stop."
       },
       "spoken": {
-        "pl": "Centrum handlowe po prawej nazywa się Fort Wola, a stoi akurat tam, gdzie fort nie chciał mieć niczego. To jego esplanada: pole przed wałami, puste po to, żeby obrońcy widzieli, do kogo strzelają. Sam fort, część rosyjskiej twierdzy, leżał dalej, w głębi. Rozebrano go, a cegły przydały się między innymi na mur cmentarza Wolskiego.",
+        "pl": "Centrum handlowe po prawej nazywa się Fort Wola, a stoi akurat tam, gdzie fort nie chciał mieć niczego. To jego esplanada: pole przed wałami, puste po to, żeby obrońcy widzieli, do kogo strzelają. Sam fort, część rosyjskiej twierdzy, leżał dalej, w głębi. Rozebrano go, a cegły przydały się między innymi na mur Cmentarza Wolskiego.",
         "en": "The shopping centre on your right is called Fort Wola, and it stands exactly where the fort wanted nothing at all. This was the esplanade, ground kept bare so that the defenders could see whom they were shooting at. The fort itself, part of the Russian fortress around Warsaw, lay farther back. It was pulled down, and some of its bricks went into the wall of the cemetery beside our first stop."
       }
     },
@@ -113,12 +113,12 @@
       "alongM": 905,
       "center": [52.221628, 20.922467],
       "captions": {
-        "pl": "Komin po lewej należy do Ciepłowni Wola, która przez większą część roku stoi bezczynnie, i to zgodnie z planem. Na co dzień miasto grzeją dwie duże elektrociepłownie, Siekierki i Żerań. Tę uruchamia się dopiero wtedy, gdy temperatura spada poniżej zera, a tamte przestają nadążać. Jeżeli więc z komina coś leci, nie trzeba sprawdzać prognozy.",
-        "en": "The chimney on your left belongs to the Wola heating plant, which spends most of the year doing nothing, as intended. Two big power stations elsewhere in the city supply Warsaw with its everyday heat. This one is fired up only when the temperature drops below freezing and the other two cannot keep pace. If something is coming out of the chimney, there is no need to check the forecast."
+        "pl": "Komin po lewej należy do Ciepłowni Wola, która przez większą część roku stoi bezczynnie, i to zgodnie z planem. Na co dzień miasto grzeją dwie duże elektrociepłownie, Siekierki i Żerań. Tę uruchamia się dopiero w porządny mróz, gdy tamte przestają nadążać. Jeżeli więc z komina coś leci, nie trzeba sprawdzać prognozy.",
+        "en": "The chimney on your left belongs to the Wola heating plant, which spends most of the year doing nothing, as intended. Two big power stations elsewhere in the city supply Warsaw with its everyday heat. This one is fired up only in a hard frost, when the other two cannot keep pace. If something is coming out of the chimney, there is no need to check the forecast."
       },
       "spoken": {
-        "pl": "Komin po lewej należy do Ciepłowni Wola, która przez większą część roku stoi bezczynnie, i to zgodnie z planem. Na co dzień miasto grzeją dwie duże elektrociepłownie, Siekierki i Żerań. Tę uruchamia się dopiero wtedy, gdy temperatura spada poniżej zera, a tamte przestają nadążać. Jeżeli więc z komina coś leci, nie trzeba sprawdzać prognozy.",
-        "en": "The chimney on your left belongs to the Wola heating plant, which spends most of the year doing nothing, as intended. Two big power stations elsewhere in the city supply Warsaw with its everyday heat. This one is fired up only when the temperature drops below freezing and the other two cannot keep pace. If something is coming out of the chimney, there is no need to check the forecast."
+        "pl": "Komin po lewej należy do Ciepłowni Wola, która przez większą część roku stoi bezczynnie, i to zgodnie z planem. Na co dzień miasto grzeją dwie duże elektrociepłownie, Siekierki i Żerań. Tę uruchamia się dopiero w porządny mróz, gdy tamte przestają nadążać. Jeżeli więc z komina coś leci, nie trzeba sprawdzać prognozy.",
+        "en": "The chimney on your left belongs to the Wola heating plant, which spends most of the year doing nothing, as intended. Two big power stations elsewhere in the city supply Warsaw with its everyday heat. This one is fired up only in a hard frost, when the other two cannot keep pace. If something is coming out of the chimney, there is no need to check the forecast."
       }
     },
     {
@@ -130,12 +130,12 @@
       "alongM": 1385,
       "center": [52.220074, 20.915894],
       "captions": {
-        "pl": "Po prawej leżą Glinianki Jelonek: doły po glinie, które zalała woda. Kopano tu dla Bogumiła Schneidera, przybysza z Westfalii, który przyjechał jako Gotlieb i zmienił imię na polskie. Jego cegły poszły między innymi na rosyjskie forty. Jeden z nich, Chrzanów, stanął niecałe dwa kilometry stąd, żeby pilnować tej samej szosy. Dostawa była więc wyjątkowo krótka.",
-        "en": "The ponds on your right are flooded clay pits. The digging was for Bogumił Schneider, who came from Westphalia as Gotlieb and swapped the name for a Polish one. His bricks went into the Russian forts around Warsaw, among other things. One of them was built less than two kilometres ahead, to guard this very road. It must have been an easy delivery."
+        "pl": "Po prawej, za drzewami, kryją się Glinianki Jelonek, czyli zalane doły po glinie. Kopano tu dla Bogumiła Schneidera, który przyjechał z Westfalii jako Gotlieb i zmienił imię na polskie. Jego cegły trafiły między innymi do rosyjskich fortów. Jeden z nich, Chrzanów, stanął niecałe dwa kilometry stąd, żeby pilnować tej samej szosy. Dostawa była więc krótka.",
+        "en": "Behind the trees on your right are ponds, or rather flooded clay pits. The digging was for Bogumił Schneider, who came from Westphalia as Gotlieb and swapped the name for a Polish one. His bricks went into the Russian forts around Warsaw, among other things. One of them was built less than two kilometres ahead, to guard this very road. It must have been an easy delivery."
       },
       "spoken": {
-        "pl": "Po prawej leżą Glinianki Jelonek: doły po glinie, które zalała woda. Kopano tu dla Bogumiła Schneidera, przybysza z Westfalii, który przyjechał jako Gotlieb i zmienił imię na polskie. Jego cegły poszły między innymi na rosyjskie forty. Jeden z nich, Chrzanów, stanął niecałe dwa kilometry stąd, żeby pilnować tej samej szosy. Dostawa była więc wyjątkowo krótka.",
-        "en": "The ponds on your right are flooded clay pits. The digging was for Bogumił Schneider, who came from Westphalia as Gotlieb and swapped the name for a Polish one. His bricks went into the Russian forts around Warsaw, among other things. One of them was built less than two kilometres ahead, to guard this very road. It must have been an easy delivery."
+        "pl": "Po prawej, za drzewami, kryją się Glinianki Jelonek, czyli zalane doły po glinie. Kopano tu dla Bogumiła Sznajdera, który przyjechał z Westfalii jako Gotlib i zmienił imię na polskie. Jego cegły trafiły między innymi do rosyjskich fortów. Jeden z nich, Chrzanów, stanął niecałe dwa kilometry stąd, żeby pilnować tej samej szosy. Dostawa była więc krótka.",
+        "en": "Behind the trees on your right are ponds, or rather flooded clay pits. The digging was for Bogumił Schneider, who came from Westphalia as Gotlieb and swapped the name for a Polish one. His bricks went into the Russian forts around Warsaw, among other things. One of them was built less than two kilometres ahead, to guard this very road. It must have been an easy delivery."
       }
     },
     {
@@ -147,11 +147,11 @@
       "alongM": 1590,
       "center": [52.219407, 20.913089],
       "captions": {
-        "pl": "Po lewej następny dół tej samej cegielni, Glinianki Sznajdra. W ostatniej scenie filmu Barei wpada do nich słomiany miś, który urwał się ze śmigłowca. W 2011 roku dzielnica ustawiła na wodzie jego replikę. Nie minął rok i ktoś ją spalił. Następną, przy Górczewskiej, też. Teraz glinianek pilnuje miś mały, metalowy i z cegłą w łapie.",
+        "pl": "Po lewej następny dół tej samej cegielni, Glinianki Sznajdra. W ostatniej scenie „Misia” Barei wpada do nich słomiany olbrzym, który urwał się ze śmigłowca. W 2011 roku na wodzie stanęła jego replika. Nie minął rok i ktoś ją spalił. Następną, przy Górczewskiej, też. Teraz pilnuje tu miś mały, metalowy i z cegłą w łapie.",
         "en": "On your left, another pit from the same brickworks. Poles know it from the last scene of Miś, or Teddy Bear, a cult comedy about life under communism: a giant straw bear breaks loose from a helicopter and drops into this pond. In 2011 a replica was put on the water. Somebody burned it within a year, and its successor went the same way. The bear here now is small, made of metal, and holds a brick."
       },
       "spoken": {
-        "pl": "Po lewej następny dół tej samej cegielni, Glinianki Sznajdra. W ostatniej scenie filmu Barei wpada do nich słomiany miś, który urwał się ze śmigłowca. W dwa tysiące jedenastym roku dzielnica ustawiła na wodzie jego replikę. Nie minął rok i ktoś ją spalił. Następną, przy Górczewskiej, też. Teraz glinianek pilnuje miś mały, metalowy i z cegłą w łapie.",
+        "pl": "Po lewej następny dół tej samej cegielni, Glinianki Sznajdra. W ostatniej scenie „Misia” Barei wpada do nich słomiany olbrzym, który urwał się ze śmigłowca. W dwa tysiące jedenastym roku na wodzie stanęła jego replika. Nie minął rok i ktoś ją spalił. Następną, przy Górczewskiej, też. Teraz pilnuje tu miś mały, metalowy i z cegłą w łapie.",
         "en": "On your left, another pit from the same brickworks. Poles know it from the last scene of Miś, or Teddy Bear, a cult comedy about life under communism: a giant straw bear breaks loose from a helicopter and drops into this pond. In twenty eleven a replica was put on the water. Somebody burned it within a year, and its successor went the same way. The bear here now is small, made of metal, and holds a brick."
       }
     },
@@ -161,14 +161,14 @@
       "category": "trivia",
       "priority": 80,
       "tone": "standard",
-      "alongM": 1890,
-      "center": [52.218431, 20.908984],
+      "alongM": 1975,
+      "center": [52.218154, 20.907821],
       "captions": {
-        "pl": "Po prawej szkoła muzyczna. Napis przy niej głosi, że w tym miejscu 2 listopada 1830 roku Chopin pożegnał przyjaciół i na zawsze wyjechał z Polski. Miała tu stać Żółta Karczma. Badacz jego życia Piotr Mysłakowski uważa jednak, że to za daleko od rogatki, gdzie wsiadł do dyliżansu, i że żegnano się w gospodzie przy Młynarskiej. Data się więc zgadza, a adres raczej nie.",
+        "pl": "Po prawej szkoła muzyczna. Napis obok niej głosi, że 2 listopada 1830 roku Chopin pożegnał tu przyjaciół i na zawsze wyjechał z Polski. Miała tu stać Żółta Karczma. Badacz Chopina Piotr Mysłakowski uważa jednak, że to za daleko od rogatki, gdzie czekał dyliżans. Data się więc zgadza, a adres raczej nie.",
         "en": "On your right is a music school. An inscription next to it says that here, on the 2nd of November 1830, Chopin said goodbye to his friends and left Poland for good. Tradition puts a yellow tavern here. The Chopin scholar Piotr Mysłakowski thinks that was too far from the toll gate where he caught the mail coach, and prefers an inn closer to town. So the date is right. The address probably is not."
       },
       "spoken": {
-        "pl": "Po prawej szkoła muzyczna. Napis przy niej głosi, że w tym miejscu drugiego listopada tysiąc osiemset trzydziestego roku Chopin pożegnał przyjaciół i na zawsze wyjechał z Polski. Miała tu stać Żółta Karczma. Badacz jego życia Piotr Mysłakowski uważa jednak, że to za daleko od rogatki, gdzie wsiadł do dyliżansu, i że żegnano się w gospodzie przy Młynarskiej. Data się więc zgadza, a adres raczej nie.",
+        "pl": "Po prawej szkoła muzyczna. Napis obok niej głosi, że drugiego listopada tysiąc osiemset trzydziestego roku Chopin pożegnał tu przyjaciół i na zawsze wyjechał z Polski. Miała tu stać Żółta Karczma. Badacz Chopina Piotr Mysłakowski uważa jednak, że to za daleko od rogatki, gdzie czekał dyliżans. Data się więc zgadza, a adres raczej nie.",
         "en": "On your right is a music school. An inscription next to it says that here, on the second of November eighteen thirty, Chopin said goodbye to his friends and left Poland for good. Tradition puts a yellow tavern here. The Chopin scholar Piotr Mysłakowski thinks that was too far from the toll gate where he caught the mail coach, and prefers an inn closer to town. So the date is right. The address probably is not."
       }
     },
@@ -181,12 +181,12 @@
       "alongM": 2400,
       "center": [52.217045, 20.90187],
       "captions": {
-        "pl": "6 sierpnia 1944 roku Niemcy pognali przez Jelonki do Pruszkowa kilka tysięcy cywilów, których trzymali wcześniej w halach warsztatów kolejowych na Woli. Po drodze wyciągali z tłumu młodych mężczyzn i rozstrzeliwali ich na miejscu. Zabijali też tych, którzy nie mieli siły iść dalej, i tych, którzy zatrzymali się, żeby napić się wody albo zerwać warzywa z ogródków.",
-        "en": "This neighbourhood is Jelonki. On the 6th of August 1944, during the Warsaw Uprising, the Germans marched several thousand civilians through it, from railway workshops in Wola to the town of Pruszków. On the way they pulled young men out of the crowd and shot them. They also killed those too weak to go on, and those who stopped to drink water or pick vegetables from the allotments."
+        "pl": "6 sierpnia 1944 roku Niemcy pognali przez Jelonki do Pruszkowa kilka tysięcy cywilów, przetrzymywanych wcześniej w warsztatach kolejowych na Woli. Po drodze wyciągali z tłumu młodych mężczyzn i rozstrzeliwali ich na miejscu. Zabijali też tych, którzy nie mieli siły iść albo zatrzymali się, żeby napić się wody.",
+        "en": "This neighbourhood is Jelonki. On the 6th of August 1944, during the Warsaw Uprising, the Germans marched several thousand civilians through it, from railway workshops in Wola to the town of Pruszków. On the way they pulled young men out of the crowd and shot them. They also killed those too weak to go on, and those who stopped to drink water."
       },
       "spoken": {
-        "pl": "Szóstego sierpnia tysiąc dziewięćset czterdziestego czwartego roku Niemcy pognali przez Jelonki do Pruszkowa kilka tysięcy cywilów, których trzymali wcześniej w halach warsztatów kolejowych na Woli. Po drodze wyciągali z tłumu młodych mężczyzn i rozstrzeliwali ich na miejscu. Zabijali też tych, którzy nie mieli siły iść dalej, i tych, którzy zatrzymali się, żeby napić się wody albo zerwać warzywa z ogródków.",
-        "en": "This neighbourhood is Jelonki. On the sixth of August nineteen forty-four, during the Warsaw Uprising, the Germans marched several thousand civilians through it, from railway workshops in Wola to the town of Pruszków. On the way they pulled young men out of the crowd and shot them. They also killed those too weak to go on, and those who stopped to drink water or pick vegetables from the allotments."
+        "pl": "Szóstego sierpnia tysiąc dziewięćset czterdziestego czwartego roku Niemcy pognali przez Jelonki do Pruszkowa kilka tysięcy cywilów, przetrzymywanych wcześniej w warsztatach kolejowych na Woli. Po drodze wyciągali z tłumu młodych mężczyzn i rozstrzeliwali ich na miejscu. Zabijali też tych, którzy nie mieli siły iść albo zatrzymali się, żeby napić się wody.",
+        "en": "This neighbourhood is Jelonki. On the sixth of August nineteen forty-four, during the Warsaw Uprising, the Germans marched several thousand civilians through it, from railway workshops in Wola to the town of Pruszków. On the way they pulled young men out of the crowd and shot them. They also killed those too weak to go on, and those who stopped to drink water."
       }
     },
     {
@@ -198,11 +198,11 @@
       "alongM": 3045,
       "center": [52.21655, 20.892461],
       "captions": {
-        "pl": "Ulica po lewej nazywa się Dostawcza i zachowuje się zgodnie z nazwą: obok stoją hurtownia i salony samochodowe. Dalej jest już Karolin. W XIX wieku był to folwark z trzynastoma mieszkańcami, a w 1949 roku stało tam osiem domów. Kto wysiada na Dostawczej, ma za sobą prawie całą drogę. Reszta jedzie zobaczyć, co w końcu trafiło się Karolinowi.",
+        "pl": "Po lewej ulica Dostawcza. Nazwa zobowiązuje: obok hurtownia, a dalej salony samochodowe. Potem jest już Karolin. W XIX wieku był to folwark z trzynastoma mieszkańcami, a w 1949 roku stało tam osiem domów. Kto wysiada na Dostawczej, przejechał prawie całą trasę. Reszta zobaczy, co przytrafiło się Karolinowi.",
         "en": "The street on your left is Dostawcza, roughly Delivery Street, and it lives up to the name: a wholesaler, then one car showroom after another. Ahead is Karolin. In the 19th century it was a manor farm with thirteen residents, and in 1949 it still had only eight houses. Anyone getting off at Dostawcza has done nearly the whole road. The rest of us will see what finally came to Karolin."
       },
       "spoken": {
-        "pl": "Ulica po lewej nazywa się Dostawcza i zachowuje się zgodnie z nazwą: obok stoją hurtownia i salony samochodowe. Dalej jest już Karolin. W dziewiętnastym wieku był to folwark z trzynastoma mieszkańcami, a w tysiąc dziewięćset czterdziestym dziewiątym roku stało tam osiem domów. Kto wysiada na Dostawczej, ma za sobą prawie całą drogę. Reszta jedzie zobaczyć, co w końcu trafiło się Karolinowi.",
+        "pl": "Po lewej ulica Dostawcza. Nazwa zobowiązuje: obok hurtownia, a dalej salony samochodowe. Potem jest już Karolin. W dziewiętnastym wieku był to folwark z trzynastoma mieszkańcami, a w tysiąc dziewięćset czterdziestym dziewiątym roku stało tam osiem domów. Kto wysiada na Dostawczej, przejechał prawie całą trasę. Reszta zobaczy, co przytrafiło się Karolinowi.",
         "en": "The street on your left is Dostawcza, roughly Delivery Street, and it lives up to the name: a wholesaler, then one car showroom after another. Ahead is Karolin. In the nineteenth century it was a manor farm with thirteen residents, and in nineteen forty-nine it still had only eight houses. Anyone getting off at Dostawcza has done nearly the whole road. The rest of us will see what finally came to Karolin."
       }
     },
@@ -215,12 +215,12 @@
       "alongM": 3445,
       "center": [52.21655, 20.886589],
       "captions": {
-        "pl": "Po prawej stacja metra Karolin. Budowę tego odcinka zakończono jesienią 2026 roku, a pierwszych pasażerów zapowiedziano na następny. W wykopach trafiono na zdobioną ceramikę, kości zwierząt i osełkę, więc ktoś tu gotował i ostrzył noże na długo przed nami. Zaczęliśmy na pętli wykrojonej z cmentarza, kończymy przy metrze na dawnym folwarku. Szosa idzie dalej, w stronę Poznania.",
-        "en": "On your right is Karolin metro station. This stretch of the line was finished in the autumn of 2026, with the first passengers due the year after. The digging turned up decorated pottery, animal bones and a whetstone, so people were cooking and sharpening knives here long before us. We started at a tram loop cut out of a cemetery and end at a metro station on an old manor farm. The road carries on, towards Poznań."
+        "pl": "Po prawej stacja metra Karolin. Budowę skończono jesienią 2026 roku, a otwarcie zapowiedziano na początek następnego. W wykopach trafiono na śmietnik z późnego średniowiecza: zdobioną ceramikę, kości zwierząt i osełkę. Zaczęliśmy między cmentarzami, kończymy przy metrze na dawnym folwarku. Szosa idzie dalej, w stronę Poznania.",
+        "en": "On your right is Karolin metro station. This stretch of the line was finished in the autumn of 2026, with the first passengers promised for early the next year. The digging turned up a late medieval rubbish pit, with decorated pottery, animal bones and a whetstone. We started between two cemeteries and end at a metro station on an old manor farm. The road carries on, towards Poznań."
       },
       "spoken": {
-        "pl": "Po prawej stacja metra Karolin. Budowę tego odcinka zakończono jesienią dwa tysiące dwudziestego szóstego roku, a pierwszych pasażerów zapowiedziano na następny. W wykopach trafiono na zdobioną ceramikę, kości zwierząt i osełkę, więc ktoś tu gotował i ostrzył noże na długo przed nami. Zaczęliśmy na pętli wykrojonej z cmentarza, kończymy przy metrze na dawnym folwarku. Szosa idzie dalej, w stronę Poznania.",
-        "en": "On your right is Karolin metro station. This stretch of the line was finished in the autumn of twenty twenty-six, with the first passengers due the year after. The digging turned up decorated pottery, animal bones and a whetstone, so people were cooking and sharpening knives here long before us. We started at a tram loop cut out of a cemetery and end at a metro station on an old manor farm. The road carries on, towards Poznań."
+        "pl": "Po prawej stacja metra Karolin. Budowę skończono jesienią dwa tysiące dwudziestego szóstego roku, a otwarcie zapowiedziano na początek następnego. W wykopach trafiono na śmietnik z późnego średniowiecza: zdobioną ceramikę, kości zwierząt i osełkę. Zaczęliśmy między cmentarzami, kończymy przy metrze na dawnym folwarku. Szosa idzie dalej, w stronę Poznania.",
+        "en": "On your right is Karolin metro station. This stretch of the line was finished in the autumn of twenty twenty-six, with the first passengers promised for early the next year. The digging turned up a late medieval rubbish pit, with decorated pottery, animal bones and a whetstone. We started between two cemeteries and end at a metro station on an old manor farm. The road carries on, towards Poznań."
       }
     }
   ]

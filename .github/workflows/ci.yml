@@ -40,6 +40,11 @@ jobs:
       - name: Validate content packs (default level)
         run: npm run validate:packs
 
+      - name: Check the built-in tours and that the app has their latest build
+        run: |
+          npm run content:check -- --voice
+          npm run content:build -- --check
+
       - name: Expo config smoke check
         run: npm run expo:check-config
 

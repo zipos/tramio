@@ -6,12 +6,12 @@
   "title": { "pl": "Tramwaj 11: praca i pieniądze", "en": "Tram 11: work and money" },
   "subtitle": { "pl": "Cm. Wolski → Sielce", "en": "Cm. Wolski → Sielce" },
   "description": {
-    "pl": "Przez fabryczną Wolę, biurowce, które ją zastąpiły, i place narysowane w osiemnastym wieku, aż na dół skarpy. Po torach, które miasto dwa razy skasowało i dwa razy położyło od nowa.",
+    "pl": "Przez fabryczną Wolę, biurowce, które ją zastąpiły, i place narysowane w osiemnastym wieku, aż na dół skarpy. Po drodze dwa odcinki, na których miasto skasowało tory, a po latach ułożyło je od nowa.",
     "en": "Through factory Wola, the offices that replaced it and squares drawn in the eighteenth century, then down the escarpment to Sielce. Two stretches of this track were once abandoned and have been laid again."
   },
   "lengthM": 10368,
   "minutes": 34,
-  "voice": "",
+  "voice": "Supertonic 3",
   "trigger": { "radiusM": 80, "dwellSec": 3 },
   "stops": [
     { "name": "Cm. Wolski", "coord": [52.22472, 20.93096], "alongM": 0 },
@@ -124,12 +124,12 @@
       "alongM": 10,
       "center": [52.224825, 20.930733],
       "captions": {
-        "pl": "Kiedy wyjedziemy z pętli, po prawej pokażą się dwa kościoły mariawitów. Starszy zaczął pękać, gdy obok puszczono tramwaje, więc parafia zbudowała drugi. Sama linia też przeszła poprawki. Na Kasprzaka i na Spacerowej miasto kiedyś zrezygnowało z tramwaju, a po kilkudziesięciu latach ułożyło tory od nowa. Pomiędzy jest Wola: fabryki i biurowce, które się na nich rozgościły.",
-        "en": "As we leave the loop, two churches come up on your right. They belong to the Mariavites, a small Polish denomination. The older began to crack when trams started running past it, so the parish built a second. The line has been corrected too: on two stretches the city gave up its trams, then relaid the tracks decades later. In between lies Wola, a district of factories, and the offices that moved in on top of them."
+        "pl": "Kiedy wyjedziemy z pętli, po prawej pokażą się dwa kościoły mariawitów. Starszy zaczął pękać, gdy obok puszczono tramwaje, więc parafia zbudowała drugi. Sama linia też przeszła poprawki. Na Kasprzaka i na Spacerowej miasto kiedyś zrezygnowało z tramwaju, a po kilkudziesięciu latach ułożyło tory od nowa. Najpierw będzie Wola: fabryki i biurowce, które się na nich rozgościły.",
+        "en": "As we leave the loop, two churches come up on your right. They belong to the Mariavites, a small Polish denomination. The older began to crack when trams started running past it, so the parish built a second. The line has been corrected too: on two stretches the city gave up its trams, then relaid the tracks decades later. First comes Wola, a district of factories, and the offices that moved in on top of them."
       },
       "spoken": {
-        "pl": "Kiedy wyjedziemy z pętli, po prawej pokażą się dwa kościoły mariawitów. Starszy zaczął pękać, gdy obok puszczono tramwaje, więc parafia zbudowała drugi. Sama linia też przeszła poprawki. Na Kasprzaka i na Spacerowej miasto kiedyś zrezygnowało z tramwaju, a po kilkudziesięciu latach ułożyło tory od nowa. Pomiędzy jest Wola: fabryki i biurowce, które się na nich rozgościły.",
-        "en": "As we leave the loop, two churches come up on your right. They belong to the Mariavites, a small Polish denomination. The older began to crack when trams started running past it, so the parish built a second. The line has been corrected too: on two stretches the city gave up its trams, then relaid the tracks decades later. In between lies Wola, a district of factories, and the offices that moved in on top of them."
+        "pl": "Kiedy wyjedziemy z pętli, po prawej pokażą się dwa kościoły mariawitów. Starszy zaczął pękać, gdy obok puszczono tramwaje, więc parafia zbudowała drugi. Sama linia też przeszła poprawki. Na Kasprzaka i na Spacerowej miasto kiedyś zrezygnowało z tramwaju, a po kilkudziesięciu latach ułożyło tory od nowa. Najpierw będzie Wola: fabryki i biurowce, które się na nich rozgościły.",
+        "en": "As we leave the loop, two churches come up on your right. They belong to the Mariavites, a small Polish denomination. The older began to crack when trams started running past it, so the parish built a second. The line has been corrected too: on two stretches the city gave up its trams, then relaid the tracks decades later. First comes Wola, a district of factories, and the offices that moved in on top of them."
       }
     },
     {
@@ -141,12 +141,12 @@
       "alongM": 360,
       "center": [52.224711, 20.934114],
       "captions": {
-        "pl": "Po lewej Cmentarz Powstańców Warszawy, największy cmentarz wojenny w Polsce. Według ksiąg leży tu 104 105 osób, w większości bezimiennie. Czworo na pięcioro to cywile. W sierpniu 1946 roku przywieziono tu w stu siedemnastu trumnach prochy zamordowanych i spalonych w czasie powstania. Pogrzeb odbył się w kościele Zbawiciela, na trasie tego tramwaju.",
-        "en": "On your left is the Cemetery of the Warsaw Insurgents, the largest war cemetery in Poland. Its registers count 104,105 dead, most of them unnamed, four in five civilians. In August 1946, one hundred and seventeen coffins were brought here with the ashes of people murdered and burned during the 1944 rising. The funeral was at the Church of the Holy Saviour, further along this line."
+        "pl": "Po lewej Cmentarz Powstańców Warszawy, największy cmentarz wojenny w Polsce. Według ksiąg leży tu 104 105 osób, większość w bezimiennych mogiłach. Cztery na pięć to cywile. W 1946 roku przywieziono tu w stu siedemnastu trumnach prochy zamordowanych i spalonych w czasie powstania. Kondukt wyruszył z kościoła Zbawiciela, przy trasie tego tramwaju.",
+        "en": "On your left is the Cemetery of the Warsaw Insurgents, the largest war cemetery in Poland. Its registers count 104,105 dead, most of them in unnamed graves. Four in five were civilians. In 1946, one hundred and seventeen coffins were brought here with the ashes of people murdered and burned in the 1944 rising. They came from the Church of the Holy Saviour, further along this line."
       },
       "spoken": {
-        "pl": "Po lewej Cmentarz Powstańców Warszawy, największy cmentarz wojenny w Polsce. Według ksiąg leży tu sto cztery tysiące sto pięć osób, w większości bezimiennie. Czworo na pięcioro to cywile. W sierpniu tysiąc dziewięćset czterdziestego szóstego roku przywieziono tu w stu siedemnastu trumnach prochy zamordowanych i spalonych w czasie powstania. Pogrzeb odbył się w kościele Zbawiciela, na trasie tego tramwaju.",
-        "en": "On your left is the Cemetery of the Warsaw Insurgents, the largest war cemetery in Poland. Its registers count one hundred and four thousand, one hundred and five dead, most of them unnamed, four in five civilians. In August nineteen forty-six, one hundred and seventeen coffins were brought here with the ashes of people murdered and burned during the nineteen forty-four rising. The funeral was at the Church of the Holy Saviour, further along this line."
+        "pl": "Po lewej Cmentarz Powstańców Warszawy, największy cmentarz wojenny w Polsce. Według ksiąg leży tu sto cztery tysiące sto pięć osób, większość w bezimiennych mogiłach. Cztery na pięć to cywile. W tysiąc dziewięćset czterdziestym szóstym roku przywieziono tu w stu siedemnastu trumnach prochy zamordowanych i spalonych w czasie powstania. Kondukt wyruszył z kościoła Zbawiciela, przy trasie tego tramwaju.",
+        "en": "On your left is the Cemetery of the Warsaw Insurgents, the largest war cemetery in Poland. Its registers count one hundred and four thousand, one hundred and five dead, most of them in unnamed graves. Four in five were civilians. In nineteen forty-six, one hundred and seventeen coffins were brought here with the ashes of people murdered and burned in the nineteen forty-four rising. They came from the Church of the Holy Saviour, further along this line."
       }
     },
     {
@@ -158,12 +158,12 @@
       "alongM": 820,
       "center": [52.226188, 20.940373],
       "captions": {
-        "pl": "Zjeżdżamy do wykopu, który zrobiono dla samochodów. Dopiero w 2024 roku auta przeniesiono na górę, a dołem pojechały tramwaje. Nad murem po lewej jest reduta i kościół świętego Wawrzyńca. Po szturmie w 1831 roku Rosjanie zrobili z niego cerkiew i na pamiątkę wmurowali w ściany dwanaście własnych luf armatnich z kulami. Nadal tam są.",
-        "en": "The tram drops into a trench that was dug for cars. Only in 2024 were they sent up to ground level, and the trams got the trench. Above the wall on your left is a redoubt, with the church of Saint Lawrence. The Russians stormed it in 1831, turned the church into an Orthodox one, and set twelve of their own cannon barrels into its walls as a souvenir. They are still there."
+        "pl": "Zjeżdżamy do wykopu, który zrobiono dla samochodów. Dopiero w 2024 roku auta przeniesiono na górę, a dołem pojechały tramwaje. Nad murem po lewej jest reduta i kościół świętego Wawrzyńca. Po zdobyciu reduty w 1831 roku Rosjanie zamienili kościół na cerkiew i na pamiątkę wmurowali w ściany lufy i kule armatnie. Kule tkwią tam do dziś.",
+        "en": "The tram drops into a trench that was dug for cars. Only in 2024 were they sent up to ground level, and the trams got the trench. Above the wall on your left is a redoubt, with the church of Saint Lawrence. The Russians stormed it in 1831, turned the church into an Orthodox one, and set gun barrels and cannonballs into its walls as a souvenir. The cannonballs are still there."
       },
       "spoken": {
-        "pl": "Zjeżdżamy do wykopu, który zrobiono dla samochodów. Dopiero w dwa tysiące dwudziestym czwartym roku auta przeniesiono na górę, a dołem pojechały tramwaje. Nad murem po lewej jest reduta i kościół świętego Wawrzyńca. Po szturmie w tysiąc osiemset trzydziestym pierwszym roku Rosjanie zrobili z niego cerkiew i na pamiątkę wmurowali w ściany dwanaście własnych luf armatnich z kulami. Nadal tam są.",
-        "en": "The tram drops into a trench that was dug for cars. Only in twenty twenty-four were they sent up to ground level, and the trams got the trench. Above the wall on your left is a redoubt, with the church of Saint Lawrence. The Russians stormed it in eighteen thirty-one, turned the church into an Orthodox one, and set twelve of their own cannon barrels into its walls as a souvenir. They are still there."
+        "pl": "Zjeżdżamy do wykopu, który zrobiono dla samochodów. Dopiero w dwa tysiące dwudziestym czwartym roku auta przeniesiono na górę, a dołem pojechały tramwaje. Nad murem po lewej jest reduta i kościół świętego Wawrzyńca. Po zdobyciu reduty w tysiąc osiemset trzydziestym pierwszym roku Rosjanie zamienili kościół na cerkiew i na pamiątkę wmurowali w ściany lufy i kule armatnie. Kule tkwią tam do dziś.",
+        "en": "The tram drops into a trench that was dug for cars. Only in twenty twenty-four were they sent up to ground level, and the trams got the trench. Above the wall on your left is a redoubt, with the church of Saint Lawrence. The Russians stormed it in eighteen thirty-one, turned the church into an Orthodox one, and set gun barrels and cannonballs into its walls as a souvenir. The cannonballs are still there."
       }
     },
     {
@@ -226,12 +226,12 @@
       "alongM": 2930,
       "center": [52.228796, 20.971019],
       "captions": {
-        "pl": "Pomnik po lewej to Marcin Kasprzak, dekarz i socjalista. W 1904 roku prowadził przy tej ulicy tajną drukarnię. Kiedy otoczyła ją policja, zastrzelił czterech żandarmów, a w następnym roku go powieszono. W Polsce Ludowej dostał ulicę, pomnik i zakłady radiowe. Zakłady robiły magnetofony, więc w wielu domach Kasprzak stał na półce i grał z kasety.",
-        "en": "The monument on your left is to Marcin Kasprzak, a roofer and a socialist. In 1904 he ran a secret printing press on this street. When the police surrounded it he shot four of them dead, and the next year he was hanged. Communist Poland gave him a street, a monument and a radio factory, which put his name on its tape recorders. In many Polish homes Kasprzak sat on a shelf and played cassettes."
+        "pl": "Pomnik po lewej to Marcin Kasprzak, dekarz i socjalista. W 1904 roku prowadził przy tej ulicy tajną drukarnię. Kiedy otoczyła ją policja, zaczął strzelać. Zginęło czterech żandarmów, a jego w następnym roku powieszono. W Polsce Ludowej dostał ulicę, pomnik i zakłady radiowe. Zakłady robiły magnetofony, więc w wielu domach Kasprzak stał na półce i grał z kasety.",
+        "en": "The monument on your left is to Marcin Kasprzak, a roofer and a socialist. In 1904 he ran a secret printing press on this street. When the police surrounded it, he opened fire. Four of them died, and the next year he was hanged. Communist Poland gave him a street, a monument and a radio factory, which put his name on its tape recorders. In many Polish homes Kasprzak sat on a shelf and played cassettes."
       },
       "spoken": {
-        "pl": "Pomnik po lewej to Marcin Kasprzak, dekarz i socjalista. W tysiąc dziewięćset czwartym roku prowadził przy tej ulicy tajną drukarnię. Kiedy otoczyła ją policja, zastrzelił czterech żandarmów, a w następnym roku go powieszono. W Polsce Ludowej dostał ulicę, pomnik i zakłady radiowe. Zakłady robiły magnetofony, więc w wielu domach Kasprzak stał na półce i grał z kasety.",
-        "en": "The monument on your left is to Marcin Kasprzak, a roofer and a socialist. In nineteen oh four he ran a secret printing press on this street. When the police surrounded it he shot four of them dead, and the next year he was hanged. Communist Poland gave him a street, a monument and a radio factory, which put his name on its tape recorders. In many Polish homes Kasprzak sat on a shelf and played cassettes."
+        "pl": "Pomnik po lewej to Marcin Kasprzak, dekarz i socjalista. W tysiąc dziewięćset czwartym roku prowadził przy tej ulicy tajną drukarnię. Kiedy otoczyła ją policja, zaczął strzelać. Zginęło czterech żandarmów, a jego w następnym roku powieszono. W Polsce Ludowej dostał ulicę, pomnik i zakłady radiowe. Zakłady robiły magnetofony, więc w wielu domach Kasprzak stał na półce i grał z kasety.",
+        "en": "The monument on your left is to Marcin Kasprzak, a roofer and a socialist. In nineteen oh four he ran a secret printing press on this street. When the police surrounded it, he opened fire. Four of them died, and the next year he was hanged. Communist Poland gave him a street, a monument and a radio factory, which put his name on its tape recorders. In many Polish homes Kasprzak sat on a shelf and played cassettes."
       }
     },
     {
@@ -260,12 +260,12 @@
       "alongM": 4010,
       "center": [52.230741, 20.986494],
       "captions": {
-        "pl": "Po prawej ścięty walec z brązu. Przedstawia wejście do kanału. Jego stopni trzymają się rzeźbione dłonie. Dziesiątego maja 1943 roku włazem w jezdni tej ulicy wyszło około czterdziestu bojowców Żydowskiej Organizacji Bojowej. Uciekli z płonącego getta i spędzili w kanałach ponad dobę. Kilka osób odłączyło się pod ziemią i nie zdążyło na ciężarówkę.",
-        "en": "On your right is a bronze cylinder, cut at a slant. It stands for the way into a sewer, and sculpted hands grip its rungs. On the tenth of May 1943, about forty fighters of the Jewish Combat Organisation climbed out of a manhole in this street. They had escaped the burning ghetto and spent more than a day underground. Several others had lost the group and were not there when the lorry left."
+        "pl": "Po prawej skośnie ścięty walec z brązu. Przedstawia wejście do kanału, stopni trzymają się rzeźbione dłonie. Dziesiątego maja 1943 roku włazem w tej ulicy wyszło kilkudziesięciu bojowców Żydowskiej Organizacji Bojowej. Uciekli z płonącego getta i spędzili w kanałach ponad dobę. Część grupy była jeszcze pod ziemią, kiedy odjechała ciężarówka.",
+        "en": "On your right is a bronze cylinder, cut at a slant. It stands for the way into a sewer, and sculpted hands grip its rungs. On the tenth of May 1943, several dozen fighters of the Jewish Combat Organisation climbed out of a manhole in this street. They had escaped the burning ghetto and spent more than a day underground. Some of the group were still in the sewers when the lorry sent for them drove away."
       },
       "spoken": {
-        "pl": "Po prawej ścięty walec z brązu. Przedstawia wejście do kanału. Jego stopni trzymają się rzeźbione dłonie. Dziesiątego maja tysiąc dziewięćset czterdziestego trzeciego roku włazem w jezdni tej ulicy wyszło około czterdziestu bojowców Żydowskiej Organizacji Bojowej. Uciekli z płonącego getta i spędzili w kanałach ponad dobę. Kilka osób odłączyło się pod ziemią i nie zdążyło na ciężarówkę.",
-        "en": "On your right is a bronze cylinder, cut at a slant. It stands for the way into a sewer, and sculpted hands grip its rungs. On the tenth of May nineteen forty-three, about forty fighters of the Jewish Combat Organisation climbed out of a manhole in this street. They had escaped the burning ghetto and spent more than a day underground. Several others had lost the group and were not there when the lorry left."
+        "pl": "Po prawej skośnie ścięty walec z brązu. Przedstawia wejście do kanału, stopni trzymają się rzeźbione dłonie. Dziesiątego maja tysiąc dziewięćset czterdziestego trzeciego roku włazem w tej ulicy wyszło kilkudziesięciu bojowców Żydowskiej Organizacji Bojowej. Uciekli z płonącego getta i spędzili w kanałach ponad dobę. Część grupy była jeszcze pod ziemią, kiedy odjechała ciężarówka.",
+        "en": "On your right is a bronze cylinder, cut at a slant. It stands for the way into a sewer, and sculpted hands grip its rungs. On the tenth of May nineteen forty-three, several dozen fighters of the Jewish Combat Organisation climbed out of a manhole in this street. They had escaped the burning ghetto and spent more than a day underground. Some of the group were still in the sewers when the lorry sent for them drove away."
       }
     },
     {
@@ -278,11 +278,11 @@
       "center": [52.231409, 20.989999],
       "captions": {
         "pl": "Po lewej, między szkłem, stare hale fabryki Norblina. Robiono tu platery, czyli sztućce i zastawy powleczone srebrem, tak dobre, że wolno było wybijać na nich carskiego orła. W niepodległej Polsce doszły łuski i pociski, około dwóch milionów miesięcznie. Od strony ulicy brakuje muru i kawałka hali. Rozebrano je w 2014 roku, żeby poszerzyć Prostą.",
-        "en": "Between the glass on your left are the old halls of the Norblin factory. It made silver-plated cutlery, good enough to be stamped with the tsar’s two-headed eagle. In independent Poland it added rifle cases and bullets, about two million a month. Along the street a wall is missing, and so is a slice of one hall. Both were pulled down in 2014 so that Prosta could be widened."
+        "en": "Between the glass on your left are the old halls of the Norblin factory. It made silver-plated cutlery, good enough to be stamped with the tsar’s two-headed eagle. In independent Poland it also turned out cartridge cases and bullets for army rifles, about two million a month. Along the street a wall is missing, and so is a slice of one hall. Both were pulled down in 2014 so that Prosta could be widened."
       },
       "spoken": {
         "pl": "Po lewej, między szkłem, stare hale fabryki Norblina. Robiono tu platery, czyli sztućce i zastawy powleczone srebrem, tak dobre, że wolno było wybijać na nich carskiego orła. W niepodległej Polsce doszły łuski i pociski, około dwóch milionów miesięcznie. Od strony ulicy brakuje muru i kawałka hali. Rozebrano je w dwa tysiące czternastym roku, żeby poszerzyć Prostą.",
-        "en": "Between the glass on your left are the old halls of the Norblin factory. It made silver-plated cutlery, good enough to be stamped with the tsar’s two-headed eagle. In independent Poland it added rifle cases and bullets, about two million a month. Along the street a wall is missing, and so is a slice of one hall. Both were pulled down in twenty fourteen so that Prosta could be widened."
+        "en": "Between the glass on your left are the old halls of the Norblin factory. It made silver-plated cutlery, good enough to be stamped with the tsar’s two-headed eagle. In independent Poland it also turned out cartridge cases and bullets for army rifles, about two million a month. Along the street a wall is missing, and so is a slice of one hall. Both were pulled down in twenty fourteen so that Prosta could be widened."
       }
     },
     {
@@ -311,11 +311,11 @@
       "alongM": 4690,
       "center": [52.232636, 20.995985],
       "captions": {
-        "pl": "Stara kamienica po lewej stoi do ronda na skos, bo trzyma się ulicy, której już tu nie ma. Zbudowano ją przy Twardej w 1911 roku. W latach pięćdziesiątych Twardą przecięła nowa arteria, dzisiejsza aleja Jana Pawła, i zostały dwa kawałki, które się nie spotykają. Dom nadal ma adres przy Twardej. Ostatni lokatorzy wyprowadzili się w 2009.",
+        "pl": "Stara kamienica po lewej stoi do ronda na skos, bo trzyma się ulicy, której już tu nie ma. Zbudowano ją przy Twardej w 1911 roku. W latach pięćdziesiątych Twardą przecięła nowa arteria, dzisiejsza aleja Jana Pawła, i zostały dwa kawałki, które się nie spotykają. Dom nadal ma adres przy Twardej. Ostatnich lokatorów wykwaterowano w 2009.",
         "en": "The old tenement on your left stands at an odd angle to the roundabout, because it is lined up with a street that is no longer here. It was built on Twarda Street in 1911. In the 1950s a new artery was driven across Twarda, which was left as two pieces that never meet. The house has kept its old address. It has had no tenants since 2009."
       },
       "spoken": {
-        "pl": "Stara kamienica po lewej stoi do ronda na skos, bo trzyma się ulicy, której już tu nie ma. Zbudowano ją przy Twardej w tysiąc dziewięćset jedenastym roku. W latach pięćdziesiątych Twardą przecięła nowa arteria, dzisiejsza aleja Jana Pawła, i zostały dwa kawałki, które się nie spotykają. Dom nadal ma adres przy Twardej. Ostatni lokatorzy wyprowadzili się w dwa tysiące dziewiątym.",
+        "pl": "Stara kamienica po lewej stoi do ronda na skos, bo trzyma się ulicy, której już tu nie ma. Zbudowano ją przy Twardej w tysiąc dziewięćset jedenastym roku. W latach pięćdziesiątych Twardą przecięła nowa arteria, dzisiejsza aleja Jana Pawła, i zostały dwa kawałki, które się nie spotykają. Dom nadal ma adres przy Twardej. Ostatnich lokatorów wykwaterowano w dwa tysiące dziewiątym.",
         "en": "The old tenement on your left stands at an odd angle to the roundabout, because it is lined up with a street that is no longer here. It was built on Twarda Street in nineteen eleven. In the nineteen fifties a new artery was driven across Twarda, which was left as two pieces that never meet. The house has kept its old address. It has had no tenants since two thousand and nine."
       }
     },
@@ -332,7 +332,7 @@
         "en": "The tower on your right is Varso, three hundred and ten metres tall. In 2021 it became the tallest building in the European Union, provided you count the spire. That is eighty metres of it, and without it the title would have stayed with the Commerzbank Tower in Frankfurt. With it, Varso even beats the Shard in London, by less than half a metre. By then, though, London had left the Union."
       },
       "spoken": {
-        "pl": "Wieża po prawej to Varso, trzysta dziesięć metrów. W dwa tysiące dwudziestym pierwszym roku została najwyższym budynkiem Unii Europejskiej, ale trzeba doliczyć iglicę. Ma osiemdziesiąt metrów i bez niej wygrywałby wieżowiec Commerzbanku we Frankfurcie. Z iglicą Varso jest nawet o niecałe pół metra wyższe od londyńskiego Sharda. To akurat bez znaczenia, bo Londyn zdążył wyjść z Unii.",
+        "pl": "Wieża po prawej to Varso, trzysta dziesięć metrów. W dwa tysiące dwudziestym pierwszym roku została najwyższym budynkiem Unii Europejskiej, ale trzeba doliczyć iglicę. Ma osiemdziesiąt metrów i bez niej wygrywałby wieżowiec Komercbanku we Frankfurcie. Z iglicą Varso jest nawet o niecałe pół metra wyższe od londyńskiego Szarda. To akurat bez znaczenia, bo Londyn zdążył wyjść z Unii.",
         "en": "The tower on your right is Varso, three hundred and ten metres tall. In twenty twenty-one it became the tallest building in the European Union, provided you count the spire. That is eighty metres of it, and without it the title would have stayed with the Commerzbank Tower in Frankfurt. With it, Varso even beats the Shard in London, by less than half a metre. By then, though, London had left the Union."
       }
     },
@@ -349,8 +349,8 @@
         "en": "The tower on your left took twelve years to build. It was meant to be a city air terminal for LOT, the national airline, with a hotel on top. Work stopped for months at a time, until Marriott joined in. The hotel opened in October 1989, just in time for the foreign advisers on capitalism. People called them the Marriott brigades. In 2024 the hotel lost the name. The nickname stayed."
       },
       "spoken": {
-        "pl": "Wieżowiec po lewej budowano dwanaście lat. Miał być miejskim dworcem lotniczym LOT-u, z hotelem na górze. Budowa stawała na całe miesiące, aż dołączył Marriott. Hotel otwarto w październiku tysiąc dziewięćset osiemdziesiątego dziewiątego roku, w sam raz dla zagranicznych doradców od kapitalizmu. Nazwano ich brygadami Marriotta. W dwa tysiące dwudziestym czwartym hotel stracił nazwę, przezwisko zostało.",
-        "en": "The tower on your left took twelve years to build. It was meant to be a city air terminal for LOT, the national airline, with a hotel on top. Work stopped for months at a time, until Marriott joined in. The hotel opened in October nineteen eighty-nine, just in time for the foreign advisers on capitalism. People called them the Marriott brigades. In twenty twenty-four the hotel lost the name. The nickname stayed."
+        "pl": "Wieżowiec po lewej budowano dwanaście lat. Miał być miejskim dworcem lotniczym Lotu, z hotelem na górze. Budowa stawała na całe miesiące, aż dołączył Marriott. Hotel otwarto w październiku tysiąc dziewięćset osiemdziesiątego dziewiątego roku, w sam raz dla zagranicznych doradców od kapitalizmu. Nazwano ich brygadami Marriotta. W dwa tysiące dwudziestym czwartym hotel stracił nazwę, przezwisko zostało.",
+        "en": "The tower on your left took twelve years to build. It was meant to be a city air terminal for Lot, the national airline, with a hotel on top. Work stopped for months at a time, until Marriott joined in. The hotel opened in October nineteen eighty-nine, just in time for the foreign advisers on capitalism. People called them the Marriott brigades. In twenty twenty-four the hotel lost the name. The nickname stayed."
       }
     },
     {
@@ -396,12 +396,12 @@
       "alongM": 7120,
       "center": [52.219921, 21.016242],
       "captions": {
-        "pl": "Plac Zbawiciela zaplanowano w latach sześćdziesiątych osiemnastego wieku, razem z placem Politechniki, który mamy już za sobą. Bunkra nikt nie planował. Znaleziono go w 2011 roku przy remoncie torów, niemiecki, z czasu wojny. Miał trafić do Muzeum Wojska Polskiego, ale wyciąganie mogło opóźnić remont. Został więc pod ziemią, tuż obok szyn. Wygrał rozkład jazdy.",
-        "en": "Plac Zbawiciela, Saviour Square, was planned in the 1760s, together with the square by the university that is now behind us. Nobody planned the bunker. It turned up in 2011, a German one from the war, when the tram tracks were being repaired. It was meant for the army museum, but lifting it out might have delayed the repairs. So it stayed in the ground, right beside the rails. The timetable won."
+        "pl": "Plac Zbawiciela zaplanowano w latach sześćdziesiątych osiemnastego wieku, razem z placem Politechniki, który mamy już za sobą. Bunkra w planie nie było. Znaleziono go w 2011 roku przy remoncie torów, niemiecki, z czasu wojny. Miał trafić do Muzeum Wojska Polskiego, ale wyciąganie mogło opóźnić remont. Został więc pod ziemią, tuż obok szyn. Wygrał rozkład jazdy.",
+        "en": "Plac Zbawiciela, Saviour Square, was planned in the 1760s, together with the square by the university that is now behind us. The bunker was not in the plan. It turned up in 2011, a German one from the war, when the tram tracks were being repaired. It was meant for the army museum, but lifting it out might have delayed the repairs. So it stayed in the ground, right beside the rails. The timetable won."
       },
       "spoken": {
-        "pl": "Plac Zbawiciela zaplanowano w latach sześćdziesiątych osiemnastego wieku, razem z placem Politechniki, który mamy już za sobą. Bunkra nikt nie planował. Znaleziono go w dwa tysiące jedenastym roku przy remoncie torów, niemiecki, z czasu wojny. Miał trafić do Muzeum Wojska Polskiego, ale wyciąganie mogło opóźnić remont. Został więc pod ziemią, tuż obok szyn. Wygrał rozkład jazdy.",
-        "en": "Plac Zbawiciela, Saviour Square, was planned in the seventeen sixties, together with the square by the university that is now behind us. Nobody planned the bunker. It turned up in twenty eleven, a German one from the war, when the tram tracks were being repaired. It was meant for the army museum, but lifting it out might have delayed the repairs. So it stayed in the ground, right beside the rails. The timetable won."
+        "pl": "Plac Zbawiciela zaplanowano w latach sześćdziesiątych osiemnastego wieku, razem z placem Politechniki, który mamy już za sobą. Bunkra w planie nie było. Znaleziono go w dwa tysiące jedenastym roku przy remoncie torów, niemiecki, z czasu wojny. Miał trafić do Muzeum Wojska Polskiego, ale wyciąganie mogło opóźnić remont. Został więc pod ziemią, tuż obok szyn. Wygrał rozkład jazdy.",
+        "en": "Plac Zbawiciela, Saviour Square, was planned in the seventeen sixties, together with the square by the university that is now behind us. The bunker was not in the plan. It turned up in twenty eleven, a German one from the war, when the tram tracks were being repaired. It was meant for the army museum, but lifting it out might have delayed the repairs. So it stayed in the ground, right beside the rails. The timetable won."
       }
     },
     {
@@ -464,12 +464,12 @@
       "alongM": 8720,
       "center": [52.209691, 21.025471],
       "captions": {
-        "pl": "Zjeżdżamy ze skarpy, a za ogrodzeniem po lewej mamy ambasadę Rosji. Stoi w parku, na sztucznym wzgórzu. Budowano ją w połowie lat pięćdziesiątych z materiałów przywiezionych ze Związku Radzieckiego. Przysłano też pięciuset robotników z budowy Pałacu Kultury. Pałac był darem dla narodu polskiego. Tutaj ta sama ekipa pracowała już na swoim.",
-        "en": "We are going down the escarpment, and behind the fence on your left is the Russian embassy. It stands in a park, on an artificial hill. It was built in the mid-1950s, out of materials brought in from the Soviet Union. Five hundred workers were sent over from another building site, the Palace of Culture. The palace was a gift to the Polish nation. Here the same crew was working for itself."
+        "pl": "Zjeżdżamy ze skarpy, a za ogrodzeniem po lewej mamy ambasadę Rosji. Stoi w parku, na sztucznym wzgórzu. Budowano ją w połowie lat pięćdziesiątych z materiałów przywiezionych ze Związku Radzieckiego, a robotników przysłano z budowy Pałacu Kultury. Pałac był darem dla narodu polskiego. Tutaj ta sama ekipa pracowała już na swoim.",
+        "en": "We are going down the escarpment, and behind the fence on your left is the Russian embassy. It stands in a park, on an artificial hill. It was built in the mid-1950s, out of materials brought in from the Soviet Union, by workers sent over from another building site, the Palace of Culture. The palace was a gift to the Polish nation. Here the same crew was working for itself."
       },
       "spoken": {
-        "pl": "Zjeżdżamy ze skarpy, a za ogrodzeniem po lewej mamy ambasadę Rosji. Stoi w parku, na sztucznym wzgórzu. Budowano ją w połowie lat pięćdziesiątych z materiałów przywiezionych ze Związku Radzieckiego. Przysłano też pięciuset robotników z budowy Pałacu Kultury. Pałac był darem dla narodu polskiego. Tutaj ta sama ekipa pracowała już na swoim.",
-        "en": "We are going down the escarpment, and behind the fence on your left is the Russian embassy. It stands in a park, on an artificial hill. It was built in the mid-nineteen fifties, out of materials brought in from the Soviet Union. Five hundred workers were sent over from another building site, the Palace of Culture. The palace was a gift to the Polish nation. Here the same crew was working for itself."
+        "pl": "Zjeżdżamy ze skarpy, a za ogrodzeniem po lewej mamy ambasadę Rosji. Stoi w parku, na sztucznym wzgórzu. Budowano ją w połowie lat pięćdziesiątych z materiałów przywiezionych ze Związku Radzieckiego, a robotników przysłano z budowy Pałacu Kultury. Pałac był darem dla narodu polskiego. Tutaj ta sama ekipa pracowała już na swoim.",
+        "en": "We are going down the escarpment, and behind the fence on your left is the Russian embassy. It stands in a park, on an artificial hill. It was built in the mid-nineteen fifties, out of materials brought in from the Soviet Union, by workers sent over from another building site, the Palace of Culture. The palace was a gift to the Polish nation. Here the same crew was working for itself."
       }
     },
     {
@@ -481,12 +481,12 @@
       "alongM": 9180,
       "center": [52.206868, 21.030125],
       "captions": {
-        "pl": "Po prawej szary blok z granitu, z cofniętym parterem. To Uniwersus. Miał pokazywać osiągnięcia radzieckiej techniki, ale otwarto go jako księgarnię, jedną z najnowocześniejszych w Polsce. W latach dziewięćdziesiątych książki ustąpiły biurom, a potem właściciel chciał go zburzyć i postawić wieżowiec. Skończyło się inaczej. Od 2025 roku Uniwersus jest zabytkiem.",
-        "en": "On your right is a block of grey granite with a recessed ground floor. This is Uniwersus. It was planned as a showroom for the achievements of Soviet technology, but it opened as a bookshop, one of the most modern in Poland. In the 1990s the books gave way to offices, and later the owner wanted to knock it down for a tower. It ended differently. Since 2025 it has been a listed monument."
+        "pl": "Po prawej szary, obłożony kamieniem blok z cofniętym parterem. To Uniwersus. Miał pokazywać osiągnięcia radzieckiej techniki, ale otwarto go jako księgarnię, jedną z najnowocześniejszych w Polsce. W latach dziewięćdziesiątych książki ustąpiły biurom, a potem właściciel chciał go zburzyć i postawić wieżowiec. Skończyło się inaczej. Od 2025 roku Uniwersus jest zabytkiem.",
+        "en": "On your right is a grey block, clad in stone, with a recessed ground floor. This is Uniwersus. It was planned as a showroom for the achievements of Soviet technology, but it opened as a bookshop, one of the most modern in Poland. In the 1990s the books gave way to offices, and later the owner wanted to knock it down for a tower. It ended differently. Since 2025 it has been a listed monument."
       },
       "spoken": {
-        "pl": "Po prawej szary blok z granitu, z cofniętym parterem. To Uniwersus. Miał pokazywać osiągnięcia radzieckiej techniki, ale otwarto go jako księgarnię, jedną z najnowocześniejszych w Polsce. W latach dziewięćdziesiątych książki ustąpiły biurom, a potem właściciel chciał go zburzyć i postawić wieżowiec. Skończyło się inaczej. Od dwa tysiące dwudziestego piątego roku Uniwersus jest zabytkiem.",
-        "en": "On your right is a block of grey granite with a recessed ground floor. This is Uniwersus. It was planned as a showroom for the achievements of Soviet technology, but it opened as a bookshop, one of the most modern in Poland. In the nineteen nineties the books gave way to offices, and later the owner wanted to knock it down for a tower. It ended differently. Since twenty twenty-five it has been a listed monument."
+        "pl": "Po prawej szary, obłożony kamieniem blok z cofniętym parterem. To Uniwersus. Miał pokazywać osiągnięcia radzieckiej techniki, ale otwarto go jako księgarnię, jedną z najnowocześniejszych w Polsce. W latach dziewięćdziesiątych książki ustąpiły biurom, a potem właściciel chciał go zburzyć i postawić wieżowiec. Skończyło się inaczej. Od dwa tysiące dwudziestego piątego roku Uniwersus jest zabytkiem.",
+        "en": "On your right is a grey block, clad in stone, with a recessed ground floor. This is Uniwersus. It was planned as a showroom for the achievements of Soviet technology, but it opened as a bookshop, one of the most modern in Poland. In the nineteen nineties the books gave way to offices, and later the owner wanted to knock it down for a tower. It ended differently. Since twenty twenty-five it has been a listed monument."
       }
     },
     {

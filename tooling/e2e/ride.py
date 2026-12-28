@@ -6,9 +6,10 @@
 Installs the release APK, checks a preview, then starts a live ride through the
 real permission dialogs, feeds GPS fixes along the route and turns the screen
 off. On the way a phone call comes in, and later the rider presses pause on the
-headphones for a while. The app reports what it does as `[tramio] event {json}`
-lines in logcat. Fails unless every story plays, in order, with the screen off,
-and nothing is told during the call or the pause.
+headphones for a while. At the terminus the rider starts the way back. The app
+reports what it does as `[tramio] event {json}` lines in logcat. Fails unless
+every story plays, in order, with the screen off, and nothing is told during the
+call or the pause.
 
 Google's "Location Accuracy" dialog opens after the start. On Android 17 the
 rider accepts it. On Android 16 location is off to begin with, the rider leaves
@@ -29,6 +30,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PACKAGE = "app.tramio.client"
 ROUTE = "warsaw-bus-713-716-west"
+BACK = "warsaw-bus-713-716-east"
 SPEED_MPS = 11.0
 STOP_SEC = 10
 HOLD_SEC = 45  # longer than the app waits for a recording that stopped by itself
@@ -195,9 +197,9 @@ class Vehicle:
         knots = speed * 1.944
         adb("emu", "geo", "fix", f"{lon:.7f}", f"{lat:.7f}", "110", "9", f"{knots:.1f}")
 
-    def drive(self, tick) -> None:
+    def drive(self, tick, until=lambda: False) -> None:
         along, waiting, next_stop = 0.0, 0, 1
-        while along < self.cum[-1]:
+        while along < self.cum[-1] and not until():
             began = time.time()
             if self.held:
                 pass
@@ -275,9 +277,13 @@ def ride(pois: list[str], vehicle: Vehicle) -> None:
         time.sleep(3)
         screenshot("5-location-off")
         set_location(True)
+        deadline = time.time() + 90
+        while time.time() < deadline and wait_for("gps", mark, 0.1, status="live") is None:
+            vehicle.report(0, 0)  # the bus is still at the stop
+            time.sleep(1)
         check(
-            wait_for("gps", mark, 30, status="acquiring") is not None,
-            "the app sees that GPS is on again",
+            wait_for("gps", mark, 0.1, status="live") is not None,
+            "the app finds its position once GPS is on",
         )
     else:
         tap("Turn on", 20)
@@ -349,8 +355,9 @@ def ride(pois: list[str], vehicle: Vehicle) -> None:
     check(wait_for("arrived", mark, 1) is not None, "the ride ends by itself at the terminus")
     time.sleep(3)
     check(not holds_wake_lock(), "the wake lock is released")
+    # The app stays bound to its stopped service, so look at what keeps it running.
     services = adb("shell", "dumpsys", "activity", "services", PACKAGE)
-    check("LocationTaskService" not in services, "the location service has stopped")
+    check("isForeground=true" not in services, "the location service has stopped")
 
     adb("shell", "dumpsys", "deviceidle", "unforce")
     adb("shell", "dumpsys", "battery", "reset")
@@ -363,19 +370,49 @@ def ride(pois: list[str], vehicle: Vehicle) -> None:
     screenshot("6-ended")
 
 
+def ride_back(pois: list[str], vehicle: Vehicle) -> None:
+    """The way home, in the same app session: the service has to start a second time."""
+    say("The way back")
+    tap("ended-home")
+    vehicle.report(0, 0)
+    check(scroll_to(f"route-{BACK}"), "the way back is listed")
+    tap(f"route-{BACK}")
+    mark = len(events)
+    tap("start-ride")
+    check(
+        wait_for("background", mark, 30, mode="background") is not None,
+        "the location service runs again",
+    )
+    time.sleep(2)
+    screen_off()
+    check(holds_wake_lock(), "the way back holds a wake lock")
+    told = lambda: [e["segment"].split(":")[0] for e in events[mark:] if e["event"] == "done"]
+    vehicle.drive(lambda along: None, until=lambda: len(told()) >= 2)
+    check(told()[:2] == pois[:2], f"the way back tells its first stories ({told()[:2]})")
+
+
+def stories(route_id: str) -> list[str]:
+    data = ROOT / "packages/ui/src/routes/generated" / f"{route_id}.json"
+    return [poi["id"] for poi in json.loads(data.read_text())["pois"]]
+
+
+def route_of(route_id: str) -> dict:
+    return json.loads((ROOT / "content" / "routes" / route_id / "route.json").read_text())
+
+
 def main() -> None:
-    folder = ROOT / "content" / "routes" / ROUTE
-    route = json.loads((folder / "route.json").read_text())
-    data = ROOT / "packages/ui/src/routes/generated" / f"{ROUTE}.json"
-    pois = [poi["id"] for poi in json.loads(data.read_text())["pois"]]
+    pois = stories(ROUTE)
 
     adb("install", "-r", str(apk), timeout=240, check=True)
     adb("shell", "settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
+    # An emulator's own launcher may hang and cover the app. Our crashes are read from the log.
+    adb("shell", "settings", "put", "global", "hide_error_dialogs", "1")
     threading.Thread(target=follow_log, daemon=True).start()
     time.sleep(1)
     adb("shell", "monkey", "-p", PACKAGE, "-c", "android.intent.category.LAUNCHER", "1")
     preview(pois)
-    ride(pois, Vehicle(route))
+    ride(pois, Vehicle(route_of(ROUTE)))
+    ride_back(stories(BACK), Vehicle(route_of(BACK)))
 
     finish()
 

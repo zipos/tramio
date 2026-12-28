@@ -31,6 +31,8 @@ export interface EmbeddedRoute {
   readonly title: Localized;
   readonly subtitle: Localized;
   readonly description: Localized;
+  /** Something to know before boarding, such as a diversion and how long it lasts. */
+  readonly notice?: Localized;
   readonly lengthM: number;
   readonly minutes: number;
   /** Speech synthesiser that made the recordings, empty when there are none. */

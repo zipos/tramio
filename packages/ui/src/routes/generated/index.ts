@@ -4,6 +4,8 @@ import warsawBus713716West from './warsaw-bus-713-716-west.json';
 import warsawBus713716East from './warsaw-bus-713-716-east.json';
 import warsawTram13East from './warsaw-tram-13-east.json';
 import warsawTram11South from './warsaw-tram-11-south.json';
+import warsawBus180North from './warsaw-bus-180-north.json';
+import warsawBus180South from './warsaw-bus-180-south.json';
 import warsawBus175Centre from './warsaw-bus-175-centre.json';
 
 export const EMBEDDED_ROUTE_DATA = [
@@ -11,5 +13,7 @@ export const EMBEDDED_ROUTE_DATA = [
   warsawBus713716East,
   warsawTram13East,
   warsawTram11South,
+  warsawBus180North,
+  warsawBus180South,
   warsawBus175Centre,
 ];

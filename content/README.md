@@ -28,6 +28,7 @@ A new line starts in `tooling/content/routes.config.mjs`; `extract-gtfs.mjs` the
   "title": { "pl": "…", "en": "…" }, // line and character of the ride, under 40 characters
   "subtitle": { "pl": "Cm. Wolski → Karolin", "en": "Cm. Wolski → Karolin" },
   "description": { "pl": "…", "en": "…" }, // one or two sentences for the route card
+  "notice": { "pl": "…", "en": "…" }, // optional: a diversion and its dates, shown before the ride
   "pois": [
     {
       "id": "poi-reduta-wolska",
@@ -55,7 +56,7 @@ A new line starts in `tooling/content/routes.config.mjs`; `extract-gtfs.mjs` the
 - **Left and right.** Every "on your left" or "po prawej" needs a matching `cues` entry with the real coordinates of the thing. The checker works out the side from the route geometry and rejects a wrong one. Use `node tooling/content/landmarks.mjs <routeId> --at <lat> <lon>` to look it up. Never use compass directions in the narration.
 - **Trigger.** The voice starts about 30 m before `triggerAlongM`. Put it 100-200 m before the thing comes level with the vehicle, so the sentence that points at it is spoken while it is visible. Triggers must be at least 160 m apart.
 - **Numbers.** Nothing the voice says may contain digits. Write `{1944|nineteen forty-four}` or `{1944|tysiąc dziewięćset czterdziestym czwartym}`: the first half is shown, the second is spoken. Get the Polish case endings right.
-- **Length.** 10-28 seconds spoken. Polish runs about 14.5 characters a second, English about 15.
+- **Length.** 10-28 seconds spoken. Polish runs about 12 characters a second, English about 15.
 
 ## Voice
 

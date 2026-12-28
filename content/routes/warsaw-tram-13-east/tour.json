@@ -1,0 +1,1187 @@
+{
+  "id": "warsaw-tram-13-east",
+  "version": "1.0.0",
+  "title": {
+    "pl": "Trzynastką w poprzek Warszawy",
+    "en": "Tram 13, straight across Warsaw"
+  },
+  "subtitle": {
+    "pl": "Cm. Wolski → Kawęczyńska-Bazylika",
+    "en": "Cm. Wolski → Kawęczyńska-Bazylika"
+  },
+  "description": {
+    "pl": "Od Woli z sierpnia 1944 roku, przez tunel i most Trasy W-Z, do ulic Pragi, które przetrwały wojnę. Po drodze przesunięty kościół, skarpa uratowana prądem i kolumny za krótkie dla Rzymu.",
+    "en": "From Wola and its August of 1944, through the tunnel and over the bridge of the post-war W-Z road, to the streets of Praga that survived. On the way: a church that was moved, a hillside saved by electricity and columns too short for Rome."
+  },
+  "pois": [
+    {
+      "id": "poi-cm-wolski-start",
+      "label": {
+        "pl": "Cm. Wolski (start)",
+        "en": "Cm. Wolski (start)"
+      },
+      "category": "landmark",
+      "priority": 95,
+      "tone": "standard",
+      "triggerAlongM": 0,
+      "cues": [],
+      "narratives": {
+        "pl": "Trzynastka jedzie przez Warszawę w poprzek: z Woli, pod Krakowskim Przedmieściem i przez Wisłę, na Pragę. Zaczyna w dzielnicy, w której w sierpniu {1944|tysiąc dziewięćset czterdziestego czwartego} roku zamordowano dziesiątki tysięcy ludzi. Środek to trasa przebita przez centrum zaraz po wojnie. Kończy na ulicach, które wojna w większości oszczędziła.",
+        "en": "Tram thirteen crosses Warsaw from side to side: through Wola, under the edge of the Old Town, over the Vistula and into Praga. It starts in a district where tens of thousands of people were murdered in August {1944|nineteen forty-four}. The middle of the ride is a road cut through the centre just after the war. The end is in streets the war mostly spared."
+      },
+      "claims": [
+        {
+          "id": "cm-wolski-start-1",
+          "text": "In August 1944 German forces murdered tens of thousands of residents of Wola; Polish historians usually put the number between 30,000 and 65,000.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Rze%C5%BA_Woli",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "cm-wolski-start-2",
+          "text": "The W-Z route, with its tunnel and bridge, was opened on 22 July 1949.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Trasa_W-Z_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "cm-wolski-start-3",
+          "text": "Praga was not destroyed in the Second World War as heavily as the left-bank part of Warsaw.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Praga_(Warszawa)",
+          "checkedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "poi-cmentarz-powstancow",
+      "label": {
+        "pl": "Cmentarz Powstańców Warszawy",
+        "en": "Warsaw Insurgents’ Cemetery"
+      },
+      "category": "landmark",
+      "priority": 90,
+      "tone": "memorial",
+      "triggerAlongM": 370,
+      "cues": [
+        {
+          "side": "left",
+          "lat": 52.2253423,
+          "lon": 20.935591,
+          "what": "the stone block naming the Warsaw Insurgents' Cemetery, by Wolska Street"
+        }
+      ],
+      "narratives": {
+        "pl": "Po lewej, zaraz za Cmentarzem Wolskim, jest Cmentarz Powstańców Warszawy. Według ksiąg leży tu {104 105|sto cztery tysiące sto pięć} osób. Osiem na dziesięć to cywile, w większości pochowani bezimiennie. W kurhanie złożono około dwunastu ton prochów. Przez dziesiątki lat nic od ulicy nie mówiło, co to za miejsce. Kamienny blok przy Wolskiej ustawiono w {2004|dwa tysiące czwartym} roku.",
+        "en": "On your left is the Warsaw Insurgents' Cemetery. Its books list {104,105|one hundred and four thousand, one hundred and five} people, most of them killed in the Uprising of {1944|nineteen forty-four}. Eight in ten were civilians, mostly buried without a name. The mound holds about twelve tonnes of ashes. For decades nothing on the street said what this place was. The stone block by the road dates from {2004|two thousand and four}."
+      },
+      "claims": [
+        {
+          "id": "cmentarz-powstancow-1",
+          "text": "According to the cemetery books 104,105 people are buried there, killed mainly during the Warsaw Uprising.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Cmentarz_Powsta%C5%84c%C3%B3w_Warszawy",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "cmentarz-powstancow-2",
+          "text": "About 80 per cent of the buried are civilians, most of them buried anonymously.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Cmentarz_Powsta%C5%84c%C3%B3w_Warszawy",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "cmentarz-powstancow-3",
+          "text": "The burial mound holds about 12 tonnes of human ashes.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Cmentarz_Powsta%C5%84c%C3%B3w_Warszawy",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "cmentarz-powstancow-4",
+          "text": "The cemetery was not marked from the outside for decades; a stone block by Wolska Street announcing it was set up only in 2004.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Cmentarz_Powsta%C5%84c%C3%B3w_Warszawy",
+          "checkedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "poi-reduta-wolska",
+      "label": {
+        "pl": "Reduta i kule w murze",
+        "en": "Cannonballs in a church wall"
+      },
+      "category": "architectural-detail",
+      "priority": 85,
+      "tone": "standard",
+      "triggerAlongM": 900,
+      "cues": [
+        {
+          "side": "left",
+          "lat": 52.2269381,
+          "lon": 20.9440046,
+          "what": "St Lawrence's church, above the wall of the tram cutting"
+        }
+      ],
+      "narratives": {
+        "pl": "Tramwaj jedzie tu w wykopie. Nad jego ścianą, po lewej, stoi kościół świętego Wawrzyńca. We wrześniu {1831|tysiąc osiemset trzydziestego pierwszego} roku był w środku reduty, której bronił generał Sowiński. Generał zginął, redutę zdobyto. Rosjanie zamienili kościół w cerkiew, a w ściany wmurowali lufy i kule armatnie, na pamiątkę zwycięstwa. Od ponad stu lat znów jest tu kościół. Kule siedzą w murze do dziś.",
+        "en": "The tram runs in a cutting here. Above its wall, on your left, is the church of {St|Saint} Lawrence. In September {1831|eighteen thirty-one} it stood inside a fort, and General Sowiński died there fighting the Russian army. The Russians made the church Orthodox and set gun barrels and cannonballs into its walls to mark the victory. It has been Catholic again for just over a century. The cannonballs are still in the walls."
+      },
+      "claims": [
+        {
+          "id": "reduta-wolska-1",
+          "text": "On 6 September 1831 General Józef Sowiński commanded the defence of Redoubt 56 in Wola against the main Russian assault and died there.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Reduta_nr_56",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "reduta-wolska-2",
+          "text": "After 1831 the Russian authorities turned St Lawrence's church, standing on the site of the redoubt, into an Orthodox church.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Reduta_nr_56",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "reduta-wolska-3",
+          "text": "After the church became Orthodox, gun barrels and cannonballs were set into its walls as a reminder of the Russian victory.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://czasopisma.uni.lodz.pl/tech/article/download/29030/28406/75559",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "reduta-wolska-4",
+          "text": "Since the 2024 rebuilding the tram runs partly in a cutting here, with the Reduta Wolska stop inside it.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://architekturaibiznes.pl/en/needed-and-ugly-that-is-new-infrastructure-communication-capital,32899.html",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "reduta-wolska-5",
+          "text": "Cannonballs can still be seen in the church walls. Whether any of the gun barrels are still there is not certain, so the narration does not say so.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://warszawa.naszemiasto.pl/skwer-im-pulkownika-zdzislawa-pacak-kuzmirskiego/ar/c1-6245619",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "reduta-wolska-6",
+          "text": "The church was returned to the Catholics between 1916 and 1923; sources differ on the exact date.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Wawrzy%C5%84ca_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "poi-zyrafa",
+      "label": {
+        "pl": "Żyrafa i metalowe rzeźby",
+        "en": "The giraffe and the metal sculptures"
+      },
+      "category": "trivia",
+      "priority": 80,
+      "tone": "standard",
+      "triggerAlongM": 1240,
+      "cues": [
+        {
+          "side": "right",
+          "lat": 52.2274381,
+          "lon": 20.9479117,
+          "what": "the Giraffe, one of the metal sculptures on the island between the roadways"
+        }
+      ],
+      "narratives": {
+        "pl": "Po prawej, między jezdniami, stoją rzeźby z {1968|tysiąc dziewięćset sześćdziesiątego ósmego} roku, głównie ze złomu. Wypatruj żyrafy. W latach dziewięćdziesiątych stała przy Górczewskiej. Właściciel myjni obok przemalował ją bez pytania na żółto w niebieskie łaty i dał jej lampki na różki. Miasto wróciło do szarości i przeniosło ją tu. Mieszkańcy protestowali. Rozbawiony rzeźbiarz uznał, że może być żółta.",
+        "en": "On your right, between the roadways, are sculptures from {1968|nineteen sixty-eight}, made mostly of scrap metal. Look for the giraffe. In the nineties it stood elsewhere in Wola, where the owner of a car wash painted it yellow with blue patches, without asking, and put lamps on its horns. The city turned it grey again and moved it here. The neighbours protested. The sculptor, amused, said it could just as well be yellow."
+      },
+      "claims": [
+        {
+          "id": "zyrafa-1",
+          "text": "The sculptures come from the First Biennale of Metal Sculpture of 1968 and were made with Warsaw factories, above all from metal scrap.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://ochronazabytkow.nid.pl/wp-content/uploads/2024/12/OZ_2-2024_X-Stanczyk.pdf",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "zyrafa-2",
+          "text": "Władysław Frycz's Giraffe was originally graphite in colour.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://ochronazabytkow.nid.pl/wp-content/uploads/2024/12/OZ_2-2024_X-Stanczyk.pdf",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "zyrafa-3",
+          "text": "In the 1990s, when the Giraffe stood by Górczewska Street, the owner of a nearby car wash repainted it bright yellow with blue patches without permission and fixed orange lamps to its horns.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://ochronazabytkow.nid.pl/wp-content/uploads/2024/12/OZ_2-2024_X-Stanczyk.pdf",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "zyrafa-4",
+          "text": "Around 2010 the city's cleansing authority renovated the Giraffe in grey and moved it to the square between Kasprzaka and Wolska; residents protested, and an amused Frycz said it could be yellow if people preferred.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://ochronazabytkow.nid.pl/wp-content/uploads/2024/12/OZ_2-2024_X-Stanczyk.pdf",
+          "checkedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "poi-sw-wojciech",
+      "label": {
+        "pl": "Kościół św. Wojciecha",
+        "en": "St Adalbert’s church"
+      },
+      "category": "landmark",
+      "priority": 85,
+      "tone": "memorial",
+      "triggerAlongM": 2300,
+      "cues": [
+        {
+          "side": "left",
+          "lat": 52.2330933,
+          "lon": 20.9612861,
+          "what": "St Adalbert's church"
+        },
+        {
+          "side": "right",
+          "lat": 52.2325257,
+          "lon": 20.9617349,
+          "what": "the memorial at Wolska 79, opposite the church"
+        }
+      ],
+      "narratives": {
+        "pl": "Po lewej neogotycki kościół świętego Wojciecha. W sierpniu {1944|tysiąc dziewięćset czterdziestego czwartego} roku Niemcy trzymali w nim mieszkańców Woli przed wywózką do obozu w Pruszkowie. Naprzeciwko, po prawej, była fabryka. Zabito w niej i spalono około dwóch tysięcy osób. Szóstego sierpnia rozstrzelano tam redemptorystów z pobliskiego klasztoru. W rzezi Woli zginęło ich trzydziestu. Przy ulicy stoi pomnik.",
+        "en": "On your left is the neo-Gothic church of {St|Saint} Adalbert. In August {1944|nineteen forty-four} German forces held people from Wola in it before sending them to a transit camp at Pruszków. Opposite, on your right, there was a factory. About two thousand people were shot and burned there. Priests and brothers from a nearby monastery were shot there on the sixth of August. Thirty of them died in the massacre. A memorial stands by the street."
+      },
+      "claims": [
+        {
+          "id": "sw-wojciech-1",
+          "text": "In August 1944 St Adalbert's church served as a transit camp where residents of Wola waited for transport to the camp in Pruszków.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://dzieje.pl/node/64396",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "sw-wojciech-2",
+          "text": "On 6 August 1944 Redemptorists from the monastery on Karolkowa Street were shot on the grounds of the Kirchmayer and Marczewski factory opposite the church.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://dzieje.pl/node/129403",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "sw-wojciech-3",
+          "text": "About 2,000 people were shot and burned in the same place; a memorial stands at Wolska 79, opposite St Adalbert's church.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://dzieje.pl/node/129403",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "sw-wojciech-4",
+          "text": "Thirty Redemptorists from the monastery died in the Wola massacre. More than twenty of them were shot at the factory; the others died or disappeared that day and in the days after.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/30_redemptoryst%C3%B3w_zamordowanych_w_powstaniu_warszawskim",
+          "checkedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "poi-palacyk-michla",
+      "label": {
+        "pl": "Pałacyk Michla",
+        "en": "Michler’s \"palace\""
+      },
+      "category": "trivia",
+      "priority": 80,
+      "tone": "standard",
+      "triggerAlongM": 2950,
+      "cues": [
+        {
+          "side": "left",
+          "lat": 52.2345406,
+          "lon": 20.9704712,
+          "what": "the memorial stone on the site of Michler's palace, Wolska 40"
+        }
+      ],
+      "narratives": {
+        "pl": "Po lewej kamień w miejscu Pałacyku Michla, tego z powstańczej piosenki. Pałacu nigdy tu nie było. Kupiec Karol Michler miał na tej działce młyn parowy, makaroniarnię i piekarnię, a od ulicy postawił kamienicę z ambicjami. Piątego sierpnia {1944|tysiąc dziewięćset czterdziestego czwartego} roku żołnierze batalionu Parasol odparli stąd kilka ataków wspieranych przez czołgi. Budynek zburzono. Piosenka została.",
+        "en": "The stone on your left marks Michler's Palace, known to Poles from a song of the {1944|nineteen forty-four} Uprising. It was never a palace. Karol Michler had a steam mill, a pasta factory and a bakery here, and hid them behind an apartment house with ambitions. On the fifth of August insurgents of the Parasol battalion beat back several attacks from it, tanks included. The house was destroyed. The song was not."
+      },
+      "claims": [
+        {
+          "id": "palacyk-michla-1",
+          "text": "At Wolska 40 the merchant Karol Michler had a steam mill, a pasta factory, a starch works and a bakery, with an eclectic tenement resembling a small palace on the street side.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Pa%C5%82acyk_Michlera_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "palacyk-michla-2",
+          "text": "On 5 August 1944 soldiers of the Parasol battalion repelled several German attacks supported by tanks from the building; it was later destroyed.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Pa%C5%82acyk_Michlera_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "palacyk-michla-3",
+          "text": "Józef Szczepański 'Ziutek' commemorated the defence in the song 'Pałacyk Michla'; a memorial to the defenders was unveiled on the site in 2007.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Pa%C5%82acyk_Michlera_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "poi-zajezdnia-wola",
+      "label": {
+        "pl": "Ostatni tramwaj konny",
+        "en": "The last horse tram"
+      },
+      "category": "trivia",
+      "priority": 70,
+      "tone": "standard",
+      "triggerAlongM": 3160,
+      "cues": [
+        {
+          "side": "right",
+          "lat": 52.2343016,
+          "lon": 20.9727829,
+          "what": "the Wola tram depot"
+        }
+      ],
+      "narratives": {
+        "pl": "Po prawej zajezdnia Wola. Pierwszy tramwaj elektryczny wyjechał w Warszawie w marcu {1908|tysiąc dziewięćset ósmego} roku. Do końca sierpnia konie zniknęły ze wszystkich linii oprócz jednej: stąd do cmentarza prawosławnego na Woli. Ile jeszcze wytrzymały, nie wiadomo. Jedne źródła podają {1914|tysiąc dziewięćset czternasty} rok, inne {1921|dwudziesty pierwszy}. Przejechaliśmy właśnie całą ich trasę, tylko w drugą stronę.",
+        "en": "On your right is the Wola depot. Warsaw's first electric tram ran in March {1908|nineteen oh eight}, and by the end of that August horses had vanished from every line but one: from here, on Młynarska Street, out to the Orthodox cemetery in Wola. How long they lasted is unclear. Some sources say {1914|nineteen fourteen}, others {1921|nineteen twenty-one}. We have just covered their entire route, in the other direction."
+      },
+      "claims": [
+        {
+          "id": "zajezdnia-wola-1",
+          "text": "Warsaw's first electric tram ran on 26 March 1908.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://dzieje.pl/rozmaitosci/stoleczne-tramwaje-maja-poltora-wieku",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "zajezdnia-wola-2",
+          "text": "By the end of August 1908 only one horse tram line was left, linking the depot on Młynarska Street with the Orthodox cemetery in Wola; sources differ on whether it ran until 1914, 1916 or 1921.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://dzieje.pl/rozmaitosci/stoleczne-tramwaje-maja-poltora-wieku",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "zajezdnia-wola-3",
+          "text": "The Orthodox cemetery lies on Wolska Street, around the church of St John Climacus at Wolska 140.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Cerkiew_%C5%9Bw._Jana_Klimaka_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "poi-kercelak",
+      "label": {
+        "pl": "Kercelak",
+        "en": "Kercelak"
+      },
+      "category": "trivia",
+      "priority": 80,
+      "tone": "standard",
+      "triggerAlongM": 3740,
+      "cues": [],
+      "narratives": {
+        "pl": "Przed nami rondo Kercelak, które nie jest rondem. Nazwę ma po targu, który działał tu przez osiemdziesiąt lat. Sprzedawano na nim żywność, psy, gołębie i rzeczy kradzione. W czasie okupacji także wszy. Kupowali je niemieccy żołnierze, bo zawszony szedł na dwa tygodnie do kwarantanny i na front wracał później. Po wojnie targ zamknięto, a przez jego teren poprowadzono trasę, którą jedziemy.",
+        "en": "The junction ahead is officially the Kercelak Roundabout. It is not a roundabout. The name comes from a market that filled this ground for eighty years, selling food, dogs, pigeons and stolen goods. During the occupation it also sold lice. The customers were German soldiers: an infested man got two weeks of quarantine before going back to the front. After the war the market was closed and this road driven through it."
+      },
+      "claims": [
+        {
+          "id": "kercelak-1",
+          "text": "The Kercelak market existed from 1867 to 1947 and sold everyday goods, food, animals including dogs and pigeons, and stolen goods.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Kercelak",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "kercelak-2",
+          "text": "During the occupation clothes lice were sold there to German soldiers, because infestation meant a compulsory two-week quarantine and a delayed return to the front.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Kercelak",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "kercelak-3",
+          "text": "The junction has been called rondo Kercelak since 2001, although the planned roundabout was never built.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Kercelak",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "kercelak-4",
+          "text": "The market was closed in 1947 and the W-Z route was led through its site.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Kercelak",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "kercelak-5",
+          "text": "Wartime trade at Kercelak included lice offered to German soldiers, which guaranteed two weeks of quarantine and a longer leave.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://przegladhistoryczny.uw.edu.pl/wp-content/uploads/sites/213/2024/02/ph_2019_1_kochanowski.pdf",
+          "checkedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "poi-pomnik-rzezi-woli",
+      "label": {
+        "pl": "Pomnik Ofiar Rzezi Woli",
+        "en": "Wola Massacre memorial"
+      },
+      "category": "landmark",
+      "priority": 95,
+      "tone": "memorial",
+      "triggerAlongM": 3975,
+      "cues": [
+        {
+          "side": "left",
+          "lat": 52.2386558,
+          "lon": 20.9835522,
+          "what": "the Monument to the Victims of the Wola Massacre"
+        }
+      ],
+      "narratives": {
+        "pl": "Po lewej, na skwerze, pomnik Ofiar Rzezi Woli. Na granitowej ścianie zwróconej w naszą stronę wykuto adresy domów i liczby zabitych. Kilka miejsc egzekucji minęliśmy po drodze. Według szacunków w fabryce Ursus zamordowano co najmniej sześć tysięcy osób, w fabryce Franaszka co najmniej cztery tysiące, w zajezdni tramwajowej około tysiąca. Najgorsze były trzy dni, od piątego do siódmego sierpnia.",
+        "en": "On your left, in the square, is the memorial to the Wola massacre. The granite face turned towards us lists houses by address, with the number killed from each. We have already passed several of the sites. Historians estimate at least six thousand murdered at the Ursus factory, at least four thousand at the Franaszek factory, about a thousand at the tram depot. The worst days were the fifth to the seventh of August."
+      },
+      "claims": [
+        {
+          "id": "pomnik-rzezi-woli-1",
+          "text": "The Monument to the Victims of the Wola Massacre by Ryszard Stryjecki was unveiled on 27 November 2004.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://dzieje.pl/node/159087",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "pomnik-rzezi-woli-2",
+          "text": "Its west face, which an eastbound tram approaches, is polished granite with a carved list of the houses the victims came from and their numbers.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Pomnik_Ofiar_Rzezi_Woli",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "pomnik-rzezi-woli-3",
+          "text": "Historians estimate that 6,000 to 7,500 people were murdered at the Ursus factory, Wolska 55, on 5 August 1944.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Rze%C5%BA_Woli",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "pomnik-rzezi-woli-4",
+          "text": "The massacre peaked on 5-7 August 1944.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Rze%C5%BA_Woli",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "pomnik-rzezi-woli-5",
+          "text": "The number murdered at the Franaszek factory, Wolska 41/45, is estimated at 4,000 to 6,000.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Rze%C5%BA_Woli",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "pomnik-rzezi-woli-6",
+          "text": "About 1,000 men, women and children were murdered at the tram depot at Młynarska 2 on 'Black Saturday', 5 August 1944.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Rze%C5%BA_Woli",
+          "checkedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "poi-sady",
+      "label": {
+        "pl": "Sądy na Lesznie",
+        "en": "The law courts"
+      },
+      "category": "landmark",
+      "priority": 80,
+      "tone": "standard",
+      "triggerAlongM": 4560,
+      "cues": [
+        {
+          "side": "right",
+          "lat": 52.24106,
+          "lon": 20.99177,
+          "what": "the law courts, al. Solidarności 127"
+        }
+      ],
+      "narratives": {
+        "pl": "Po prawej gmach sądów. Kiedy w listopadzie {1940|tysiąc dziewięćset czterdziestego} roku zamknięto getto, sądu do niego nie włączono. Od naszej strony wchodzili ludzie z getta, od tyłu reszta miasta. W środku mogli się spotkać. Nad głównym wejściem było już wtedy zdanie: sprawiedliwość jest ostoją mocy i trwałości Rzeczypospolitej.",
+        "en": "On your right are the law courts. When the ghetto was sealed in November {1940|nineteen forty}, the building was left outside it. People from the ghetto could enter from our side, everyone else from the back, so inside the two could still meet. The line above the main door was already there: justice is the mainstay of the power and permanence of the Republic."
+      },
+      "claims": [
+        {
+          "id": "sady-1",
+          "text": "The court building on Leszno (now al. Solidarności 127), designed by Bohdan Pniewski, was completed in spring 1939.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/S%C4%85d_Okr%C4%99gowy_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "sady-2",
+          "text": "The courts were not included in the ghetto in November 1940; ghetto residents had access from Leszno Street and others from Biała Street, and it became a meeting place for people from both sides of the wall.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/S%C4%85d_Okr%C4%99gowy_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "sady-3",
+          "text": "Above the main entrance is the maxim 'Sprawiedliwość jest ostoją mocy i trwałości Rzeczypospolitej', part of the original decoration.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/S%C4%85d_Okr%C4%99gowy_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "poi-femina",
+      "label": {
+        "pl": "Femina",
+        "en": "Femina"
+      },
+      "category": "landmark",
+      "priority": 75,
+      "tone": "memorial",
+      "triggerAlongM": 4775,
+      "cues": [
+        {
+          "side": "right",
+          "lat": 52.24193,
+          "lon": 20.99457,
+          "what": "the former Femina cinema, al. Solidarności 115"
+        }
+      ],
+      "narratives": {
+        "pl": "Po prawej Femina, przedwojenne kino. Od czerwca {1941|tysiąc dziewięćset czterdziestego pierwszego} roku był tu teatr w getcie, na ponad dziewięćset miejsc. Dał czternaście premier, zanim dwudziestego drugiego lipca następnego roku zaczęły się masowe deportacje. Po wojnie wróciło kino. Teraz jest tu supermarket. Nad wejściem został neon, a na przystanku nazwa.",
+        "en": "On your right is Femina, a pre-war cinema. From June {1941|nineteen forty-one} it was a theatre inside the ghetto, with over nine hundred seats. It staged fourteen premieres before the mass deportations began on the twenty-second of July the following year. After the war it was a cinema again. It is now a supermarket. The neon sign still hangs above the entrance, and the tram stop has kept the name."
+      },
+      "claims": [
+        {
+          "id": "femina-1",
+          "text": "The Femina cinema opened in 1938 at Leszno 35, now al. Solidarności 115.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Kino_Femina",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "femina-2",
+          "text": "The Femina theatre opened in the ghetto on 20 June 1941 with over 900 seats and gave 14 premieres before the great deportation began on 22 July 1942.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Kino_Femina",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "femina-3",
+          "text": "The post-war cinema ran from 1958 until 21 September 2014; a supermarket opened there on 22 December 2016.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Kino_Femina",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "femina-4",
+          "text": "The tram stop is still called Kino Femina.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Trasa_W-Z_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "femina-5",
+          "text": "The building houses a Biedronka supermarket, and the old neon sign still hangs above the main entrance.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://warszawa.eska.pl/bylo-kino-jest-biedronka-historia-slynnej-warszawskiej-feminy-aa-ymTY-w6iM-j2Wx.html",
+          "checkedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "poi-przesuniety-kosciol",
+      "label": {
+        "pl": "Przesunięty kościół",
+        "en": "The church that was moved"
+      },
+      "category": "architectural-detail",
+      "priority": 90,
+      "tone": "standard",
+      "triggerAlongM": 4945,
+      "cues": [
+        {
+          "side": "left",
+          "lat": 52.2427426,
+          "lon": 20.9953928,
+          "what": "the church of the Nativity of the Blessed Virgin Mary"
+        }
+      ],
+      "narratives": {
+        "pl": "Po lewej kościół, który stał dwadzieścia jeden metrów bliżej nas i przeszkadzał w poszerzeniu ulicy. W {1962|tysiąc dziewięćset sześćdziesiątym drugim} roku odcięto mury od fundamentów, podłożono szyny i rolki i w jedną listopadową noc przesunięto całość do tyłu. Ręcznymi kołowrotami, po czterech ludzi przy każdym. Stare miejsce zaznacza granitowa kostka w chodniku i jezdni.",
+        "en": "The church on your left used to stand twenty-one metres closer to us, in the way of a wider street. In {1962|nineteen sixty-two} its walls were cut from the foundations, rails and rollers went underneath, and in one November night the whole building was moved back. It was done with hand-cranked winches, four workers to each. Granite setts in the pavement and the roadway mark where it stood."
+      },
+      "claims": [
+        {
+          "id": "przesuniety-kosciol-1",
+          "text": "On the night of 30 November to 1 December 1962 the church was moved 21 metres back so that the street could be widened.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_Narodzenia_Naj%C5%9Bwi%C4%99tszej_Maryi_Panny_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "przesuniety-kosciol-2",
+          "text": "The walls were cut from the foundations and the church was moved on rails and rollers with hand-turned winches, each worked by four men.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_Narodzenia_Naj%C5%9Bwi%C4%99tszej_Maryi_Panny_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "przesuniety-kosciol-3",
+          "text": "The former position is marked in granite setts on the pavement and the roadway.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_Narodzenia_Naj%C5%9Bwi%C4%99tszej_Maryi_Panny_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "poi-wielka-synagoga",
+      "label": {
+        "pl": "Wielka Synagoga",
+        "en": "The Great Synagogue"
+      },
+      "category": "landmark",
+      "priority": 90,
+      "tone": "memorial",
+      "triggerAlongM": 5350,
+      "cues": [
+        {
+          "side": "right",
+          "lat": 52.2443922,
+          "lon": 21.0021348,
+          "what": "the Blue Tower on Bankowy Square"
+        }
+      ],
+      "narratives": {
+        "pl": "Po prawej Błękitny Wieżowiec. Tam, gdzie jest jego niska część, stała Wielka Synagoga. Szesnastego maja {1943|tysiąc dziewięćset czterdziestego trzeciego} roku, po stłumieniu powstania w getcie, wysadził ją niemiecki dowódca, {Jürgen Stroop|Jirgen Sztrop}, na znak likwidacji dzielnicy żydowskiej. Pożar objął bibliotekę obok, dzisiejszy Żydowski Instytut Historyczny. Ślady ognia są tam na posadzce do dziś.",
+        "en": "On your right is the Blue Tower. Where its low section stands was the Great Synagogue. On the sixteenth of May, {1943|nineteen forty-three}, after the ghetto uprising had been crushed, the German commander {Jürgen Stroop|Yurgen Shtrope} blew it up to mark the end of the Jewish district. The fire spread to the library next door, now the Jewish Historical Institute. The burn marks are still on its floor."
+      },
+      "claims": [
+        {
+          "id": "wielka-synagoga-1",
+          "text": "The Great Synagogue stood on Tłomackie, by today's Bankowy Square.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Wielka_Synagoga_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "wielka-synagoga-2",
+          "text": "Jürgen Stroop blew it up on 16 May 1943, after the suppression of the ghetto uprising, as a symbol of the final liquidation of the Jewish district.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Wielka_Synagoga_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "wielka-synagoga-3",
+          "text": "The low podium of the tower occupies the site of the synagogue; the tower itself is shifted slightly.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Wielka_Synagoga_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "wielka-synagoga-4",
+          "text": "The fire spread to the neighbouring library, now the Jewish Historical Institute, and its marks remain visible on the floor of the main hall.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Wielka_Synagoga_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "poi-palac-przebendowskich",
+      "label": {
+        "pl": "Pałac między jezdniami",
+        "en": "The palace between the lanes"
+      },
+      "category": "architectural-detail",
+      "priority": 80,
+      "tone": "standard",
+      "triggerAlongM": 5590,
+      "cues": [
+        {
+          "side": "left",
+          "lat": 52.245278,
+          "lon": 21.004167,
+          "what": "Przebendowski Palace, between the roadways"
+        }
+      ],
+      "narratives": {
+        "pl": "Po lewej barokowy pałac, który stoi między jezdniami. To pamiątka po sporze. Trasę chciano poprowadzić jedną stroną, ale swojej oficyny nie dało zburzyć Ministerstwo Finansów. Zaproponowano więc zburzenie pałacu. Nie zgodzili się konserwatorzy. Trasa omija go z obu stron, a pałac stracił boczne skrzydła. W ich miejscu leżą tory.",
+        "en": "The baroque palace on your left stands on an island in the traffic, the result of an argument. The new road was meant to pass on one side, but the Ministry of Finance would not give up a building there. Planners then proposed knocking down the palace, and the conservators refused that. So the road went round both sides. The palace lost its wings. The tram tracks run where they stood."
+      },
+      "claims": [
+        {
+          "id": "palac-przebendowskich-1",
+          "text": "The route was first planned south of the palace, which required demolishing an annexe used by the Ministry of Finance; the ministry objected.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Pa%C5%82ac_Przebendowskich_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "palac-przebendowskich-2",
+          "text": "Demolishing the palace was then proposed and conservators refused; the compromise was roadways on both sides.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Pa%C5%82ac_Przebendowskich_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "palac-przebendowskich-3",
+          "text": "The side wings and annexes were not rebuilt, and tram tracks were laid in their place.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Pa%C5%82ac_Przebendowskich_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "poi-tunel-w-z",
+      "label": {
+        "pl": "Tunel Trasy W-Z",
+        "en": "The W-Z tunnel"
+      },
+      "category": "architectural-detail",
+      "priority": 90,
+      "tone": "standard",
+      "triggerAlongM": 6090,
+      "cues": [],
+      "narratives": {
+        "pl": "Za chwilę tunel, niecałe dwieście metrów pod Miodową, Senatorską i Krakowskim Przedmieściem. Nikt go nie drążył. W {1948|tysiąc dziewięćset czterdziestym ósmym} roku wykopano otwarty rów, a uszkodzone w czasie wojny kamienice, które stały na drodze, rozebrano. Potem postawiono ich kopie. Dlatego stare domy nad nami są młodsze od tunelu. Za oknem szkliwione kafle, przy remoncie odtworzone według pierwszych.",
+        "en": "Ahead is the tunnel: just under two hundred metres, beneath three streets at the edge of the Old Town. Nobody bored it. In {1948|nineteen forty-eight} they dug an open trench, took down the war-damaged houses in the way, and afterwards put up copies. So the old houses above us are younger than the tunnel. Outside your window the walls are glazed ceramic tile, copied from the originals during a later repair."
+      },
+      "claims": [
+        {
+          "id": "tunel-w-z-1",
+          "text": "The tunnel is 196 metres long and passes under Miodowa, Senatorska and Krakowskie Przedmieście.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Tunel_Trasy_W-Z_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "tunel-w-z-2",
+          "text": "It was built in 1948 in an open trench; the tenements in the way were demolished and rebuilt after the original ones.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Tunel_Trasy_W-Z_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "tunel-w-z-3",
+          "text": "The walls are lined with glazed ceramic tiles; the 2004 renovation used tiles faithfully imitating the original ones.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Trasa_W-Z_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "tunel-w-z-4",
+          "text": "The house at Krakowskie Przedmieście 83 was taken down in 1948 and rebuilt above the finished tunnel as an imitation of the old building, with a fairly exact copy of its street fronts.",
+          "verdict": "confirmed",
+          "sourceUrl": "http://lapidarium.fundacja-hereditas.pl/index.php/2023/10/21/kamienica-ul-krakowskie-przedmiescie-83-warszawa/",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "tunel-w-z-5",
+          "text": "The buildings cleared for the tunnel on Krakowskie Przedmieście and Miodowa were war ruins; they were put up again after the tunnel had been built in an open trench.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://mwfc.pl/lokacja/tunel-pod-starym-miastem/",
+          "checkedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "poi-skarpa-sw-anny",
+      "label": {
+        "pl": "Skarpa pod św. Anną",
+        "en": "The slope under St Anne’s"
+      },
+      "category": "trivia",
+      "priority": 88,
+      "tone": "standard",
+      "triggerAlongM": 6490,
+      "cues": [
+        {
+          "side": "right",
+          "lat": 52.2466,
+          "lon": 21.0147,
+          "what": "the slope below St Anne's church"
+        }
+      ],
+      "narratives": {
+        "pl": "Po prawej skarpa, a na niej kościół świętej Anny. Wiosną {1949|tysiąc dziewięćset czterdziestego dziewiątego} roku, przy budowie trasy, zbocze zaczęło się zsuwać, a ściany kościoła pękały z dnia na dzień. Kościołowi dawano najwyżej dwa tygodnie. Profesor Romuald Cebertowicz wbił w skarpę aluminiowe pręty i puścił przez nią prąd. Woda odeszła do studni, grunt stwardniał. Kościół stoi.",
+        "en": "On your right is the slope below {St|Saint} Anne's church. In the spring of {1949|nineteen forty-nine}, while this road was being built, the hillside began to slide, and the cracks in the church walls grew by the day. Experts gave it two weeks at most. Professor Romuald Cebertowicz drove aluminium rods into the slope and ran an electric current through it. The water drained off, the ground hardened. The church is still up there."
+      },
+      "claims": [
+        {
+          "id": "skarpa-sw-anny-1",
+          "text": "In spring 1949, during the construction of the W-Z route, the slope under St Anne's church began to slide and cracks in the church walls grew from day to day. This source says May; Wikipedia gives 29 April.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://bazhum.muzhp.pl/media/texts/ochrona-zabytkow/1956-tom-9-numer-3-34/ochrona_zabytkow-r1956-t9-n3_34-s133-150.pdf",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "skarpa-sw-anny-2",
+          "text": "It was calculated that without protection the slide would cause a catastrophe within 10 to 14 days.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://bazhum.muzhp.pl/media/texts/ochrona-zabytkow/1956-tom-9-numer-3-34/ochrona_zabytkow-r1956-t9-n3_34-s133-150.pdf",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "skarpa-sw-anny-3",
+          "text": "Prof. Romuald Cebertowicz used electro-osmosis with aluminium rods driven into the slope, moving groundwater to wells and strengthening the ground; the slide slowed within days.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://bazhum.muzhp.pl/media/texts/ochrona-zabytkow/1956-tom-9-numer-3-34/ochrona_zabytkow-r1956-t9-n3_34-s133-150.pdf",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "skarpa-sw-anny-4",
+          "text": "The slide was halted with Cebertowicz's method of ground consolidation.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Trasa_W-Z_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "poi-most-slasko-dabrowski",
+      "label": {
+        "pl": "Most Śląsko-Dąbrowski",
+        "en": "Śląsko-Dąbrowski Bridge"
+      },
+      "category": "landmark",
+      "priority": 85,
+      "tone": "standard",
+      "triggerAlongM": 6870,
+      "cues": [],
+      "narratives": {
+        "pl": "Pod nami Wisła. Most jest z {1949|tysiąc dziewięćset czterdziestego dziewiątego} roku, ale filary ma starsze o osiemdziesiąt pięć lat, po moście Kierbedzia. Tamten planowano jako kolejowy, między dworcami po obu stronach rzeki. Pociągi nigdy po nim nie pojechały. Podróżnych zaczęły wozić wagony ciągnięte po szynach przez konie. To była pierwsza linia tramwajowa w Warszawie. Prowadziła tędy.",
+        "en": "The Vistula is below us. The bridge dates from {1949|nineteen forty-nine}, but its piers are eighty-five years older. They belonged to the Kierbedź Bridge, first meant to carry a railway between stations on opposite banks. The trains never came. Passengers changing stations were given rail cars pulled by horses instead. That was Warsaw's first tram line, and it crossed the river right here."
+      },
+      "claims": [
+        {
+          "id": "most-slasko-dabrowski-1",
+          "text": "The Śląsko-Dąbrowski Bridge was built in 1947-1949 on the piers of the Kierbedź Bridge, destroyed in 1944.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Most_%C5%9Al%C4%85sko-D%C4%85browski",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "most-slasko-dabrowski-2",
+          "text": "The Kierbedź Bridge, opened in 1864, was first conceived as a railway bridge linking the Petersburg and Vienna stations; the railway was abandoned and horse tram rails were laid instead.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Most_Kierbedzia",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "most-slasko-dabrowski-3",
+          "text": "The horse tram line across the bridge opened in December 1866 to help passengers change between Warsaw's stations.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Most_Kierbedzia",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "most-slasko-dabrowski-4",
+          "text": "The line of December 1866 was Warsaw's first tram.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://dzieje.pl/rozmaitosci/stoleczne-tramwaje-maja-poltora-wieku",
+          "checkedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "poi-wybieg-niedzwiedzi",
+      "label": {
+        "pl": "Wybieg niedźwiedzi",
+        "en": "The bear island"
+      },
+      "category": "trivia",
+      "priority": 72,
+      "tone": "standard",
+      "triggerAlongM": 7400,
+      "cues": [
+        {
+          "side": "left",
+          "lat": 52.25254,
+          "lon": 21.02837,
+          "what": "the former bear enclosure by the road"
+        }
+      ],
+      "narratives": {
+        "pl": "Po lewej, tuż przy ulicy, betonowa wyspa: dawny wybieg dla niedźwiedzi. Zoo urządziło go po wojnie i zwierzęta mieszkały tu przez dziesiątki lat, w hałasie trasy. W maju {2020|dwa tysiące dwudziestego} roku pijany mężczyzna wszedł do środka i próbował podtopić niedźwiedzicę Sabinę. Dostał zarzuty. Niedźwiedzie przeniesiono do wnętrza ogrodu, dalej od ludzi.",
+        "en": "On your left, right beside the road, is a concrete island, once a bear enclosure. The zoo set it up after the war, and for decades bears lived here in the noise of the traffic. In May {2020|twenty twenty} a drunk man climbed in and tried to hold one of them, Sabina, under the water. He was charged. The bears were moved inside the zoo, further away from people."
+      },
+      "claims": [
+        {
+          "id": "wybieg-niedzwiedzi-1",
+          "text": "Bears lived in the roadside enclosure by al. Solidarności from the post-war years until 2020.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://www.inyourpocket.com/warsaw/praski-park-bears_18411v",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "wybieg-niedzwiedzi-2",
+          "text": "In May 2020 a drunk man entered the enclosure and tried to hold the bear Sabina under water; he was charged, and the zoo decided to move the bears inside its grounds.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://oko.press/mezczyzna-szarpal-sabine-za-uszy-i-podtapial-koniec-wybiegu-dla-niedzwiedzi-na-warszawskiej-pradze",
+          "checkedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "poi-cerkiew-marii-magdaleny",
+      "label": {
+        "pl": "Cerkiew św. Marii Magdaleny",
+        "en": "St Mary Magdalene’s Orthodox cathedral"
+      },
+      "category": "landmark",
+      "priority": 82,
+      "tone": "standard",
+      "triggerAlongM": 7850,
+      "cues": [
+        {
+          "side": "left",
+          "lat": 52.2547275,
+          "lon": 21.0334387,
+          "what": "the Orthodox cathedral of St Mary Magdalene"
+        }
+      ],
+      "narratives": {
+        "pl": "Po lewej pięć kopuł cerkwi świętej Marii Magdaleny. Od {1869|tysiąc osiemset sześćdziesiątego dziewiątego} roku stoi naprzeciw dworca, na który przyjeżdżały pociągi z Petersburga. Tak miało być: przybysz z Rosji najpierw widział cerkiew, potem Warszawę. W wolnej Polsce cerkwie w mieście burzono albo oddawano innym wyznaniom. Zostały dwie: ta i druga, na Woli, którą minęliśmy na początku.",
+        "en": "On your left are the five domes of the Orthodox cathedral of {St|Saint} Mary Magdalene. Since {1869|eighteen sixty-nine} it has faced the station for trains from Saint Petersburg, and that was the point: a traveller from Russia saw a Russian church before he saw Warsaw. After independence the city's Orthodox churches were demolished or handed to other denominations. Two were left: this one, and one in Wola we passed near the start."
+      },
+      "claims": [
+        {
+          "id": "cerkiew-marii-magdaleny-1",
+          "text": "The church was built in 1867-1869 with five domes, at a strategic point opposite the station, to testify that Warsaw belonged to the Russian Empire.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Sob%C3%B3r_metropolitalny_%C5%9Awi%C4%99tej_R%C3%B3wnej_Aposto%C5%82om_Marii_Magdaleny_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "cerkiew-marii-magdaleny-2",
+          "text": "In the interwar period other Orthodox churches in Warsaw were returned to earlier owners, given to other denominations or demolished; only two remained.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Sob%C3%B3r_metropolitalny_%C5%9Awi%C4%99tej_R%C3%B3wnej_Aposto%C5%82om_Marii_Magdaleny_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "cerkiew-marii-magdaleny-3",
+          "text": "The other surviving Orthodox church is St John Climacus at Wolska 140, in the Orthodox cemetery in Wola.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Cerkiew_%C5%9Bw._Jana_Klimaka_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "poi-bazar-rozyckiego",
+      "label": {
+        "pl": "Bazar Różyckiego",
+        "en": "Bazar Różyckiego"
+      },
+      "category": "landmark",
+      "priority": 80,
+      "tone": "standard",
+      "triggerAlongM": 8370,
+      "cues": [
+        {
+          "side": "left",
+          "lat": 52.25184,
+          "lon": 21.03879,
+          "what": "the Targowa Street side of Bazar Różyckiego"
+        }
+      ],
+      "narratives": {
+        "pl": "Po lewej, za linią kamienic, jest Bazar Różyckiego. Założył go w {1882|tysiąc osiemset osiemdziesiątym drugim} roku aptekarz. Przy bramie postawił kiosk z wodą sodową w kształcie syfonu, wysoki na siedem metrów. Kupcami byli głównie Żydzi. Jesienią {1940|tysiąc dziewięćset czterdziestego} roku musieli odejść do getta. Po wojnie handlowano dalej. W zakątku zwanym Kanadą dawało się odzyskać to, co ukradli kieszonkowcy.",
+        "en": "On your left, behind the row of houses, is Bazar Różyckiego, a market opened in {1882|eighteen eighty-two} by a pharmacist. By the gate he put up a seven-metre kiosk for his soda water, shaped like a siphon. Most of the traders were Jewish. In the autumn of {1940|nineteen forty} they were forced to leave for the ghetto. The market carried on after the war. In a corner nicknamed Canada you could get back what the pickpockets had taken."
+      },
+      "claims": [
+        {
+          "id": "bazar-rozyckiego-1",
+          "text": "The market was officially opened in 1882 on land bought by the pharmacist Julian Józef Różycki.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Bazar_R%C3%B3%C5%BCyckiego",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "bazar-rozyckiego-2",
+          "text": "Probably around 1901 the owner built a seven-metre blue kiosk shaped like a soda siphon by the Targowa Street gate, selling his own carbonated water.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Bazar_R%C3%B3%C5%BCyckiego",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "bazar-rozyckiego-3",
+          "text": "After the war pickpockets and fences worked the market, and in the part called 'Kanada' stolen things could be recovered.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Bazar_R%C3%B3%C5%BCyckiego",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "bazar-rozyckiego-4",
+          "text": "Most traders were Jewish; after the ghetto was created in autumn 1940 they had to leave Praga.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Bazar_R%C3%B3%C5%BCyckiego",
+          "checkedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "poi-jamnik",
+      "label": {
+        "pl": "Jamnik",
+        "en": "The Dachshund"
+      },
+      "category": "architectural-detail",
+      "priority": 82,
+      "tone": "standard",
+      "triggerAlongM": 9100,
+      "cues": [
+        {
+          "side": "left",
+          "lat": 52.25232,
+          "lon": 21.04562,
+          "what": "the near end of the Jamnik block, Kijowska 11"
+        }
+      ],
+      "narratives": {
+        "pl": "Po lewej zaczyna się Jamnik: jeden blok, pięćset osiem metrów. Stanął na początku lat siedemdziesiątych naprzeciwko Dworca Wschodniego, żeby podróżni, wychodząc na plac, nie oglądali starej zabudowy Szmulowizny. Jest więc parawanem, w którym mieszkają ludzie. Miniemy go od głowy do ogona, a potem skręcimy i zobaczymy to, co zasłania.",
+        "en": "The block starting on your left is called Jamnik, the Dachshund: one building, five hundred and eight metres long. It went up in the early seventies opposite the eastern railway station, so that arriving travellers would not have to look at the old neighbourhood behind. In other words, it is a folding screen with people living in it. We will pass it nose to tail, then turn and see what it hides."
+      },
+      "claims": [
+        {
+          "id": "jamnik-1",
+          "text": "Jamnik ('the Dachshund') at Kijowska 11 is 508 metres long and was built in 1971-1973 to a design by Jan Kalinowski.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Jamnik_(budynek)",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "jamnik-2",
+          "text": "It was meant to screen the unattractive buildings of Szmulowizna from travellers arriving on the square in front of Warszawa Wschodnia station.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Jamnik_(budynek)",
+          "checkedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "poi-kaweczynska",
+      "label": {
+        "pl": "Zajezdnia i przystanek wiedeński",
+        "en": "The depot and the Viennese stop"
+      },
+      "category": "trivia",
+      "priority": 68,
+      "tone": "standard",
+      "triggerAlongM": 9860,
+      "cues": [
+        {
+          "side": "right",
+          "lat": 52.2559776,
+          "lon": 21.053505,
+          "what": "the Praga tram depot"
+        }
+      ],
+      "narratives": {
+        "pl": "To jest Szmulowizna, od Szmula Zbytkowera, żydowskiego kupca i bankiera z czasów ostatniego króla. Po prawej zajezdnia Praga. W czasie wojny Niemcy wysadzili jej część, ale domy przy Kawęczyńskiej przetrwały. Na przystanku Wojnicka patrz na jezdnię: podnosi się, żeby z ulicy łatwiej było wsiąść do tramwaju. To przystanek wiedeński, jeden z pierwszych w Warszawie, z {2013|dwa tysiące trzynastego} roku.",
+        "en": "This is Szmulowizna, named after Szmul Zbytkower, a Jewish merchant and banker favoured by the last king of Poland. On your right is the Praga tram depot. The Germans blew up part of it in the war, but the houses on the street survived. At the Wojnicka stop, watch the road surface: it rises so that boarding from the street is easier. This is a Viennese stop, among the first in Warsaw, built in {2013|twenty thirteen}."
+      },
+      "claims": [
+        {
+          "id": "kaweczynska-1",
+          "text": "Szmulowizna takes its name from its owner Szmul (Samuel) Zbytkower, a Jewish merchant and banker, protégé of King Stanisław August Poniatowski.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Szmulowizna",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "kaweczynska-2",
+          "text": "In the Second World War the buildings of Kawęczyńska Street survived, but the Germans blew up part of the tram depot.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Kaw%C4%99czy%C5%84ska_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "kaweczynska-3",
+          "text": "The Viennese stops built on Kawęczyńska Street in 2013 were the first in Warsaw; the roadway is raised at the stop, which makes boarding easier.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Kaw%C4%99czy%C5%84ska_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "kaweczynska-4",
+          "text": "One of them is Wojnicka 02, the stop towards the basilica.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://www.rynek-kolejowy.pl/wiadomosci/pierwsze-przystanki-wiedenskie-w-warszawie-152424.html",
+          "checkedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "poi-bazylika",
+      "label": {
+        "pl": "Bazylika na Kawęczyńskiej",
+        "en": "The basilica on Kawęczyńska"
+      },
+      "category": "landmark",
+      "priority": 90,
+      "tone": "standard",
+      "triggerAlongM": 10290,
+      "cues": [
+        {
+          "side": "left",
+          "lat": 52.2585493,
+          "lon": 21.0593176,
+          "what": "the Basilica of the Sacred Heart"
+        }
+      ],
+      "narratives": {
+        "pl": "Przed nami, po lewej, bazylika Serca Jezusowego. Granitowe kolumny w jej wnętrzu zrobiono dla bazyliki świętego Pawła za Murami w Rzymie. Okazały się za krótkie, więc kupiła je Maria Radziwiłłowa i trafiły na Szmulowiznę. Tu pasują. Zaczęliśmy przy grobach ofiar powstania. Kończymy na ulicy, która przetrwała wojnę. Następny przystanek jest ostatni.",
+        "en": "Ahead on your left is the Basilica of the Sacred Heart. The granite columns inside were made for {St|Saint} Paul Outside the Walls in Rome. They turned out too short, so the Polish aristocrat Maria Radziwiłł bought them for the church she was building here. Here, they fit. We began beside the graves of the Uprising's dead. We end on a street that survived the war. The next stop is the last."
+      },
+      "claims": [
+        {
+          "id": "bazylika-1",
+          "text": "The basilica was built in 1907-1923; Maria Radziwiłł initiated it and her husband Michał Piotr Radziwiłł funded it.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Bazylika_Naj%C5%9Bwi%C4%99tszego_Serca_Jezusowego_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "bazylika-2",
+          "text": "Its 24 columns of Italian granite were originally made for St Paul Outside the Walls in Rome, proved too short and were bought by the founder for this church.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Bazylika_Naj%C5%9Bwi%C4%99tszego_Serca_Jezusowego_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "bazylika-3",
+          "text": "The buildings of Kawęczyńska Street survived the Second World War.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Kaw%C4%99czy%C5%84ska_w_Warszawie",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "id": "bazylika-4",
+          "text": "A second source confirms that the 24 columns were made for St Paul Outside the Walls, turned out too short and were bought by Maria Radziwiłł.",
+          "verdict": "confirmed",
+          "sourceUrl": "https://iwaw.pl/obiekt.php?id=bazylika-kaweczynska",
+          "checkedAt": "2026-12-28"
+        }
+      ]
+    }
+  ]
+}

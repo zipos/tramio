@@ -1,0 +1,110 @@
+{
+  "poi-cmentarz-powstancow:en": {
+    "label": "Supertonic 3",
+    "seconds": 29.6,
+    "text": "90ab0855a55ed2e6",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-cmentarz-powstancow:pl": {
+    "label": "Supertonic 3",
+    "seconds": 30.8,
+    "text": "b53f4f8c39beb4b3",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-fort-chrzanow:en": {
+    "label": "Supertonic 3",
+    "seconds": 24.8,
+    "text": "5e2abfae123de462",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-fort-chrzanow:pl": {
+    "label": "Supertonic 3",
+    "seconds": 27.1,
+    "text": "52037fe02b9b7d20",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-glowna-towarowa:en": {
+    "label": "Supertonic 3",
+    "seconds": 26.9,
+    "text": "9f530ef43dcc690c",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-glowna-towarowa:pl": {
+    "label": "Supertonic 3",
+    "seconds": 27.9,
+    "text": "91fcd58301f130ce",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-karczmy:en": {
+    "label": "Supertonic 3",
+    "seconds": 24.1,
+    "text": "9fe749d37f7c914e",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-karczmy:pl": {
+    "label": "Supertonic 3",
+    "seconds": 26.4,
+    "text": "cdf574f4e5a28770",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-metro-mory:en": {
+    "label": "Supertonic 3",
+    "seconds": 27.4,
+    "text": "004fe1c20f4346c9",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-metro-mory:pl": {
+    "label": "Supertonic 3",
+    "seconds": 28.9,
+    "text": "a29cf1cdc0aa18d0",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-szosa-e30:en": {
+    "label": "Supertonic 3",
+    "seconds": 25.5,
+    "text": "84bd8d32047ce5c4",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-szosa-e30:pl": {
+    "label": "Supertonic 3",
+    "seconds": 29.1,
+    "text": "a1a6c5c783d80d3c",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-terpentyna-1939:en": {
+    "label": "Supertonic 3",
+    "seconds": 29.3,
+    "text": "7f7864d24711e865",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-terpentyna-1939:pl": {
+    "label": "Supertonic 3",
+    "seconds": 31.4,
+    "text": "3699aa961f6bd75b",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-warsztaty:en": {
+    "label": "Supertonic 3",
+    "seconds": 25.3,
+    "text": "1093da138745e7b9",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-warsztaty:pl": {
+    "label": "Supertonic 3",
+    "seconds": 28.5,
+    "text": "6e973c82f9692b9a",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-willa-schneiderow:en": {
+    "label": "Supertonic 3",
+    "seconds": 27.5,
+    "text": "c5415475ccdf8e5f",
+    "voice": "supertonic-3/M2"
+  },
+  "poi-willa-schneiderow:pl": {
+    "label": "Supertonic 3",
+    "seconds": 27.4,
+    "text": "f9cbe09e35bd0e86",
+    "voice": "supertonic-3/M2"
+  }
+}

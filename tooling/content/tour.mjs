@@ -14,8 +14,10 @@ export const TRIGGER_RADIUS_M = 80;
 export const DWELL_SEC = 3;
 /** Narration starts roughly this far before the trigger centre (entry + dwell + GPS interval). */
 const FIRES_BEFORE_CENTRE_M = 30;
-/** Speaking rate assumed until a text is recorded. */
-const CHARS_PER_SEC = { pl: 14.5, en: 15 };
+/** Speaking rate assumed until a text is recorded, measured on the first 88 recordings. */
+const CHARS_PER_SEC = { pl: 12.2, en: 15 };
+/** Memorial texts are spoken more slowly. */
+const MEMORIAL_RATE = 0.93;
 const MAX_SEGMENT_SEC = 40;
 
 /** `{1944|nineteen forty-four}` shows the first half and speaks the second. */
@@ -74,7 +76,8 @@ export function scheduledAt(route, along) {
 export function segmentSeconds(tour, poi, lang, voice) {
   const measured = voice[`${poi.id}:${lang}`]?.seconds;
   if (measured) return measured;
-  return spokenOf(poi.narratives[lang]).length / CHARS_PER_SEC[lang];
+  const rate = CHARS_PER_SEC[lang] * (poi.tone === 'memorial' ? MEMORIAL_RATE : 1);
+  return spokenOf(poi.narratives[lang]).length / rate;
 }
 
 const SIDE_WORDS = {
@@ -100,7 +103,7 @@ export function checkTour(route, tour, voice = {}) {
   const warn = (poi, m) => warnings.push(`${poi?.id ?? tour.id}: ${m}`);
 
   if (tour.id !== route.id) err(null, `tour id ${tour.id} does not match route ${route.id}`);
-  for (const f of ['title', 'subtitle', 'description']) {
+  for (const f of ['title', 'subtitle', 'description', ...(tour.notice ? ['notice'] : [])]) {
     for (const lang of LANGUAGES) if (!tour[f]?.[lang]) err(null, `missing ${f}.${lang}`);
   }
 

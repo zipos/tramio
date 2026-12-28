@@ -86,6 +86,7 @@ for (const { id } of ROUTES) {
     title: tour.title,
     subtitle: tour.subtitle,
     description: tour.description,
+    ...(tour.notice ? { notice: tour.notice } : {}),
     lengthM: round(route.lengthM, 0),
     minutes: Math.round(last.scheduledOffsetSec / 60),
     voice: [...new Set(Object.values(voice).map((v) => v.label))].join(', '),

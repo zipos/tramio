@@ -5,7 +5,7 @@ import type { ReactElement } from 'react';
 import { Linking, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { OfflineMap, boundsOf } from '../../../map/src';
-import { Button, LineBadge } from '../components/controls';
+import { Button, LineBadge, Notice } from '../components/controls';
 import { RoutePolylinePreview } from '../components/RoutePolylinePreview';
 import type { Strings } from '../i18n/strings';
 import { findReverseRoute, type EmbeddedRoute, type TourLanguage } from '../routes/embeddedRoutes';
@@ -81,6 +81,7 @@ export function RouteScreen({
         </Text>
         <Text style={[styles.subtitle, { color: theme.accent }]}>{route.subtitle[language]}</Text>
         <Text style={[styles.body, { color: theme.ink }]}>{route.description[language]}</Text>
+        {route.notice ? <Notice theme={theme}>{route.notice[language]}</Notice> : null}
         <Text style={[styles.body, { color: theme.muted }]}>{strings.startHint}</Text>
 
         {needsBatteryHint() ? (

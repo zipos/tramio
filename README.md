@@ -90,7 +90,7 @@ Specs and design notes: [`.kiro/specs/urban-narrative-mvp/`](.kiro/specs/urban-n
 
 ## Status (honest)
 
-Android works end to end: pick a ride, lock the phone, listen. iOS builds from the same code but has not been tested, and shows a sketch instead of the map.
+Android works end to end: pick a ride, lock the phone, listen. That has been tested in emulators with Android 16 and 17, not yet on a real bus. iOS builds from the same code but has not been tested, and shows a sketch instead of the map.
 
 The recordings use an open-source synthetic voice; [switching to ElevenLabs](tooling/voice/README.md) is one command. The texts are checked against sources but not yet signed off by a person. Some engine modes (dead reckoning, deviation, standby scheduling) are stubs, and the custom turbo modules are not the live path.
 

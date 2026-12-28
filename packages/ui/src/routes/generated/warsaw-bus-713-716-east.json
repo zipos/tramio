@@ -11,7 +11,7 @@
   },
   "lengthM": 3684,
   "minutes": 11,
-  "voice": "",
+  "voice": "Supertonic 3",
   "trigger": { "radiusM": 80, "dwellSec": 3 },
   "stops": [
     { "name": "Karolin", "coord": [52.21637, 20.8817], "alongM": 0 },
@@ -54,12 +54,12 @@
       "alongM": 0,
       "center": [52.21639, 20.8817],
       "captions": {
-        "pl": "Tą drogą wjeżdżało się do Warszawy od strony Poznania. W 1657 roku nacierało tędy na miasto wojsko szwedzkie. Do końca 2013 roku jezdnia należała do trasy E30, która łączy irlandzki port Cork z Omskiem na Syberii. Dziś urzędowo jest to droga powiatowa. Pojedziemy nią niecałe cztery kilometry, do cmentarza Wolskiego.",
-        "en": "This is how you used to enter Warsaw from Poznań. A Swedish army attacked along it in 1657. Until the end of 2013 it was part of the E30, the European route that runs from the port of Cork in Ireland to Omsk in Siberia. Officially it is now a county road. We follow it for a little under four kilometres, to the Wolski cemetery."
+        "pl": "Tą drogą wjeżdżało się do Warszawy od strony Poznania. Maszerowały nią też wojska, więc Rosjanie postawili przy niej dwa forty. Do końca 2013 roku należała do trasy E30, z irlandzkiego portu Cork do Omska na Syberii. Dziś urzędowo jest to droga powiatowa. Pojedziemy nią niecałe cztery kilometry, do Cmentarza Wolskiego.",
+        "en": "This is how you used to enter Warsaw from Poznań. Armies used it too, which is why the Russians put two forts beside it. Until the end of 2013 it was part of the E30, the European route that runs from the port of Cork in Ireland to Omsk in Siberia. Officially it is now a county road. We follow it for a little under four kilometres, to the Wolski cemetery."
       },
       "spoken": {
-        "pl": "Tą drogą wjeżdżało się do Warszawy od strony Poznania. W tysiąc sześćset pięćdziesiątym siódmym roku nacierało tędy na miasto wojsko szwedzkie. Do końca dwa tysiące trzynastego roku jezdnia należała do trasy E trzydzieści, która łączy irlandzki port Cork z Omskiem na Syberii. Dziś urzędowo jest to droga powiatowa. Pojedziemy nią niecałe cztery kilometry, do cmentarza Wolskiego.",
-        "en": "This is how you used to enter Warsaw from Poznań. A Swedish army attacked along it in sixteen fifty-seven. Until the end of twenty thirteen it was part of the E thirty, the European route that runs from the port of Cork in Ireland to Omsk in Siberia. Officially it is now a county road. We follow it for a little under four kilometres, to the Wolski cemetery."
+        "pl": "Tą drogą wjeżdżało się do Warszawy od strony Poznania. Maszerowały nią też wojska, więc Rosjanie postawili przy niej dwa forty. Do końca dwa tysiące trzynastego roku należała do trasy E trzydzieści, z irlandzkiego portu Kork do Omska na Syberii. Dziś urzędowo jest to droga powiatowa. Pojedziemy nią niecałe cztery kilometry, do Cmentarza Wolskiego.",
+        "en": "This is how you used to enter Warsaw from Poznań. Armies used it too, which is why the Russians put two forts beside it. Until the end of twenty thirteen it was part of the E thirty, the European route that runs from the port of Cork in Ireland to Omsk in Siberia. Officially it is now a county road. We follow it for a little under four kilometres, to the Wolski cemetery."
       }
     },
     {
@@ -71,12 +71,12 @@
       "alongM": 245,
       "center": [52.216387, 20.885296],
       "captions": {
-        "pl": "Po lewej stacja metra Karolin. Za nią, pod ziemią, tory biegną dalej, do bazy Mory na skraju miasta. Baza ma ponad dwadzieścia kilometrów torów, prawie tyle, co cała druga linia metra. Zanim ją zbudowano, pociągi z tej linii serwisowano aż na Kabatach, przy pierwszej. Tyle miejsca zajmuje metro, kiedy nigdzie nie jedzie.",
-        "en": "On your left is Karolin metro station. Beyond it the tracks carry on underground to a depot called Mory, on the edge of the city. The depot has more than twenty kilometres of track, almost as much as the whole second line it was built for. Before that, the trains of this line had to be serviced at Kabaty, on the other one. That is how much room a metro takes up when it is going nowhere."
+        "pl": "Po lewej stacja metra Karolin. Tory nie kończą się przy peronie: przechodzą pod szosą i po drugiej stronie wychodzą na powierzchnię, w bazie Mory. Wcześniej pociągi z tej linii serwisowano aż na Kabatach, w bazie pierwszej linii. Baza ma ponad dwadzieścia kilometrów torów, prawie tyle co cała druga. Tyle miejsca zajmuje metro, kiedy nigdzie nie jedzie.",
+        "en": "On your left is Karolin metro station. Its tracks do not stop at the platform. They run on under this road and come up on the other side, in a depot called Mory. Until it was built, the trains of this line, the second, had to be serviced on the first. The depot has more than twenty kilometres of track, almost as much as the whole line it serves. That is how much room a metro takes up when it is going nowhere."
       },
       "spoken": {
-        "pl": "Po lewej stacja metra Karolin. Za nią, pod ziemią, tory biegną dalej, do bazy Mory na skraju miasta. Baza ma ponad dwadzieścia kilometrów torów, prawie tyle, co cała druga linia metra. Zanim ją zbudowano, pociągi z tej linii serwisowano aż na Kabatach, przy pierwszej. Tyle miejsca zajmuje metro, kiedy nigdzie nie jedzie.",
-        "en": "On your left is Karolin metro station. Beyond it the tracks carry on underground to a depot called Mory, on the edge of the city. The depot has more than twenty kilometres of track, almost as much as the whole second line it was built for. Before that, the trains of this line had to be serviced at Kabaty, on the other one. That is how much room a metro takes up when it is going nowhere."
+        "pl": "Po lewej stacja metra Karolin. Tory nie kończą się przy peronie: przechodzą pod szosą i po drugiej stronie wychodzą na powierzchnię, w bazie Mory. Wcześniej pociągi z tej linii serwisowano aż na Kabatach, w bazie pierwszej linii. Baza ma ponad dwadzieścia kilometrów torów, prawie tyle co cała druga. Tyle miejsca zajmuje metro, kiedy nigdzie nie jedzie.",
+        "en": "On your left is Karolin metro station. Its tracks do not stop at the platform. They run on under this road and come up on the other side, in a depot called Mory. Until it was built, the trains of this line, the second, had to be serviced on the first. The depot has more than twenty kilometres of track, almost as much as the whole line it serves. That is how much room a metro takes up when it is going nowhere."
       }
     },
     {
@@ -88,12 +88,12 @@
       "alongM": 700,
       "center": [52.216381, 20.891975],
       "captions": {
-        "pl": "Za blokami po lewej ukrywa się Fort Chrzanów. Rosjanie zbudowali go w latach osiemdziesiątych XIX wieku, żeby bronił tej szosy i linii kolejowej. Szosa ma się dobrze. Fort po wojnie był przetwórnią mięsa i magazynem, potem opustoszał, a na jego tyłach wyrosło osiedle. Nazywa się oczywiście Fort Chrzanów.",
-        "en": "Hidden behind the flats on your left is Fort Chrzanów. The Russian army built it in the 1880s to defend this road and the railway. The road is doing well. The fort became a meat-processing plant after the war, then a warehouse, and then nobody wanted it. A housing estate has since gone up at its back door, and it is called, naturally, Fort Chrzanów."
+        "pl": "W głębi po lewej, za blokami, ukrywa się Fort Chrzanów. Rosjanie zbudowali go w latach osiemdziesiątych XIX wieku, żeby bronił tej szosy i linii kolejowej. Szosa ma się dobrze. Fort po wojnie był przetwórnią mięsa i magazynem, potem opustoszał, a na jego tyłach wyrosło osiedle. Nazywa się oczywiście Fort Chrzanów.",
+        "en": "Well back on your left, hidden behind the flats, is Fort Chrzanów. The Russian army built it in the 1880s to defend this road and the railway. The road is doing well. The fort became a meat-processing plant after the war, then a warehouse, and now stands empty. A housing estate has gone up at its back door. It is called, naturally, Fort Chrzanów."
       },
       "spoken": {
-        "pl": "Za blokami po lewej ukrywa się Fort Chrzanów. Rosjanie zbudowali go w latach osiemdziesiątych dziewiętnastego wieku, żeby bronił tej szosy i linii kolejowej. Szosa ma się dobrze. Fort po wojnie był przetwórnią mięsa i magazynem, potem opustoszał, a na jego tyłach wyrosło osiedle. Nazywa się oczywiście Fort Chrzanów.",
-        "en": "Hidden behind the flats on your left is Fort Chrzanów. The Russian army built it in the eighteen eighties to defend this road and the railway. The road is doing well. The fort became a meat-processing plant after the war, then a warehouse, and then nobody wanted it. A housing estate has since gone up at its back door, and it is called, naturally, Fort Chrzanów."
+        "pl": "W głębi po lewej, za blokami, ukrywa się Fort Chrzanów. Rosjanie zbudowali go w latach osiemdziesiątych dziewiętnastego wieku, żeby bronił tej szosy i linii kolejowej. Szosa ma się dobrze. Fort po wojnie był przetwórnią mięsa i magazynem, potem opustoszał, a na jego tyłach wyrosło osiedle. Nazywa się oczywiście Fort Chrzanów.",
+        "en": "Well back on your left, hidden behind the flats, is Fort Chrzanów. The Russian army built it in the eighteen eighties to defend this road and the railway. The road is doing well. The fort became a meat-processing plant after the war, then a warehouse, and now stands empty. A housing estate has gone up at its back door. It is called, naturally, Fort Chrzanów."
       }
     },
     {
@@ -105,12 +105,12 @@
       "alongM": 1330,
       "center": [52.216861, 20.901113],
       "captions": {
-        "pl": "Po prawej zaczynają się warsztaty samochodowe. Są tu z powodu dziur. Po wojnie nawierzchnia szosy była tak fatalna, że ulica zasłynęła z zakładów, które naprawiały jej ofiary. Tradycja jest zresztą starsza: kiedy jeździły tędy wozy, przy trakcie stały kuźnie. Dziury załatano. Warsztaty zostały na wszelki wypadek.",
-        "en": "The car repair shops begin on your right, and you can thank the potholes for them. After the war the surface of this road was so bad that the street became known for the workshops that patched up its victims. The habit is older than the car. When the traffic was carts, there were blacksmiths along here. The potholes have been filled in. The workshops stayed, just in case."
+        "pl": "Po prawej zaczynają się warsztaty samochodowe. Podobno są tu z powodu dziur. Po wojnie nawierzchnia szosy była tak fatalna, że ulica zasłynęła z zakładów, które naprawiały jej ofiary. Tradycja jest zresztą starsza: kiedy jeździły tędy wozy, przy trakcie stały kuźnie. Dziury załatano. Warsztaty zostały na wszelki wypadek.",
+        "en": "The car repair shops begin on your right, and the story goes that we owe them to potholes. After the war the surface of this road was so bad that the street became known for the workshops that patched up its victims. The habit is older than the car. When the traffic was carts, there were blacksmiths along here. The potholes have been filled in. The workshops stayed, just in case."
       },
       "spoken": {
-        "pl": "Po prawej zaczynają się warsztaty samochodowe. Są tu z powodu dziur. Po wojnie nawierzchnia szosy była tak fatalna, że ulica zasłynęła z zakładów, które naprawiały jej ofiary. Tradycja jest zresztą starsza: kiedy jeździły tędy wozy, przy trakcie stały kuźnie. Dziury załatano. Warsztaty zostały na wszelki wypadek.",
-        "en": "The car repair shops begin on your right, and you can thank the potholes for them. After the war the surface of this road was so bad that the street became known for the workshops that patched up its victims. The habit is older than the car. When the traffic was carts, there were blacksmiths along here. The potholes have been filled in. The workshops stayed, just in case."
+        "pl": "Po prawej zaczynają się warsztaty samochodowe. Podobno są tu z powodu dziur. Po wojnie nawierzchnia szosy była tak fatalna, że ulica zasłynęła z zakładów, które naprawiały jej ofiary. Tradycja jest zresztą starsza: kiedy jeździły tędy wozy, przy trakcie stały kuźnie. Dziury załatano. Warsztaty zostały na wszelki wypadek.",
+        "en": "The car repair shops begin on your right, and the story goes that we owe them to potholes. After the war the surface of this road was so bad that the street became known for the workshops that patched up its victims. The habit is older than the car. When the traffic was carts, there were blacksmiths along here. The potholes have been filled in. The workshops stayed, just in case."
       }
     },
     {
@@ -122,12 +122,12 @@
       "alongM": 1690,
       "center": [52.217636, 20.906228],
       "captions": {
-        "pl": "Po prawej drewniana willa producentów cegły. Schneiderowie mieli tu największą w okolicy cegielnię i fabrykę dachówek, a znak Jelonek odciskano na cegłach wielu warszawskich kamienic. Na letni dom wybrali jednak modrzew. Z cegły są tylko piwnice; przy ich remoncie znaleziono datę: 1902. Dziś modlą się tu zielonoświątkowcy.",
-        "en": "On your right is a wooden villa that belonged to brick makers. The Schneiders ran the biggest brick and tile works in the area, and their stamp, Jelonek, is pressed into the bricks of many Warsaw houses. For their own summer place they chose larch. Only the cellars are brick, and when those were being repaired someone found a date: 1902. It is a Pentecostal church now."
+        "pl": "Po prawej, w ogrodzie, drewniana willa producentów cegły. Schneiderowie mieli tu największą w okolicy cegielnię, a znak Jelonek odciskano na cegłach wielu warszawskich kamienic. Na letni dom wybrali jednak modrzew. Z cegły są tylko piwnice; przy ich remoncie znaleziono datę: 1902. Dziś modlą się tu zielonoświątkowcy.",
+        "en": "Set back in a garden on your right is a wooden villa that belonged to brick makers. The Schneiders ran the biggest brick and tile works in the area, and their stamp, Jelonek, is pressed into the bricks of many Warsaw houses. For their own summer place they chose larch. Only the cellars are brick, and when those were being repaired someone found a date: 1902. It is a Pentecostal church now."
       },
       "spoken": {
-        "pl": "Po prawej drewniana willa producentów cegły. Schneiderowie mieli tu największą w okolicy cegielnię i fabrykę dachówek, a znak Jelonek odciskano na cegłach wielu warszawskich kamienic. Na letni dom wybrali jednak modrzew. Z cegły są tylko piwnice; przy ich remoncie znaleziono datę: tysiąc dziewięćset drugi. Dziś modlą się tu zielonoświątkowcy.",
-        "en": "On your right is a wooden villa that belonged to brick makers. The Schneiders ran the biggest brick and tile works in the area, and their stamp, Jelonek, is pressed into the bricks of many Warsaw houses. For their own summer place they chose larch. Only the cellars are brick, and when those were being repaired someone found a date: nineteen oh two. It is a Pentecostal church now."
+        "pl": "Po prawej, w ogrodzie, drewniana willa producentów cegły. Sznajderowie mieli tu największą w okolicy cegielnię, a znak Jelonek odciskano na cegłach wielu warszawskich kamienic. Na letni dom wybrali jednak modrzew. Z cegły są tylko piwnice; przy ich remoncie znaleziono datę: tysiąc dziewięćset drugi. Dziś modlą się tu zielonoświątkowcy.",
+        "en": "Set back in a garden on your right is a wooden villa that belonged to brick makers. The Schneiders ran the biggest brick and tile works in the area, and their stamp, Jelonek, is pressed into the bricks of many Warsaw houses. For their own summer place they chose larch. Only the cellars are brick, and when those were being repaired someone found a date: nineteen oh two. It is a Pentecostal church now."
       }
     },
     {
@@ -136,15 +136,15 @@
       "category": "trivia",
       "priority": 75,
       "tone": "standard",
-      "alongM": 2400,
-      "center": [52.219913, 20.915965],
+      "alongM": 2500,
+      "center": [52.220244, 20.91733],
       "captions": {
-        "pl": "W drugiej połowie XIX wieku między Powstańców Śląskich, którą zaraz przetniemy, a Młynarską było dwadzieścia siedem lokali z wyszynkiem. Kto chciał wjechać do miasta trzeźwy, musiał się postarać. Resztki dawnej zabudowy zniknęły na tym odcinku przy budowie linii tramwajowej, otwartej w 1992 roku. Oszczędzono tylko kapliczki. Jedna stoi zaraz za wiaduktem, po lewej.",
-        "en": "In the later 19th century there were twenty-seven places serving alcohol along the next four kilometres of this road. Arriving in Warsaw sober took some effort. What was left of that street went when the tram line, opened in 1992, was built alongside. Only the wayside shrines were spared. One is coming up on your left, just past the viaduct."
+        "pl": "W drugiej połowie XIX wieku na najbliższych czterech kilometrach tej drogi było dwadzieścia siedem lokali z wyszynkiem. Kto chciał dojechać trzeźwy, musiał się postarać. Resztki dawnej zabudowy zniknęły, kiedy budowano linię tramwajową. Oszczędzono tylko kapliczki. Jedną miniemy po lewej, zaraz za wiaduktem.",
+        "en": "In the later 19th century there were twenty-seven places serving alcohol along the next four kilometres of this road. Arriving in Warsaw sober took some effort. What was left of that street went when the tram line, opened in 1992, was built alongside. Only the wayside shrines were spared. We pass one on the left, just after the viaduct."
       },
       "spoken": {
-        "pl": "W drugiej połowie dziewiętnastego wieku między Powstańców Śląskich, którą zaraz przetniemy, a Młynarską było dwadzieścia siedem lokali z wyszynkiem. Kto chciał wjechać do miasta trzeźwy, musiał się postarać. Resztki dawnej zabudowy zniknęły na tym odcinku przy budowie linii tramwajowej, otwartej w tysiąc dziewięćset dziewięćdziesiątym drugim roku. Oszczędzono tylko kapliczki. Jedna stoi zaraz za wiaduktem, po lewej.",
-        "en": "In the later nineteenth century there were twenty-seven places serving alcohol along the next four kilometres of this road. Arriving in Warsaw sober took some effort. What was left of that street went when the tram line, opened in nineteen ninety-two, was built alongside. Only the wayside shrines were spared. One is coming up on your left, just past the viaduct."
+        "pl": "W drugiej połowie dziewiętnastego wieku na najbliższych czterech kilometrach tej drogi było dwadzieścia siedem lokali z wyszynkiem. Kto chciał dojechać trzeźwy, musiał się postarać. Resztki dawnej zabudowy zniknęły, kiedy budowano linię tramwajową. Oszczędzono tylko kapliczki. Jedną miniemy po lewej, zaraz za wiaduktem.",
+        "en": "In the later nineteenth century there were twenty-seven places serving alcohol along the next four kilometres of this road. Arriving in Warsaw sober took some effort. What was left of that street went when the tram line, opened in nineteen ninety-two, was built alongside. Only the wayside shrines were spared. We pass one on the left, just after the viaduct."
       }
     },
     {
@@ -173,12 +173,12 @@
       "alongM": 3160,
       "center": [52.222404, 20.926354],
       "captions": {
-        "pl": "Zaraz szosa zmieni nazwę na Wolską. 9 września 1939 roku jechały nią niemieckie czołgi. Ponad kilometr stąd, przy Redutowej, czekała barykada, a przed nią około stu beczek terpentyny. Porucznik Zdzisław Pacak-Kuźmirski znalazł je w fabryce pasty do butów i kazał podpalić, gdy czołgi podjechały. Płonęło prawie sto metrów ulicy, a wieczorem Niemcy wycofali się z Woli.",
-        "en": "The road is about to change its name to Wolska. On the 9th of September 1939 German tanks came up it. A little over a kilometre ahead stood a barricade, and in front of it about a hundred barrels of turpentine. Lieutenant Zdzisław Pacak-Kuźmirski had found them in a shoe polish factory, and as the tanks came close he had them set alight. Nearly a hundred metres of street burned, and by evening the Germans had left Wola."
+        "pl": "Zaraz zacznie się Wolska. 9 września 1939 roku wjechały na nią niemieckie czołgi. Przy Redutowej czekała barykada, a przed nią około stu beczek terpentyny z fabryki pasty do butów. Porucznik Zdzisław Pacak-Kuźmirski kazał je podpalić, gdy czołgi były blisko. Płonęło prawie sto metrów ulicy, a wieczorem Niemcy wycofali się z Woli.",
+        "en": "The road is about to change its name to Wolska. On the 9th of September 1939 German tanks came up it. A little over a kilometre ahead stood a barricade, and in front of it about a hundred barrels of turpentine from a shoe polish factory. Lieutenant Zdzisław Pacak-Kuźmirski had them set alight as the tanks came close. Nearly a hundred metres of street burned, and by evening the Germans had left Wola."
       },
       "spoken": {
-        "pl": "Zaraz szosa zmieni nazwę na Wolską. Dziewiątego września tysiąc dziewięćset trzydziestego dziewiątego roku jechały nią niemieckie czołgi. Ponad kilometr stąd, przy Redutowej, czekała barykada, a przed nią około stu beczek terpentyny. Porucznik Zdzisław Pacak-Kuźmirski znalazł je w fabryce pasty do butów i kazał podpalić, gdy czołgi podjechały. Płonęło prawie sto metrów ulicy, a wieczorem Niemcy wycofali się z Woli.",
-        "en": "The road is about to change its name to Wolska. On the ninth of September nineteen thirty-nine German tanks came up it. A little over a kilometre ahead stood a barricade, and in front of it about a hundred barrels of turpentine. Lieutenant Zdzisław Pacak-Kuźmirski had found them in a shoe polish factory, and as the tanks came close he had them set alight. Nearly a hundred metres of street burned, and by evening the Germans had left Wola."
+        "pl": "Zaraz zacznie się Wolska. Dziewiątego września tysiąc dziewięćset trzydziestego dziewiątego roku wjechały na nią niemieckie czołgi. Przy Redutowej czekała barykada, a przed nią około stu beczek terpentyny z fabryki pasty do butów. Porucznik Zdzisław Pacak-Kuźmirski kazał je podpalić, gdy czołgi były blisko. Płonęło prawie sto metrów ulicy, a wieczorem Niemcy wycofali się z Woli.",
+        "en": "The road is about to change its name to Wolska. On the ninth of September nineteen thirty-nine German tanks came up it. A little over a kilometre ahead stood a barricade, and in front of it about a hundred barrels of turpentine from a shoe polish factory. Lieutenant Zdzisław Pacak-Kuźmirski had them set alight as the tanks came close. Nearly a hundred metres of street burned, and by evening the Germans had left Wola."
       }
     },
     {
@@ -190,12 +190,12 @@
       "alongM": 3350,
       "center": [52.223031, 20.928949],
       "captions": {
-        "pl": "Kończymy przy cmentarzach. Za Cmentarzem Wolskim leży Cmentarz Powstańców Warszawy. Według ksiąg spoczywa na nim 104 105 osób, w większości cywilów, w większości bezimiennych. Pod kurhanem leży około dwunastu ton prochów ludzi zamordowanych i spalonych w 1944 roku, głównie na Woli. Z pętli to kilka minut pieszo, Wolską w stronę centrum.",
-        "en": "The ride ends beside the cemeteries. Past the Wolski cemetery is the Warsaw Insurgents Cemetery. Its books list 104,105 people, most of them civilians, most of them without a name. One mound holds about twelve tonnes of ashes, of people murdered and burned in 1944, mainly here in Wola. It is a few minutes on foot from the last stop, along Wolska towards the centre."
+        "pl": "Za Cmentarzem Wolskim leży Cmentarz Powstańców Warszawy. Według ksiąg spoczywa na nim 104 105 osób, w większości cywilów, w większości bezimiennych. Pod kurhanem jest około dwunastu ton prochów ludzi zamordowanych i spalonych w 1944 roku, głównie na Woli. Z pętli to kilka minut pieszo, Wolską w stronę centrum.",
+        "en": "Past the Wolski cemetery, where we stop, is the Warsaw Insurgents Cemetery. Its books list 104,105 people, most of them civilians, most of them without a name. One mound holds about twelve tonnes of ashes, of people murdered and burned in 1944, mainly here in Wola. From the last stop it is a few minutes on foot, along Wolska towards the centre."
       },
       "spoken": {
-        "pl": "Kończymy przy cmentarzach. Za Cmentarzem Wolskim leży Cmentarz Powstańców Warszawy. Według ksiąg spoczywa na nim sto cztery tysiące sto pięć osób, w większości cywilów, w większości bezimiennych. Pod kurhanem leży około dwunastu ton prochów ludzi zamordowanych i spalonych w tysiąc dziewięćset czterdziestym czwartym roku, głównie na Woli. Z pętli to kilka minut pieszo, Wolską w stronę centrum.",
-        "en": "The ride ends beside the cemeteries. Past the Wolski cemetery is the Warsaw Insurgents Cemetery. Its books list one hundred and four thousand, one hundred and five people, most of them civilians, most of them without a name. One mound holds about twelve tonnes of ashes, of people murdered and burned in nineteen forty-four, mainly here in Wola. It is a few minutes on foot from the last stop, along Wolska towards the centre."
+        "pl": "Za Cmentarzem Wolskim leży Cmentarz Powstańców Warszawy. Według ksiąg spoczywa na nim sto cztery tysiące sto pięć osób, w większości cywilów, w większości bezimiennych. Pod kurhanem jest około dwunastu ton prochów ludzi zamordowanych i spalonych w tysiąc dziewięćset czterdziestym czwartym roku, głównie na Woli. Z pętli to kilka minut pieszo, Wolską w stronę centrum.",
+        "en": "Past the Wolski cemetery, where we stop, is the Warsaw Insurgents Cemetery. Its books list one hundred and four thousand, one hundred and five people, most of them civilians, most of them without a name. One mound holds about twelve tonnes of ashes, of people murdered and burned in nineteen forty-four, mainly here in Wola. From the last stop it is a few minutes on foot, along Wolska towards the centre."
       }
     }
   ]

@@ -14,7 +14,7 @@
   },
   "lengthM": 10575,
   "minutes": 31,
-  "voice": "",
+  "voice": "Supertonic 3",
   "trigger": { "radiusM": 80, "dwellSec": 3 },
   "stops": [
     { "name": "Cm. Wolski", "coord": [52.22477, 20.93101], "alongM": 0 },
@@ -148,19 +148,19 @@
     },
     {
       "id": "poi-reduta-wolska",
-      "label": { "pl": "Reduta i lufy w murze", "en": "Gun barrels in a church wall" },
+      "label": { "pl": "Reduta i kule w murze", "en": "Cannonballs in a church wall" },
       "category": "architectural-detail",
       "priority": 85,
       "tone": "standard",
       "alongM": 900,
       "center": [52.226326, 20.941526],
       "captions": {
-        "pl": "Tramwaj zjeżdża w wykop. Nad jego ścianą, po lewej, stoi kościół świętego Wawrzyńca. We wrześniu 1831 roku był w środku fortu, którego bronił i w którym zginął generał Sowiński. Po zwycięstwie Rosjanie zamienili kościół w cerkiew, a w ściany wmurowali dwanaście swoich luf armatnich, razem z kulami. Cerkiew dawno znów jest kościołem. Lufy siedzą w murze do dziś.",
-        "en": "The tram is dropping into a cutting. Above its wall, on your left, is the church of St Lawrence. In September 1831 it stood inside a fort, and General Sowiński died there fighting the Russian army. The victors made the church Orthodox and set twelve of their own gun barrels into its walls, cannonballs included. It has been Catholic again for about a century. The barrels are still in the walls."
+        "pl": "Tramwaj jedzie tu w wykopie. Nad jego ścianą, po lewej, stoi kościół świętego Wawrzyńca. We wrześniu 1831 roku był w środku reduty, której bronił generał Sowiński. Generał zginął, redutę zdobyto. Rosjanie zamienili kościół w cerkiew, a w ściany wmurowali lufy i kule armatnie, na pamiątkę zwycięstwa. Od ponad stu lat znów jest tu kościół. Kule siedzą w murze do dziś.",
+        "en": "The tram runs in a cutting here. Above its wall, on your left, is the church of St Lawrence. In September 1831 it stood inside a fort, and General Sowiński died there fighting the Russian army. The Russians made the church Orthodox and set gun barrels and cannonballs into its walls to mark the victory. It has been Catholic again for just over a century. The cannonballs are still in the walls."
       },
       "spoken": {
-        "pl": "Tramwaj zjeżdża w wykop. Nad jego ścianą, po lewej, stoi kościół świętego Wawrzyńca. We wrześniu tysiąc osiemset trzydziestego pierwszego roku był w środku fortu, którego bronił i w którym zginął generał Sowiński. Po zwycięstwie Rosjanie zamienili kościół w cerkiew, a w ściany wmurowali dwanaście swoich luf armatnich, razem z kulami. Cerkiew dawno znów jest kościołem. Lufy siedzą w murze do dziś.",
-        "en": "The tram is dropping into a cutting. Above its wall, on your left, is the church of St Lawrence. In September eighteen thirty-one it stood inside a fort, and General Sowiński died there fighting the Russian army. The victors made the church Orthodox and set twelve of their own gun barrels into its walls, cannonballs included. It has been Catholic again for about a century. The barrels are still in the walls."
+        "pl": "Tramwaj jedzie tu w wykopie. Nad jego ścianą, po lewej, stoi kościół świętego Wawrzyńca. We wrześniu tysiąc osiemset trzydziestego pierwszego roku był w środku reduty, której bronił generał Sowiński. Generał zginął, redutę zdobyto. Rosjanie zamienili kościół w cerkiew, a w ściany wmurowali lufy i kule armatnie, na pamiątkę zwycięstwa. Od ponad stu lat znów jest tu kościół. Kule siedzą w murze do dziś.",
+        "en": "The tram runs in a cutting here. Above its wall, on your left, is the church of Saint Lawrence. In September eighteen thirty-one it stood inside a fort, and General Sowiński died there fighting the Russian army. The Russians made the church Orthodox and set gun barrels and cannonballs into its walls to mark the victory. It has been Catholic again for just over a century. The cannonballs are still in the walls."
       }
     },
     {
@@ -172,12 +172,12 @@
       "alongM": 1240,
       "center": [52.227273, 20.946178],
       "captions": {
-        "pl": "Po prawej, na wyspie między jezdniami, stoją rzeźby z 1968 roku, głównie z fabrycznego złomu. Wypatruj żyrafy. W latach dziewięćdziesiątych właściciel pobliskiej myjni przemalował ją bez pytania na żółto w niebieskie łaty i dał jej lampki na różki. Kiedy miasto wróciło do szarości, mieszkańcy protestowali. Rozbawiony rzeźbiarz uznał, że może być żółta.",
-        "en": "On your right, on the island between the roadways, are sculptures from 1968, made mostly of factory scrap. Look for the giraffe. In the nineties the owner of a nearby car wash painted it yellow with blue patches, without asking, and put orange lamps on its horns. When the city turned it grey again, the neighbours protested. The sculptor was amused, and said it could just as well be yellow."
+        "pl": "Po prawej, między jezdniami, stoją rzeźby z 1968 roku, głównie ze złomu. Wypatruj żyrafy. W latach dziewięćdziesiątych stała przy Górczewskiej. Właściciel myjni obok przemalował ją bez pytania na żółto w niebieskie łaty i dał jej lampki na różki. Miasto wróciło do szarości i przeniosło ją tu. Mieszkańcy protestowali. Rozbawiony rzeźbiarz uznał, że może być żółta.",
+        "en": "On your right, between the roadways, are sculptures from 1968, made mostly of scrap metal. Look for the giraffe. In the nineties it stood elsewhere in Wola, where the owner of a car wash painted it yellow with blue patches, without asking, and put lamps on its horns. The city turned it grey again and moved it here. The neighbours protested. The sculptor, amused, said it could just as well be yellow."
       },
       "spoken": {
-        "pl": "Po prawej, na wyspie między jezdniami, stoją rzeźby z tysiąc dziewięćset sześćdziesiątego ósmego roku, głównie z fabrycznego złomu. Wypatruj żyrafy. W latach dziewięćdziesiątych właściciel pobliskiej myjni przemalował ją bez pytania na żółto w niebieskie łaty i dał jej lampki na różki. Kiedy miasto wróciło do szarości, mieszkańcy protestowali. Rozbawiony rzeźbiarz uznał, że może być żółta.",
-        "en": "On your right, on the island between the roadways, are sculptures from nineteen sixty-eight, made mostly of factory scrap. Look for the giraffe. In the nineties the owner of a nearby car wash painted it yellow with blue patches, without asking, and put orange lamps on its horns. When the city turned it grey again, the neighbours protested. The sculptor was amused, and said it could just as well be yellow."
+        "pl": "Po prawej, między jezdniami, stoją rzeźby z tysiąc dziewięćset sześćdziesiątego ósmego roku, głównie ze złomu. Wypatruj żyrafy. W latach dziewięćdziesiątych stała przy Górczewskiej. Właściciel myjni obok przemalował ją bez pytania na żółto w niebieskie łaty i dał jej lampki na różki. Miasto wróciło do szarości i przeniosło ją tu. Mieszkańcy protestowali. Rozbawiony rzeźbiarz uznał, że może być żółta.",
+        "en": "On your right, between the roadways, are sculptures from nineteen sixty-eight, made mostly of scrap metal. Look for the giraffe. In the nineties it stood elsewhere in Wola, where the owner of a car wash painted it yellow with blue patches, without asking, and put lamps on its horns. The city turned it grey again and moved it here. The neighbours protested. The sculptor, amused, said it could just as well be yellow."
       }
     },
     {
@@ -189,12 +189,12 @@
       "alongM": 2300,
       "center": [52.232058, 20.959564],
       "captions": {
-        "pl": "Po lewej neogotycki kościół świętego Wojciecha. W sierpniu 1944 roku Niemcy trzymali w nim mieszkańców Woli przed wywózką do obozu w Pruszkowie. Naprzeciwko, po prawej, była fabryka. Szóstego sierpnia rozstrzelano tam trzydziestu redemptorystów z pobliskiego klasztoru. W tym samym miejscu zabito i spalono około dwóch tysięcy mieszkańców. Przy ulicy stoi pomnik.",
-        "en": "On your left is the neo-Gothic church of St Adalbert. In August 1944 German forces held the people of Wola in it before sending them to a transit camp at Pruszków. Opposite, on your right, there was a factory. On the sixth of August thirty Redemptorists from a nearby monastery were shot in its yard. About two thousand local residents were shot and burned in the same place. A memorial stands by the street."
+        "pl": "Po lewej neogotycki kościół świętego Wojciecha. W sierpniu 1944 roku Niemcy trzymali w nim mieszkańców Woli przed wywózką do obozu w Pruszkowie. Naprzeciwko, po prawej, była fabryka. Zabito w niej i spalono około dwóch tysięcy osób. Szóstego sierpnia rozstrzelano tam redemptorystów z pobliskiego klasztoru. W rzezi Woli zginęło ich trzydziestu. Przy ulicy stoi pomnik.",
+        "en": "On your left is the neo-Gothic church of St Adalbert. In August 1944 German forces held people from Wola in it before sending them to a transit camp at Pruszków. Opposite, on your right, there was a factory. About two thousand people were shot and burned there. Priests and brothers from a nearby monastery were shot there on the sixth of August. Thirty of them died in the massacre. A memorial stands by the street."
       },
       "spoken": {
-        "pl": "Po lewej neogotycki kościół świętego Wojciecha. W sierpniu tysiąc dziewięćset czterdziestego czwartego roku Niemcy trzymali w nim mieszkańców Woli przed wywózką do obozu w Pruszkowie. Naprzeciwko, po prawej, była fabryka. Szóstego sierpnia rozstrzelano tam trzydziestu redemptorystów z pobliskiego klasztoru. W tym samym miejscu zabito i spalono około dwóch tysięcy mieszkańców. Przy ulicy stoi pomnik.",
-        "en": "On your left is the neo-Gothic church of St Adalbert. In August nineteen forty-four German forces held the people of Wola in it before sending them to a transit camp at Pruszków. Opposite, on your right, there was a factory. On the sixth of August thirty Redemptorists from a nearby monastery were shot in its yard. About two thousand local residents were shot and burned in the same place. A memorial stands by the street."
+        "pl": "Po lewej neogotycki kościół świętego Wojciecha. W sierpniu tysiąc dziewięćset czterdziestego czwartego roku Niemcy trzymali w nim mieszkańców Woli przed wywózką do obozu w Pruszkowie. Naprzeciwko, po prawej, była fabryka. Zabito w niej i spalono około dwóch tysięcy osób. Szóstego sierpnia rozstrzelano tam redemptorystów z pobliskiego klasztoru. W rzezi Woli zginęło ich trzydziestu. Przy ulicy stoi pomnik.",
+        "en": "On your left is the neo-Gothic church of Saint Adalbert. In August nineteen forty-four German forces held people from Wola in it before sending them to a transit camp at Pruszków. Opposite, on your right, there was a factory. About two thousand people were shot and burned there. Priests and brothers from a nearby monastery were shot there on the sixth of August. Thirty of them died in the massacre. A memorial stands by the street."
       }
     },
     {
@@ -206,11 +206,11 @@
       "alongM": 2950,
       "center": [52.233938, 20.968549],
       "captions": {
-        "pl": "Po lewej kamień w miejscu Pałacyku Michla, tego z powstańczej piosenki. Pałacu nigdy tu nie było. Kupiec Karol Michler miał na tej działce młyn parowy, makaroniarnię i piekarnię, a od ulicy postawił kamienicę z ambicjami. Piątego sierpnia 1944 roku żołnierze batalionu Parasol odparli stąd kilka ataków z czołgami. Budynek zburzono. Piosenka została.",
+        "pl": "Po lewej kamień w miejscu Pałacyku Michla, tego z powstańczej piosenki. Pałacu nigdy tu nie było. Kupiec Karol Michler miał na tej działce młyn parowy, makaroniarnię i piekarnię, a od ulicy postawił kamienicę z ambicjami. Piątego sierpnia 1944 roku żołnierze batalionu Parasol odparli stąd kilka ataków wspieranych przez czołgi. Budynek zburzono. Piosenka została.",
         "en": "The stone on your left marks Michler's Palace, known to Poles from a song of the 1944 Uprising. It was never a palace. Karol Michler had a steam mill, a pasta factory and a bakery here, and hid them behind an apartment house with ambitions. On the fifth of August insurgents of the Parasol battalion beat back several attacks from it, tanks included. The house was destroyed. The song was not."
       },
       "spoken": {
-        "pl": "Po lewej kamień w miejscu Pałacyku Michla, tego z powstańczej piosenki. Pałacu nigdy tu nie było. Kupiec Karol Michler miał na tej działce młyn parowy, makaroniarnię i piekarnię, a od ulicy postawił kamienicę z ambicjami. Piątego sierpnia tysiąc dziewięćset czterdziestego czwartego roku żołnierze batalionu Parasol odparli stąd kilka ataków z czołgami. Budynek zburzono. Piosenka została.",
+        "pl": "Po lewej kamień w miejscu Pałacyku Michla, tego z powstańczej piosenki. Pałacu nigdy tu nie było. Kupiec Karol Michler miał na tej działce młyn parowy, makaroniarnię i piekarnię, a od ulicy postawił kamienicę z ambicjami. Piątego sierpnia tysiąc dziewięćset czterdziestego czwartego roku żołnierze batalionu Parasol odparli stąd kilka ataków wspieranych przez czołgi. Budynek zburzono. Piosenka została.",
         "en": "The stone on your left marks Michler's Palace, known to Poles from a song of the nineteen forty-four Uprising. It was never a palace. Karol Michler had a steam mill, a pasta factory and a bakery here, and hid them behind an apartment house with ambitions. On the fifth of August insurgents of the Parasol battalion beat back several attacks from it, tanks included. The house was destroyed. The song was not."
       }
     },
@@ -240,11 +240,11 @@
       "alongM": 3740,
       "center": [52.236627, 20.979267],
       "captions": {
-        "pl": "Przed nami rondo Kercelak, które nie jest rondem. Nazwę ma po targu, który ciągnął się tu przez osiemdziesiąt lat. Sprzedawano na nim żywność, psy, gołębie i rzeczy kradzione. W czasie okupacji także wszy. Kupowali je niemieccy żołnierze, bo zawszony szedł na dwa tygodnie do kwarantanny i później wracał na front. Trasa, którą jedziemy, przechodzi przez sam środek targu.",
+        "pl": "Przed nami rondo Kercelak, które nie jest rondem. Nazwę ma po targu, który działał tu przez osiemdziesiąt lat. Sprzedawano na nim żywność, psy, gołębie i rzeczy kradzione. W czasie okupacji także wszy. Kupowali je niemieccy żołnierze, bo zawszony szedł na dwa tygodnie do kwarantanny i na front wracał później. Po wojnie targ zamknięto, a przez jego teren poprowadzono trasę, którą jedziemy.",
         "en": "The junction ahead is officially the Kercelak Roundabout. It is not a roundabout. The name comes from a market that filled this ground for eighty years, selling food, dogs, pigeons and stolen goods. During the occupation it also sold lice. The customers were German soldiers: an infested man got two weeks of quarantine before going back to the front. After the war the market was closed and this road driven through it."
       },
       "spoken": {
-        "pl": "Przed nami rondo Kercelak, które nie jest rondem. Nazwę ma po targu, który ciągnął się tu przez osiemdziesiąt lat. Sprzedawano na nim żywność, psy, gołębie i rzeczy kradzione. W czasie okupacji także wszy. Kupowali je niemieccy żołnierze, bo zawszony szedł na dwa tygodnie do kwarantanny i później wracał na front. Trasa, którą jedziemy, przechodzi przez sam środek targu.",
+        "pl": "Przed nami rondo Kercelak, które nie jest rondem. Nazwę ma po targu, który działał tu przez osiemdziesiąt lat. Sprzedawano na nim żywność, psy, gołębie i rzeczy kradzione. W czasie okupacji także wszy. Kupowali je niemieccy żołnierze, bo zawszony szedł na dwa tygodnie do kwarantanny i na front wracał później. Po wojnie targ zamknięto, a przez jego teren poprowadzono trasę, którą jedziemy.",
         "en": "The junction ahead is officially the Kercelak Roundabout. It is not a roundabout. The name comes from a market that filled this ground for eighty years, selling food, dogs, pigeons and stolen goods. During the occupation it also sold lice. The customers were German soldiers: an infested man got two weeks of quarantine before going back to the front. After the war the market was closed and this road driven through it."
       }
     },
@@ -257,12 +257,12 @@
       "alongM": 3975,
       "center": [52.237817, 20.982118],
       "captions": {
-        "pl": "Po lewej, na skwerze, pomnik Ofiar Rzezi Woli. Na granitowej ścianie zwróconej w naszą stronę wykuto adresy domów i liczby zabitych. Kilka miejsc egzekucji minęliśmy po drodze. Według szacunków w fabryce Ursus zamordowano ponad sześć tysięcy osób, w fabryce Franaszka ponad cztery tysiące, w zajezdni tramwajowej około tysiąca. Najgorsze były trzy dni, od piątego do siódmego sierpnia.",
-        "en": "On your left, in the small square, is the memorial to the Wola massacre. The granite face turned towards us lists houses by address, with the number killed from each. We have already passed several of the sites. Historians estimate more than six thousand murdered at the Ursus factory, more than four thousand at the Franaszek factory, about a thousand at the tram depot. The worst days were the fifth to the seventh of August."
+        "pl": "Po lewej, na skwerze, pomnik Ofiar Rzezi Woli. Na granitowej ścianie zwróconej w naszą stronę wykuto adresy domów i liczby zabitych. Kilka miejsc egzekucji minęliśmy po drodze. Według szacunków w fabryce Ursus zamordowano co najmniej sześć tysięcy osób, w fabryce Franaszka co najmniej cztery tysiące, w zajezdni tramwajowej około tysiąca. Najgorsze były trzy dni, od piątego do siódmego sierpnia.",
+        "en": "On your left, in the square, is the memorial to the Wola massacre. The granite face turned towards us lists houses by address, with the number killed from each. We have already passed several of the sites. Historians estimate at least six thousand murdered at the Ursus factory, at least four thousand at the Franaszek factory, about a thousand at the tram depot. The worst days were the fifth to the seventh of August."
       },
       "spoken": {
-        "pl": "Po lewej, na skwerze, pomnik Ofiar Rzezi Woli. Na granitowej ścianie zwróconej w naszą stronę wykuto adresy domów i liczby zabitych. Kilka miejsc egzekucji minęliśmy po drodze. Według szacunków w fabryce Ursus zamordowano ponad sześć tysięcy osób, w fabryce Franaszka ponad cztery tysiące, w zajezdni tramwajowej około tysiąca. Najgorsze były trzy dni, od piątego do siódmego sierpnia.",
-        "en": "On your left, in the small square, is the memorial to the Wola massacre. The granite face turned towards us lists houses by address, with the number killed from each. We have already passed several of the sites. Historians estimate more than six thousand murdered at the Ursus factory, more than four thousand at the Franaszek factory, about a thousand at the tram depot. The worst days were the fifth to the seventh of August."
+        "pl": "Po lewej, na skwerze, pomnik Ofiar Rzezi Woli. Na granitowej ścianie zwróconej w naszą stronę wykuto adresy domów i liczby zabitych. Kilka miejsc egzekucji minęliśmy po drodze. Według szacunków w fabryce Ursus zamordowano co najmniej sześć tysięcy osób, w fabryce Franaszka co najmniej cztery tysiące, w zajezdni tramwajowej około tysiąca. Najgorsze były trzy dni, od piątego do siódmego sierpnia.",
+        "en": "On your left, in the square, is the memorial to the Wola massacre. The granite face turned towards us lists houses by address, with the number killed from each. We have already passed several of the sites. Historians estimate at least six thousand murdered at the Ursus factory, at least four thousand at the Franaszek factory, about a thousand at the tram depot. The worst days were the fifth to the seventh of August."
       }
     },
     {
@@ -291,12 +291,12 @@
       "alongM": 4775,
       "center": [52.241444, 20.992247],
       "captions": {
-        "pl": "Po prawej Femina, przedwojenne kino. Od czerwca 1941 roku był tu teatr w getcie, na ponad dziewięćset miejsc. Dał czternaście premier. Skończył się dwudziestego drugiego lipca następnego roku, w dniu, w którym zaczęły się deportacje. Po wojnie wróciło kino. Teraz jest tu supermarket. Została nazwa przystanku.",
-        "en": "On your right is Femina, a pre-war cinema. From June 1941 it was a theatre inside the ghetto, with over nine hundred seats. It staged fourteen premieres. It ended on the twenty-second of July the following year, the day the mass deportations began. After the war it was a cinema again. It is now a supermarket. The tram stop has kept the name."
+        "pl": "Po prawej Femina, przedwojenne kino. Od czerwca 1941 roku był tu teatr w getcie, na ponad dziewięćset miejsc. Dał czternaście premier, zanim dwudziestego drugiego lipca następnego roku zaczęły się masowe deportacje. Po wojnie wróciło kino. Teraz jest tu supermarket. Nad wejściem został neon, a na przystanku nazwa.",
+        "en": "On your right is Femina, a pre-war cinema. From June 1941 it was a theatre inside the ghetto, with over nine hundred seats. It staged fourteen premieres before the mass deportations began on the twenty-second of July the following year. After the war it was a cinema again. It is now a supermarket. The neon sign still hangs above the entrance, and the tram stop has kept the name."
       },
       "spoken": {
-        "pl": "Po prawej Femina, przedwojenne kino. Od czerwca tysiąc dziewięćset czterdziestego pierwszego roku był tu teatr w getcie, na ponad dziewięćset miejsc. Dał czternaście premier. Skończył się dwudziestego drugiego lipca następnego roku, w dniu, w którym zaczęły się deportacje. Po wojnie wróciło kino. Teraz jest tu supermarket. Została nazwa przystanku.",
-        "en": "On your right is Femina, a pre-war cinema. From June nineteen forty-one it was a theatre inside the ghetto, with over nine hundred seats. It staged fourteen premieres. It ended on the twenty-second of July the following year, the day the mass deportations began. After the war it was a cinema again. It is now a supermarket. The tram stop has kept the name."
+        "pl": "Po prawej Femina, przedwojenne kino. Od czerwca tysiąc dziewięćset czterdziestego pierwszego roku był tu teatr w getcie, na ponad dziewięćset miejsc. Dał czternaście premier, zanim dwudziestego drugiego lipca następnego roku zaczęły się masowe deportacje. Po wojnie wróciło kino. Teraz jest tu supermarket. Nad wejściem został neon, a na przystanku nazwa.",
+        "en": "On your right is Femina, a pre-war cinema. From June nineteen forty-one it was a theatre inside the ghetto, with over nine hundred seats. It staged fourteen premieres before the mass deportations began on the twenty-second of July the following year. After the war it was a cinema again. It is now a supermarket. The neon sign still hangs above the entrance, and the tram stop has kept the name."
       }
     },
     {
@@ -322,15 +322,15 @@
       "category": "landmark",
       "priority": 90,
       "tone": "memorial",
-      "alongM": 5400,
-      "center": [52.244098, 21.000339],
+      "alongM": 5350,
+      "center": [52.24389, 20.999688],
       "captions": {
-        "pl": "Po prawej Błękitny Wieżowiec. Tam, gdzie jest jego niska część, stała Wielka Synagoga. Szesnastego maja 1943 roku, po stłumieniu powstania w getcie, wysadził ją Jürgen Stroop, na znak likwidacji dzielnicy żydowskiej. Pożar objął bibliotekę obok, dzisiejszy Żydowski Instytut Historyczny. Ślady ognia są tam na posadzce do dziś.",
+        "pl": "Po prawej Błękitny Wieżowiec. Tam, gdzie jest jego niska część, stała Wielka Synagoga. Szesnastego maja 1943 roku, po stłumieniu powstania w getcie, wysadził ją niemiecki dowódca, Jürgen Stroop, na znak likwidacji dzielnicy żydowskiej. Pożar objął bibliotekę obok, dzisiejszy Żydowski Instytut Historyczny. Ślady ognia są tam na posadzce do dziś.",
         "en": "On your right is the Blue Tower. Where its low section stands was the Great Synagogue. On the sixteenth of May, 1943, after the ghetto uprising had been crushed, the German commander Jürgen Stroop blew it up to mark the end of the Jewish district. The fire spread to the library next door, now the Jewish Historical Institute. The burn marks are still on its floor."
       },
       "spoken": {
-        "pl": "Po prawej Błękitny Wieżowiec. Tam, gdzie jest jego niska część, stała Wielka Synagoga. Szesnastego maja tysiąc dziewięćset czterdziestego trzeciego roku, po stłumieniu powstania w getcie, wysadził ją Jürgen Stroop, na znak likwidacji dzielnicy żydowskiej. Pożar objął bibliotekę obok, dzisiejszy Żydowski Instytut Historyczny. Ślady ognia są tam na posadzce do dziś.",
-        "en": "On your right is the Blue Tower. Where its low section stands was the Great Synagogue. On the sixteenth of May, nineteen forty-three, after the ghetto uprising had been crushed, the German commander Jürgen Stroop blew it up to mark the end of the Jewish district. The fire spread to the library next door, now the Jewish Historical Institute. The burn marks are still on its floor."
+        "pl": "Po prawej Błękitny Wieżowiec. Tam, gdzie jest jego niska część, stała Wielka Synagoga. Szesnastego maja tysiąc dziewięćset czterdziestego trzeciego roku, po stłumieniu powstania w getcie, wysadził ją niemiecki dowódca, Jirgen Sztrop, na znak likwidacji dzielnicy żydowskiej. Pożar objął bibliotekę obok, dzisiejszy Żydowski Instytut Historyczny. Ślady ognia są tam na posadzce do dziś.",
+        "en": "On your right is the Blue Tower. Where its low section stands was the Great Synagogue. On the sixteenth of May, nineteen forty-three, after the ghetto uprising had been crushed, the German commander Yurgen Shtrope blew it up to mark the end of the Jewish district. The fire spread to the library next door, now the Jewish Historical Institute. The burn marks are still on its floor."
       }
     },
     {
@@ -359,12 +359,12 @@
       "alongM": 6090,
       "center": [52.246325, 21.00957],
       "captions": {
-        "pl": "Za chwilę tunel, niecałe dwieście metrów pod Miodową, Senatorską i Krakowskim Przedmieściem. Nikt go nie drążył. W 1948 roku wykopano otwarty rów, a kamienice, które stały na drodze, rozebrano. Potem zbudowano je od nowa, tak jak wyglądały. Dlatego stare domy nad nami są młodsze od tunelu. Za oknem szkliwione kafle, przy remoncie odtworzone według pierwszych.",
-        "en": "Ahead is the tunnel: just under two hundred metres, beneath three streets at the edge of the Old Town. Nobody bored it. In 1948 they dug an open trench and took down the houses in the way, then built them again exactly as they had been. So the old houses above us are younger than the tunnel. Outside your window the walls are glazed ceramic tile, copied from the originals during a later repair."
+        "pl": "Za chwilę tunel, niecałe dwieście metrów pod Miodową, Senatorską i Krakowskim Przedmieściem. Nikt go nie drążył. W 1948 roku wykopano otwarty rów, a uszkodzone w czasie wojny kamienice, które stały na drodze, rozebrano. Potem postawiono ich kopie. Dlatego stare domy nad nami są młodsze od tunelu. Za oknem szkliwione kafle, przy remoncie odtworzone według pierwszych.",
+        "en": "Ahead is the tunnel: just under two hundred metres, beneath three streets at the edge of the Old Town. Nobody bored it. In 1948 they dug an open trench, took down the war-damaged houses in the way, and afterwards put up copies. So the old houses above us are younger than the tunnel. Outside your window the walls are glazed ceramic tile, copied from the originals during a later repair."
       },
       "spoken": {
-        "pl": "Za chwilę tunel, niecałe dwieście metrów pod Miodową, Senatorską i Krakowskim Przedmieściem. Nikt go nie drążył. W tysiąc dziewięćset czterdziestym ósmym roku wykopano otwarty rów, a kamienice, które stały na drodze, rozebrano. Potem zbudowano je od nowa, tak jak wyglądały. Dlatego stare domy nad nami są młodsze od tunelu. Za oknem szkliwione kafle, przy remoncie odtworzone według pierwszych.",
-        "en": "Ahead is the tunnel: just under two hundred metres, beneath three streets at the edge of the Old Town. Nobody bored it. In nineteen forty-eight they dug an open trench and took down the houses in the way, then built them again exactly as they had been. So the old houses above us are younger than the tunnel. Outside your window the walls are glazed ceramic tile, copied from the originals during a later repair."
+        "pl": "Za chwilę tunel, niecałe dwieście metrów pod Miodową, Senatorską i Krakowskim Przedmieściem. Nikt go nie drążył. W tysiąc dziewięćset czterdziestym ósmym roku wykopano otwarty rów, a uszkodzone w czasie wojny kamienice, które stały na drodze, rozebrano. Potem postawiono ich kopie. Dlatego stare domy nad nami są młodsze od tunelu. Za oknem szkliwione kafle, przy remoncie odtworzone według pierwszych.",
+        "en": "Ahead is the tunnel: just under two hundred metres, beneath three streets at the edge of the Old Town. Nobody bored it. In nineteen forty-eight they dug an open trench, took down the war-damaged houses in the way, and afterwards put up copies. So the old houses above us are younger than the tunnel. Outside your window the walls are glazed ceramic tile, copied from the originals during a later repair."
       }
     },
     {
@@ -376,12 +376,12 @@
       "alongM": 6490,
       "center": [52.246802, 21.015389],
       "captions": {
-        "pl": "Po prawej skarpa, a na niej kościół świętej Anny. W maju 1949 roku, przy budowie trasy, zbocze zaczęło się zsuwać, a ściany kościoła pękały z dnia na dzień. Kościołowi dawano najwyżej dwa tygodnie. Profesor Romuald Cebertowicz wbił w skarpę aluminiowe pręty i puścił przez nią prąd. Woda odeszła do studni, grunt stwardniał. Kościół stoi.",
-        "en": "On your right is the slope below St Anne's church. In May 1949, while this road was being built, the hillside began to slide, and the cracks in the church walls grew by the day. Experts gave it two weeks at most. Professor Romuald Cebertowicz drove aluminium rods into the slope and ran an electric current through it. That drew off the water, and the ground hardened. The church is still up there."
+        "pl": "Po prawej skarpa, a na niej kościół świętej Anny. Wiosną 1949 roku, przy budowie trasy, zbocze zaczęło się zsuwać, a ściany kościoła pękały z dnia na dzień. Kościołowi dawano najwyżej dwa tygodnie. Profesor Romuald Cebertowicz wbił w skarpę aluminiowe pręty i puścił przez nią prąd. Woda odeszła do studni, grunt stwardniał. Kościół stoi.",
+        "en": "On your right is the slope below St Anne's church. In the spring of 1949, while this road was being built, the hillside began to slide, and the cracks in the church walls grew by the day. Experts gave it two weeks at most. Professor Romuald Cebertowicz drove aluminium rods into the slope and ran an electric current through it. The water drained off, the ground hardened. The church is still up there."
       },
       "spoken": {
-        "pl": "Po prawej skarpa, a na niej kościół świętej Anny. W maju tysiąc dziewięćset czterdziestego dziewiątego roku, przy budowie trasy, zbocze zaczęło się zsuwać, a ściany kościoła pękały z dnia na dzień. Kościołowi dawano najwyżej dwa tygodnie. Profesor Romuald Cebertowicz wbił w skarpę aluminiowe pręty i puścił przez nią prąd. Woda odeszła do studni, grunt stwardniał. Kościół stoi.",
-        "en": "On your right is the slope below St Anne's church. In May nineteen forty-nine, while this road was being built, the hillside began to slide, and the cracks in the church walls grew by the day. Experts gave it two weeks at most. Professor Romuald Cebertowicz drove aluminium rods into the slope and ran an electric current through it. That drew off the water, and the ground hardened. The church is still up there."
+        "pl": "Po prawej skarpa, a na niej kościół świętej Anny. Wiosną tysiąc dziewięćset czterdziestego dziewiątego roku, przy budowie trasy, zbocze zaczęło się zsuwać, a ściany kościoła pękały z dnia na dzień. Kościołowi dawano najwyżej dwa tygodnie. Profesor Romuald Cebertowicz wbił w skarpę aluminiowe pręty i puścił przez nią prąd. Woda odeszła do studni, grunt stwardniał. Kościół stoi.",
+        "en": "On your right is the slope below Saint Anne's church. In the spring of nineteen forty-nine, while this road was being built, the hillside began to slide, and the cracks in the church walls grew by the day. Experts gave it two weeks at most. Professor Romuald Cebertowicz drove aluminium rods into the slope and ran an electric current through it. The water drained off, the ground hardened. The church is still up there."
       }
     },
     {
@@ -390,8 +390,8 @@
       "category": "landmark",
       "priority": 85,
       "tone": "standard",
-      "alongM": 6820,
-      "center": [52.248246, 21.019547],
+      "alongM": 6870,
+      "center": [52.248504, 21.020149],
       "captions": {
         "pl": "Pod nami Wisła. Most jest z 1949 roku, ale filary ma starsze o osiemdziesiąt pięć lat, po moście Kierbedzia. Tamten planowano jako kolejowy, między dworcami po obu stronach rzeki. Pociągi nigdy po nim nie pojechały. Podróżnych zaczęły wozić wagony ciągnięte po szynach przez konie. To była pierwsza linia tramwajowa w Warszawie. Prowadziła tędy.",
         "en": "The Vistula is below us. The bridge dates from 1949, but its piers are eighty-five years older. They belonged to the Kierbedź Bridge, first meant to carry a railway between stations on opposite banks. The trains never came. Passengers changing stations were given rail cars pulled by horses instead. That was Warsaw's first tram line, and it crossed the river right here."
@@ -410,12 +410,12 @@
       "alongM": 7400,
       "center": [52.251236, 21.026528],
       "captions": {
-        "pl": "Po lewej, tuż przy ulicy, betonowa wyspa. Po wojnie zoo urządziło na niej wybieg dla niedźwiedzi i przez dziesiątki lat mieszkały tu, w hałasie trasy. W maju 2020 roku pijany mężczyzna wszedł do środka i próbował podtopić niedźwiedzicę Sabinę. Dostał zarzuty. Niedźwiedzie przeniesiono do wnętrza ogrodu, dalej od ludzi.",
-        "en": "On your left, right beside the road, is a concrete island. After the war the zoo made it an enclosure for bears, and for decades they lived here in the noise of the traffic. In May 2020 a drunk man climbed in and tried to hold one of them, Sabina, under the water. He was charged. The bears were moved inside the zoo, further away from people."
+        "pl": "Po lewej, tuż przy ulicy, betonowa wyspa: dawny wybieg dla niedźwiedzi. Zoo urządziło go po wojnie i zwierzęta mieszkały tu przez dziesiątki lat, w hałasie trasy. W maju 2020 roku pijany mężczyzna wszedł do środka i próbował podtopić niedźwiedzicę Sabinę. Dostał zarzuty. Niedźwiedzie przeniesiono do wnętrza ogrodu, dalej od ludzi.",
+        "en": "On your left, right beside the road, is a concrete island, once a bear enclosure. The zoo set it up after the war, and for decades bears lived here in the noise of the traffic. In May 2020 a drunk man climbed in and tried to hold one of them, Sabina, under the water. He was charged. The bears were moved inside the zoo, further away from people."
       },
       "spoken": {
-        "pl": "Po lewej, tuż przy ulicy, betonowa wyspa. Po wojnie zoo urządziło na niej wybieg dla niedźwiedzi i przez dziesiątki lat mieszkały tu, w hałasie trasy. W maju dwa tysiące dwudziestego roku pijany mężczyzna wszedł do środka i próbował podtopić niedźwiedzicę Sabinę. Dostał zarzuty. Niedźwiedzie przeniesiono do wnętrza ogrodu, dalej od ludzi.",
-        "en": "On your left, right beside the road, is a concrete island. After the war the zoo made it an enclosure for bears, and for decades they lived here in the noise of the traffic. In May twenty twenty a drunk man climbed in and tried to hold one of them, Sabina, under the water. He was charged. The bears were moved inside the zoo, further away from people."
+        "pl": "Po lewej, tuż przy ulicy, betonowa wyspa: dawny wybieg dla niedźwiedzi. Zoo urządziło go po wojnie i zwierzęta mieszkały tu przez dziesiątki lat, w hałasie trasy. W maju dwa tysiące dwudziestego roku pijany mężczyzna wszedł do środka i próbował podtopić niedźwiedzicę Sabinę. Dostał zarzuty. Niedźwiedzie przeniesiono do wnętrza ogrodu, dalej od ludzi.",
+        "en": "On your left, right beside the road, is a concrete island, once a bear enclosure. The zoo set it up after the war, and for decades bears lived here in the noise of the traffic. In May twenty twenty a drunk man climbed in and tried to hold one of them, Sabina, under the water. He was charged. The bears were moved inside the zoo, further away from people."
       }
     },
     {
@@ -431,11 +431,11 @@
       "center": [52.253555, 21.031945],
       "captions": {
         "pl": "Po lewej pięć kopuł cerkwi świętej Marii Magdaleny. Od 1869 roku stoi naprzeciw dworca, na który przyjeżdżały pociągi z Petersburga. Tak miało być: przybysz z Rosji najpierw widział cerkiew, potem Warszawę. W wolnej Polsce cerkwie w mieście burzono albo oddawano innym wyznaniom. Zostały dwie: ta i druga, na Woli, którą minęliśmy na początku.",
-        "en": "On your left are the five domes of the Orthodox cathedral of St Mary Magdalene. Since 1869 it has faced the station for trains from Saint Petersburg, and that was the point: a traveller from Russia saw a Russian church before he saw Warsaw. After independence the city's Orthodox churches were demolished or handed to other faiths. Two were left: this one, and one in Wola that we passed near the start."
+        "en": "On your left are the five domes of the Orthodox cathedral of St Mary Magdalene. Since 1869 it has faced the station for trains from Saint Petersburg, and that was the point: a traveller from Russia saw a Russian church before he saw Warsaw. After independence the city's Orthodox churches were demolished or handed to other denominations. Two were left: this one, and one in Wola we passed near the start."
       },
       "spoken": {
         "pl": "Po lewej pięć kopuł cerkwi świętej Marii Magdaleny. Od tysiąc osiemset sześćdziesiątego dziewiątego roku stoi naprzeciw dworca, na który przyjeżdżały pociągi z Petersburga. Tak miało być: przybysz z Rosji najpierw widział cerkiew, potem Warszawę. W wolnej Polsce cerkwie w mieście burzono albo oddawano innym wyznaniom. Zostały dwie: ta i druga, na Woli, którą minęliśmy na początku.",
-        "en": "On your left are the five domes of the Orthodox cathedral of St Mary Magdalene. Since eighteen sixty-nine it has faced the station for trains from Saint Petersburg, and that was the point: a traveller from Russia saw a Russian church before he saw Warsaw. After independence the city's Orthodox churches were demolished or handed to other faiths. Two were left: this one, and one in Wola that we passed near the start."
+        "en": "On your left are the five domes of the Orthodox cathedral of Saint Mary Magdalene. Since eighteen sixty-nine it has faced the station for trains from Saint Petersburg, and that was the point: a traveller from Russia saw a Russian church before he saw Warsaw. After independence the city's Orthodox churches were demolished or handed to other denominations. Two were left: this one, and one in Wola we passed near the start."
       }
     },
     {
@@ -447,12 +447,12 @@
       "alongM": 8370,
       "center": [52.252421, 21.037222],
       "captions": {
-        "pl": "Po lewej, za linią kamienic, jest Bazar Różyckiego. Założył go w 1882 roku aptekarz. Przy bramie postawił kiosk z wodą sodową w kształcie syfonu, wysoki na siedem metrów. Kieszonkowcy mieli tu stałe zajęcie, a w zakątku zwanym Kanadą dawało się odzyskać to, co ukradziono. Kupcami byli głównie Żydzi. Jesienią 1940 roku musieli odejść do getta.",
-        "en": "On your left, behind the row of houses, is Bazar Różyckiego, a market opened in 1882 by a pharmacist. By the gate he put up a kiosk for his soda water in the shape of a soda siphon, seven metres tall. Pickpockets worked here too, and in a corner nicknamed Canada you could get stolen things back. Most of the traders were Jewish. In the autumn of 1940 they were forced to leave for the ghetto."
+        "pl": "Po lewej, za linią kamienic, jest Bazar Różyckiego. Założył go w 1882 roku aptekarz. Przy bramie postawił kiosk z wodą sodową w kształcie syfonu, wysoki na siedem metrów. Kupcami byli głównie Żydzi. Jesienią 1940 roku musieli odejść do getta. Po wojnie handlowano dalej. W zakątku zwanym Kanadą dawało się odzyskać to, co ukradli kieszonkowcy.",
+        "en": "On your left, behind the row of houses, is Bazar Różyckiego, a market opened in 1882 by a pharmacist. By the gate he put up a seven-metre kiosk for his soda water, shaped like a siphon. Most of the traders were Jewish. In the autumn of 1940 they were forced to leave for the ghetto. The market carried on after the war. In a corner nicknamed Canada you could get back what the pickpockets had taken."
       },
       "spoken": {
-        "pl": "Po lewej, za linią kamienic, jest Bazar Różyckiego. Założył go w tysiąc osiemset osiemdziesiątym drugim roku aptekarz. Przy bramie postawił kiosk z wodą sodową w kształcie syfonu, wysoki na siedem metrów. Kieszonkowcy mieli tu stałe zajęcie, a w zakątku zwanym Kanadą dawało się odzyskać to, co ukradziono. Kupcami byli głównie Żydzi. Jesienią tysiąc dziewięćset czterdziestego roku musieli odejść do getta.",
-        "en": "On your left, behind the row of houses, is Bazar Różyckiego, a market opened in eighteen eighty-two by a pharmacist. By the gate he put up a kiosk for his soda water in the shape of a soda siphon, seven metres tall. Pickpockets worked here too, and in a corner nicknamed Canada you could get stolen things back. Most of the traders were Jewish. In the autumn of nineteen forty they were forced to leave for the ghetto."
+        "pl": "Po lewej, za linią kamienic, jest Bazar Różyckiego. Założył go w tysiąc osiemset osiemdziesiątym drugim roku aptekarz. Przy bramie postawił kiosk z wodą sodową w kształcie syfonu, wysoki na siedem metrów. Kupcami byli głównie Żydzi. Jesienią tysiąc dziewięćset czterdziestego roku musieli odejść do getta. Po wojnie handlowano dalej. W zakątku zwanym Kanadą dawało się odzyskać to, co ukradli kieszonkowcy.",
+        "en": "On your left, behind the row of houses, is Bazar Różyckiego, a market opened in eighteen eighty-two by a pharmacist. By the gate he put up a seven-metre kiosk for his soda water, shaped like a siphon. Most of the traders were Jewish. In the autumn of nineteen forty they were forced to leave for the ghetto. The market carried on after the war. In a corner nicknamed Canada you could get back what the pickpockets had taken."
       }
     },
     {
@@ -484,12 +484,12 @@
       "alongM": 9860,
       "center": [52.254697, 21.053826],
       "captions": {
-        "pl": "To jest Szmulowizna, od Szmula Zbytkowera, kupca i bankiera z czasów ostatniego króla. Po prawej zajezdnia Praga. W czasie wojny Niemcy wysadzili jej część, ale domy przy Kawęczyńskiej przetrwały. Na przystankach patrz na jezdnię: podnosi się, żeby z ulicy wchodziło się łatwiej do tramwaju. To przystanek wiedeński. W Warszawie pierwsze pojawiły się właśnie tutaj, w 2013 roku.",
-        "en": "This is Szmulowizna, named after Szmul Zbytkower, a Jewish merchant and banker favoured by the last king of Poland. On your right is the Praga tram depot. The Germans blew up part of it in the war, but the houses on the street survived. At the stops, watch the road surface: it rises so that boarding from the street is easier. This is a Viennese stop, and Warsaw's first ones were built here, in 2013."
+        "pl": "To jest Szmulowizna, od Szmula Zbytkowera, żydowskiego kupca i bankiera z czasów ostatniego króla. Po prawej zajezdnia Praga. W czasie wojny Niemcy wysadzili jej część, ale domy przy Kawęczyńskiej przetrwały. Na przystanku Wojnicka patrz na jezdnię: podnosi się, żeby z ulicy łatwiej było wsiąść do tramwaju. To przystanek wiedeński, jeden z pierwszych w Warszawie, z 2013 roku.",
+        "en": "This is Szmulowizna, named after Szmul Zbytkower, a Jewish merchant and banker favoured by the last king of Poland. On your right is the Praga tram depot. The Germans blew up part of it in the war, but the houses on the street survived. At the Wojnicka stop, watch the road surface: it rises so that boarding from the street is easier. This is a Viennese stop, among the first in Warsaw, built in 2013."
       },
       "spoken": {
-        "pl": "To jest Szmulowizna, od Szmula Zbytkowera, kupca i bankiera z czasów ostatniego króla. Po prawej zajezdnia Praga. W czasie wojny Niemcy wysadzili jej część, ale domy przy Kawęczyńskiej przetrwały. Na przystankach patrz na jezdnię: podnosi się, żeby z ulicy wchodziło się łatwiej do tramwaju. To przystanek wiedeński. W Warszawie pierwsze pojawiły się właśnie tutaj, w dwa tysiące trzynastym roku.",
-        "en": "This is Szmulowizna, named after Szmul Zbytkower, a Jewish merchant and banker favoured by the last king of Poland. On your right is the Praga tram depot. The Germans blew up part of it in the war, but the houses on the street survived. At the stops, watch the road surface: it rises so that boarding from the street is easier. This is a Viennese stop, and Warsaw's first ones were built here, in twenty thirteen."
+        "pl": "To jest Szmulowizna, od Szmula Zbytkowera, żydowskiego kupca i bankiera z czasów ostatniego króla. Po prawej zajezdnia Praga. W czasie wojny Niemcy wysadzili jej część, ale domy przy Kawęczyńskiej przetrwały. Na przystanku Wojnicka patrz na jezdnię: podnosi się, żeby z ulicy łatwiej było wsiąść do tramwaju. To przystanek wiedeński, jeden z pierwszych w Warszawie, z dwa tysiące trzynastego roku.",
+        "en": "This is Szmulowizna, named after Szmul Zbytkower, a Jewish merchant and banker favoured by the last king of Poland. On your right is the Praga tram depot. The Germans blew up part of it in the war, but the houses on the street survived. At the Wojnicka stop, watch the road surface: it rises so that boarding from the street is easier. This is a Viennese stop, among the first in Warsaw, built in twenty thirteen."
       }
     },
     {
@@ -501,12 +501,12 @@
       "alongM": 10290,
       "center": [52.257244, 21.055825],
       "captions": {
-        "pl": "Przed nami, po lewej, bazylika Serca Jezusowego. Granitowe kolumny w jej wnętrzu zrobiono dla bazyliki świętego Pawła za Murami w Rzymie. Okazały się za krótkie, więc kupiła je Maria Radziwiłłowa i trafiły na Szmulowiznę. Tu pasują. Zaczęliśmy przy cmentarzu miasta, którego już nie ma. Kończymy na ulicy, która została. Następny przystanek jest ostatni.",
-        "en": "Ahead on your left is the Basilica of the Sacred Heart. The granite columns inside were made for St Paul Outside the Walls in Rome. They turned out too short, so the Polish aristocrat Maria Radziwiłł bought them for the church she was building here. Here, they fit. We began beside the graves of a city that is gone. We end on a street that is still standing. The next stop is the last."
+        "pl": "Przed nami, po lewej, bazylika Serca Jezusowego. Granitowe kolumny w jej wnętrzu zrobiono dla bazyliki świętego Pawła za Murami w Rzymie. Okazały się za krótkie, więc kupiła je Maria Radziwiłłowa i trafiły na Szmulowiznę. Tu pasują. Zaczęliśmy przy grobach ofiar powstania. Kończymy na ulicy, która przetrwała wojnę. Następny przystanek jest ostatni.",
+        "en": "Ahead on your left is the Basilica of the Sacred Heart. The granite columns inside were made for St Paul Outside the Walls in Rome. They turned out too short, so the Polish aristocrat Maria Radziwiłł bought them for the church she was building here. Here, they fit. We began beside the graves of the Uprising's dead. We end on a street that survived the war. The next stop is the last."
       },
       "spoken": {
-        "pl": "Przed nami, po lewej, bazylika Serca Jezusowego. Granitowe kolumny w jej wnętrzu zrobiono dla bazyliki świętego Pawła za Murami w Rzymie. Okazały się za krótkie, więc kupiła je Maria Radziwiłłowa i trafiły na Szmulowiznę. Tu pasują. Zaczęliśmy przy cmentarzu miasta, którego już nie ma. Kończymy na ulicy, która została. Następny przystanek jest ostatni.",
-        "en": "Ahead on your left is the Basilica of the Sacred Heart. The granite columns inside were made for St Paul Outside the Walls in Rome. They turned out too short, so the Polish aristocrat Maria Radziwiłł bought them for the church she was building here. Here, they fit. We began beside the graves of a city that is gone. We end on a street that is still standing. The next stop is the last."
+        "pl": "Przed nami, po lewej, bazylika Serca Jezusowego. Granitowe kolumny w jej wnętrzu zrobiono dla bazyliki świętego Pawła za Murami w Rzymie. Okazały się za krótkie, więc kupiła je Maria Radziwiłłowa i trafiły na Szmulowiznę. Tu pasują. Zaczęliśmy przy grobach ofiar powstania. Kończymy na ulicy, która przetrwała wojnę. Następny przystanek jest ostatni.",
+        "en": "Ahead on your left is the Basilica of the Sacred Heart. The granite columns inside were made for Saint Paul Outside the Walls in Rome. They turned out too short, so the Polish aristocrat Maria Radziwiłł bought them for the church she was building here. Here, they fit. We began beside the graves of the Uprising's dead. We end on a street that survived the war. The next stop is the last."
       }
     }
   ]
