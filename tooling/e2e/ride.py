@@ -140,12 +140,25 @@ def stop_if_crashed() -> None:
 
 
 def scroll_to(pattern: str) -> bool:
+    """Bring an element into view, clear of the buttons at the bottom of the screen."""
+    node = None
     for _ in range(12):
-        if find(pattern, timeout=2):
+        node = find(pattern, timeout=2)
+        if node and int(re.findall(r"\d+", node["bounds"])[3]) < 2050:
             return True
         adb("shell", "input", "swipe", "540", "1900", "540", "1100", "300")
         time.sleep(0.8)
-    return False
+    return node is not None
+
+
+def screen_off() -> None:
+    adb("shell", "input", "keyevent", "KEYCODE_SLEEP")
+    time.sleep(1)
+
+
+def holds_wake_lock() -> bool:
+    """Only locks held now. The dump also lists the history, written without quotes."""
+    return "'tramio:ride'" in adb("shell", "dumpsys", "power")
 
 
 # ── Vehicle ───────────────────────────────────────────────────────────────────
@@ -243,12 +256,13 @@ def set_location(on: bool) -> None:
 def ride(pois: list[str], vehicle: Vehicle) -> None:
     say("Live ride")
     careless = int(adb("shell", "getprop", "ro.build.version.sdk")) < 37
-    if careless:
-        set_location(False)
-    else:
+    if not careless:
         vehicle.report(0, 0)
     check(scroll_to(f"route-{ROUTE}"), "the route is listed again")
     tap(f"route-{ROUTE}")
+    if careless:
+        set_location(False)
+        tap("Close", 12, optional=True)  # Google warns that a lost phone cannot be found
     mark = len(events)
     tap("start-ride")
     allow_permissions()
@@ -287,6 +301,7 @@ def ride(pois: list[str], vehicle: Vehicle) -> None:
             it["to"] = now
             vehicle.held = False
             say(f"{it['what']} ends")
+            screen_off()  # a call wakes the phone up
 
     def tick(along: float) -> None:
         if along > 900:
@@ -297,11 +312,10 @@ def ride(pois: list[str], vehicle: Vehicle) -> None:
         if along > 150 and not locked_at:
             screenshot("5-ride")
             adb("shell", "dumpsys", "battery", "unplug")
-            adb("shell", "input", "keyevent", "KEYCODE_SLEEP")
-            time.sleep(1)
+            screen_off()
             power = adb("shell", "dumpsys", "power")
             check("mWakefulness=Awake" not in power, "the screen is off")
-            check("tramio:ride" in power, "the ride holds a wake lock")
+            check(holds_wake_lock(), "the ride holds a wake lock")
             adb("shell", "dumpsys", "deviceidle", "force-idle", "light")
             locked_at.append(len(events))
 
@@ -334,7 +348,9 @@ def ride(pois: list[str], vehicle: Vehicle) -> None:
     )
     check(wait_for("arrived", mark, 1) is not None, "the ride ends by itself at the terminus")
     time.sleep(3)
-    check("tramio:ride" not in adb("shell", "dumpsys", "power"), "the wake lock is released")
+    check(not holds_wake_lock(), "the wake lock is released")
+    services = adb("shell", "dumpsys", "activity", "services", PACKAGE)
+    check("LocationTaskService" not in services, "the location service has stopped")
 
     adb("shell", "dumpsys", "deviceidle", "unforce")
     adb("shell", "dumpsys", "battery", "reset")
