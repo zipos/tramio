@@ -4,7 +4,9 @@
   "sources": {
     "protomaps": {
       "type": "vector",
-      "url": "pmtiles://asset://map/warsaw.pmtiles",
+      "tiles": ["asset://map/tiles/{z}/{x}/{y}.pbf"],
+      "minzoom": 8,
+      "maxzoom": 15,
       "attribution": "© OpenStreetMap"
     }
   },

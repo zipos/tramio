@@ -29,6 +29,7 @@ declare module '@maplibre/maplibre-react-native' {
     zoomEnabled?: boolean;
     onDidFinishLoadingMap?: () => void;
     onDidFailLoadingMap?: () => void;
+    onRegionWillChange?: (feature: GeoJSON.Feature<GeoJSON.Point, RegionPayload>) => void;
     onRegionDidChange?: (feature: GeoJSON.Feature<GeoJSON.Point, RegionPayload>) => void;
     children?: React.ReactNode;
   }
@@ -55,6 +56,7 @@ declare module '@maplibre/maplibre-react-native' {
     defaultSettings?: CameraDefaultSettings;
     centerCoordinate?: [number, number];
     zoomLevel?: number;
+    minZoomLevel?: number;
     heading?: number;
     pitch?: number;
     animationDuration?: number;

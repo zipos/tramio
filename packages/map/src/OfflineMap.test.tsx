@@ -197,4 +197,25 @@ describe('OfflineMap', () => {
     expect(camera.defaultSettings.bounds.ne).toEqual([20.92, 52.24]);
     expect(camera.defaultSettings.bounds.sw).toEqual([20.87, 52.22]);
   });
+
+  it('stops following the rider as soon as they touch the map', () => {
+    let tree: ReturnType<typeof create> | undefined;
+    act(() => {
+      tree = create(
+        <OfflineMap bundledStyleUrl="asset://map/style-light.json" userPosition={[52.23, 20.9]} />,
+      );
+    });
+    const root = tree!.root;
+    const camera = () =>
+      root.findByProps({ testID: 'maplibre-camera' }).props as { centerCoordinate?: number[] };
+    expect(camera().centerCoordinate).toEqual([20.9, 52.23]);
+
+    const { onRegionWillChange } = root.findByProps({ testID: 'maplibre-mapview' }).props as {
+      onRegionWillChange(feature: unknown): void;
+    };
+    act(() => onRegionWillChange({ properties: { isUserInteraction: false } }));
+    expect(camera().centerCoordinate).toEqual([20.9, 52.23]);
+    act(() => onRegionWillChange({ properties: { isUserInteraction: true } }));
+    expect(camera().centerCoordinate).toBeUndefined();
+  });
 });

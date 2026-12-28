@@ -31,6 +31,8 @@ const DEFAULT_COLORS: MapColors = {
 };
 
 const EMPTY_STYLE = { version: 8, sources: {}, layers: [] };
+/** The bundled tiles start one zoom level below this. */
+const BUNDLED_MIN_ZOOM = 9;
 /** Must match a folder in assets/map/fonts. */
 const LABEL_FONT = ['NotoSans-Medium'];
 
@@ -188,7 +190,9 @@ export function OfflineMap({
     return positionToPointFeature(userPosition);
   }, [userPosition]);
 
-  const handleRegionDidChange = useCallback(
+  // Heard at the start of a gesture too, or the next fix pulls the map back
+  // from under the rider's finger.
+  const handleRegionChange = useCallback(
     (feature: GeoJSON.Feature<GeoJSON.Point, { isUserInteraction?: boolean }>) => {
       if (feature.properties?.isUserInteraction === true) {
         setFollowUser(false);
@@ -206,6 +210,8 @@ export function OfflineMap({
       accessibilityLabel={tourActive ? 'Offline map view' : 'Map view'}
     >
       <MapLibreGL.MapView
+        // A new style on a live map puts the overlays back in the wrong order.
+        key={bundledStyleUrl ?? 'pack'}
         style={styles.map}
         mapStyle={mapStyle}
         logoEnabled={false}
@@ -215,10 +221,12 @@ export function OfflineMap({
         rotateEnabled={false}
         pitchEnabled={false}
         onDidFinishLoadingMap={handleMapReady}
-        onRegionDidChange={handleRegionDidChange}
+        onRegionWillChange={handleRegionChange}
+        onRegionDidChange={handleRegionChange}
       >
         <MapLibreGL.Camera
           defaultSettings={cameraDefaults}
+          {...(bundledStyleUrl !== undefined ? { minZoomLevel: BUNDLED_MIN_ZOOM } : {})}
           {...(!cameraBounds && followUser && centerCoordinate
             ? {
                 centerCoordinate,

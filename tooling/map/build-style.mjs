@@ -63,7 +63,12 @@ for (const flavor of ['light', 'dark']) {
     sources: {
       protomaps: {
         type: 'vector',
-        url: 'pmtiles://asset://map/warsaw.pmtiles',
+        // Unpacked from warsaw.pmtiles by plugins/withOfflineMap.js.
+        tiles: ['asset://map/tiles/{z}/{x}/{y}.pbf'],
+        // Zoomed out further, foreign city names need letters the fonts lack,
+        // and MapLibre shows nothing of a tile with a missing font range.
+        minzoom: 8,
+        maxzoom: 15,
         attribution: '© OpenStreetMap',
       },
     },
