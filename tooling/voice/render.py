@@ -61,6 +61,8 @@ class Supertonic:
 
     label = "Supertonic 3"
     takes = 4
+    # The model knows straight quotes only and refuses a text with any other kind.
+    quotes = str.maketrans({"„": '"', "”": '"', "“": '"', "«": '"', "»": '"', "’": "'", "‘": "'"})
 
     def __init__(self, threads: int):
         from supertonic import TTS
@@ -74,7 +76,7 @@ class Supertonic:
         import soundfile
 
         wav, _ = self.tts.synthesize(
-            text,
+            text.translate(self.quotes),
             voice_style=self.style,
             lang=lang,
             total_steps=12 + 2 * take,
@@ -300,9 +302,15 @@ def main() -> None:
         print("Recordings are not checked by a speech recogniser. Listen to them yourself.")
     writing = threading.Lock()
     doubtful = []
+    failed = []
 
     def run(job: dict) -> None:
-        result = render(provider, job, listen, args.good_enough)
+        try:
+            result = render(provider, job, listen, args.good_enough)
+        except Exception as err:  # one bad text must not cost the rest of the night
+            failed.append(job)
+            print(f"{job['route']} {job['poi']} {job['lang']}: FAILED, {err}", flush=True)
+            return
         if result is None:
             print(f"{job['route']} {job['poi']} {job['lang']}: kept", flush=True)
             return
@@ -332,6 +340,8 @@ def main() -> None:
             print(f"\n{job['target']}  ({'?' if wer is None else f'{wer:.0%}'})")
             print(f"  script: {spoken(job['raw'])}")
             print(f"  heard:  {(heard or '').strip()}")
+    if failed:
+        sys.exit(f"\n{len(failed)} recordings failed, see above. Run again to retry them.")
 
 
 if __name__ == "__main__":

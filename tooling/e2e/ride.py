@@ -5,8 +5,9 @@
 
 Installs the release APK, checks a preview, then starts a live ride through the
 real permission dialogs, feeds GPS fixes along the route and turns the screen
-off. The app reports what it does as `[tramio] event {json}` lines in logcat.
-Fails unless every story plays, in order, with the screen off.
+off. A phone call comes in on the way. The app reports what it does as
+`[tramio] event {json}` lines in logcat. Fails unless every story plays, in
+order, with the screen off, and nothing is told during the call.
 """
 
 import json
@@ -25,12 +26,22 @@ PACKAGE = "app.tramio.client"
 ROUTE = "warsaw-bus-713-716-west"
 SPEED_MPS = 11.0
 STOP_SEC = 10
+CALL_SEC = 45  # longer than the app waits for a recording that stopped by itself
 
 apk, out = Path(sys.argv[1]), Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
 started = time.time()
 events: list[dict] = []
 failures: list[str] = []
+
+
+def crashed() -> str | None:
+    """The first line that tells the app died, in Java or in native code."""
+    log = (out / "logcat.txt").read_text(errors="replace") if (out / "logcat.txt").exists() else ""
+    ours = rf"Fatal signal .*\({re.escape(PACKAGE[-15:])}\)|>>> {re.escape(PACKAGE)} <<<"
+    java = rf"FATAL EXCEPTION[^\n]*\n[^\n]*Process: {re.escape(PACKAGE)}"
+    hit = re.search(f"{ours}|{java}", log)
+    return hit[0] if hit else None
 
 
 def say(message: str) -> None:
@@ -116,6 +127,13 @@ def tap(pattern: str, timeout: float = 20, optional: bool = False) -> bool:
     return True
 
 
+def stop_if_crashed() -> None:
+    """Later steps only time out once the app is gone, so say why at once."""
+    if crashed():
+        screenshot("crash")
+        finish()
+
+
 def scroll_to(pattern: str) -> bool:
     for _ in range(12):
         if find(pattern, timeout=2):
@@ -136,6 +154,7 @@ def metres(a, b) -> float:
 
 class Vehicle:
     def __init__(self, route: dict):
+        self.held = False
         self.line = route["polyline"]
         self.stops = [stop["alongRouteM"] for stop in route["stops"]]
         self.cum = [0.0]
@@ -162,13 +181,15 @@ class Vehicle:
         along, waiting, next_stop = 0.0, 0, 1
         while along < self.cum[-1]:
             began = time.time()
-            if waiting > 0:
+            if self.held:
+                pass
+            elif waiting > 0:
                 waiting -= 1
             else:
                 along = min(self.cum[-1], along + SPEED_MPS)
                 if next_stop < len(self.stops) and along >= self.stops[next_stop]:
                     next_stop, waiting = next_stop + 1, STOP_SEC
-            self.report(along, 0 if waiting else SPEED_MPS)
+            self.report(along, 0 if waiting or self.held else SPEED_MPS)
             tick(along)
             time.sleep(max(0, 1 - (time.time() - began)))
 
@@ -184,8 +205,9 @@ def preview(pois: list[str]) -> None:
     screenshot("1-home")
     check(scroll_to(f"route-{ROUTE}"), "the route is listed")
     tap(f"route-{ROUTE}")
-    time.sleep(4)
+    time.sleep(6)
     screenshot("2-route")
+    stop_if_crashed()
     check(scroll_to("preview-ride"), "the route offers a preview")
     mark = len(events)
     tap("preview-ride")
@@ -222,8 +244,28 @@ def ride(pois: list[str], vehicle: Vehicle) -> None:
         "the location service is running",
     )
     locked_at = []
+    call = {"from": 0.0, "to": 0.0, "mark": 0}
+
+    def phone_call() -> None:
+        """Ring in the middle of a story and hang up after CALL_SEC."""
+        now = time.time()
+        telling = next((e for e in reversed(events) if e["event"] in ("play", "done")), None)
+        if not call["from"]:
+            story_age = time.time() - started - telling["at"] if telling else 0
+            if locked_at and telling and telling["event"] == "play" and 5 < story_age < 12:
+                call.update({"from": now, "mark": len(events)})
+                vehicle.held = True  # so that no landmark is missed because of the call
+                adb("emu", "gsm", "call", "5551234")
+                say("the phone rings")
+        elif not call["to"] and now - call["from"] > CALL_SEC:
+            adb("emu", "gsm", "cancel", "5551234")
+            call["to"] = now
+            vehicle.held = False
+            say("the caller hangs up")
 
     def tick(along: float) -> None:
+        if along > 900:
+            phone_call()
         if along > 150 and not locked_at:
             screenshot("5-ride")
             adb("shell", "dumpsys", "battery", "unplug")
@@ -247,7 +289,13 @@ def ride(pois: list[str], vehicle: Vehicle) -> None:
     finished = [e["segment"].split(":")[0] for e in seen if e["event"] == "done"]
     check(played == pois, f"every story started, in order ({len(played)} of {len(pois)})")
     check(finished == pois, f"every story played to its end ({len(finished)} of {len(pois)})")
-    check(not [e for e in seen if e["event"] in ("audio-error", "stalled")], "no audio problems")
+    problems = [e for e in seen if e["event"] in ("audio-error", "audio-retry", "stalled")]
+    check(not problems, "no audio problems")
+    since_call = events[call["mark"] :]
+    during = [e for e in since_call if e["at"] + started < call["to"] - 1]
+    check("interrupted" in [e["event"] for e in during], "the call puts the story on hold")
+    check("play" not in [e["event"] for e in during], "no new story starts during the call")
+    check("resumed" in [e["event"] for e in since_call], "the story goes on after the call")
     dark = [e for e in events[locked_at[0] :] if e["event"] == "trigger"]
     check(
         len(dark) >= len(pois) - 2 and all(e["appState"] != "active" for e in dark),
@@ -279,8 +327,12 @@ def main() -> None:
     preview(pois)
     ride(pois, Vehicle(route))
 
-    log = (out / "logcat.txt").read_text(errors="replace")
-    check("FATAL EXCEPTION" not in log, "no crash")
+    finish()
+
+
+def finish() -> None:
+    crash = crashed()
+    check(crash is None, "no crash" + (f": {crash}" if crash else ""))
     (out / "events.json").write_text(json.dumps(events, indent=1, ensure_ascii=False))
     say(f"{len(failures)} failure(s)")
     for failure in failures:
