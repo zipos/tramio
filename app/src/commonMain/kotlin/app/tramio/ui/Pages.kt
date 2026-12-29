@@ -30,6 +30,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.backhandler.BackHandler
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.Dp
@@ -92,9 +95,11 @@ private fun Search(query: String, onChange: (String) -> Unit) = Row(
 ) {
     Icon(Icons.Search, Tramio.colors.soft, 18.dp)
     Box(Modifier.weight(1f)) {
-        if (query.isEmpty()) Text(Tramio.text.searchLine, color = Tramio.colors.soft)
+        val label = Tramio.text.searchLine
+        // The words lie under the field, so the field itself has to say what it is for.
+        if (query.isEmpty()) Text(label, color = Tramio.colors.soft, modifier = Modifier.clearAndSetSemantics {})
         @Suppress("DEPRECATION")
-        BasicTextField(query, onChange, Modifier.fillMaxWidth(), textStyle = Tramio.type.body.copy(color = Tramio.colors.ink), singleLine = true, cursorBrush = SolidColor(Tramio.colors.me), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, imeAction = ImeAction.Search))
+        BasicTextField(query, onChange, Modifier.fillMaxWidth().semantics { contentDescription = label }, textStyle = Tramio.type.body.copy(color = Tramio.colors.ink), singleLine = true, cursorBrush = SolidColor(Tramio.colors.me), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, imeAction = ImeAction.Search))
     }
 }
 
