@@ -111,7 +111,14 @@ def nodes(tries: int = 3) -> list[dict]:
         end = dump.rfind("</hierarchy>")
         if end >= 0:
             root = ET.fromstring(dump[dump.index("<?xml") : end + len("</hierarchy>")])
-            return [n.attrib for n in root.iter("node")]
+            found = [n.attrib for n in root.iter("node")]
+            hung = next((n for n in found if n.get("resource-id") == "android:id/aerr_close"), None)
+            if hung is None:
+                return found
+            say("Closing what the emulator says about a program of its own that hangs")
+            press(hung)
+            time.sleep(1)
+            continue
         time.sleep(0.5)
     return []
 
@@ -531,6 +538,7 @@ def main() -> None:
     adb("install", "-r", str(apk), timeout=240, check=True)
     adb("shell", "settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
     # An emulator's own launcher may hang and cover the app. Our crashes are read from the log.
+    # One that hung before this line still shows: nodes() closes it.
     adb("shell", "settings", "put", "global", "hide_error_dialogs", "1")
     check(offline(), "the network is off")
     if due:
