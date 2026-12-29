@@ -37,9 +37,10 @@ class Palette(
     val soft: Color,
     val faint: Color,
     val me: Color,
-    /** A few words on a photo. */
-    val tag: Color,
-    val onTag: Color,
+    /** What can be pressed or is new, where no line lends its colour. */
+    val accent: Color,
+    /** The part of a route that is behind. */
+    val gone: Color,
 ) {
     fun of(service: Service) = (if (dark) NightSigns else DaySigns).getValue(service)
 }

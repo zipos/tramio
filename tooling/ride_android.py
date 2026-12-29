@@ -413,7 +413,7 @@ def ride(vehicle: Vehicle) -> None:
             screenshot("5-text")
             adb("shell", "cmd", "media_session", "dispatch", "play")
             vehicle.held = False
-            adb("shell", "input", "swipe", "540", "400", "540", "2200", "250")
+            adb("shell", "input", "swipe", "540", "440", "540", "2200", "250")
             time.sleep(2)
             screenshot("6-map")
             told_on_screen = True

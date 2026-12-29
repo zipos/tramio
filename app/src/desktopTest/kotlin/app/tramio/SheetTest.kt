@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.ImageComposeScene
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -16,17 +18,24 @@ import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.unit.Density
 import app.tramio.model.AppModel
+import app.tramio.model.Stage
 import app.tramio.ui.AppleLook
+import app.tramio.ui.Detent
+import app.tramio.ui.Layers
 import app.tramio.ui.LocalMapStandIn
 import app.tramio.ui.Look
 import app.tramio.ui.MapStandIn
 import app.tramio.ui.MaterialLook
-import app.tramio.ui.Root
+import app.tramio.ui.Page
+import app.tramio.ui.Screen
+import app.tramio.ui.Wish
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.yield
@@ -35,16 +44,29 @@ import org.jetbrains.skiko.MainUIDispatcher
 
 /** The real screens in a scene without a window, under a finger. */
 class SheetTest {
-    private class Hand(val phone: LaptopPhone, val model: AppModel, look: Look, scope: CoroutineScope, private val frame: Int) {
+    private class Hand(val phone: LaptopPhone, val model: AppModel, look: Look, scope: CoroutineScope, private val frame: Int = 16) {
         var ms = 0L
+        lateinit var layers: Layers
         val scene = ImageComposeScene(412, 915, Density(1f), scope.coroutineContext) {
-            CompositionLocalProvider(LocalMapStandIn provides MapStandIn { _, _, _, _ -> Box(Modifier.fillMaxSize().background(Color.Magenta)) }) { Root(model, look, false) }
+            val inside = rememberCoroutineScope()
+            val made = remember { Layers(model, inside, look.spring()).also { layers = it } }
+            CompositionLocalProvider(LocalMapStandIn provides MapStandIn { _, _, _, _ -> Box(Modifier.fillMaxSize().background(Color.Magenta)) }) { Screen(model, made, look, false) }
         }
+        val base get() = layers.base.standing
+        val card get() = layers.card.standing
 
-        suspend fun pass(time: Int) { var left = time; while (left > 0) { ms += frame; left -= frame; scene.render(ms * 1_000_000); yield(); yield() } }
+        fun second() { phone.clock += 1000; phone.voice.pass(1.0); model.tick() }
+
+        /** Does something and lets everything come to rest. */
+        suspend fun then(what: () -> Unit) { what(); rest(1300) }
+
+        suspend fun pass(time: Int, step: Int = frame) { var left = time; while (left > 0) { ms += step; left -= step; scene.render(ms * 1_000_000); yield(); yield() } }
+
+        /** Time in which nobody looks and no finger moves: fewer pictures of it will do. */
+        suspend fun rest(time: Int) = pass(time, maxOf(frame, 64))
 
         /** Pulls from one height to another in 0.3 s, like somebody in a hurry. The phone draws when it can. */
-        suspend fun pull(from: Float, to: Float, meanwhile: (at: Int) -> Unit) {
+        suspend fun pull(from: Float, to: Float, meanwhile: (at: Int) -> Unit = {}) {
             val began = ms
             fun send(what: PointerEventType, y: Float, at: Long) = scene.sendPointerEvent(what, Offset(200f, y), timeMillis = began + at, type = PointerType.Touch)
             send(PointerEventType.Press, from, 0)
@@ -57,6 +79,15 @@ class SheetTest {
             while (ms < began + 300) pass(frame)
         }
 
+        /** Lets go only once the finger rests: how far it went decides, not how fast. */
+        suspend fun carry(from: Float, to: Float) {
+            fun send(what: PointerEventType, y: Float) = scene.sendPointerEvent(what, Offset(200f, y), timeMillis = ms, type = PointerType.Touch)
+            send(PointerEventType.Press, from); pass(frame)
+            for (i in 1..20) { send(PointerEventType.Move, from + (to - from) * i / 20); pass(frame) }
+            repeat(12) { send(PointerEventType.Move, to); pass(frame) }
+            send(PointerEventType.Release, to); rest(1300)
+        }
+
         /** True if the sheet covers the map nearly up to the top. */
         fun tall(): Boolean {
             val at = Bitmap.makeFromImage(scene.render(ms * 1_000_000)).asComposeImageBitmap().toPixelMap()[3, 330]
@@ -64,25 +95,174 @@ class SheetTest {
         }
     }
 
+    private fun riding(speaking: Boolean = true, test: suspend Hand.() -> Unit) = runBlocking(MainUIDispatcher) {
+        val phone = LaptopPhone(File(System.getProperty("content"))).apply { clock = 1_798_540_200_000 }
+        val model = AppModel(phone, this)
+        model.load()
+        val p = model.network.line("716").filter { it.headsign.contains("Piast") }.maxBy { p -> p.starts.values.maxOf { it.size } }
+        model.rehearse(p, p.alongAt(model.stories(p).first().start - 3))
+        val hand = Hand(phone, model, material, this)
+        if (speaking) while (model.ride?.speaking == null) hand.second() else hand.second()
+        hand.rest(3000)
+        hand.test()
+        hand.scene.close()
+    }
+
+    private val material = MaterialLook { if (it) darkColorScheme() else lightColorScheme() }
+
+    @Test fun aPullLeadsToTheNextRestAndNoFarther() = riding {
+        assertEquals(Detent.FIT, base)
+        pull(500f, 800f); rest(1300)
+        assertEquals(Detent.MINI, base)
+        pull(860f, 560f); rest(1300)
+        assertEquals(Detent.FIT, base)
+        pull(700f, 250f); rest(1300)
+        assertEquals(Detent.TALL, base)
+        // Fast and far, but it began at the top: the card comes first.
+        pull(150f, 420f); rest(1300)
+        assertEquals(Detent.FIT, base)
+        // A finger that carries it all the way down means it.
+        carry(700f, 250f)
+        assertEquals(Detent.TALL, base)
+        carry(120f, 850f)
+        assertEquals(Detent.MINI, base)
+        assertEquals(Stage.RIDING, model.stage)
+        // There is nothing below that: a ride is not thrown away by a pull.
+        carry(850f, 912f)
+        assertEquals(Detent.MINI, base)
+        assertEquals(Stage.RIDING, model.stage)
+    }
+
+    @Test fun aStepBackTakesAwayOneThingAndNeverTheRide() = riding {
+        val story = model.library.stories.first { it.id !in model.passes(model.ride!!.pattern) }
+        then { layers.showRoute() }
+        then { layers.open(story, listed = true) }
+        assertEquals(Detent.FIT to Detent.MINI, card to base)
+        assertEquals(Wish.Near(story), layers.wish)
+        carry(560f, 200f)
+        then { layers.page = Page.Settings }
+        val steps = mutableListOf<String>()
+        while (layers.canGoBack) {
+            then { layers.back() }
+            steps += "${if (layers.page != null) "page " else ""}${if (layers.isOpen) "card $card " else ""}$base"
+        }
+        assertEquals(listOf("card TALL MINI", "card FIT MINI", "TALL", "FIT", "MINI"), steps)
+        assertNull(layers.place, "nothing is left of the card")
+        assertEquals(Wish.Rider, layers.wish)
+        assertEquals(Stage.RIDING, model.stage)
+    }
+
+    @Test fun aMapInTheRidersHandsStaysThereUntilTheyWantItBack() = riding {
+        then { layers.touched() }
+        assertEquals(Detent.MINI to Wish.Fingers, base to layers.wish)
+        assertTrue(layers.away)
+        // The next story neither moves the map nor lifts the sheet.
+        while (model.ride?.speaking != null) second()
+        while (model.ride?.speaking == null) second()
+        rest(1300)
+        assertEquals(Detent.MINI to Wish.Fingers, base to layers.wish)
+        // A place opened and closed leaves both as they were.
+        val story = model.ride!!.upcoming.last().story
+        then { layers.open(story) }
+        assertEquals(Detent.FIT to Wish.Seen(story), card to layers.wish)
+        then { layers.land() }
+        assertEquals(Detent.MINI to Wish.Fingers, base to layers.wish)
+        assertNull(layers.place)
+        // One step back, or the button, or the phone out of the pocket: with the rider again.
+        then { layers.back() }
+        assertEquals(Detent.FIT to Wish.Rider, base to layers.wish)
+        assertFalse(layers.away)
+        then { layers.city() }
+        assertEquals(Detent.MINI to Wish.City, base to layers.wish)
+        then { layers.returned() }
+        assertEquals(Detent.FIT to Wish.Rider, base to layers.wish)
+    }
+
+    @Test fun theCardOfAPlaceIsPulledAwayOrPushedAside() = riding {
+        val story = model.ride!!.upcoming.last().story
+        then { layers.open(story, listed = true) }
+        pull(600f, 860f); rest(1500)
+        assertFalse(layers.isOpen)
+        assertNull(layers.place)
+        assertEquals(Detent.FIT, base, "the ride stands again where it stood")
+        // The row of the ride in front of it can be pulled up. Then the card goes.
+        then { layers.open(story, listed = true) }
+        pull(870f, 560f); rest(1500)
+        assertEquals(Detent.FIT, base)
+        assertNull(layers.place)
+        // What is told goes on in the sheet of the ride.
+        then { layers.open(story, listed = true) }
+        then { layers.listen(story) }
+        assertEquals(story, model.ride?.speaking?.story)
+        assertNull(layers.place)
+        assertEquals(Detent.FIT, base)
+    }
+
+    @Test fun theSummaryGoesAwayLikeEverythingElse() = riding {
+        then { model.stopRide() }
+        assertEquals(Stage.ENDED, model.stage)
+        assertTrue(layers.canGoBack)
+        pull(700f, 900f); rest(1500)
+        assertEquals(Stage.LOOKING, model.stage)
+        assertEquals(Detent.FIT, base)
+        assertNotNull(model.unfinished)
+        then { model.goOn() }
+        then { model.stopRide() }
+        then { layers.back() }
+        assertEquals(Stage.LOOKING, model.stage)
+    }
+
+    @Test fun aStoryToldWithoutARideGoesOnInARow() = runBlocking(MainUIDispatcher) {
+        val phone = LaptopPhone(File(System.getProperty("content"))).apply { clock = 1_798_540_200_000 }
+        val model = AppModel(phone, this)
+        model.load()
+        with(Hand(phone, model, AppleLook, this)) {
+            rest(2000)
+            val story = model.library.stories.first { it.photo != null }
+            then { layers.open(story) }
+            assertEquals(Detent.FIT, card)
+            then { layers.listen(story) }
+            assertEquals(story, model.listening)
+            // Off to look at the map: the voice goes on.
+            then { layers.touched() }
+            assertEquals(Detent.MINI, card)
+            assertEquals(story, model.listening)
+            pull(860f, 560f); rest(1300)
+            assertEquals(Detent.FIT, card)
+            pull(650f, 900f); rest(1300)
+            assertEquals(Detent.MINI, card)
+            // It is over: a row that says so helps nobody.
+            while (model.listening != null) second()
+            rest(1500)
+            assertNull(layers.place)
+            // Put away while it speaks, it falls silent.
+            then { layers.open(story) }
+            then { layers.listen(story) }
+            then { layers.back() }
+            assertNull(model.listening)
+            assertNull(layers.place)
+            scene.close()
+        }
+    }
+
     @Test fun theSheetFollowsTheFingerWhateverHappensInIt() {
         val lost = mutableListOf<String>()
-        for ((name, look) in listOf("apple" to AppleLook, "material" to MaterialLook { if (it) darkColorScheme() else lightColorScheme() })) for (frame in listOf(16, 600)) for (wait in -240..960 step 240) runBlocking(MainUIDispatcher) {
+        for ((name, look) in listOf("apple" to AppleLook, "material" to material)) for (frame in listOf(16, 600)) for (wait in -240..960 step 240) runBlocking(MainUIDispatcher) {
             val phone = LaptopPhone(File(System.getProperty("content"))).apply { clock = 1_798_540_200_000 }
             val model = AppModel(phone, this)
             model.load()
             val p = model.network.line("716").filter { it.headsign.contains("Piast") }.maxBy { p -> p.starts.values.maxOf { it.size } }
             model.rehearse(p, p.alongAt(model.stories(p).first().start - 3))
-            fun second() { phone.clock += 1000; phone.voice.pass(1.0); model.tick() }
-            while (model.ride?.speaking == null) second()
             val hand = Hand(phone, model, look, this, frame)
-            hand.pass(3000)
+            while (model.ride?.speaking == null) hand.second()
+            hand.rest(3000)
             assertFalse(hand.tall())
             // The story ends, before the finger comes or while it is pulling, and its card makes room for the next one.
-            fun end() { while (model.ride?.speaking != null) second() }
+            fun end() { while (model.ride?.speaking != null) hand.second() }
             if (wait >= 0) { end(); hand.pass(wait) }
             hand.pull(700f, 200f) { if (it == -wait) end() }
             assertNull(model.ride?.speaking)
-            hand.pass(2500)
+            hand.rest(2500)
             if (!hand.tall()) lost += "$name, a picture every $frame ms, $wait ms after the story"
             hand.scene.close()
         }

@@ -39,13 +39,11 @@ import app.tramio.core.story.Photo
 import app.tramio.model.AppModel
 import kotlin.math.roundToInt
 
-private val Edge = 20.dp
-
-/** Every line of the city, for riders who know better than the app, or who are at home. */
+/** Every line of the city, for riders who know better than the app, or who are at home. [first] is open already. */
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
-fun Lines(model: AppModel, top: Dp, bottom: Dp, onClose: () -> Unit) {
-    var line by remember { mutableStateOf<Pair<String, Service>?>(null) }
+fun Lines(model: AppModel, top: Dp, bottom: Dp, first: Pair<String, Service>?, onClose: () -> Unit) {
+    var line by remember { mutableStateOf(first) }
     BackHandler(line != null) { line = null }
     val chosen = line
     if (chosen != null) Directions(model, chosen.first, chosen.second, top, bottom, { line = null }, onClose)

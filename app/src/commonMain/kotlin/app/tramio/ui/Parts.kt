@@ -84,14 +84,23 @@ fun Pill(modifier: Modifier = Modifier, color: Color = Tramio.colors.fill, paddi
 val LocalPictures = staticCompositionLocalOf<Pictures> { error("no pictures") }
 
 class Pictures(private val read: suspend (String) -> ByteArray) {
-    private val kept = LinkedHashMap<String, ImageBitmap>()
+    /** Photos take a few megabytes each, the small squares for pins and lists a tenth of one. */
+    private val photos = LinkedHashMap<String, ImageBitmap>()
+    private val thumbs = LinkedHashMap<String, ImageBitmap>()
 
-    fun ready(file: String) = kept[file]
+    private fun shelf(file: String) = if (file.endsWith("thumb.webp")) thumbs to 160 else photos to 6
 
-    suspend fun load(file: String): ImageBitmap? = kept[file] ?: try {
+    fun ready(file: String): ImageBitmap? {
+        val (kept) = shelf(file)
+        // The one asked for last goes last, so that what is on the screen is not the first to be let go.
+        return kept.remove(file)?.also { kept[file] = it }
+    }
+
+    suspend fun load(file: String): ImageBitmap? = ready(file) ?: try {
         withContext(Dispatchers.Default) { read("stories/$file").decodeToImageBitmap() }.also {
+            val (kept, most) = shelf(file)
             kept[file] = it
-            while (kept.size > 14) kept.remove(kept.keys.first())
+            while (kept.size > most) kept.remove(kept.keys.first())
         }
     } catch (e: kotlinx.coroutines.CancellationException) {
         throw e
@@ -100,22 +109,24 @@ class Pictures(private val read: suspend (String) -> ByteArray) {
     }
 }
 
-/** The photo of a story, or the sign of what it is about. */
+/** The photo of a story, or the sign of what it is about. [small] is for pins and rows. */
 @Composable
-fun Picture(story: Story, tint: Color, modifier: Modifier = Modifier) = Picture(story.photo, tint, modifier, story.topics.firstOrNull()?.let(Tramio.icons.topics::get) ?: Tramio.icons.pin)
+fun Picture(story: Story, tint: Color, modifier: Modifier = Modifier, small: Boolean = false) = Picture(story.photo, tint, modifier, story.topics.firstOrNull()?.let(Tramio.icons.topics::get) ?: Tramio.icons.pin, small)
 
 /** A photo of a place, or its quiet stand-in. */
 @Composable
-fun Picture(photo: Photo?, tint: Color, modifier: Modifier = Modifier, standIn: ImageVector = Tramio.icons.pin) {
+fun Picture(photo: Photo?, tint: Color, modifier: Modifier = Modifier, standIn: ImageVector = Tramio.icons.pin, small: Boolean = false) {
     val pictures = LocalPictures.current
-    val image by produceState(photo?.let { pictures.ready(it.file) }, photo) { value = photo?.let { pictures.load(it.file) } }
+    val file = if (small) photo?.thumb else photo?.file
+    val image by produceState(file?.let(pictures::ready), file) { value = file?.let { pictures.load(it) } }
     Crossfade(image, modifier.background(tint.copy(alpha = 0.12f).compositeOver(Tramio.colors.sheet)), tween(260)) { bitmap ->
         if (bitmap != null && photo != null) {
-            val (x, y) = photo.focus.map { (it * 2 - 1).toFloat() }
+            // The small one is cut already.
+            val (x, y) = if (small) listOf(0f, 0f) else photo.focus.map { (it * 2 - 1).toFloat() }
             Image(bitmap, null, Modifier.fillMaxSize(), BiasAlignment(x, y), ContentScale.Crop)
         } else Box(Modifier.fillMaxSize(), Alignment.Center) { Icon(standIn, tint.copy(alpha = 0.45f), 24.dp) }
     }
 }
 
 @Composable
-fun Thumb(story: Story, tint: Color, size: Dp = 52.dp) = Picture(story, tint, Modifier.size(size).clip(Tramio.look.thumb))
+fun Thumb(story: Story, tint: Color, size: Dp = 52.dp) = Picture(story, tint, Modifier.size(size).clip(Tramio.look.thumb), small = true)

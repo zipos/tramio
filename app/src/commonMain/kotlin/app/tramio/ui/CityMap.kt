@@ -1,97 +1,190 @@
 package app.tramio.ui
 
 import androidx.compose.animation.core.Animatable
-import kotlinx.coroutines.CancellationException
 import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.VectorConverter
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.unit.dp
 import app.tramio.core.geo.LatLon
 import app.tramio.core.geo.Point
+import app.tramio.core.geo.Spread
 import app.tramio.core.geo.toLatLon
 import app.tramio.core.geo.toPoint
+import app.tramio.core.geo.turn
 import app.tramio.core.live.Vehicle
-import app.tramio.core.network.Service
 import app.tramio.core.network.Pattern
+import app.tramio.core.network.Service
 import app.tramio.core.story.Story
+import app.tramio.model.SPOT
 import app.tramio.platform.Phone
+import kotlin.math.abs
+import kotlin.math.floor
+import kotlin.math.hypot
+import kotlin.math.log2
+import kotlin.math.pow
 import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.transformWhile
+import kotlinx.coroutines.launch
 import org.maplibre.compose.MaplibreComposable
+import org.maplibre.compose.camera.CameraAnchor
 import org.maplibre.compose.camera.CameraAnimation
 import org.maplibre.compose.camera.CameraConstraints
 import org.maplibre.compose.camera.CameraPosition
 import org.maplibre.compose.camera.CameraUpdate
 import org.maplibre.compose.camera.CubicBezier
+import org.maplibre.compose.camera.PitchLimit
 import org.maplibre.compose.expression.dsl.const
+import org.maplibre.compose.expression.dsl.interpolate
+import org.maplibre.compose.expression.dsl.linear
+import org.maplibre.compose.expression.dsl.zoom
 import org.maplibre.compose.expression.value.LineCap
 import org.maplibre.compose.expression.value.LineJoin
+import org.maplibre.compose.interaction.ClickResult
 import org.maplibre.compose.interaction.MapInteractions
 import org.maplibre.compose.layer.Anchor
+import org.maplibre.compose.layer.CircleLayer
 import org.maplibre.compose.layer.LineLayer
+import org.maplibre.compose.map.MapState
 import org.maplibre.compose.map.MaplibreMap
 import org.maplibre.compose.map.rememberMapState
-import org.maplibre.compose.overlay.MapOverlayScope
+import org.maplibre.compose.overlay.GeographicLayout
 import org.maplibre.compose.source.GeoJsonData
 import org.maplibre.compose.source.rememberGeoJsonSource
 import org.maplibre.compose.style.BaseStyle
 import org.maplibre.spatialk.geojson.BoundingBox
 import org.maplibre.spatialk.geojson.Position
 
-/** Where the camera should look. */
+/** Where the camera is to look. */
 data class View(val at: Point, val zoom: Double, val bearing: Double = 0.0, val pitch: Double = 0.0)
+
+/** What the camera is to do. */
+sealed interface Aim {
+    /** Show this, whatever it becomes: a rider who moves, a whole route, the whole city. */
+    data class Look(val view: View) : Aim
+    /** One place from close by. */
+    data class Near(val at: Point) : Aim
+    /** One place, moving the map by no more than it takes to see it. */
+    data class Seen(val at: Point) : Aim
+    /** The map lies where fingers have left it. */
+    data object Rest : Aim
+}
+
+/** So much of the map is covered at the top and at the bottom. What it is about belongs in between. */
+data class Clear(val top: Dp, val bottom: Dp) {
+    /** The middle of what is left, from 0 at the top of the map to 1 at the bottom. */
+    fun middle(height: Dp) = ((top + (height - bottom)) / 2 / height).coerceIn(0.15f, 0.85f)
+}
 
 /** Everything drawn over the city. */
 class Scene(
     val route: Pattern? = null,
     /** Metres of the route already behind. */
     val along: Double? = null,
-    val stories: List<Story> = emptyList(),
+    /** Every place there is something to hear about, in the order in which they get room for a photo. Those of the ride come first. */
+    val places: List<Story> = emptyList(),
+    /** Those that belong to this ride, by their ids. */
+    val ours: Set<String> = emptySet(),
+    val heard: Set<String> = emptySet(),
+    /** Those about topics that are switched off. */
+    val off: Set<String> = emptySet(),
+    /** Being told now. */
     val current: Story? = null,
+    /** The one whose card is open. */
+    val chosen: Story? = null,
+    /** Only the places of the ride get photos: a glance has to be enough. */
+    val few: Boolean = false,
     val vehicles: List<Vehicle> = emptyList(),
     /** The vehicle taken for the rider's own. */
     val mine: String? = null,
     val me: Point? = null,
     val heading: Double? = null,
     val estimated: Boolean = false,
-)
+) {
+    /** Those that may have a photo, in the same order. */
+    internal val candidates get() = if (off.isEmpty()) places else places.filter { it.id !in off || it.id in ours }
+}
 
-/** Previews draw a still picture of the map in place of the live one. */
-fun interface MapStandIn { @Composable fun Draw(scene: Scene, view: View, insets: PaddingValues, pins: @Composable (place: @Composable (Point) -> Modifier) -> Unit) }
+/** Previews draw a still picture of the map in place of the live one. [pins] puts everything that lies over it where the still says. */
+fun interface MapStandIn {
+    @Composable fun Draw(scene: Scene, aim: Aim, clear: Clear, pins: @Composable (zoom: Double, bearing: Double, place: @Composable (Point) -> Modifier) -> Unit)
+}
 val LocalMapStandIn = staticCompositionLocalOf<MapStandIn?> { null }
 
+/** The fingers on the map. */
+@Stable
+private class Fingers {
+    var down by mutableStateOf(false)
+    /** Counts movements of the map by hand. */
+    var gestures = 0
+}
+
+/** [onLand]: a tap on nothing in particular. */
 @Composable
-fun CityMap(phone: Phone, scene: Scene, view: View, follow: Boolean, insets: PaddingValues, onTouched: () -> Unit, onStory: ((Story) -> Unit)?, modifier: Modifier = Modifier) {
+fun CityMap(phone: Phone, scene: Scene, aim: Aim, clear: Clear, onTouched: () -> Unit, onPlace: (Story) -> Unit, onLand: () -> Unit, modifier: Modifier = Modifier) {
+    val candidates = remember(scene.places, scene.ours, scene.off) { scene.candidates }
+    val spread = remember(candidates) { Scales.spread(candidates, candidates.count { it.id in scene.ours }) }
+    fun pictured(scale: Int, seen: (Point) -> Boolean = { true }) = candidates.filterIndexed { i, s -> spread.shows(i, scale) && (!scene.few || s.id in scene.ours) && seen(s.at) }
+
     LocalMapStandIn.current?.let { still ->
-        Box(modifier) { still.Draw(scene, view, insets) { place -> Pins(scene, onStory, view.bearing, place) } }
+        Box(modifier.fillMaxSize()) {
+            still.Draw(scene, aim, clear) { zoom, bearing, place ->
+                if (zoom >= VEHICLES) Vehicles(scene, place)
+                Photos(scene, pictured(Scales.at(zoom)), { 0 }, onPlace, place)
+                Rider(scene, { bearing }, place)
+            }
+        }
         return
     }
     val dark = Tramio.colors.dark
@@ -101,51 +194,277 @@ fun CityMap(phone: Phone, scene: Scene, view: View, follow: Boolean, insets: Pad
     }
     val json = style
     if (json == null) {
-        Box(modifier.fillMaxSize().background(if (dark) Color(0xFF17191E) else Color(0xFFF4F2EC)))
+        Box(modifier.fillMaxSize().background(ground(dark)))
         return
     }
-    val line = scene.route?.let { Tramio.colors.of(it.service).sign } ?: Color.Transparent
-    val map = rememberMapState(
-        baseStyle = BaseStyle.Json(json),
-        initialCameraPosition = CameraPosition(view.at.toPosition(), view.zoom, view.bearing, view.pitch),
-    ) {
-        RouteLayers(scene, line, dark)
+    BoxWithConstraints(modifier.fillMaxSize()) {
+        val focus = clear.middle(maxHeight)
+        val scope = rememberCoroutineScope()
+        val touched by rememberUpdatedState(onTouched)
+        val picked by rememberUpdatedState(onPlace)
+        val land by rememberUpdatedState(onLand)
+        val places by rememberUpdatedState(scene.places)
+        val fingers = remember { Fingers() }
+        val paint = Paint.now(scene)
+        lateinit var map: MapState
+        map = rememberMapState(
+            baseStyle = BaseStyle.Json(json),
+            initialCameraPosition = ((aim as? Aim.Look)?.view ?: View(Point(0.0, 0.0), Limits.FAR)).let { CameraPosition(it.at.toPosition(), it.zoom, it.bearing, it.pitch, TransformOrigin(0.5f, focus)) },
+        ) {
+            RouteLayers(scene, paint)
+            PlaceLayers(scene, paint) { finger ->
+                val port = map.viewport
+                when (val hit = hit(places.mapNotNull { s -> port?.screenLocationFromPosition(s.at.toPosition())?.let { s to hypot((it.x - finger.x).value, (it.y - finger.y).value) } })) {
+                    is Hit.One -> picked(hit.story)
+                    // Too close together to tell which one was meant: come nearer, and they part.
+                    Hit.Crowd -> {
+                        touched()
+                        scope.launch { map.animateCameraAround(CameraAnchor.Screen(finger), zoom = (map.cameraPosition.zoom + 3).coerceAtMost(17.0), animation = CameraAnimation.Ease { duration = 450.milliseconds }) }
+                    }
+                    Hit.None -> land()
+                }
+            }
+        }
+        Camera(map, aim, clear, focus, fingers)
+
+        val scale by produceState(Scales.at(map.cameraPosition.zoom), map) { snapshotFlow { map.cameraPosition.zoom }.collect { value = Scales.at(it, value) } }
+        val shown by remember(map, candidates, scene.ours, scene.few) {
+            derivedStateOf {
+                val box = map.viewport?.visibleBounds()
+                val margin = 60 * (map.viewport?.metersPerDpAtCenter() ?: 1.0)
+                if (box == null) emptyList() else {
+                    val low = LatLon(box.south, box.west).toPoint()
+                    val high = LatLon(box.north, box.east).toPoint()
+                    pictured(scale) { it.x > low.x - margin && it.x < high.x + margin && it.y > low.y - margin && it.y < high.y + margin }
+                }
+            }
+        }
+        val vehicles by remember(map) { derivedStateOf { map.cameraPosition.zoom >= VEHICLES } }
+        MaplibreMap(
+            // Only watches: what the fingers do is the map's business.
+            Modifier.pointerInput(Unit) { awaitPointerEventScope { while (true) fingers.down = awaitPointerEvent(PointerEventPass.Initial).changes.any { it.pressed } } },
+            map,
+            cameraConstraints = remember(scene.route) { Limits.of(scene.route) },
+            interactions = remember { MapInteractions { onGestureStart { fingers.gestures++; touched() }; onUnhandledClick { land(); ClickResult.Consume } } },
+            overlay = {
+                // Whatever moves over the ground has a layer of its own, or it would have all photos measured again with every step.
+                if (vehicles) GeographicLayout(Modifier.fillMaxSize()) { Vehicles(scene) { at -> Modifier.placedAt(at.toPosition()) } }
+                Photos(scene, shown, { fingers.gestures }, picked) { at -> Modifier.placedAt(at.toPosition()) }
+                GeographicLayout(Modifier.fillMaxSize()) { Rider(scene, { map.cameraPosition.bearing }) { at -> Modifier.placedAt(at.toPosition()) } }
+            },
+        )
     }
-    // One glide a second, exactly as long as a second, looks like one movement.
-    LaunchedEffect(view, follow) {
-        if (!follow) return@LaunchedEffect
-        val far = map.cameraPosition.center.toPoint().distanceTo(view.at) > 1500
-        val update = CameraUpdate(view.at.toPosition(), view.zoom, view.bearing, view.pitch)
-        map.animateCamera(update, if (far) CameraAnimation.Fly.Standard else CameraAnimation.Ease { duration = 1050.milliseconds; easing = CubicBezier(0.0, 0.0, 1.0, 1.0) })
+}
+
+/** Moves the camera to what [aim] asks for. A finger on the map takes it away, and nothing here starts before it is up again. */
+@Composable
+private fun Camera(map: MapState, aim: Aim, clear: Clear, focus: Float, fingers: Fingers) {
+    val now by rememberUpdatedState(aim)
+    val free by rememberUpdatedState(clear)
+    // What is looked at may change all the time without this starting anew.
+    LaunchedEffect(map, if (aim is Aim.Look) Aim.Look::class else aim) {
+        when (aim) {
+            is Aim.Look -> {
+                fun view() = (now as? Aim.Look ?: aim).view
+                var sent = map.cameraPosition.let { View(it.center.toPoint(), it.zoom) }
+                fun far(v: View) = sent.at.distanceTo(v.at) > 1500 || abs(sent.zoom - v.zoom) > 1.5
+                while (true) {
+                    // A flight is flown to its end, wherever the rider has got to meanwhile.
+                    if (far(view())) map.send(fingers, FLIGHT) { view().also { sent = it }.update() }
+                    snapshotFlow { if (fingers.down) null else view() }.transformWhile { emit(it); it == null || !far(it) }.collectLatest { v ->
+                        if (v != null && !far(v)) { sent = v; map.move(v.update(), GLIDE) }
+                    }
+                }
+            }
+            is Aim.Near -> map.send(fingers, FLIGHT) { CameraUpdate(aim.at.toPosition(), maxOf(map.cameraPosition.zoom, 15.0)) }
+            is Aim.Seen -> {
+                map.stopCameraMovement()
+                // The card that covers the place has yet to say how tall it is.
+                snapshotFlow { free.takeIf { !fingers.down } }.collectLatest { if (it != null) map.uncover(aim.at, it) }
+            }
+            // Turned, and then zoomed out by hand: a map of the whole city has north at the top.
+            Aim.Rest -> snapshotFlow { map.cameraMotion.inProgress }.collect { moving ->
+                if (!moving && map.cameraPosition.zoom < 12 && abs(turn(map.cameraPosition.bearing, 0.0)) > 0.5) map.move(CameraUpdate(bearing = 0.0), CameraAnimation.Ease { duration = 300.milliseconds })
+            }
+        }
     }
-    MaplibreMap(
-        modifier,
-        map,
-        viewportInsets = insets,
-        cameraConstraints = Tiles,
-        interactions = remember(onTouched) { MapInteractions { onGestureStart(onTouched) } },
-        overlay = { Pins(scene, onStory, map.cameraPosition.bearing) { at -> Modifier.placedAt(at.toPosition()) } },
-    )
+    // The sheet has come to rest somewhere else: what matters moves to the middle of what is left. While
+    // the map is in the rider's hands it stays put, or it would slide away under the finger.
+    val led = aim is Aim.Look || aim is Aim.Near
+    LaunchedEffect(map, focus, led) { if (led) map.send(fingers, CameraAnimation.Ease { duration = 350.milliseconds }) { CameraUpdate(focus = TransformOrigin(0.5f, focus)) } }
+}
+
+private val FLIGHT = CameraAnimation.Fly { speed = 2.4 }
+/** One a second, and as long as a second, looks like one movement. */
+private val GLIDE = CameraAnimation.Ease { duration = 1050.milliseconds; easing = CubicBezier(0.0, 0.0, 1.0, 1.0) }
+
+private fun View.update() = CameraUpdate(at.toPosition(), zoom, bearing, pitch)
+
+/** False if a finger has stopped it on the way. */
+private suspend fun MapState.move(update: CameraUpdate, how: CameraAnimation): Boolean = try {
+    animateCamera(update, how)
+    true
+} catch (_: CancellationException) {
+    currentCoroutineContext().ensureActive()
+    false
+}
+
+/** The same as often as it takes: a mere tap stops the camera too. */
+private suspend fun MapState.send(fingers: Fingers, how: CameraAnimation, update: () -> CameraUpdate) {
+    do snapshotFlow { fingers.down }.first { !it } while (!move(update(), how))
+}
+
+/** Moves the map by no more than it takes to see the place between what lies over it. */
+private suspend fun MapState.uncover(place: Point, clear: Clear) {
+    val port = viewport ?: return
+    val at = port.screenLocationFromPosition(place.toPosition()) ?: return
+    val bottom = port.size.height - clear.bottom - 40.dp
+    val wanted = DpOffset(at.x.coerceIn(32.dp, port.size.width - 32.dp), at.y.coerceIn(minOf(clear.top + 40.dp, bottom), bottom))
+    if (wanted == at) return
+    val there = port.positionFromScreenLocation(wanted)?.toPoint() ?: return
+    val centre = port.cameraPosition.center.toPoint()
+    move(CameraUpdate(Point(centre.x + place.x - there.x, centre.y + place.y - there.y).toPosition()), CameraAnimation.Ease { duration = 350.milliseconds })
+}
+
+/** Live vehicles are of use to somebody at a stop, not on a map of the city. */
+private const val VEHICLES = 13.5
+
+/** The scales at which places get room for a photo: half a zoom level apart. */
+internal object Scales {
+    private const val STEP = 0.5
+    /** Below this the whole city is on the screen, and photos would only hide it. A ride has fewer places. */
+    private const val PHOTOS = 11.5
+    private val zooms = List(17) { Limits.FAR + it * STEP }
+    /** Metres from the middle of one photo to the next. The farther away the map, the more of the dots between them must stay in sight. */
+    private val room = zooms.map { z -> (if (z <= 11) 88 else if (z <= 12.5) 72 else if (z <= 14) 60 else 48) * metresPerDp(z) }
+
+    /** Whoever rests a finger where one scale ends and another begins does not see photos come and go: it takes a little more to get back to the scale [before]. */
+    fun at(zoom: Double, before: Int = 0): Int {
+        val now = floor((zoom - Limits.FAR) / STEP + 1e-6).toInt().coerceIn(0, zooms.lastIndex)
+        return if (now == before - 1 && zoom > zooms[before] - 0.1) before else now
+    }
+
+    fun spread(places: List<Story>, ours: Int) = Spread(places.map { it.at }, room, ours, zooms.indexOf(PHOTOS))
+}
+
+/** 512 dp hold the world at zoom 0; at Warsaw's latitude it is 24,520 km round. */
+internal fun metresPerDp(zoom: Double) = 24_520_000 / 512 / 2.0.pow(zoom)
+
+/** All of [points] on the part of a map of this size that is left free, with north at the top. */
+internal fun framing(points: List<Point>, width: Dp, height: Dp, clear: Clear, edge: Dp = 30.dp): View {
+    val west = points.minOf { it.x }; val east = points.maxOf { it.x }
+    val south = points.minOf { it.y }; val north = points.maxOf { it.y }
+    val across = (width - edge * 2).coerceAtLeast(120.dp)
+    val down = (height - clear.top - clear.bottom - edge * 2).coerceAtLeast(120.dp)
+    val scale = maxOf((east - west) / across.value, (north - south) / down.value, metresPerDp(15.0))
+    return View(Point((west + east) / 2, (south + north) / 2), log2(24_520_000 / 512 / scale))
+}
+
+/** What a finger on the dots has hit. */
+internal sealed interface Hit {
+    data class One(val story: Story) : Hit
+    data object Crowd : Hit
+    data object None : Hit
+}
+
+/** [near]: places, and how many dp from the finger. */
+internal fun hit(near: List<Pair<Story, Float>>): Hit {
+    val (first, next) = near.filter { it.second < 28 }.sortedBy { it.second }.let { it.firstOrNull() to it.getOrNull(1) }
+    if (first == null) return Hit.None
+    // Clearly nearer than all others, or at the same spot as its neighbour, where coming closer is no help.
+    return if (next == null || next.second - first.second > 9 || first.first.at.distanceTo(next.first.at) < SPOT) Hit.One(first.first) else Hit.Crowd
+}
+
+internal fun ground(dark: Boolean) = if (dark) Color(0xFF17191E) else Color(0xFFF4F2EC)
+
+/** The colours of what the map engine draws. It does not live in the theme, so they are handed over. */
+internal class Paint(val line: Color, val ground: Color, val gone: Color, val fresh: Color, val heard: Color) {
+    companion object {
+        @Composable
+        fun now(scene: Scene): Paint {
+            val c = Tramio.colors
+            return Paint(
+                line = scene.route?.let { c.of(it.service).ink } ?: Color.Transparent,
+                ground = if (c.dark) Color(0xFF17191E) else Color.White,
+                gone = c.gone, fresh = c.accent, heard = c.faint,
+            )
+        }
+    }
 }
 
 @Composable
 @MaplibreComposable
-internal fun RouteLayers(scene: Scene, line: Color, dark: Boolean) {
+internal fun RouteLayers(scene: Scene, paint: Paint) {
     val route = scene.route ?: return
     Anchor.Below("labels-start") {
         val whole = rememberGeoJsonSource(remember(route) { GeoJsonData.JsonString(geoJson(route, 0.0, route.length)) })
         val done = rememberGeoJsonSource(remember(route, scene.along?.let { (it / 5).toInt() }) { GeoJsonData.JsonString(geoJson(route, 0.0, scene.along ?: 0.0)) })
-        LineLayer("route-casing", whole) { color = const(if (dark) Color(0xFF17191E) else Color.White); width = const(11.dp); cap = const(LineCap.Round); join = const(LineJoin.Round) }
-        LineLayer("route", whole) { color = const(line); width = const(6.5.dp); cap = const(LineCap.Round); join = const(LineJoin.Round) }
-        LineLayer("route-done", done) { color = const(if (dark) Color(0xFF4A4B54) else Color(0xFFC9C7D1)); width = const(6.5.dp); cap = const(LineCap.Round); join = const(LineJoin.Round) }
+        val stops = rememberGeoJsonSource(remember(route) { GeoJsonData.JsonString(geoJson(route.stops.map { it.at })) })
+        LineLayer("route-casing", whole) { color = const(paint.ground); width = const(11.dp); cap = const(LineCap.Round); join = const(LineJoin.Round) }
+        LineLayer("route", whole) { color = const(paint.line); width = const(6.5.dp); cap = const(LineCap.Round); join = const(LineJoin.Round) }
+        LineLayer("route-done", done) { color = const(paint.gone); width = const(6.5.dp); cap = const(LineCap.Round); join = const(LineJoin.Round) }
+        CircleLayer("route-stops", stops) { minZoom = 12.5f; color = const(paint.ground); radius = const(2.3.dp) }
     }
 }
 
-/** Where content/map has tiles. Beyond it there is only empty land. */
-private val Tiles = CameraConstraints {
-    minZoom = 9.0
-    maxZoom = 18.0
-    boundingBox = BoundingBox(west = 20.80, south = 52.08, east = 21.30, north = 52.38)
+/** A dot for every place there is, from any height. Those that have room get their photo on top of it, see [Photos]. */
+@Composable
+@MaplibreComposable
+internal fun PlaceLayers(scene: Scene, paint: Paint, onDot: (finger: DpOffset) -> Unit) {
+    val groups = remember(scene.places, scene.ours, scene.off, scene.heard) {
+        val (ours, others) = scene.places.partition { it.id in scene.ours }
+        val (off, on) = others.partition { it.id in scene.off }
+        val (heard, fresh) = on.partition { it.id in scene.heard }
+        listOf(off, heard, fresh, ours)
+    }
+    Anchor.Below("labels-start") {
+        Dots("places-off", groups[0], paint.heard, 0.6f, paint, onDot)
+        Dots("places-heard", groups[1], paint.heard, 1f, paint, onDot)
+        Dots("places-fresh", groups[2], paint.fresh, 1f, paint, onDot)
+        Dots("places-ours", groups[3], paint.line, 1.25f, paint, onDot)
+    }
+}
+
+@Composable
+@MaplibreComposable
+private fun Dots(id: String, places: List<Story>, fill: Color, size: Float, paint: Paint, onDot: (DpOffset) -> Unit) {
+    val source = rememberGeoJsonSource(remember(places) { GeoJsonData.JsonString(geoJson(places.map { it.at })) })
+    CircleLayer(id, source) {
+        color = const(fill)
+        radius = interpolate(linear(), zoom(), 10 to const(2.5.dp * size), 12 to const(4.dp * size), 14 to const(5.dp * size))
+        strokeColor = const(paint.ground)
+        // Far out the edge of one dot would cover the next.
+        strokeWidth = interpolate(linear(), zoom(), 10 to const(0.5.dp), 13 to const(1.5.dp))
+        interactions {
+            hitPadding = 24.dp
+            // Most of the city is dots: zooming with one thumb has to work on them too.
+            onClick(secondTapGestures = true) { e -> onDot(e.screenOffset); ClickResult.Consume }
+        }
+    }
+}
+
+/** How far the camera may go. The engine keeps all of its view inside the box, also what lies under the sheet. */
+internal object Limits {
+    /** The whole city, and the smallest scale with the names of its districts on it. */
+    const val FAR = 10.0
+    private const val NEAR = 18.0
+    private val city = BoundingBox(west = 20.78, south = 52.03, east = 21.32, north = 52.41)
+
+    fun of(route: Pattern?): CameraConstraints {
+        val ends = route?.let { r -> (0 until r.path.size).map { r.path.point(it).toLatLon() } }.orEmpty()
+        val away = ends.any { it.lon < city.west || it.lon > city.east || it.lat < city.south || it.lat > city.north }
+        return CameraConstraints {
+            // A quarter of the lines runs out of town, where there is no map any more, but still a road to follow.
+            minZoom = if (away) FAR - 1 else FAR
+            maxZoom = NEAR
+            boundingBox = if (!away) city else BoundingBox(
+                west = minOf(city.west, ends.minOf { it.lon } - 0.08), south = minOf(city.south, ends.minOf { it.lat } - 0.08),
+                east = maxOf(city.east, ends.maxOf { it.lon } + 0.08), north = maxOf(city.north, ends.maxOf { it.lat } + 0.08),
+            )
+            // Flat before the far side of a tilted map shows where the city ends.
+            maxPitch = PitchLimit.Curve { lowZoom = 12.0; highZoom = 15.0; lowPitch = 0.0; highPitch = 60.0 }
+        }
+    }
 }
 
 internal suspend fun mapStyle(phone: Phone, dark: Boolean): String {
@@ -158,6 +477,10 @@ internal suspend fun mapStyle(phone: Phone, dark: Boolean): String {
 internal fun Point.toPosition() = toLatLon().let { Position(it.lon, it.lat) }
 private fun Position.toPoint() = LatLon(latitude, longitude).toPoint()
 
+private fun Point.json() = toLatLon().let { "[${it.lon},${it.lat}]" }
+
+internal fun geoJson(places: List<Point>): String = places.joinToString(",", """{"type":"Feature","properties":{},"geometry":{"type":"MultiPoint","coordinates":[""", "]}}") { it.json() }
+
 internal fun geoJson(p: Pattern, from: Double, to: Double): String {
     val points = buildList {
         add(p.path.at(from))
@@ -168,27 +491,33 @@ internal fun geoJson(p: Pattern, from: Double, to: Double): String {
         }
         add(p.path.at(to))
     }
-    return points.joinToString(",", """{"type":"Feature","properties":{},"geometry":{"type":"LineString","coordinates":[""", "]}}") {
-        val at = it.toLatLon()
-        "[${at.lon},${at.lat}]"
+    return points.joinToString(",", """{"type":"Feature","properties":{},"geometry":{"type":"LineString","coordinates":[""", "]}}") { it.json() }
+}
+
+/** Photos of the places that have room for one. What is told or looked at is larger and lies over the rest. */
+@Composable
+internal fun Photos(scene: Scene, shown: List<Story>, gestures: () -> Int, onPlace: (Story) -> Unit, place: @Composable (Point) -> Modifier) {
+    val c = Tramio.colors
+    val line = c.of(scene.route?.service ?: Service.REGULAR).ink
+    val large = listOfNotNull(scene.current, scene.chosen).distinct()
+    // The first ones matter most, so they are drawn last.
+    for (s in shown.asReversed().filter { it !in large } + large) key(s.id) {
+        val ring = if (s.id in scene.ours) line else if (s in large) c.accent else null
+        Box(place(s.at)) { StoryPin(s, s in large, s.id in scene.heard && s !in large, ring, gestures) { onPlace(s) } }
     }
 }
 
-/** Vehicles, stories and the rider, as ordinary Compose content pinned to the ground. */
 @Composable
-internal fun Pins(scene: Scene, onStory: ((Story) -> Unit)?, bearing: Double, place: @Composable (Point) -> Modifier) {
-    val c = Tramio.colors
-    for (v in scene.vehicles) key(v.id) {
-        val at = gliding(v.at)
-        Box(place(at)) { VehiclePin(v.line, v.service, v.id == scene.mine) }
-    }
-    val tint = c.of(scene.route?.service ?: Service.REGULAR).sign
-    for (s in scene.stories) key(s.id) {
-        val at = remember(s) { LatLon(s.place.lat, s.place.lon).toPoint() }
-        val current = s.id == scene.current?.id
-        Box(place(at)) { StoryPin(s, tint, current, onStory?.let { { it(s) } }) }
-    }
-    scene.me?.let { me -> Box(place(gliding(me, 1050))) { Me(scene.heading?.let { it - bearing }, scene.estimated) } }
+internal fun Vehicles(scene: Scene, place: @Composable (Point) -> Modifier) {
+    for (v in scene.vehicles) if (v.id != scene.mine) key(v.id) { Box(place(gliding(v.at))) { VehiclePin(v.line, v.service, false) } }
+}
+
+/** The rider, and the vehicle under them. */
+@Composable
+internal fun Rider(scene: Scene, bearing: () -> Double, place: @Composable (Point) -> Modifier) {
+    // The number stands over the ground the vehicle is on, or the rider's own dot would lie on it.
+    scene.vehicles.find { it.id == scene.mine }?.let { v -> key(v.id) { Box(place(gliding(v.at)).padding(bottom = 60.dp)) { VehiclePin(v.line, v.service, true) } } }
+    scene.me?.let { me -> Box(place(gliding(me, 1050))) { Me(scene.heading, bearing, scene.estimated) } }
 }
 
 @Composable
@@ -205,30 +534,49 @@ private fun gliding(at: Point, millis: Int = 1800): Point {
 private fun VehiclePin(line: String, service: Service, mine: Boolean) {
     val c = Tramio.colors
     Box(
-        Modifier.shadow(if (mine) 10.dp else 3.dp, CircleShape).background(c.sheet, CircleShape).padding(if (mine) 2.5.dp else 1.5.dp)
+        Modifier.shadow(if (mine) 8.dp else 2.dp, CircleShape).background(c.sheet, CircleShape).padding(if (mine) 2.5.dp else 1.5.dp)
             .background(c.of(service).sign, CircleShape).padding(horizontal = if (mine) 10.dp else 7.dp, vertical = if (mine) 5.dp else 2.5.dp),
     ) { Text(line, if (mine) Tramio.type.strong else Tramio.type.small, c.of(service).on, lines = 1) }
 }
 
+/** The photo of a place, on the ground it belongs to. Those of the ride wear the colour of the line. */
 @Composable
-private fun StoryPin(story: Story, tint: Color, current: Boolean, onClick: (() -> Unit)?) {
-    val size: Dp = if (current) 58.dp else 34.dp
-    val shape = Tramio.look.pin(current)
-    // The shadow of a circle whatever the shape: that of a scalloped edge is slow to draw, every frame anew.
-    Box(
-        (if (onClick != null) Modifier.press(story.name[Tramio.language], onClick = onClick) else Modifier).shadow(if (current) 14.dp else 5.dp, CircleShape)
-            .background(if (current) tint else Tramio.colors.sheet, shape).padding(if (current) 3.5.dp else 2.5.dp),
-    ) { Picture(story, tint, Modifier.size(size - 6.dp).clip(shape)) }
+private fun StoryPin(story: Story, large: Boolean, heard: Boolean, ring: Color?, gestures: () -> Int, onClick: () -> Unit) {
+    val c = Tramio.colors
+    val size by animateDpAsState(if (large) 56.dp else 36.dp)
+    val pick by rememberUpdatedState(onClick)
+    val grown = remember { Animatable(0.4f) }
+    LaunchedEffect(Unit) { grown.animateTo(1f, tween(180)) }
+    Box(Modifier.tap(story.name[Tramio.language], gestures) { pick() }.size(maxOf(48.dp, size)), Alignment.Center) {
+        Box(
+            Modifier.graphicsLayer { scaleX = grown.value; scaleY = grown.value; alpha = ((grown.value - 0.4f) / 0.6f).coerceIn(0f, 1f) }
+                .size(size).shadow(if (large) 6.dp else 3.dp, CircleShape).background(ring ?: c.sheet, CircleShape).padding(if (large) 3.5.dp else 2.5.dp).background(c.sheet, CircleShape),
+        ) { Picture(story, ring ?: c.soft, Modifier.fillMaxSize().alpha(if (heard) 0.45f else 1f).clip(CircleShape), small = true) }
+    }
 }
 
+/**
+ * A tap, and nothing but a tap: the map ignores a finger that something over it has taken, so a pin
+ * takes only the end of it. Whoever pulls or pinches on a pin moves the map, and [gestures] tells.
+ */
+private fun Modifier.tap(name: String, gestures: () -> Int, onTap: () -> Unit): Modifier = this
+    .semantics(mergeDescendants = true) { role = Role.Button; contentDescription = name; onClick { onTap(); true } }
+    .pointerInput(Unit) {
+        awaitEachGesture {
+            awaitFirstDown(requireUnconsumed = false)
+            val before = gestures()
+            val up = waitForUpOrCancellation() ?: return@awaitEachGesture
+            if (gestures() == before) { up.consume(); onTap() }
+        }
+    }
+
 @Composable
-private fun Me(heading: Double?, estimated: Boolean) {
+private fun Me(heading: Double?, bearing: () -> Double, estimated: Boolean) {
     val c = Tramio.colors
-    val breathe by rememberInfiniteTransition().animateFloat(0.85f, 1.15f, infiniteRepeatable(tween(1600), RepeatMode.Reverse))
     Box(Modifier.size(64.dp), Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
-            drawCircle(c.me.copy(alpha = 0.16f), radius = 22.dp.toPx() * breathe)
-            if (heading != null) rotate(heading.toFloat()) {
+            drawCircle(c.me.copy(alpha = 0.16f), radius = 22.dp.toPx())
+            if (heading != null) rotate((heading - bearing()).toFloat()) {
                 val w = 9.dp.toPx()
                 val top = center.y - 24.dp.toPx()
                 val base = center.y - 11.dp.toPx()

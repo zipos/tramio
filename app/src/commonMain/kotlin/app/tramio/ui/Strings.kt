@@ -4,6 +4,7 @@ import app.tramio.core.ride.Amount
 import app.tramio.core.ride.Side
 import app.tramio.core.story.Language
 import app.tramio.core.story.Topic
+import kotlin.math.roundToInt
 
 /** Every word on the screen. Written twice, not translated word for word. */
 class Strings(
@@ -26,6 +27,22 @@ class Strings(
     val resume: String,
     val back: String,
     val locate: String,
+    val wholeCity: String,
+    val close: String,
+    val listen: String,
+    val near: String,
+    val metres: (Double) -> String,
+    val linesHere: String,
+    val sameSpot: String,
+    val heardThis: String,
+    val byStop: (String) -> String,
+    val recently: String,
+    val topicOff: (String) -> String,
+    val switchOn: String,
+    val goOnWith: (String) -> String,
+    val allow: String,
+    val noLocation: String,
+    val byHand: String,
     val unfold: String,
     val fold: String,
     val notThis: String,
@@ -34,8 +51,8 @@ class Strings(
     val noSuchLine: String,
     val noStories: String,
     val noStoriesBody: String,
+    val noStoriesShort: String,
     val rehearse: String,
-    val rehearseNote: String,
     val rehearsing: String,
     val ride: String,
     val towards: String,
@@ -43,13 +60,17 @@ class Strings(
     val silence: String,
     val findingPlace: String,
     val offRoute: String,
-    val offRouteBody: String,
-    val estimated: String,
+    val offRouteShort: String,
+    val estimating: String,
+    val lastStop: String,
+    val stopsBehind: (Int) -> String,
+    val number: (String) -> String,
+    val showRoute: String,
+    val paused: String,
     val nextStory: String,
     val storyOf: (Int, Int) -> String,
     val storyLines: String,
     val lastStory: String,
-    val comingUp: String,
     val told: String,
     val endRide: String,
     val stop: String,
@@ -94,17 +115,24 @@ class Strings(
     val minutes: (Int) -> String,
     val inMinutes: (Int) -> String,
     val now: String,
-    val onTime: String,
-    val late: (Int) -> String,
-    val vehicle: String,
 ) {
     fun side(side: Side?) = when (side) { Side.LEFT -> left; Side.RIGHT -> right; null -> null }
+
+    /** A time to wait or to ride. Half a minute is no minute yet. */
+    fun time(seconds: Double) = if (seconds < 45) "<${minutes(1)}" else minutes((seconds / 60).roundToInt())
 }
 
 private fun polish(n: Int, one: String, few: String, many: String) = when {
     n == 1 -> one
     n % 10 in 2..4 && n % 100 !in 12..14 -> few
     else -> many
+}
+
+/** As far as anybody can judge it: tens of metres near by, tenths of a kilometre farther off. */
+private fun metres(m: Double, point: Char): String {
+    if (m < 950) return "${maxOf(1, (m / if (m < 200) 10 else 50).roundToInt()) * if (m < 200) 10 else 50} m"
+    val tenths = (m / 100).roundToInt()
+    return if (tenths >= 100 || tenths % 10 == 0) "${(m / 1000).roundToInt()} km" else "${tenths / 10}$point${tenths % 10} km"
 }
 
 private val PL = Strings(
@@ -127,6 +155,22 @@ private val PL = Strings(
     resume = "Wznów",
     back = "Dziesięć sekund wstecz",
     locate = "Pokaż, gdzie jestem",
+    wholeCity = "Pokaż całe miasto",
+    close = "Zamknij",
+    listen = "Posłuchaj",
+    near = "Miejsca w pobliżu",
+    metres = { m -> metres(m, ',') },
+    linesHere = "Przejeżdżają tędy",
+    sameSpot = "W tym samym miejscu",
+    heardThis = "wysłuchane",
+    byStop = { stop -> "przy przystanku $stop" },
+    recently = "Ostatnio słuchane",
+    topicOff = { topic -> "Temat „$topic” jest wyłączony, więc podczas jazdy o tym nie usłyszysz." },
+    switchOn = "Włącz temat",
+    goOnWith = { line -> "Wróć do przejazdu $line" },
+    allow = "Zezwól",
+    noLocation = "Bez lokalizacji",
+    byHand = "Linię wybierzesz ręcznie",
     unfold = "Rozwiń",
     fold = "Zwiń",
     notThis = "To nie ta linia?",
@@ -135,8 +179,8 @@ private val PL = Strings(
     noSuchLine = "Nie ma takiej linii",
     noStories = "Tu jeszcze cisza",
     noStoriesBody = "Stąd do końca trasy nie ma na razie opowieści. Możesz śledzić przejazd na mapie.",
+    noStoriesShort = "Śledź przejazd na mapie",
     rehearse = "Na próbę",
-    rehearseNote = "Posłuchaj trasy bez wychodzenia z domu.",
     rehearsing = "Przejazd na próbę",
     ride = "Jadę teraz",
     towards = "Kierunek",
@@ -144,13 +188,17 @@ private val PL = Strings(
     silence = "Popatrz przez okno",
     findingPlace = "Ustalam, gdzie jesteś",
     offRoute = "Jesteś poza trasą",
-    offRouteBody = "Jeśli to objazd, wrócę, gdy wróci pojazd.",
-    estimated = "Brak GPS, położenie szacowane",
+    offRouteShort = "Opowieści wrócą na trasie",
+    estimating = "Brak GPS, szacuję",
+    lastStop = "Ostatni przystanek",
+    stopsBehind = { n -> polish(n, "Jeden przystanek za Tobą", "$n przystanki za Tobą", "$n przystanków za Tobą") },
+    number = { n -> "nr $n" },
+    showRoute = "Pokaż trasę",
+    paused = "Wstrzymane",
     nextStory = "Następna opowieść",
     storyOf = { n, all -> "Opowieść $n z $all" },
     storyLines = "Na kolorowym tle linie, na których są opowieści.",
     lastStory = "To była ostatnia opowieść na tej trasie.",
-    comingUp = "Przed Tobą",
     told = "Już opowiedziane",
     endRide = "Zakończ",
     stop = "Zakończ",
@@ -199,9 +247,6 @@ private val PL = Strings(
     minutes = { n -> "$n min" },
     inMinutes = { n -> if (n <= 0) "za chwilę" else "za $n min" },
     now = "teraz",
-    onTime = "punktualnie",
-    late = { n -> if (n > 0) "$n min opóźnienia" else "${-n} min przed czasem" },
-    vehicle = "Nr",
 )
 
 private val EN = Strings(
@@ -224,6 +269,22 @@ private val EN = Strings(
     resume = "Resume",
     back = "Ten seconds back",
     locate = "Show where I am",
+    wholeCity = "Show the whole city",
+    close = "Close",
+    listen = "Listen",
+    near = "Places nearby",
+    metres = { m -> metres(m, '.') },
+    linesHere = "Lines that pass here",
+    sameSpot = "At the same spot",
+    heardThis = "heard",
+    byStop = { stop -> "by the $stop stop" },
+    recently = "Heard lately",
+    topicOff = { topic -> "The topic “$topic” is switched off, so you will not hear this on a ride." },
+    switchOn = "Switch it on",
+    goOnWith = { line -> "Back to the ride on $line" },
+    allow = "Allow",
+    noLocation = "No location",
+    byHand = "Pick your line by hand",
     unfold = "Show more",
     fold = "Show less",
     notThis = "Not this line?",
@@ -232,8 +293,8 @@ private val EN = Strings(
     noSuchLine = "There is no such line",
     noStories = "Still silent here",
     noStoriesBody = "Nothing has been recorded from here to the terminus yet. You can follow the ride on the map.",
+    noStoriesShort = "Follow the ride on the map",
     rehearse = "Try it out",
-    rehearseNote = "Hear the route without leaving the house.",
     rehearsing = "Trial ride",
     ride = "I'm on it now",
     towards = "Towards",
@@ -241,13 +302,17 @@ private val EN = Strings(
     silence = "Look out of the window",
     findingPlace = "Working out where you are",
     offRoute = "You are off the route",
-    offRouteBody = "If this is a detour, I will be back when the vehicle is.",
-    estimated = "No GPS, position estimated",
+    offRouteShort = "Stories resume on the route",
+    estimating = "No GPS, estimating",
+    lastStop = "Last stop",
+    stopsBehind = { n -> if (n == 1) "One stop behind you" else "$n stops behind you" },
+    number = { n -> "no. $n" },
+    showRoute = "Show the route",
+    paused = "Paused",
     nextStory = "Next story",
     storyOf = { n, all -> "Story $n of $all" },
     storyLines = "Lines on a coloured tile have stories.",
     lastStory = "That was the last story on this route.",
-    comingUp = "Coming up",
     told = "Already told",
     endRide = "End ride",
     stop = "Stop",
@@ -296,9 +361,6 @@ private val EN = Strings(
     minutes = { n -> "$n min" },
     inMinutes = { n -> if (n <= 0) "in a moment" else "in $n min" },
     now = "now",
-    onTime = "on time",
-    late = { n -> if (n > 0) "$n min late" else "${-n} min early" },
-    vehicle = "No.",
 )
 
 fun strings(language: Language) = if (language == Language.PL) PL else EN

@@ -308,25 +308,64 @@ class AppModelTest {
         val p = route("716", "Piast")
         model.begin(p)
         drive(p, 0.0, 300)
+        while (model.ride?.speaking != null) second()
         val told = phone.voice.played.size
         assertTrue(told > 0)
         model.stopRide()
         assertEquals(Watch.OFF, phone.watching)
-        assertTrue(model.canGoOn)
+        assertEquals(p, model.unfinished)
+        // Closing the summary in a hurry does not take it away either.
+        model.again()
+        assertEquals(Stage.LOOKING, model.stage)
+        assertEquals(p, model.unfinished)
         model.goOn()
         assertEquals(Stage.RIDING, model.stage)
         assertEquals(Watch.RIDING, phone.watching)
         assertNull(assertNotNull(model.ride).ended)
         assertNotNull(phone.voice.card)
+        assertNull(model.unfinished)
         drive(p, 300.0, 600)
         assertTrue(phone.voice.played.size > told)
         val ids = phone.voice.played.map { it.last() }
         assertEquals(ids.size, ids.toSet().size, "nothing twice")
         model.stopRide()
-        model.again()
-        assertFalse(model.canGoOn)
+        repeat(11 * 60) { second() }
+        assertNull(model.unfinished, "nobody is on that bus any more")
         model.goOn()
-        assertEquals(Stage.LOOKING, model.stage)
+        assertEquals(Stage.ENDED, model.stage)
+    }
+
+    @Test fun theWrongLineIsLeftAtOnce() = bench {
+        model.onScreen(true)
+        val p = route("716", "Piast")
+        drive(p, 60.0, 90)
+        val offers = model.offers.map { it.pattern.line }
+        assertTrue(offers.isNotEmpty())
+        model.begin(model.offers.first())
+        model.stopRide()
+        assertEquals(Stage.LOOKING, model.stage, "a summary of nothing helps nobody")
+        assertEquals(offers, model.offers.map { it.pattern.line }, "what it knew a moment ago is still true")
+    }
+
+    @Test fun atTheTerminusThereIsNothingToGoOnWith() = bench {
+        val p = route("716", "Piast")
+        model.rehearse(p, p.length - 300)
+        repeat(240) { second() }
+        assertEquals(Stage.ENDED, model.stage)
+        assertNull(model.unfinished)
+    }
+
+    @Test fun knowsWhenThePhoneComesOutOfThePocket() = bench {
+        model.onScreen(true)
+        val before = model.returns
+        model.onScreen(false)
+        phone.clock += 5_000
+        model.onScreen(true)
+        assertEquals(before, model.returns, "a glance at a message is not a pocket")
+        model.onScreen(false)
+        phone.clock += 60_000
+        model.onScreen(true)
+        assertEquals(before + 1, model.returns)
     }
 
     @Test fun aTrialRideGoesOnFromWhereItWas() = bench {
@@ -344,7 +383,10 @@ class AppModelTest {
 
     @Test fun nobodyWantsTheSummaryOfThisMorningInTheEvening() = bench {
         model.onScreen(true)
-        model.begin(route("716", "Piast"))
+        val p = route("716", "Piast")
+        model.begin(p)
+        drive(p, 0.0, 120)
+        assertTrue(phone.voice.played.isNotEmpty())
         model.stopRide()
         model.onScreen(false)
         phone.clock += 10 * 60_000
@@ -362,7 +404,26 @@ class AppModelTest {
         val lines = model.linesPast(story)
         assertTrue("716" in lines.map { it.first }, "$lines")
         assertEquals(lines.size, lines.toSet().size)
-        assertEquals(lines.map { it.second }, lines.map { it.second }.sorted(), "trams first")
+        fun runs(line: String) = model.network.line(line).sumOf { p -> p.starts.values.maxOf { it.size } }
+        assertTrue(runs(lines.first().first) > runs(lines.last().first), "the one that comes most often is first: $lines")
+    }
+
+    @Test fun knowsWhatIsAtTheSameSpotAndWhereToGetOff() = bench {
+        val all = model.library.stories
+        val (a, b) = all.firstNotNullOf { s -> model.sameSpot(s).firstOrNull()?.let { s to it } }
+        assertTrue(a in model.sameSpot(b))
+        assertFalse(a in model.sameSpot(a))
+        val stops = all.mapNotNull(model::stopBy)
+        assertTrue(stops.size > all.size * 0.95, "a place that lines pass has a stop: ${stops.size} of ${all.size}")
+    }
+
+    @Test fun theLastStoryHeardComesFirst() = bench {
+        val (a, b, c) = model.library.stories.take(3)
+        for (s in listOf(a, b, c, a)) { model.listen(s); model.hush() }
+        assertEquals(listOf(a, c, b), model.heardLast())
+        // The next time the app is opened it still knows the order.
+        val again = AppModel(LaptopPhone(File(System.getProperty("content"))).apply { notes += phone.notes }, CoroutineScope(Dispatchers.Default))
+        assertEquals(listOf(b.id, c.id, a.id), again.heard.keys.toList())
     }
 
     @Test fun whatWasHeardMakesRoomForTheNew() = bench {

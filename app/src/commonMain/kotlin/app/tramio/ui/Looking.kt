@@ -1,12 +1,14 @@
 package app.tramio.ui
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -14,114 +16,196 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.tramio.core.recognise.Certainty
-import app.tramio.core.recognise.Option
-import app.tramio.core.story.Topic
+import app.tramio.core.story.Story
 import app.tramio.model.AppModel
 import app.tramio.model.Offer
 import app.tramio.platform.LocationAccess
 import kotlin.math.roundToInt
+import kotlinx.coroutines.delay
 
-private val Side = 22.dp
-
+/** Before the phone may say where it is. */
 @Composable
-fun Welcome(model: AppModel, modifier: Modifier, onLines: () -> Unit) = Column(modifier.verticalScroll(rememberScrollState()).fillMaxWidth().padding(start = Side, end = Side, top = 30.dp, bottom = 16.dp)) {
+fun Welcome(model: AppModel, layers: Layers, room: Room, onFit: (Dp) -> Unit) {
     val t = Tramio.text
-    Text(t.welcomeTitle, Tramio.type.large)
-    Spacer(Modifier.height(12.dp))
-    Text(t.welcomeBody, Tramio.type.body, Tramio.colors.soft)
-    Spacer(Modifier.height(24.dp))
-    Tramio.look.MainButton(t.allowLocation, Purpose.ALLOW, null, null, Modifier.fillMaxWidth()) { model.phone.askForLocation() }
-    Spacer(Modifier.height(10.dp))
-    Tramio.look.MainButton(t.lookAround, Purpose.ASIDE, null, null, Modifier.fillMaxWidth(), onLines)
-    Spacer(Modifier.height(14.dp))
-    Text(t.allowNote, Tramio.type.label, Tramio.colors.soft, Modifier.align(Alignment.CenterHorizontally))
-}
-
-@Composable
-fun Looking(model: AppModel, modifier: Modifier, onLines: () -> Unit) {
-    val best = model.offers.firstOrNull()?.takeIf { model.certainty != Certainty.LOOKING }
-    AnimatedContent(best, modifier, transitionSpec = { fadeIn(tween(300)) togetherWith fadeOut(tween(160)) }, contentKey = { it?.pattern?.line to it?.pattern?.headsign }) { offer ->
-        if (offer == null) Searching(model, onLines) else Found(model, offer, onLines)
+    val density = LocalDensity.current
+    val lines = { layers.page = Page.Lines() }
+    Rise(layers.base, room, {
+        Bar(room, t.noLocation, t.byHand, { layers.raise() }) {
+            Tramio.look.RoundButton(Tramio.icons.search, t.chooseLine, false, lines)
+            Tramio.look.ShortButton(t.allow, Purpose.ALLOW, null) { model.phone.askForLocation() }
+        }
+    }) {
+        item(key = "welcome") {
+            Column(Modifier.onSizeChanged { onFit(with(density) { it.height.toDp() } + room.bottom) }.fillMaxWidth().padding(start = Edge + 2.dp, end = Edge + 2.dp, top = 30.dp, bottom = 14.dp)) {
+                Text(t.welcomeTitle, Tramio.type.large)
+                Text(t.welcomeBody, Tramio.type.body, Tramio.colors.soft, Modifier.padding(top = 12.dp))
+                Tramio.look.MainButton(t.allowLocation, Purpose.ALLOW, null, null, Modifier.fillMaxWidth().padding(top = 22.dp)) { model.phone.askForLocation() }
+                Tramio.look.MainButton(t.lookAround, Purpose.ASIDE, null, null, Modifier.fillMaxWidth().padding(top = 10.dp)) { layers.city() }
+                Text(t.allowNote, Tramio.type.label, Tramio.colors.soft, Modifier.align(Alignment.CenterHorizontally).padding(top = 14.dp))
+            }
+        }
     }
 }
 
+/** Which line it is. Pulled up: its route, or while there is none yet, places to read and hear about. */
 @Composable
-private fun Searching(model: AppModel, onLines: () -> Unit) = Column(Modifier.verticalScroll(rememberScrollState()).fillMaxWidth().padding(top = 26.dp, bottom = 16.dp)) {
+fun Looking(model: AppModel, layers: Layers, room: Room, onFit: (Dp) -> Unit) {
     val t = Tramio.text
+    val density = LocalDensity.current
+    val best = model.offers.firstOrNull()?.takeIf { model.certainty != Certainty.LOOKING }
+    val which = best?.pattern?.let { it.line to it.headsign }
+
+    // A button must not turn into the one for another line under a finger that is already on its way.
+    var steady by remember { mutableStateOf(true) }
+    var before by remember { mutableStateOf(which) }
+    val haptics = LocalHapticFeedback.current
+    LaunchedEffect(which) {
+        val old = before
+        before = which
+        // Low, the sheet does not rise for it: the phone says so.
+        if (old == null && which != null && layers.base.standing == Detent.MINI) haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+        if (old != null && which != null && old != which) { steady = false; delay(600); steady = true }
+    }
+    val begin = { o: Offer -> if (steady) model.begin(o) }
+    val lines = { layers.page = Page.Lines() }
     val off = model.phone.access.value == LocationAccess.SWITCHED_OFF
-    Row(Modifier.padding(horizontal = Side), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
+
+    Rise(layers.base, room, {
+        val go = model.unfinished
+        when {
+            best != null -> Bar(room, best.pattern.headsign, promise(model, best), { layers.raise() }, { Plate(best.pattern.line, best.pattern.service, Modifier.padding(start = 6.dp)) }) {
+                Tramio.look.SmallButton(Tramio.icons.play, t.start, best.pattern.service) { begin(best) }
+            }
+            go != null -> Bar(room, t.goOnWith(go.line), go.headsign, { model.goOn() }, { Plate(go.line, go.service, Modifier.padding(start = 6.dp)) }) {
+                Tramio.look.SmallButton(Tramio.icons.play, t.goOnWith(go.line), go.service) { model.goOn() }
+            }
+            else -> Bar(room, if (off) t.switchedOff else t.looking, waiting(model, off), { layers.raise() }, { Tramio.look.Searching(!off) }) {
+                Tramio.look.RoundButton(Tramio.icons.search, t.chooseLine, false, lines)
+            }
+        }
+    }) {
+        item(key = "card") {
+            AnimatedContent(
+                best, Modifier.onSizeChanged { onFit(with(density) { it.height.toDp() } + room.bottom) },
+                // The sheet moves by itself: the content under it is as tall as it will be, at once.
+                transitionSpec = { fadeIn(tween(300)) togetherWith fadeOut(tween(160)) using SizeTransform(clip = false) { _, _ -> snap() } },
+                contentKey = { it?.pattern?.line to it?.pattern?.headsign },
+            ) { offer -> if (offer == null) Searching(model, off, lines) else Found(model, offer, begin, lines) }
+        }
+        if (best != null) {
+            val p = best.pattern
+            val along = best.option.along
+            item(key = "route") { Section(routeTitle(p, best.option.vehicle?.number)) }
+            route(legs(p, along, best.stories), p, along, p.timeAt(along)) { layers.open(it, listed = true) }
+        } else {
+            val open = { s: Story -> layers.open(s, listed = true) }
+            val near = nearby(model)
+            if (near.isNotEmpty()) {
+                item(key = "near") { Section(t.near) }
+                items(near, key = { "near ${it.first.id}" }) { (s, far) -> StoryRow(s, listOfNotNull(s.topics.firstOrNull()?.let(t.topic), t.metres(far)).joinToString("  ·  "), Tramio.colors.soft) { open(s) } }
+            }
+            val last = model.heardLast().take(20)
+            if (last.isNotEmpty()) {
+                item(key = "recently") { Section(t.recently) }
+                items(last, key = { "last ${it.id}" }) { s -> StoryRow(s, s.topics.firstOrNull()?.let(t.topic), Tramio.colors.soft) { open(s) } }
+            }
+        }
+    }
+}
+
+/** True if there is something under the card to pull the sheet up for. */
+fun hasMore(model: AppModel) = model.offers.isNotEmpty() && model.certainty != Certainty.LOOKING || nearby(model).isNotEmpty() || model.heard.isNotEmpty()
+
+/** The closest places, with their distances. Farther than a walk there is nothing "nearby". */
+private fun nearby(model: AppModel): List<Pair<Story, Double>> {
+    val me = model.here?.at ?: return emptyList()
+    return model.library.stories.map { it to it.at.distanceTo(me) }.filter { it.second < 2000 }.sortedBy { it.second }.take(10)
+}
+
+@Composable
+private fun waiting(model: AppModel, off: Boolean) = Tramio.text.let { t -> when { off -> t.switchedOffBody; model.here == null -> t.lookingNoSignal; model.moving -> t.lookingMoving; else -> t.lookingStill } }
+
+@Composable
+private fun promise(model: AppModel, o: Offer) = Tramio.text.let { t -> if (o.stories.isNotEmpty()) t.stories(o.stories.size) else if (model.hiddenByTaste(o.pattern, o.option.along)) t.noneOfYoursShort else t.noStories }
+
+@Composable
+private fun Unfinished(model: AppModel) = model.unfinished?.let { p ->
+    Tramio.look.MainButton(Tramio.text.goOnWith(p.line), Purpose.ASIDE, null, null, Modifier.fillMaxWidth().padding(start = Edge, end = Edge, bottom = 16.dp)) { model.goOn() }
+}
+
+@Composable
+private fun Searching(model: AppModel, off: Boolean, onLines: () -> Unit) = Column(Modifier.fillMaxWidth().padding(top = 26.dp, bottom = 14.dp)) {
+    val t = Tramio.text
+    Unfinished(model)
+    Row(Modifier.padding(horizontal = Edge + 2.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
         Tramio.look.Searching(!off)
         Column(Modifier.weight(1f)) {
             Text(if (off) t.switchedOff else t.looking, Tramio.type.heading)
-            Text(
-                when { off -> t.switchedOffBody; model.here == null -> t.lookingNoSignal; model.moving -> t.lookingMoving; else -> t.lookingStill },
-                Tramio.type.label, Tramio.colors.soft, Modifier.padding(top = 2.dp),
-            )
+            Text(waiting(model, off), Tramio.type.label, Tramio.colors.soft, Modifier.padding(top = 2.dp))
         }
     }
     val me = model.here
-    val near = if (me == null) emptyList() else model.vehicles.map { it to it.at.distanceTo(me.at) }.filter { it.second < 350 }.sortedBy { it.second }.take(8)
+    val near = if (me == null) emptyList() else model.vehicles.map { it to it.at.distanceTo(me.at) }.filter { it.second < 350 }.sortedBy { it.second }.map { it.first }
     if (near.isNotEmpty()) {
-        Text(t.around, Tramio.type.label, Tramio.colors.soft, Modifier.padding(start = Side, top = 20.dp, bottom = 9.dp))
-        Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = Side), Arrangement.spacedBy(8.dp)) {
-            for ((v, _) in near) Tramio.look.LineChip(v.line, v.service, v.headsign.orEmpty(), small = false) { model.ride(v) }
+        var all by remember { mutableStateOf(false) }
+        Text(t.around, Tramio.type.label, Tramio.colors.soft, Modifier.padding(start = Edge + 2.dp, top = 20.dp, bottom = 9.dp))
+        // They wrap: a finger that starts at the edge to push a row aside goes back a step on Android.
+        FlowRow(Modifier.padding(horizontal = Edge), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+            for (v in if (all) near.take(12) else near.take(4)) Tramio.look.LineChip(v.line, v.service, v.headsign.orEmpty(), small = true) { model.ride(v) }
+            if (!all && near.size > 4) Tramio.look.TextChip("+${minOf(near.size, 12) - 4}") { all = true }
         }
     }
-    Tramio.look.MainButton(t.chooseLine, Purpose.ASIDE, null, null, Modifier.fillMaxWidth().padding(start = Side, end = Side, top = 20.dp), onLines)
+    Tramio.look.MainButton(t.chooseLine, Purpose.ASIDE, null, null, Modifier.fillMaxWidth().padding(start = Edge, end = Edge, top = 20.dp), onLines)
 }
 
 @Composable
-private fun Found(model: AppModel, offer: Offer, onLines: () -> Unit) = Column(Modifier.verticalScroll(rememberScrollState()).fillMaxWidth().padding(top = 24.dp, bottom = 16.dp)) {
+private fun Found(model: AppModel, offer: Offer, begin: (Offer) -> Unit, onLines: () -> Unit) = Column(Modifier.fillMaxWidth().padding(top = 24.dp, bottom = 14.dp)) {
     val t = Tramio.text
     val c = Tramio.colors
     val p = offer.pattern
     val how = if (model.certainty == Certainty.SURE) t.sure else t.likely
+    Unfinished(model)
     // Read aloud by a screen reader as soon as the line is known.
-    Text(how, Tramio.type.label, c.soft, Modifier.padding(horizontal = Side).semantics { liveRegion = LiveRegionMode.Polite; contentDescription = "$how ${p.line}, ${p.headsign}" })
-    Row(Modifier.padding(start = Side, end = Side, top = 10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+    Text(how, Tramio.type.label, c.soft, Modifier.padding(horizontal = Edge + 2.dp).semantics { liveRegion = LiveRegionMode.Polite; contentDescription = "$how ${p.line}, ${p.headsign}" })
+    Row(Modifier.padding(start = Edge, end = Edge, top = 10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
         Badge(p.line, p.service, size = BadgeSize.LARGE)
         Column(Modifier.weight(1f)) {
             Text(p.headsign, Tramio.type.heading, lines = 2)
-            Text(details(offer), Tramio.type.label, c.soft, lines = 1)
+            Text(t.time(p.seconds - p.timeAt(offer.option.along)), Tramio.type.label, c.soft, lines = 1)
         }
     }
-    if (offer.stories.isNotEmpty()) Row(
-        Modifier.padding(start = Side, end = Side, top = 20.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
-    ) {
+    if (offer.stories.isNotEmpty()) Row(Modifier.padding(start = Edge, end = Edge, top = 18.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
         // Only real photos: a row of empty tiles promises nothing.
-        val photos = offer.stories.filter { it.story.photo != null }.take(if (LocalDensity.current.fontScale > 1.3f) 2 else 4)
-        if (photos.isNotEmpty()) Tramio.look.Photos(photos.map { it.story.photo }, p.service, 58.dp)
-        Column(Modifier.weight(1f)) {
-            Text(t.stories(offer.stories.size), Tramio.type.strong)
-            Text(offer.stories.take(3).joinToString(", ") { it.story.name[model.language] }, Tramio.type.label, c.soft, lines = 2)
-        }
-    } else Text(if (model.hiddenByTaste(p, offer.option.along)) "${t.noneOfYours} ${t.changeTopics}" else t.noStoriesBody, Tramio.type.body, c.soft, Modifier.padding(start = Side, end = Side, top = 16.dp))
-    Tramio.look.MainButton(t.start, Purpose.GO, p.service, Tramio.icons.play, Modifier.fillMaxWidth().padding(start = Side, end = Side, top = 22.dp)) { model.begin(offer) }
-    // All in sight: whoever is on another line must not have to find out that a row scrolls.
-    FlowRow(Modifier.fillMaxWidth().padding(start = Side, end = Side, top = 14.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
-        Text(t.notThis, Tramio.type.label, c.soft, Modifier.padding(end = 2.dp))
-        for (o in model.offers.drop(1).take(3)) Tramio.look.LineChip(o.pattern.line, o.pattern.service, o.pattern.headsign, small = true) { model.begin(o) }
+        val photos = offer.stories.filter { it.story.photo != null }.take(if (LocalDensity.current.fontScale > 1.3f) 2 else 3)
+        for (s in photos) Thumb(s.story, c.of(p.service).ink, 56.dp)
+        Text(t.stories(offer.stories.size), Tramio.type.strong, modifier = Modifier.weight(1f).padding(start = 6.dp), lines = 2)
+    } else Text(if (model.hiddenByTaste(p, offer.option.along)) "${t.noneOfYours} ${t.changeTopics}" else t.noStoriesBody, Tramio.type.body, c.soft, Modifier.padding(start = Edge + 2.dp, end = Edge + 2.dp, top = 16.dp))
+    Tramio.look.MainButton(t.start, Purpose.GO, p.service, Tramio.icons.play, Modifier.fillMaxWidth().padding(start = Edge, end = Edge, top = 20.dp)) { begin(offer) }
+    // All in sight: whoever is on another line must not have to find out that a row scrolls. And in the
+    // order of their numbers, or they would change places while somebody aims at one.
+    FlowRow(Modifier.fillMaxWidth().padding(start = Edge, end = Edge, top = 14.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+        Text(t.notThis, Tramio.type.label, c.soft, Modifier.padding(start = 2.dp, end = 2.dp))
+        for (o in model.offers.drop(1).take(3).sortedBy { it.pattern.line.padStart(4) }) Tramio.look.LineChip(o.pattern.line, o.pattern.service, o.pattern.headsign, small = true) { begin(o) }
         Tramio.look.TextChip(t.chooseLine, onLines)
     }
-}
-
-@Composable
-private fun details(o: Offer): String {
-    val t = Tramio.text
-    val left = t.minutes(((o.pattern.seconds - o.pattern.timeAt(o.option.along)) / 60).roundToInt())
-    val v = o.option.vehicle ?: return left
-    val late = (v.delaySeconds / 60.0).roundToInt()
-    return "$left  ·  ${if (late in -1..1) t.onTime else t.late(late)}"
 }

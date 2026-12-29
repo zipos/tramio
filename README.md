@@ -85,15 +85,15 @@ Most “tour apps” are map pins plus a media player. Tramio has no list of tou
 | `iosApp`     | The iOS project (made by xcodegen) and its ride in the simulator.                                                                                             |
 | `tools`      | Runs on a laptop: imports the timetable, assembles the content, simulates rides all over the city.                                                            |
 | `content`    | The network, the stories (texts with sources, recordings, photos) and the [offline map](content/map/README.md).                                               |
-| `tooling`    | Recording the stories and the positions of real buses, a ride on an Android emulator, and the entry for AltStore.                                              |
+| `tooling`    | Recording the stories and the positions of real buses, small pictures for the map, a ride on an Android emulator, and the entry for AltStore.                  |
 | `docs`       | [Installing](docs/install.md), [How a story sounds](docs/stories.md), [places to add](docs/next-places.md), the [platform plan](docs/platform-plan.md), [city packs](docs/city-packs.md), licences. |
 | `design`     | Logo prototypes.                                                                                                                                              |
 
-**Two looks.** The screens, their order and their words are the same on every phone. How they look, move and answer a finger is behind one interface, [`Look`](app/src/commonMain/kotlin/app/tramio/ui/Look.kt): `AppleLook` on an iPhone, `MaterialLook` (Material 3 Expressive, in the colours of the rider's wallpaper) on Android. Lines keep the city's own colours in both: trams, fast and express buses are red, ordinary buses purple, suburban ones green, local ones blue and night buses black.
+**Two looks.** The screens, their order and their words are the same on every phone. How they look, move and answer a finger is behind one interface, [`Look`](app/src/commonMain/kotlin/app/tramio/ui/Look.kt): `AppleLook` on an iPhone, `MaterialLook` (Material 3, in the colours of the rider's wallpaper) on Android. Lines keep the city's own colours in both: trams, fast and express buses are red, ordinary buses purple, suburban ones green, local ones blue and night buses black.
 
 ## Status (honest)
 
-**Works:** recognising your line, a whole ride with the screen off, calls and headphone buttons, topics and the slider, both looks, offline map. Every push to `main` runs the tests, builds both apps, rides bus 716 on two Android emulators and tram 13 in the iPhone simulator.
+**Works:** recognising your line, a whole ride with the screen off, calls and headphone buttons, a map of every place with its story to read and hear without a ride, topics and the slider, both looks, offline map. Every push to `main` runs the tests, builds both apps, rides bus 716 on two Android emulators and tram 13 in the iPhone simulator.
 
 **Does not, or not yet:** the iPhone app has only ever run in the simulator, and its builds are not signed: AltStore or iloader does that. The voice is synthetic, and the app says so. The facts were checked against the sources named in each file by a machine, not by a person. More than half of the stories are in the centre, so on every second ride of 25 minutes across the city there is nothing to hear yet. It is one city, built into the app, and its timetable covers about a month: rides keep working after that, but offline recognition gets worse and diversions go out of date. The plan is to [download cities as packs](docs/city-packs.md).
 
@@ -124,7 +124,7 @@ uv run --with supertonic --with soundfile tooling/record.py   # records what cha
 ./gradlew :tools:test                                         # refuses texts and recordings that differ
 ```
 
-Photos sit next to it as `photo.webp` and `then.webp` (an old one), described in `photo.json` with author, licence and source. Only free licences.
+Photos sit next to it as `photo.webp` and `then.webp` (an old one), described in `photo.json` with author, licence and source. Only free licences. `uv run --with pillow tooling/thumbs.py` makes the small square one for the map and the lists.
 
 ### A new timetable
 

@@ -1,0 +1,182 @@
+package app.tramio.ui
+
+import androidx.compose.animation.core.AnimationSpec
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import app.tramio.core.network.Service
+import app.tramio.core.story.Story
+import app.tramio.model.AppModel
+import app.tramio.model.Stage
+import kotlinx.coroutines.CoroutineScope
+
+/** A whole screen over the map. */
+sealed interface Page {
+    /** All lines, or at once the directions of one [line]. */
+    data class Lines(val line: Pair<String, Service>? = null) : Page
+    data object Settings : Page
+}
+
+/** What the map is to show. */
+sealed interface Wish {
+    /** The rider, or whatever the stage is about. */
+    data object Rider : Wish
+    /** Every place at once. */
+    data object City : Wish
+    /** One place from close by. */
+    data class Near(val story: Story) : Wish
+    /** One place, moving the map no more than it takes to see it. */
+    data class Seen(val story: Story) : Wish
+    /** Whatever fingers have left there. */
+    data object Fingers : Wish
+}
+
+/**
+ * What lies over the map, and how to be rid of it. Two rules hold everywhere: a step back takes away
+ * one thing at a time, and none of these steps ends a ride. Pulling a sheet down does the same as a
+ * step back, as long as there is a sheet to pull.
+ */
+@Stable
+class Layers(private val model: AppModel, private val scope: CoroutineScope, spring: AnimationSpec<Float>) {
+    /** The sheet of the stage: what to ride, the ride, or what it was like. */
+    val base = SheetState(spring)
+    /** The card of a place, in front of it. */
+    val card = SheetState(spring, Detent.GONE)
+    var page by mutableStateOf<Page?>(null)
+    /** What the card is about, as long as any of it shows. */
+    var place by mutableStateOf<Story?>(null); private set
+    /** True until somebody puts the card away. */
+    var isOpen by mutableStateOf(false); private set
+    var wish by mutableStateOf<Wish>(Wish.Rider); private set
+    /** True once the map is not with the rider any more: moved by a finger, or showing the whole city. */
+    var away by mutableStateOf(false); private set
+    /** Counts how often somebody wanted to see the route in the sheet of the ride. */
+    var route by mutableIntStateOf(0); private set
+    /** What the map showed before the card, and whether the sheet was out of the way then. */
+    private var before: Pair<Wish, Boolean> = Wish.Rider to false
+
+    /** A finger moves the map. It gets all the room there is, and nobody else moves it any more. */
+    fun touched() = leaveRider(Wish.Fingers)
+
+    fun city() = leaveRider(Wish.City)
+
+    private fun leaveRider(to: Wish) {
+        wish = to
+        away = true
+        // Whatever is put away from now on leaves the map as it is.
+        before = to to true
+        if (isOpen) aside()
+        makeRoom()
+    }
+
+    /** Back to the rider, with the sheet as high as it was. */
+    fun home() {
+        close()
+        wish = Wish.Rider
+        away = false
+        scope.launchNow { base.rise() }
+    }
+
+    /** Opens the card of a place. [listed]: it was picked from a list, so the map has yet to go there. */
+    fun open(story: Story, listed: Boolean = false) {
+        if (model.stage == Stage.RIDING && model.ride?.speaking?.story?.id == story.id) {
+            // It has a sheet already, with all the buttons.
+            close()
+            scope.launchNow { base.to(Detent.FIT) }
+            return
+        }
+        if (model.listening != null && model.listening != story) model.hush()
+        if (!isOpen) before = wish to base.ducked
+        isOpen = true
+        place = story
+        wish = if (listed) Wish.Near(story) else Wish.Seen(story)
+        scope.launchNow { base.duck() }
+        scope.launchNow { card.to(Detent.FIT) }
+    }
+
+    /** Puts the card away. Whoever does that has heard enough. */
+    fun close() {
+        if (!isOpen) return
+        scope.launchNow { card.to(Detent.GONE) }
+        left()
+    }
+
+    /** The card is on its way out, by [close] or by a finger. What it had pushed aside comes back. */
+    fun left() {
+        if (!isOpen) return
+        isOpen = false
+        model.hush()
+        if (wish is Wish.Near || wish is Wish.Seen) wish = before.first
+        if (!before.second) scope.launchNow { base.rise() }
+    }
+
+    /** Nothing of the card shows any more, unless another one is on its way up already. */
+    fun gone() {
+        if (card.detent != Detent.GONE) return
+        left()
+        place = null
+    }
+
+    /** A story told without a ride is over. A row that says so is of no use to anybody; an open card may still be read. */
+    fun told() { if (isOpen && card.detent == Detent.MINI) close() }
+
+    /** A tap on the map, on nothing in particular: away with whatever lies over it. */
+    fun land() { if (isOpen) aside() else makeRoom() }
+
+    /** A story that is being told goes on in a row at the bottom. */
+    private fun aside() {
+        if (model.listening != null && model.listening == place) scope.launchNow { card.to(Detent.MINI) } else close()
+    }
+
+    /** The summary of a ride has no lower rest, and the map under it nothing to look for. */
+    private fun makeRoom() { if (model.stage != Stage.ENDED) scope.launchNow { base.duck() } }
+
+    /** The story is told now. In a ride it goes on in the sheet of the ride. */
+    fun listen(story: Story) {
+        model.listen(story)
+        if (model.stage != Stage.RIDING) return
+        close()
+        scope.launchNow { base.to(Detent.FIT) }
+    }
+
+    /** From the low row to the card. */
+    fun raise() { scope.launchNow { base.to(Detent.FIT) } }
+
+    fun showRoute() {
+        close()
+        route++
+        scope.launchNow { base.to(Detent.TALL) }
+    }
+
+    /** The rider has pulled up the sheet of the ride from under the card. */
+    fun raised() { if (isOpen && model.stage == Stage.RIDING && base.standing != Detent.MINI) close() }
+
+    /** Another stage has begun. The map goes where it wants it; a sheet that the rider had put down stays down. */
+    fun stage() {
+        close()
+        page = null
+        wish = Wish.Rider
+        away = false
+        scope.launchNow { if (base.detent == Detent.TALL) base.to(Detent.FIT) else base.rise() }
+    }
+
+    /** The phone comes out of the pocket: whatever a thumb did to the map on the way in counts no more. */
+    fun returned() { if (model.stage == Stage.RIDING) home() }
+
+    /** False if a step back leaves the app. */
+    val canGoBack get() = page != null || isOpen || away || model.stage == Stage.ENDED ||
+        base.standing == Detent.TALL || base.standing == Detent.FIT && Detent.MINI in base.stops
+
+    fun back() {
+        when {
+            page != null -> page = null
+            isOpen -> if (card.detent == Detent.TALL) scope.launchNow { card.to(Detent.FIT) } else close()
+            base.standing == Detent.TALL -> scope.launchNow { base.to(Detent.FIT) }
+            away -> home()
+            model.stage == Stage.ENDED -> model.again()
+            else -> scope.launchNow { base.to(Detent.MINI) }
+        }
+    }
+}

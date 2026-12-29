@@ -9,8 +9,6 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.Dp
 import app.tramio.core.network.Service
-import app.tramio.core.story.Photo
-import app.tramio.core.story.Story
 
 /** What a big button is for. What that looks like is the look's business. */
 enum class Purpose {
@@ -23,12 +21,6 @@ enum class Purpose {
     /** Possible, but not the point. */
     ASIDE,
 }
-
-/** What a row leads to when pressed: the story at once, an article about it, or nothing more. */
-enum class RowEnd { PLAY, READ, DONE }
-
-/** A second thing a row leads to, behind a pictogram of its own. [says] is for those who cannot see it. */
-class Also(val icon: ImageVector, val says: String, val onClick: () -> Unit)
 
 /** Where a row stands among those that belong together. */
 data class Place(val index: Int, val count: Int) {
@@ -63,28 +55,27 @@ interface Look {
     @Composable fun Handle(modifier: Modifier)
 
     @Composable fun MainButton(text: String, purpose: Purpose, service: Service?, icon: ImageVector?, modifier: Modifier, onClick: () -> Unit)
+    /** The same in the low sheet, where there is one row for everything. */
+    @Composable fun ShortButton(text: String, purpose: Purpose, service: Service?, onClick: () -> Unit)
+    /** Close, hear, go on: a pictogram at the edge of a card or a row. [over] a photo it brings a ground of its own. */
+    @Composable fun RoundButton(icon: ImageVector, label: String, over: Boolean, onClick: () -> Unit)
     /** Ride now, or only try it out. */
     @Composable fun Choices(ride: String, onRide: () -> Unit, rehearse: String?, onRehearse: () -> Unit, service: Service, modifier: Modifier)
     @Composable fun MapButton(icon: ImageVector, label: String, accent: Boolean, onClick: () -> Unit)
     /** Ten seconds back, hold or go on, and the next story. */
     @Composable fun Player(held: Boolean, speaking: Boolean, service: Service, modifier: Modifier, onBack: () -> Unit, onToggle: () -> Unit, onSkip: () -> Unit)
-    /** The same button in the low sheet. */
-    @Composable fun SmallToggle(held: Boolean, service: Service, onToggle: () -> Unit)
+    /** The one thing to press in a low sheet: hold, go on, or start. */
+    @Composable fun SmallButton(icon: ImageVector, label: String, service: Service, onClick: () -> Unit)
     /** How much of the story has been told. */
-    @Composable fun Track(told: Float, moving: Boolean, service: Service, modifier: Modifier)
+    @Composable fun Track(told: Float, service: Service, modifier: Modifier)
 
     /** Still looking for the line, or unable to. */
     @Composable fun Searching(on: Boolean)
     /** Another line it could be: number and destination. */
     @Composable fun LineChip(line: String, service: Service, headsign: String, small: Boolean, onClick: () -> Unit)
     @Composable fun TextChip(text: String, onClick: () -> Unit)
-    /** A taste of what there is to hear. */
-    @Composable fun Photos(photos: List<Photo?>, service: Service, size: Dp)
     val thumb: Shape
     fun badge(size: BadgeSize): Shape
-    @Composable fun pin(current: Boolean): Shape
-    /** Minutes left, in the banner. */
-    @Composable fun MinutesLeft(minutes: Int)
 
     /** A whole screen over the map. [back] is one step back inside it, [onClose] leaves it. */
     @Composable fun Page(title: String, top: Dp, back: (() -> Unit)?, onClose: () -> Unit, content: @Composable () -> Unit)
@@ -97,9 +88,9 @@ interface Look {
     @Composable fun Toggle(icon: ImageVector, name: String, count: Int, on: Boolean, onChange: (Boolean) -> Unit)
     /** A slider for [what] that rests only at whole steps, from 0 to [last]. [name] says where it stands. */
     @Composable fun Steps(what: String, at: Int, last: Int, name: String, onChange: (Int) -> Unit)
+    /** Something that is possible, but not the point: words without a ground. */
+    @Composable fun WordButton(text: String, modifier: Modifier, onClick: () -> Unit)
     /** Goes on somewhere outside the app, to read or to watch. */
     @Composable fun OutLink(text: String, icon: ImageVector, onClick: () -> Unit)
     @Composable fun <T> Switch(options: List<Pair<T, String>>, chosen: T, onChoose: (T) -> Unit)
-    /** A place in a list, told or still to come. [says]: what a press does, for those who cannot see [end]. */
-    @Composable fun StoryRow(story: Story, name: String, detail: String?, end: RowEnd, says: String?, also: Also?, service: Service, place: Place, onClick: (() -> Unit)?)
 }

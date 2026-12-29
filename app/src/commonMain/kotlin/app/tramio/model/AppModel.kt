@@ -2,11 +2,11 @@ package app.tramio.model
 
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.referentialEqualityPolicy
 import androidx.compose.runtime.setValue
 import app.tramio.core.Fix
-import app.tramio.core.geo.LatLon
-import app.tramio.core.geo.toPoint
 import app.tramio.core.live.Vehicle
 import app.tramio.core.live.Zbiorkom
 import app.tramio.core.network.Network
@@ -59,6 +59,9 @@ data class Offer(
 
 enum class Stage { LOADING, WELCOME, LOOKING, RIDING, ENDED }
 
+/** Places so many metres apart are at the same spot: no map parts them. */
+internal const val SPOT = 30.0
+
 /**
  * The app without its screen. Everything happens on the main thread, in small steps: a position, a
  * second gone by, a finished recording. One of these lives as long as the process, so a ride goes on
@@ -91,9 +94,11 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     var vehicle by mutableStateOf<Vehicle?>(null); private set
     /** A story told without a ride, because the rider picked it on the map or from the list. */
     var listening by mutableStateOf<Story?>(null); private set
-    /** The day on which each story was last told, by its id. */
+    /** The day on which each story was last told, by its id. The latest one comes last. */
     var heard by mutableStateOf(
         phone.read("heard").orEmpty().split('\n').filter { it.isNotEmpty() }.associate { it.substringBeforeLast(' ') to it.substringAfterLast(' ').toLong() },
+        // Two maps are equal whatever their order, and here the order matters.
+        referentialEqualityPolicy(),
     ); private set
 
     lateinit var network: Network; private set
@@ -102,9 +107,15 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     private var active: Ride? = null
     private var demo: Demo? = null
     /** The ride that has just ended, for whoever ended it by mistake. */
-    private var last: Pair<Ride, Demo?>? = null
+    private var past: Past? = null
+    /** The route of that ride, as long as the rider can still go on with it. */
+    var unfinished by mutableStateOf<Pattern?>(null); private set
+    private var begunAt = 0L
     private var endedAt = 0L
     private var onScreen = false
+    private var hiddenAt: Long? = null
+    /** Counts how often the phone has come back out of the pocket. */
+    var returns by mutableIntStateOf(0); private set
     private var lastPoll = 0L
     private var lastSeen = 0L
 
@@ -137,9 +148,13 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
 
     /** The screen came to the front or went away. */
     fun onScreen(on: Boolean) {
+        val now = phone.now()
+        if (on) hiddenAt?.let { if (now - it > POCKET) returns++ }
+        hiddenAt = if (on) null else now
         onScreen = on
+        expire(now)
         // The summary of this morning's ride is not what anybody opens the app for in the evening.
-        if (on && stage == Stage.ENDED && phone.now() - endedAt > STALE) again()
+        if (on && stage == Stage.ENDED && now - endedAt > STALE) again()
         if (stage != Stage.LOADING) watch()
     }
 
@@ -179,6 +194,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
 
     internal fun tick() {
         val now = phone.now()
+        expire(now)
         when (stage) {
             Stage.LOOKING -> {
                 if (onScreen && now - lastPoll > POLL) poll(now)
@@ -246,13 +262,17 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
 
     private var programmes = LinkedHashMap<List<Any>, Programme>()
 
-    /** What a route has to tell from a point on. */
-    fun stories(pattern: Pattern, along: Double = 0.0, taste: Taste = this.taste): List<Slot> {
-        val key = listOf(pattern.id, language, heard.size, taste)
-        val p = programmes.getOrPut(key) { Programme(pattern, library, language, heardLately(), taste) }
+    private fun programme(pattern: Pattern, taste: Taste = this.taste): Programme {
+        val p = programmes.getOrPut(listOf(pattern.id, language, heard.size, taste)) { Programme(pattern, library, language, heardLately(), taste) }
         while (programmes.size > 24) programmes.remove(programmes.keys.first())
-        return p.plan(pattern.timeAt(along))
+        return p
     }
+
+    /** What a route has to tell from a point on. */
+    fun stories(pattern: Pattern, along: Double = 0.0, taste: Taste = this.taste): List<Slot> = programme(pattern, taste).plan(pattern.timeAt(along))
+
+    /** The ids of all stories a route passes, whether there is time for them or not. The same during a whole ride. */
+    fun passes(pattern: Pattern): Set<String> = active?.takeIf { it.pattern === pattern }?.passes ?: programme(pattern).cues.map { it.story.id }.toSet()
 
     /** True while anything on the screen that looks for the line comes from the city's live data. */
     val showsLiveData get() = vehicles.isNotEmpty() || offers.any { it.live }
@@ -264,10 +284,11 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     /** Lines that pass a place with a story this rider wants to hear: a quick look, not a plan. */
     fun linesWithStories(): Set<String> = buildSet {
         for (s in library.stories.filter(taste::wants)) {
-            val at = LatLon(s.place.lat, s.place.lon).toPoint()
-            for (p in network.near(at)) if (p.line !in this && (s.modes == null || p.mode in s.modes!!) && p.path.passes(at, s.reachM).isNotEmpty()) add(p.line)
+            for (p in network.near(s.at)) if (p.line !in this && passes(p, s)) add(p.line)
         }
     }
+
+    private fun passes(p: Pattern, s: Story) = (s.modes == null || p.mode in s.modes!!) && p.path.passes(s.at, s.reachM).isNotEmpty()
 
     private fun heardLately(): Set<String> {
         val since = phone.now() / DAY - 45
@@ -290,7 +311,8 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
 
     private fun begin(pattern: Pattern, vehicle: Vehicle?, demo: Demo?) {
         interrupt()
-        last = null
+        forget()
+        begunAt = phone.now()
         this.demo = demo
         isDemo = demo != null
         this.vehicle = vehicle
@@ -414,10 +436,13 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     }
 
     private fun finish() {
-        phone.log("end", ride?.ended?.name.orEmpty())
+        val r = active ?: return
+        phone.log("end", r.state.ended?.name.orEmpty())
         phone.voice.stop()
         phone.voice.show(null)
-        last = active?.let { it to demo }
+        past = Past(r, demo, vehicle)
+        // At the terminus a ride is over. Any other end may have been a mistake.
+        unfinished = r.pattern.takeIf { r.state.ended != RideEnd.TERMINUS }
         endedAt = phone.now()
         active = null
         // The position of a trial ride was made up.
@@ -426,19 +451,31 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         held = false
         stage = Stage.ENDED
         watch()
+        // Ended by hand before anything was told: the wrong line, most likely. Back to the choice at once.
+        if (r.state.ended == RideEnd.STOPPED && r.state.told.isEmpty()) again()
     }
 
-    /** At the terminus a ride is over. Any other end may have been a mistake. */
-    val canGoOn get() = stage == Stage.ENDED && last != null && ride?.ended != RideEnd.TERMINUS
+    private class Past(val ride: Ride, val demo: Demo?, val vehicle: Vehicle?)
 
-    /** Takes back the end of the ride. */
+    private fun forget() {
+        past = null
+        unfinished = null
+    }
+
+    /** After a while nobody is still on that vehicle. */
+    private fun expire(now: Long) { if (past != null && now - endedAt > GO_ON) forget() }
+
+    /** Takes back the end of the ride, from its summary or from the start. */
     fun goOn() {
-        val (r, d) = last?.takeIf { canGoOn } ?: return
+        val p = past?.takeIf { unfinished != null } ?: return
+        val r = p.ride
         interrupt()
         r.goOn(phone.now())
         active = r
-        demo = d
-        last = null
+        demo = p.demo
+        isDemo = demo != null
+        vehicle = p.vehicle
+        forget()
         ride = r.state
         held = false
         stage = Stage.RIDING
@@ -447,11 +484,11 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         showCard()
     }
 
-    /** From the summary back to looking for a vehicle. */
+    /** From the summary back to looking for a vehicle. The ride can still be taken up again for a while. */
     fun again() {
         hush()
-        last = null
-        recogniser.reset()
+        // What it saw of the streets before a ride of a minute is still true.
+        if (phone.now() - begunAt > FRESH) recogniser.reset()
         offers = emptyList()
         certainty = Certainty.LOOKING
         vehicle = null
@@ -460,10 +497,11 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         stage = if (phone.access.value == LocationAccess.NOT_ALLOWED) Stage.WELCOME else Stage.LOOKING
         lastPoll = 0
         watch()
+        refreshOffers()
     }
 
     private fun remember(id: String) {
-        heard = heard + (id to phone.now() / DAY)
+        heard = heard - id + (id to phone.now() / DAY)
         phone.write("heard", heard.entries.joinToString("\n") { "${it.key} ${it.value}" })
     }
 
@@ -474,12 +512,18 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         phone.write("heard", null)
     }
 
-    /** The lines from which a story can be told, trams first, as they are numbered. */
-    fun linesPast(story: Story): List<Pair<String, Service>> {
-        val at = LatLon(story.place.lat, story.place.lon).toPoint()
-        return network.near(at).filter { (story.modes == null || it.mode in story.modes!!) && it.path.passes(at, story.reachM).isNotEmpty() }
-            .map { it.line to it.service }.distinct().sortedWith(compareBy({ it.second }, { it.first.length }, { it.first }))
-    }
+    /** What was told last comes first. */
+    fun heardLast(): List<Story> = heard.keys.reversed().mapNotNull { id -> library.stories.find { it.id == id } }
+
+    /** The lines from which a story can be told. Those that run most often come first. */
+    fun linesPast(story: Story): List<Pair<String, Service>> = network.near(story.at).filter { passes(it, story) }
+        .groupBy { it.line to it.service }.entries.sortedByDescending { (_, runs) -> runs.sumOf { p -> p.starts.values.maxOfOrNull { it.size } ?: 0 } }.map { it.key }
+
+    /** Other stories at the same spot. */
+    fun sameSpot(story: Story): List<Story> = library.stories.filter { it.id != story.id && it.at.distanceTo(story.at) < SPOT }
+
+    /** The stop somebody would get off at for this place, if one is within a walk. */
+    fun stopBy(story: Story): String? = network.stops.minByOrNull { it.at.distanceTo(story.at) }?.takeIf { it.at.distanceTo(story.at) < WALK }?.name
 
     private fun showCard(cue: Cue? = null) {
         val p = active?.pattern ?: return
@@ -496,6 +540,13 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         const val DAY = 86_400_000L
         /** How long the summary of a ride waits to be read. */
         const val STALE = 30 * 60_000L
+        /** How long a ride that was ended can still be gone on with. */
+        const val GO_ON = 10 * 60_000L
+        /** Out of sight for so long, the phone was in a pocket. */
+        const val POCKET = 30_000L
+        const val FRESH = 2 * 60_000L
+        /** As far as anybody walks from a stop, in metres. */
+        const val WALK = 800.0
         /** The first seven topics, as an older version may have left them in the phone, and what became of them. */
         val FORMER = mapOf(
             "ARCHITECTURE" to listOf(Topic.TOWERS), "TRANSPORT" to listOf(Topic.RAILS, Topic.HOW), "PEOPLE" to listOf(Topic.NAMES),

@@ -41,7 +41,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
@@ -76,8 +75,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.tramio.core.network.Service
-import app.tramio.core.story.Photo
-import app.tramio.core.story.Story
 import app.tramio.res.Res
 import app.tramio.res.display_bold
 import app.tramio.res.display_semibold
@@ -91,28 +88,27 @@ private val Light = Palette(
     dark = false,
     sheet = Color(0xFFFCFCFD), page = Color(0xFFFCFCFD), card = Color(0xFFF0F0F4), fill = Color(0xFFF0F0F4),
     ink = Color(0xFF101014), soft = Color(0xFF66666F), faint = Color(0xFFA0A0AA),
-    me = Color(0xFF0A7AFF), tag = Color(0xCC101014), onTag = Color.White,
+    me = Color(0xFF0A7AFF), accent = Color(0xFF101014), gone = Color(0xFFD0D0D7),
 )
 
 private val Dark = Palette(
     dark = true,
     sheet = Color(0xFF1B1C20), page = Color(0xFF1B1C20), card = Color(0xFF2A2B31), fill = Color(0xFF2A2B31),
     ink = Color(0xFFF5F5F7), soft = Color(0xFFA3A3AD), faint = Color(0xFF6D6D77),
-    me = Color(0xFF3B95FF), tag = Color(0xCC101014), onTag = Color.White,
+    me = Color(0xFF3B95FF), accent = Color(0xFFF5F5F7), gone = Color(0xFF4A4B54),
 )
 
 /** An iPhone's way: calm surfaces, corners that flow, things that shrink a little under the finger. */
 object AppleLook : Look {
     override val icons get() = Phosphor
-    override fun <T> spring() = spring<T>(dampingRatio = 0.86f, stiffness = 380f)
+    override fun <T> spring() = spring<T>(dampingRatio = 1f, stiffness = 380f)
     override val sheetShape: Shape = Smooth(34.dp, 0.dp)
-    override val heroCorner = 24.dp
+    override val heroCorner = 20.dp
     override val floating: Shape = Smooth(24.dp)
     override val floatingLift = 18.dp
     override val cardGap = 14.dp
     override val thumb: Shape = Smooth(13.dp)
     override fun badge(size: BadgeSize): Shape = Smooth(when (size) { BadgeSize.LARGE -> 15.dp; BadgeSize.NORMAL -> 10.dp; BadgeSize.SMALL -> 7.dp })
-    @Composable override fun pin(current: Boolean): Shape = CircleShape
 
     @Composable
     override fun Theme(dark: Boolean, content: @Composable () -> Unit) {
@@ -123,8 +119,8 @@ object AppleLook : Look {
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
         )
         val type = Type(
-            large = style(display, FontWeight.Bold, 34, 40, -0.6),
-            title = style(display, FontWeight.Bold, 26, 31, -0.4),
+            large = style(display, FontWeight.Bold, 32, 38, -0.6),
+            title = style(display, FontWeight.Bold, 24, 29, -0.4),
             heading = style(display, FontWeight.SemiBold, 20, 25, -0.2),
             strong = style(text, FontWeight.SemiBold, 16, 22, -0.2),
             body = style(text, FontWeight.Normal, 16, 24, -0.15),
@@ -171,6 +167,19 @@ object AppleLook : Look {
     }
 
     @Composable
+    override fun ShortButton(text: String, purpose: Purpose, service: Service?, onClick: () -> Unit) {
+        val c = Tramio.colors
+        val (ground, ink) = when (purpose) { Purpose.GO -> c.of(service ?: Service.REGULAR).let { it.sign to it.on }; Purpose.ALLOW -> c.me to Color.White; Purpose.DONE -> c.ink to c.sheet; Purpose.ASIDE -> c.fill to c.ink }
+        Box(Modifier.press(onClick = onClick).background(ground, CircleShape).heightIn(min = 44.dp).padding(horizontal = 18.dp), Alignment.Center) { Text(text, Tramio.type.strong, ink, lines = 1) }
+    }
+
+    @Composable
+    override fun RoundButton(icon: ImageVector, label: String, over: Boolean, onClick: () -> Unit) =
+        Box(Modifier.press(label, onClick = onClick).size(44.dp), Alignment.Center) {
+            Box(Modifier.background(if (over) Tramio.colors.sheet.copy(alpha = 0.92f) else Tramio.colors.fill, CircleShape).size(34.dp), Alignment.Center) { Icon(icon, Tramio.colors.ink, 15.dp) }
+        }
+
+    @Composable
     override fun Choices(ride: String, onRide: () -> Unit, rehearse: String?, onRehearse: () -> Unit, service: Service, modifier: Modifier) = Row(modifier, Arrangement.spacedBy(10.dp)) {
         val c = Tramio.colors
         Big(ride, c.of(service).sign, c.of(service).on, null, Modifier.weight(1f), onRide)
@@ -200,12 +209,12 @@ object AppleLook : Look {
         }
 
     @Composable
-    override fun SmallToggle(held: Boolean, service: Service, onToggle: () -> Unit) =
-        Round(if (held) icons.play else icons.pause, if (held) Tramio.text.resume else Tramio.text.pause, 46.dp, Tramio.colors.fill, Tramio.colors.ink, onClick = onToggle)
+    override fun SmallButton(icon: ImageVector, label: String, service: Service, onClick: () -> Unit) =
+        Round(icon, label, 46.dp, Tramio.colors.of(service).sign, Tramio.colors.of(service).on, onClick = onClick)
 
     @Composable
-    override fun Track(told: Float, moving: Boolean, service: Service, modifier: Modifier) = Box(modifier.height(6.dp).clip(CircleShape).background(Tramio.colors.fill)) {
-        Box(Modifier.fillMaxHeight().fillMaxWidth(told).background(Tramio.colors.of(service).ink, CircleShape))
+    override fun Track(told: Float, service: Service, modifier: Modifier) = Box(modifier.height(6.dp).clip(CircleShape).background(Tramio.colors.fill)) {
+        Box(Modifier.fillMaxHeight().fillMaxWidth(told).background(Tramio.colors.ink, CircleShape))
     }
 
     /** Rings that go out and come back with nothing: looking, without a spinner. */
@@ -233,19 +242,6 @@ object AppleLook : Look {
 
     @Composable
     override fun TextChip(text: String, onClick: () -> Unit) = Pill(Modifier.press(onClick = onClick)) { Text(text, Tramio.type.label) }
-
-    @Composable
-    override fun Photos(photos: List<Photo?>, service: Service, size: Dp) = Row(horizontalArrangement = Arrangement.spacedBy((-14).dp)) {
-        photos.forEachIndexed { i, photo ->
-            Box(Modifier.rotate(if (i % 2 == 0) -3f else 3f).shadow(6.dp, Smooth(15.dp)).clip(Smooth(15.dp))) { Picture(photo, Tramio.colors.of(service).ink, Modifier.size(size).clip(Tramio.look.thumb)) }
-        }
-    }
-
-    @Composable
-    override fun MinutesLeft(minutes: Int) = Column(Modifier.padding(end = 6.dp), horizontalAlignment = Alignment.End) {
-        Text("$minutes", Tramio.type.heading, lines = 1)
-        Text("min", Tramio.type.small, Tramio.colors.soft)
-    }
 
     @Composable
     override fun Page(title: String, top: Dp, back: (() -> Unit)?, onClose: () -> Unit, content: @Composable () -> Unit) = Column(Modifier.fillMaxSize().background(Tramio.colors.page)) {
@@ -341,6 +337,10 @@ object AppleLook : Look {
     }
 
     @Composable
+    override fun WordButton(text: String, modifier: Modifier, onClick: () -> Unit) =
+        Box(modifier.press(onClick = onClick).heightIn(min = 46.dp).padding(horizontal = 14.dp), Alignment.Center) { Text(text, Tramio.type.strong.copy(textAlign = TextAlign.Center), Tramio.colors.me, lines = 2) }
+
+    @Composable
     override fun OutLink(text: String, icon: ImageVector, onClick: () -> Unit) = Pill(Modifier.press(onClick = onClick), padding = PaddingValues(horizontal = 15.dp, vertical = 11.dp)) {
         Text(text, Tramio.type.label, lines = 1)
         Icon(icon, Tramio.colors.soft, if (icon === icons.out) 13.dp else 17.dp)
@@ -351,23 +351,6 @@ object AppleLook : Look {
         for ((option, name) in options) {
             val on = option == chosen
             Text(name, Tramio.type.label, if (on) Tramio.colors.sheet else Tramio.colors.ink, Modifier.semantics { selected = on; role = Role.RadioButton }.press { onChoose(option) }.background(if (on) Tramio.colors.ink else Color.Transparent, Smooth(10.dp)).padding(horizontal = 14.dp, vertical = 9.dp))
-        }
-    }
-
-    @Composable
-    override fun StoryRow(story: Story, name: String, detail: String?, end: RowEnd, says: String?, also: Also?, service: Service, place: Place, onClick: (() -> Unit)?) = Row(
-        Modifier.fillMaxWidth().then(if (onClick != null) Modifier.press(onClick = onClick) else Modifier).padding(horizontal = 20.dp, vertical = 7.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
-    ) {
-        Thumb(story, Tramio.colors.of(service).ink)
-        Column(Modifier.weight(1f)) {
-            Text(name, Tramio.type.strong, lines = if (detail == null) 2 else 1)
-            if (detail != null) Text(detail, Tramio.type.label, Tramio.colors.soft, lines = 1)
-        }
-        if (also != null) Box(Modifier.press(also.says, also.onClick).size(44.dp), Alignment.Center) { Icon(also.icon, Tramio.colors.soft, 20.dp) }
-        when (end) {
-            RowEnd.PLAY -> Icon(icons.play, Tramio.colors.faint, 16.dp)
-            RowEnd.READ -> Icon(icons.out, Tramio.colors.faint, 16.dp, says = says)
-            RowEnd.DONE -> Icon(icons.check, Tramio.colors.of(service).ink, 16.dp)
         }
     }
 }
