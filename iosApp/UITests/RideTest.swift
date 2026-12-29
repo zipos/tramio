@@ -37,7 +37,12 @@ final class RideTest: XCTestCase {
 
     /// The way for riders who know better.
     private func choose(_ line: String, towards headsign: String) {
-        tap("Wybierz linię")
+        // The card may change under the finger while the app is still finding out. Then one taps again.
+        let field = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Numer linii")).firstMatch
+        for _ in 0..<5 {
+            tap("Wybierz linię")
+            if field.waitForExistence(timeout: 6) { break }
+        }
         tap("Numer linii")
         app.typeText(line + "\n")
         // The number is also in the field above, and maybe on the map behind it: only the tile is a button.

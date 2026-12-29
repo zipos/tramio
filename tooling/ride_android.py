@@ -269,7 +269,10 @@ def begin(vehicle: Vehicle) -> None:
 def choose() -> None:
     """The way for riders who know better."""
     say("Choosing the line by hand")
-    tap("Choose a line")
+    # The card may change under the finger while the app is still finding out. Then one taps again.
+    for _ in range(5):
+        if tap("Choose a line", 10, optional=True) and find("Line number", 12):
+            break
     tap("Line number")
     adb("shell", "input", "text", "716")
     # An emulator without a graphics card may take ten seconds to get through three keys.
