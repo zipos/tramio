@@ -84,7 +84,7 @@ Most “tour apps” are map pins plus a media player. Tramio has no list of tou
 
 **Works:** recognising your line, a whole ride with the screen off, calls and headphone buttons, topics and the slider, both looks, offline map. Every push to `main` runs the tests, builds both apps, rides bus 716 on two Android emulators and tram 13 in the iPhone simulator.
 
-**Does not, or not yet:** the iPhone app has only ever run in the simulator. The voice is synthetic, and the app says so. The facts were checked against the sources named in each file by a machine, not by a person. It is one city, built into the app, and its timetable covers about a month: rides keep working after that, but offline recognition gets worse and diversions go out of date. The plan is to [download cities as packs](docs/city-packs.md).
+**Does not, or not yet:** the iPhone app has only ever run in the simulator. The voice is synthetic, and the app says so. The facts were checked against the sources named in each file by a machine, not by a person. More than half of the stories are in the centre, so on every second ride of 25 minutes across the city there is nothing to hear yet. It is one city, built into the app, and its timetable covers about a month: rides keep working after that, but offline recognition gets worse and diversions go out of date. The plan is to [download cities as packs](docs/city-packs.md).
 
 ## Quick start
 
@@ -95,6 +95,7 @@ Most “tour apps” are map pins plus a media player. Tramio has no list of tou
 ./gradlew :tools:run --args="ride 716"                 # what line 716 tells, and when
 ./gradlew :tools:run --args="timing"                   # how early or late the voice is, all over the city
 ./gradlew :tools:run --args="mix 25"                   # what a ride of 25 minutes tells, topic by topic
+./gradlew :tools:run --args="silence 25"               # how many such rides pass nothing to tell, and where a story is missed most
 ./gradlew :tools:run --args="simulate 300"             # how fast and how well vehicles are recognised
 ./gradlew :app:preview --args="build/preview"          # every screen as a picture, without a phone
 ./gradlew :app:preview --args="build/preview riding android"   # some of them, in Android's look

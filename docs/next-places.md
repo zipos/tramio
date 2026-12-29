@@ -2,6 +2,8 @@
 
 Proposals. None of these has been written, recorded or approved yet.
 
+**Read this first.** The list was made to even out the subjects, not the map. Every second ride of 25 minutes across the city passes nothing to tell. All 42 places below would bring that to 33 %. One story at each of only eight stops would bring it to 29 %: Płowiecka, Osiedle Potok, Aleja Lotników, Ryżowa, Metro Kondratowicza, Polinezyjska, Conrada and Myśliborska. `./gradlew :tools:run --args="silence 25"` prints the stops as they stand now.
+
 **Why these.** Of the 159 stories, 57 are mainly about history, 32 about architecture, 23 about transport, 18 about city life, 15 about culture, 10 about people and 4 about nature. 41 belong to the occupation, the ghetto or the 1944 Uprising. 76 lie within 2.5 km of the centre, 6 on the right bank, and none in Bielany, Targówek, Praga-Południe or Ursynów. The list below has six places for each topic, none of them from the occupation, the ghetto or the Uprising.
 
 **How far to trust this.** One agent proposed the places. Three others then tried to prove every sentence wrong: 6 held, 36 had to be corrected, mostly because Wikipedia states a legend as a fact or is out of date. What stands here is the corrected version. "Mind" says what they could not confirm, what is out of date and what would be in bad taste. Every story still needs the usual list of claims with sources before it is recorded, and somebody has to look whether the place can really be seen from the vehicle.
