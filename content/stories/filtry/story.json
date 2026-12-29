@@ -11,12 +11,10 @@
   },
   "pointsAt": true,
   "reachM": 270,
-  "priority": 75,
+  "priority": 94,
   "topics": [
-    "transport",
-    "architecture"
+    "how"
   ],
-  "strand": "partitions",
   "wiki": {
     "pl": "Zespół Stacji Filtrów w Warszawie",
     "en": "Lindley Filters"

@@ -12,15 +12,14 @@
   "pointsAt": true,
   "reachM": 100,
   "priority": 80,
-  "topics": [
-    "history"
-  ],
-  "strand": "interwar",
+  "topics": [],
   "wiki": {
     "pl": "Zamach na Gabriela Narutowicza",
     "en": "Assassination of Gabriel Narutowicz"
   },
   "tone": "standard",
+  "retired": true,
+  "retiredBecause": "One story about the gallery is enough.",
   "text": {
     "pl": "Zachęta to galeria sztuki. Szesnastego grudnia {1922|tysiąc dziewięćset dwudziestego drugiego} roku zwiedzał tu wystawę Gabriel Narutowicz, pierwszy prezydent Polski. Malarz Eligiusz Niewiadomski strzelił do niego trzy razy. Od zaprzysiężenia minęło pięć dni. Galeria działa dalej w tym samym budynku, a jedna z jej sal nosi imię prezydenta.",
     "en": "The Zachęta is an art gallery. On the sixteenth of December {1922|nineteen twenty-two} Gabriel Narutowicz, the first president of Poland, was looking round an exhibition here when a painter, Eligiusz Niewiadomski, shot him three times. He had been sworn in five days earlier. The gallery is still in the same building, and one of its rooms carries his name."

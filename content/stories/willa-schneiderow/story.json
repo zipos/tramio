@@ -11,12 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 80,
-  "priority": 75,
+  "priority": 80,
   "topics": [
-    "architecture",
-    "city"
+    "glitches",
+    "towers"
   ],
-  "strand": "partitions",
   "wiki": {
     "pl": "Jelonki (Warszawa)",
     "en": "Jelonki"

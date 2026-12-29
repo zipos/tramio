@@ -11,12 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 60,
-  "priority": 66,
+  "priority": 92,
   "topics": [
-    "city",
+    "names",
     "history"
   ],
-  "strand": "communist",
   "wiki": {
     "pl": "Ulica Kubusia Puchatka w Warszawie",
     "en": "Kubusia Puchatka Street, Warsaw"

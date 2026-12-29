@@ -11,12 +11,11 @@
   },
   "pointsAt": false,
   "reachM": 100,
-  "priority": 80,
+  "priority": 88,
   "topics": [
-    "city",
-    "history"
+    "food",
+    "names"
   ],
-  "strand": "occupation",
   "wiki": {
     "pl": "Kercelak"
   },

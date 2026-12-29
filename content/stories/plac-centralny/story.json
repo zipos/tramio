@@ -11,12 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 100,
-  "priority": 70,
+  "priority": 86,
   "topics": [
-    "architecture",
-    "history"
+    "glitches",
+    "walls"
   ],
-  "strand": "interwar",
   "wiki": {
     "pl": "Muzeum Sztuki Nowoczesnej w Warszawie",
     "en": "Museum of Modern Art, Warsaw"

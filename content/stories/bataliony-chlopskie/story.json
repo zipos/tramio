@@ -12,15 +12,14 @@
   "pointsAt": true,
   "reachM": 110,
   "priority": 62,
-  "topics": [
-    "history"
-  ],
-  "strand": "occupation",
+  "topics": [],
   "wiki": {
     "pl": "Bataliony Chłopskie",
     "en": "Peasant Battalions"
   },
   "tone": "standard",
+  "retired": true,
+  "retiredBecause": "One more war monument.",
   "text": {
     "pl": "Ogromny kłos zboża, przed którym idą żołnierze i sanitariuszki, to pomnik Batalionów Chłopskich, drugiej co do wielkości podziemnej armii w okupowanej Polsce. Broniły wsi przed rabunkiem i wysiedleniami. Pomnik odsłonięto w {2019|dwa tysiące dziewiętnastym} roku, siedemdziesiąt dziewięć lat po ich powstaniu.",
     "en": "The giant ear of grain, with soldiers and nurses marching in front of it, commemorates the Peasant Battalions, the second-largest underground army in occupied Poland. They defended villages against plunder and against the expulsion of whole communities. Their monument in Warsaw went up in {2019|twenty nineteen}, seventy-nine years after they were formed."

@@ -11,9 +11,10 @@
   },
   "pointsAt": false,
   "reachM": 60,
-  "priority": 65,
+  "priority": 78,
   "topics": [
-    "transport"
+    "how",
+    "rails"
   ],
   "wiki": {
     "pl": "Warszawa Główna Towarowa"

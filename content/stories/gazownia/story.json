@@ -11,11 +11,10 @@
   },
   "pointsAt": true,
   "reachM": 90,
-  "priority": 80,
+  "priority": 78,
   "topics": [
-    "transport"
+    "how"
   ],
-  "strand": "partitions",
   "wiki": {
     "pl": "Gazownia na Woli",
     "en": "Warsaw Gasworks Museum"

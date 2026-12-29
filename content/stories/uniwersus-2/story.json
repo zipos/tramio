@@ -12,14 +12,13 @@
   "pointsAt": true,
   "reachM": 100,
   "priority": 66,
-  "topics": [
-    "architecture"
-  ],
-  "strand": "communist",
+  "topics": [],
   "wiki": {
     "pl": "Uniwersus"
   },
   "tone": "standard",
+  "retired": true,
+  "retiredBecause": "One story about the building is enough.",
   "text": {
     "pl": "Szara granitowa bryła na cofniętym parterze to Uniwersus. Miał pokazywać osiągnięcia radzieckiej techniki, a otwarto go jako księgarnię. Został Misterem Warszawy za rok {1980|tysiąc dziewięćset osiemdziesiąty}, jako ostatni budynek. Potem właściciel chciał go zburzyć i postawić wieżowiec. Dziś budynek jest zabytkiem.",
     "en": "The grey granite block standing on a recessed ground floor is the Uniwersus. It was meant to exhibit the achievements of Soviet technology and opened as a bookshop instead. It was named Mister Warsaw, best new building, for {1980|nineteen eighty}, the last one to win the title. Later its owner wanted to replace it with a tower. It became a listed monument instead."

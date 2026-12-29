@@ -2,6 +2,7 @@ package app.tramio.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
@@ -18,6 +19,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.tramio.core.network.Service
 import app.tramio.core.story.Language
 import kotlin.math.min
@@ -108,6 +110,9 @@ fun Text(
     modifier: Modifier = Modifier,
     lines: Int = Int.MAX_VALUE,
 ) = BasicText(text, modifier, style.copy(color = color), maxLines = lines, overflow = TextOverflow.Ellipsis)
+
+/** For a title on one line: as large as [style] asks for, and smaller only where that would not fit. */
+fun fitting(style: TextStyle): TextAutoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = style.fontSize, stepSize = 0.5.sp)
 
 /**
  * A rectangle whose corners flow into the sides instead of meeting them where a circle ends.

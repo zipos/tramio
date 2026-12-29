@@ -11,9 +11,10 @@
   },
   "pointsAt": true,
   "reachM": 80,
-  "priority": 68,
+  "priority": 88,
   "topics": [
-    "architecture"
+    "towers",
+    "walls"
   ],
   "wiki": {
     "pl": "Kamienica pod Gigantami w Warszawie"

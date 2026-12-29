@@ -11,9 +11,9 @@
   },
   "pointsAt": false,
   "reachM": 120,
-  "priority": 66,
+  "priority": 78,
   "topics": [
-    "people"
+    "history"
   ],
   "strand": "after-1989",
   "wiki": {

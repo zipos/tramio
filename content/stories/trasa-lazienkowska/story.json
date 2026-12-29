@@ -11,12 +11,11 @@
   },
   "pointsAt": false,
   "reachM": 100,
-  "priority": 60,
+  "priority": 90,
   "topics": [
-    "culture",
-    "transport"
+    "screen",
+    "rails"
   ],
-  "strand": "communist",
   "wiki": {
     "pl": "Czterdziestolatek",
     "en": "Being Forty"

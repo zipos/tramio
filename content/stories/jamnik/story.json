@@ -11,11 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 120,
-  "priority": 82,
+  "priority": 90,
   "topics": [
-    "architecture"
+    "names",
+    "towers"
   ],
-  "strand": "communist",
   "wiki": {
     "pl": "Jamnik (budynek)",
     "en": "Dachshund (building)"

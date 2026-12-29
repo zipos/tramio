@@ -11,11 +11,10 @@
   },
   "pointsAt": true,
   "reachM": 380,
-  "priority": 80,
+  "priority": 92,
   "topics": [
-    "architecture"
+    "towers"
   ],
-  "strand": "after-1989",
   "wiki": {
     "pl": "Varso",
     "en": "Varso"

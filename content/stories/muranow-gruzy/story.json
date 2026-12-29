@@ -12,16 +12,14 @@
   "pointsAt": false,
   "reachM": 200,
   "priority": 88,
-  "topics": [
-    "history",
-    "architecture"
-  ],
-  "strand": "ghetto",
+  "topics": [],
   "wiki": {
     "pl": "Muranów",
     "en": "Muranów"
   },
   "tone": "memorial",
+  "retired": true,
+  "retiredBecause": "Said better by the story about the estate.",
   "text": {
     "pl": "Osiedle wokół nas stoi na gruzach getta. Części nie wywieziono, tylko wyrównano i postawiono na niej domy, dlatego niektóre podwórka są wyżej niż chodnik. Z czasem część budynków zaczęła osiadać i trzeba je było wzmocnić. Systematycznych ekshumacji nigdy tu nie prowadzono. Na budowach wciąż znajduje się ludzkie kości.",
     "en": "The housing on both sides of the street stands on the rubble of the ghetto. Not all of it was taken away. Some was levelled and built on, which is why certain courtyards are higher than the pavement. In time some of the buildings began to settle and had to be reinforced. There was never a systematic search for the dead. Human bones are still found when foundations are dug."

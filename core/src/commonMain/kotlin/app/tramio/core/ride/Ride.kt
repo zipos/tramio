@@ -5,6 +5,7 @@ import app.tramio.core.geo.Point
 import app.tramio.core.network.Pattern
 import app.tramio.core.story.Language
 import app.tramio.core.story.StoryLibrary
+import kotlin.math.floor
 
 enum class RideEnd { TERMINUS, LEFT_VEHICLE, STOPPED }
 
@@ -152,6 +153,8 @@ class Ride(
         val cue = slot.cue
         if (time < cue.earliest - START_EARLY) return false
         val left = toGo(cue, along, time, now)
+        // The plan closes a little before the terminus. If it crawls there, what is at the last stop is told now or never.
+        if (time + CLOSING >= floor(cue.latest) && tracker.speed >= STANDS) return true
         // Moved ahead of its best moment, because there is more to tell right after it.
         val pressed = slot.start < cue.ideal - START_EARLY && slot.start <= time + START_EARLY
         return left <= if (pressed) cue.most else cue.lead
@@ -161,10 +164,10 @@ class Ride(
     private fun toGo(cue: Cue, along: Double, time: Double, now: Long): Double {
         val metres = cue.along - along
         if (metres <= 0) return 0.0
-        if (tracker.isGuessing(now)) return cue.level - time
+        if (tracker.isGuessing(now)) return (cue.level - time) / cue.brisk
         // It will not stay as slow as it is while it pulls away. And if it stands, nobody knows for how long.
         val pace = if (tracker.speed < STANDS) CRAWL else 0.75 * tracker.speed + 0.25 * pattern.cruiseAt(along)
-        return metres / pace + STOPS * pattern.stopsBetween(along + 20, cue.along - 10)
+        return metres / pace + STOPS * pattern.stopsBetween(along + 20, minOf(cue.along - 10, pattern.stopAlong.last()))
     }
 
     /** Seconds of silence still to come. The plan counts by the timetable, and a fast tram must not lose what it promised. */
@@ -235,6 +238,8 @@ class Ride(
     private companion object {
         /** Seconds: the plan counts in whole ones, so what is due now may be up to one ahead. */
         const val START_EARLY = 1.0
+        /** As much of the timetable as may go by from one look at the plan to the next. */
+        const val CLOSING = 2.0
         /** Metres a second below which it is as good as standing, and what to reckon with then. */
         const val STANDS = 1.2
         const val CRAWL = 2.0

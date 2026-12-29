@@ -11,12 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 80,
-  "priority": 55,
+  "priority": 74,
   "topics": [
-    "culture",
-    "architecture"
+    "towers",
+    "glitches"
   ],
-  "strand": "interwar",
   "wiki": {
     "pl": "Meczet w Warszawie (Wilanów)",
     "en": "Wilanów Mosque"

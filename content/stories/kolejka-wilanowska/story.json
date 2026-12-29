@@ -11,11 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 80,
-  "priority": 62,
+  "priority": 76,
   "topics": [
-    "transport"
+    "rails",
+    "names"
   ],
-  "strand": "partitions",
   "wiki": {
     "pl": "Kolej wilanowska"
   },

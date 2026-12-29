@@ -179,12 +179,16 @@ private val shots = listOf(
     Shot("directions", press = { tap(206f, 880f); tap(140f, 300f) }) { model.load(); model.onScreen(true); model.tick() },
     Shot("lines-down", press = { tap(206f, 880f); repeat(4) { drag(800f, 180f) } }) { model.load(); model.onScreen(true); model.tick() },
     Shot("settings", press = { tap(376f, 40f) }) { model.load(); model.onScreen(true); model.tick() },
-    Shot("topics", press = { tap(376f, 40f); tap(200f, 140f) }) { model.load(); model.onScreen(true); model.tick(); model.choose(Taste(Topic.entries.toSet() - Topic.HISTORY - Topic.PEOPLE, Amount.MANY)) },
+    Shot("topics", press = { tap(376f, 40f); tap(200f, 140f) }) { model.load(); model.onScreen(true); model.tick(); model.choose(Taste(Topic.entries.toSet() - Topic.HISTORY - Topic.WORK, Amount.MANY)) },
+    Shot("topics-en", language = Language.EN, press = { tap(376f, 40f); tap(200f, 140f) }) { model.load(); model.onScreen(true); model.tick() },
+    // Letters twice as large, on a narrow phone.
+    Shot("large-settings", wide = 360, font = 2f, press = { tap(324f, 40f) }) { model.load(); model.onScreen(true); model.tick() },
+    Shot("large-topics", language = Language.EN, wide = 360, font = 2f, press = { tap(324f, 40f); tap(180f, 230f) }) { model.load(); model.onScreen(true); model.tick() },
     Shot("sources", press = { tap(376f, 40f); tap(200f, 466f) }) { model.load(); model.onScreen(true); model.tick() },
     Shot("licences", press = { tap(376f, 40f); tap(200f, 466f); tap(200f, 372f); settle() }) { model.load(); model.onScreen(true); model.tick() },
     Shot("narrow", language = Language.EN, wide = 360) { model.load(); drive(route("13", "Kawęczyńska"), 900.0, 90, live = true) },
-    Shot("narrow-lines", language = Language.EN, wide = 360, dark = true, press = { tap(180f, 880f); tap(140f, 300f) }) { model.load(); model.choose(Taste(setOf(Topic.NATURE), Amount.ALL)); model.onScreen(true); model.tick() },
-    Shot("hidden") { model.load(); model.choose(Taste(setOf(Topic.NATURE), Amount.ALL)); drive(route("523", ""), 900.0, 90, live = true) },
+    Shot("narrow-lines", language = Language.EN, wide = 360, dark = true, press = { tap(180f, 880f); tap(140f, 300f) }) { model.load(); model.choose(Taste(setOf(Topic.WILD), Amount.ALL)); model.onScreen(true); model.tick() },
+    Shot("hidden") { model.load(); model.choose(Taste(setOf(Topic.WILD), Amount.ALL)); drive(route("523", ""), 900.0, 90, live = true) },
 )
 
 /** Android's schemes for a few wallpapers, made the way the phone makes them. */

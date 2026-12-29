@@ -11,12 +11,11 @@
   },
   "pointsAt": false,
   "reachM": 160,
-  "priority": 82,
+  "priority": 84,
   "topics": [
-    "history",
-    "architecture"
+    "glitches",
+    "history"
   ],
-  "strand": "uprising-1944",
   "wiki": {
     "pl": "Kolumna Zygmunta III Wazy",
     "en": "Sigismund's Column"

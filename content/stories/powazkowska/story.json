@@ -11,12 +11,10 @@
   },
   "pointsAt": true,
   "reachM": 100,
-  "priority": 66,
+  "priority": 76,
   "topics": [
-    "architecture",
-    "history"
+    "glitches"
   ],
-  "strand": "partitions",
   "wiki": {
     "pl": "Kościół św. Karola Boromeusza w Warszawie (Powązki)"
   },

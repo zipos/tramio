@@ -11,9 +11,10 @@
   },
   "pointsAt": true,
   "reachM": 100,
-  "priority": 50,
+  "priority": 86,
   "topics": [
-    "city"
+    "names",
+    "screen"
   ],
   "wiki": {
     "pl": "Bajki z mchu i paproci",

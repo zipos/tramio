@@ -11,12 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 90,
-  "priority": 74,
+  "priority": 84,
   "topics": [
-    "history",
-    "architecture"
+    "glitches",
+    "history"
   ],
-  "strand": "royal",
   "wiki": {
     "pl": "Świątynia Opatrzności Bożej w Warszawie",
     "en": "Temple of Divine Providence"

@@ -12,16 +12,14 @@
   "pointsAt": true,
   "reachM": 80,
   "priority": 82,
-  "topics": [
-    "culture",
-    "history"
-  ],
-  "strand": "jewish-warsaw",
+  "topics": [],
   "wiki": {
     "pl": "Pozdrowienia z Alej Jerozolimskich",
     "en": "Greetings from Jerusalem Avenue"
   },
   "tone": "standard",
+  "retired": true,
+  "retiredBecause": "One story about the palm tree is enough.",
   "text": {
     "pl": "Sztuczna palma Joanny Rajkowskiej stoi na rondzie w Alejach Jerozolimskich i o tę nazwę właśnie chodzi. W latach siedemdziesiątych osiemnastego wieku za miastem założono żydowską osadę, Nową Jerozolimę. Osady dawno nie ma, została droga, która do niej prowadziła. Palm miał być cały szpaler. Skończyło się na jednej.",
     "en": "The artificial palm on the roundabout is the work of the artist Joanna Rajkowska. It stands on Jerusalem Avenue, and the name is the point. In the seventeen-seventies a Jewish settlement called New Jerusalem was founded outside the town. The settlement is long gone; the road that led to it is still here. There was meant to be a whole row of palms. It ended up as one."

@@ -11,7 +11,7 @@
   },
   "pointsAt": true,
   "reachM": 200,
-  "priority": 86,
+  "priority": 80,
   "topics": [
     "history"
   ],

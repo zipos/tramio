@@ -11,12 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 180,
-  "priority": 70,
+  "priority": 74,
   "topics": [
-    "history",
-    "architecture"
+    "glitches",
+    "history"
   ],
-  "strand": "partitions",
   "wiki": {
     "pl": "Fort W Twierdzy Warszawa",
     "en": "Warsaw Fortress"

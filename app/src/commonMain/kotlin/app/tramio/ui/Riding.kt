@@ -86,7 +86,7 @@ fun Riding(model: AppModel, ride: RideState, sheet: SheetState, measured: Modifi
             item(key = "coming") { Section(Tramio.text.comingUp) }
             itemsIndexed(coming, key = { _, it -> "u" + it.story.id }) { i, slot ->
                 val detail = listOfNotNull(Tramio.text.inMinutes(minutesTo(ride, slot)), Tramio.text.side(slot.cue.side)?.lowercase()).joinToString("  ·  ")
-                Tramio.look.StoryRow(slot.story.photo, slot.story.name[model.language], detail, RowEnd.PLAY, null, null, service, Place(i, coming.size)) { model.tell(slot.story.id) }
+                Tramio.look.StoryRow(slot.story, slot.story.name[model.language], detail, RowEnd.PLAY, null, null, service, Place(i, coming.size)) { model.tell(slot.story.id) }
             }
         }
         if (ride.told.isNotEmpty()) {
@@ -105,7 +105,7 @@ fun Riding(model: AppModel, ride: RideState, sheet: SheetState, measured: Modifi
                 .clip(if (open == 0f) Tramio.look.thumb else Smooth(lerp(13.dp, Tramio.look.heroCorner, open)))
                 .then(if (open < 0.5f) Modifier.press(cue.story.name[model.language]) { onDetent(Detent.FIT) } else Modifier),
         ) {
-            Crossfade(cue.story, animationSpec = tween(500)) { Picture(it.photo, tint, Modifier.fillMaxSize()) }
+            Crossfade(cue.story, animationSpec = tween(500)) { Picture(it, tint, Modifier.fillMaxSize()) }
             if (pictured && open > 0.6f) Row(Modifier.align(Alignment.BottomStart).padding(12.dp).alpha((open - 0.6f) / 0.4f), Arrangement.spacedBy(6.dp)) { Tag(cue, ride, null) }
         }
     }
@@ -193,8 +193,8 @@ internal fun Section(title: String) = Text(title, Tramio.type.heading, modifier 
 @Composable
 internal fun ToldRow(cue: Cue, model: AppModel, service: Service, place: Place) {
     val article = cue.story.wiki?.link(model.language)
-    val watch = cue.story.video?.let { Also(Tramio.icons.video, Tramio.text.video(it.by)) { model.phone.open(it.url) } }
-    Tramio.look.StoryRow(cue.story.photo, cue.story.name[model.language], null, if (article != null) RowEnd.READ else RowEnd.DONE, article?.let { toArticle(it, model) }, watch, service, place, article?.let { { model.phone.open(it.url) } })
+    val watch = cue.story.video?.let { Also(Tramio.icons.video, Tramio.text.video(it.by)) { model.watch(it) } }
+    Tramio.look.StoryRow(cue.story, cue.story.name[model.language], null, if (article != null) RowEnd.READ else RowEnd.DONE, article?.let { toArticle(it, model) }, watch, service, place, article?.let { { model.phone.open(it.url) } })
 }
 
 @Composable
@@ -205,7 +205,7 @@ private fun toArticle(article: Article, model: AppModel) = if (article.language 
 private fun Further(story: Story, model: AppModel) {
     val article = story.wiki?.link(model.language)
     if (article != null || story.video != null) FlowRow(Modifier.padding(start = Edge, end = Edge, top = 14.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) {
-        story.video?.let { Tramio.look.OutLink(Tramio.text.video(it.by), Tramio.icons.video) { model.phone.open(it.url) } }
+        story.video?.let { Tramio.look.OutLink(Tramio.text.video(it.by), Tramio.icons.video) { model.watch(it) } }
         if (article != null) Tramio.look.OutLink(toArticle(article, model), Tramio.icons.out) { model.phone.open(article.url) }
     }
 }
@@ -238,8 +238,8 @@ fun Ended(model: AppModel, ride: RideState, sheet: SheetState, measured: Modifie
             val t = Tramio.text
             Text(t.ended, Tramio.type.large)
             Text(if (ride.told.isEmpty()) t.endedNone else t.endedTold(ride.told.size), Tramio.type.body, Tramio.colors.soft, Modifier.padding(top = 6.dp))
-            if (ride.told.isNotEmpty()) Row(Modifier.padding(top = 18.dp), Arrangement.spacedBy(8.dp)) {
-                ride.told.takeLast(5).forEach { Thumb(it.story.photo, Tramio.colors.of(service).ink, 56.dp) }
+            if (ride.told.isNotEmpty()) FlowRow(Modifier.padding(top = 18.dp), Arrangement.spacedBy(8.dp), maxLines = 1) {
+                ride.told.takeLast(5).forEach { Thumb(it.story, Tramio.colors.of(service).ink, 56.dp) }
             }
             Tramio.look.MainButton(t.again, Purpose.DONE, null, null, Modifier.fillMaxWidth().padding(top = 24.dp)) { model.again() }
         }

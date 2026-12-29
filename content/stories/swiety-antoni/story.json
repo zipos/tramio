@@ -12,15 +12,14 @@
   "pointsAt": true,
   "reachM": 100,
   "priority": 68,
-  "topics": [
-    "architecture"
-  ],
-  "strand": "royal",
+  "topics": [],
   "wiki": {
     "pl": "Kościół św. Antoniego z Padwy w Warszawie (Czerniaków)",
     "en": "St. Anthony of Padua Church (Czerniaków)"
   },
   "tone": "standard",
+  "retired": true,
+  "retiredBecause": "A church without anything odd about it.",
   "text": {
     "pl": "Kościół świętego Antoniego jest z końca siedemnastego wieku i nigdy go nie przebudowano. Marszałek Lubomirski zamówił go u Tylmana z Gameren jako rodzinne mauzoleum. W środku jest żelazna krata ze śladami kul z powstania. To druga krata: kowal prawdopodobnie pomylił wymiary, pierwsza wyszła za duża i trafiła do dominikanów.",
     "en": "Saint Anthony's church was finished in the {1690s|sixteen-nineties} and never remodelled. Its founder, a Crown Marshal called Lubomirski, meant it as a mausoleum for his family. Inside is an iron screen marked by bullets from the Uprising of {1944|nineteen forty-four}. It is the second one. The blacksmith apparently got his measurements wrong, and the first, too big for the doorway, went to the Dominicans across town."

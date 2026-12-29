@@ -11,12 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 90,
-  "priority": 75,
+  "priority": 82,
   "topics": [
-    "people",
-    "history"
+    "screen",
+    "names"
   ],
-  "strand": "partitions",
   "wiki": {
     "pl": "Marcin Kasprzak",
     "en": "Marcin Kasprzak"

@@ -11,12 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 200,
-  "priority": 76,
+  "priority": 86,
   "topics": [
-    "architecture",
-    "history"
+    "screen",
+    "towers"
   ],
-  "strand": "uprising-1944",
   "wiki": {
     "pl": "Hotel Warszawa w Warszawie",
     "en": "Prudential House"

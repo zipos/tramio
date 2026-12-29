@@ -11,12 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 100,
-  "priority": 70,
+  "priority": 68,
   "topics": [
-    "city",
-    "history"
+    "how",
+    "wild"
   ],
-  "strand": "partitions",
   "wiki": {
     "pl": "Glinianki Jelonek"
   },

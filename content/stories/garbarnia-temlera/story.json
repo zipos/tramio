@@ -12,15 +12,14 @@
   "pointsAt": true,
   "reachM": 100,
   "priority": 76,
-  "topics": [
-    "history"
-  ],
-  "strand": "ghetto",
+  "topics": [],
   "wiki": {
     "pl": "Fabryka Garbarska Temler i Szwede w Warszawie",
     "en": "Fragments of the ghetto walls in Warsaw"
   },
   "tone": "memorial",
+  "retired": true,
+  "retiredBecause": "One more destroyed factory.",
   "text": {
     "pl": "Dawna garbarnia Temlera i Szwedego była jedną z największych w Królestwie Polskim. W listopadzie {1940|tysiąc dziewięćset czterdziestego} roku Niemcy zamknęli getto i ogrodzenie fabryki stało się jego murem. Kawałek tego muru, od strony Stawek, stoi do dziś.",
     "en": "The Temler and Szwede tannery was once among the largest in the Russian-ruled Kingdom of Poland. When the Germans sealed the ghetto in November {1940|nineteen forty}, the factory's wall became the ghetto wall. A piece of it, on the Stawki Street side, is still standing."

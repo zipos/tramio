@@ -11,12 +11,11 @@
   },
   "pointsAt": false,
   "reachM": 130,
-  "priority": 78,
+  "priority": 86,
   "topics": [
-    "city",
-    "culture"
+    "glitches",
+    "names"
   ],
-  "strand": "royal",
   "wiki": {
     "pl": "Plac Trzech Krzyży w Warszawie",
     "en": "Three Crosses Square"

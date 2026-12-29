@@ -11,12 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 70,
-  "priority": 75,
+  "priority": 82,
   "topics": [
-    "culture",
-    "history"
+    "walls",
+    "screen"
   ],
-  "strand": "ghetto",
   "wiki": {
     "pl": "Kino „Femina”"
   },

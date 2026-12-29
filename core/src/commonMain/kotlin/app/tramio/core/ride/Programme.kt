@@ -8,6 +8,7 @@ import app.tramio.core.network.Pattern
 import app.tramio.core.story.Language
 import app.tramio.core.story.Story
 import app.tramio.core.story.StoryLibrary
+import app.tramio.core.story.Topic
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.ceil
@@ -32,6 +33,8 @@ data class Cue(
     val most: Double,
     /** Spoken length including "On your right." */
     val seconds: Double,
+    /** How many times faster than its timetable the vehicle drives here when nothing holds it up. */
+    val brisk: Double,
 )
 
 /** A cue with the moment the voice should start. */
@@ -58,12 +61,16 @@ class Programme(
     private val heard: Set<String> = emptySet(),
     private val taste: Taste = Taste(),
 ) {
+    /** Whoever wants to hear about nothing but history gets all of it. */
+    private val pinched = taste.topics.size > 1
+
     /** Everything this route passes, in the order it passes it. One story per subject. */
     val cues: List<Cue> = library.stories
         .filter(taste::wants)
         .mapNotNull(::cueFor)
         .groupBy { it.story.group }
-        .map { (_, same) -> same.maxWith(compareBy({ it.story.id !in heard }, { it.story.priority }, { it.story.id })) }
+        // Of a subject with a past and a present, the present comes first.
+        .map { (_, same) -> same.maxWith(compareBy({ it.story.id !in heard }, { !(pinched && it.past) }, { it.story.priority }, { it.story.id })) }
         .sortedBy { it.ideal }
 
     /** Seconds of silence after a story: time to look out of the window. */
@@ -77,6 +84,19 @@ class Programme(
     private val variety: Map<String, Double> = cues.filter { it.story.strand != null }.groupBy { family(it.story.strand!!) }.values.flatMap { same ->
         same.sortedWith(compareBy({ it.story.id in heard }, { -it.story.priority }, { it.story.id })).mapIndexed { i, cue -> cue.story.id to 1 / (1 + AGAIN * i) }
     }.toMap()
+
+    private val Cue.past get() = story.topics.firstOrNull() == Topic.HISTORY
+
+    /**
+     * The past comes in pinches: of [all] these stories the best one about it, and no other within
+     * [PINCH] of that one or of one in [told]. Left to themselves the wars would take over any ride
+     * through this city.
+     */
+    private fun pinch(all: List<Cue>, told: List<Cue>): List<Cue> {
+        val kept = told.toMutableList()
+        for (cue in all.filter { it.past }.sortedByDescending(::value)) if (kept.none { abs(it.ideal - cue.ideal) < PINCH }) kept += cue
+        return all.filter { !it.past || it in kept }
+    }
 
     private fun cueFor(story: Story): Cue? {
         if (story.modes != null && pattern.mode !in story.modes) return null
@@ -113,15 +133,18 @@ class Programme(
         // The first and last stretch: a story may start at once, and must fit before the terminus.
         val last = (pattern.seconds - LAST_WORD).coerceAtLeast(0.0)
         val latest = pattern.timeAt(until).coerceIn(0.0, last)
+        // The plan closes before a place beside the last stop comes up, so there the voice may not wait as long.
+        val leeway = if (latest >= last) LAST_WORD + 2 else 0.0
         return Cue(
             story, along, side,
             earliest = from.coerceIn(0.0, latest),
             ideal = (level - lead * brisk).coerceIn(from.coerceIn(0.0, latest), latest),
             latest = latest,
             level = level,
-            lead = lead,
-            most = most,
+            lead = maxOf(lead, leeway),
+            most = maxOf(most, leeway),
             seconds = seconds,
+            brisk = brisk,
         )
     }
 
@@ -153,25 +176,42 @@ class Programme(
         return sin(away) * from.distanceTo(place)
     }
 
-    private var table: Array<DoubleArray>? = null
-    private var tableFor: Set<String>? = null
+    /** What was still to come and what had been told of the past when the plan was last thought over, and what it has chosen from since. */
+    private var basis: Pair<List<Cue>, List<Cue>>? = null
     private var open: List<Cue> = emptyList()
+    private var table: Array<DoubleArray> = emptyArray()
 
     /**
      * The best line-up from [now] on, in seconds of a normal run. [done] are stories already told or
      * let go, by group.
      */
     fun plan(now: Double = 0.0, done: Set<String> = emptySet()): List<Slot> {
-        val worthFrom = table.takeIf { tableFor == done } ?: solve(done)
-        val end = worthFrom[0].size - 1
+        // A story of the past that went by untold stands in nobody's way.
+        val left = cues.filter { it.story.group !in done && !(pinched && it.past && it.latest < now) }
+        val told = if (pinched) cues.filter { it.past && it.story.group in done } else emptyList()
+        var slots = if (basis == left to told) lineUp(now) else null
+        // Nor does one that finds no room in the plan: then it is the turn of the next best.
+        val idle = mutableSetOf<String>()
+        while (slots == null || pinched && idle.addAll(open.filter { cue -> cue.past && slots.none { it.cue === cue } }.map { it.story.group })) {
+            basis = left to told
+            open = if (pinched) pinch(left.filter { it.story.group !in idle }, told) else left
+            table = solve(open)
+            slots = lineUp(now)
+        }
+        return slots
+    }
+
+    /** Reads the best line-up from [now] on out of the table. */
+    private fun lineUp(now: Double): List<Slot> {
+        val end = table[0].size - 1
         val slots = mutableListOf<Slot>()
         var t = ceil(now).toInt()
         for ((i, cue) in open.withIndex()) {
             if (t >= end) break
-            if (worthFrom[i][t] <= worthFrom[i + 1][t]) continue
+            if (table[i][t] <= table[i + 1][t]) continue
             // Its moment is the last second to which waiting costs nothing.
             var start = t
-            while (start < end && worthFrom[i][start + 1] == worthFrom[i][t]) start++
+            while (start < end && table[i][start + 1] == table[i][t]) start++
             slots += Slot(cue, start.toDouble())
             t = (start + cue.steps).coerceAtMost(end)
         }
@@ -181,10 +221,9 @@ class Programme(
     /**
      * Works backwards from the terminus: `table[i][t]` is the most worth that can still be told from
      * second t on with the cues from i on. One table answers the question for every moment of the
-     * ride, so it is only built again when a story has been told.
+     * ride, so it is only built again when there is something else to choose from.
      */
-    private fun solve(done: Set<String>): Array<DoubleArray> {
-        open = cues.filter { it.story.group !in done }
+    private fun solve(open: List<Cue>): Array<DoubleArray> {
         val end = (open.maxOfOrNull { it.latest.toInt() + it.steps } ?: 0) + 1
         val out = Array(open.size + 1) { DoubleArray(end + 1) }
         for (i in open.indices.reversed()) {
@@ -197,19 +236,23 @@ class Programme(
                 out[i][t] = best
             }
         }
-        table = out
-        tableFor = done.toSet()
         return out
     }
 
-    private val Cue.steps get() = ceil(seconds + silence).toInt()
+    /**
+     * Seconds of a normal run that a story and the silence after it take. While the voice speaks the
+     * vehicle may get ahead of them, and then the next place is gone too soon. Or it meets a red light.
+     */
+    private val Cue.steps get() = ceil(seconds * (1 + AHEAD * (brisk - 1)) + silence).toInt()
+
+    /** What a story is worth to this rider, told at its best moment. */
+    private fun value(cue: Cue) = (10 + cue.story.priority) * (if (cue.story.id in heard) HEARD_BEFORE else 1.0) * (variety[cue.story.id] ?: 1.0)
 
     private fun worth(cue: Cue, start: Double): Double {
         val early = start < cue.ideal
         val span = if (early) cue.ideal - cue.earliest else cue.latest - cue.ideal
         val off = if (span > 0) abs(start - cue.ideal) / span else 0.0
-        val fresh = if (cue.story.id in heard) HEARD_BEFORE else 1.0
-        return (10 + cue.story.priority) * fresh * (variety[cue.story.id] ?: 1.0) * (1 - (if (early) 0.3 else 0.5) * off * off) +
+        return value(cue) * (1 - (if (early) 0.3 else 0.5) * off * off) +
             // Of two plans as good as each other, the one that begins sooner.
             SOONER * (1 - cue.ideal / pattern.seconds)
     }
@@ -223,6 +266,10 @@ class Programme(
         private const val IN_SIGHT = 150.0
         /** Metres from its place at which a story about a street is still about this part of it. */
         private const val FAR = 350.0
+        /** Seconds of a normal run between two stories of the past. */
+        private const val PINCH = 1200.0
+        /** The part of the way between a normal run and a brisk one that a story is reckoned with. */
+        private const val AHEAD = 0.25
         /** How much less every further story of the same strand is worth. */
         private const val AGAIN = 0.2
         private const val SOONER = 0.5

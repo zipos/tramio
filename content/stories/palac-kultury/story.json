@@ -11,11 +11,10 @@
   },
   "pointsAt": true,
   "reachM": 400,
-  "priority": 90,
+  "priority": 95,
   "topics": [
-    "architecture"
+    "towers"
   ],
-  "strand": "communist",
   "wiki": {
     "pl": "Pałac Kultury i Nauki",
     "en": "Palace of Culture and Science"

@@ -11,12 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 170,
-  "priority": 75,
+  "priority": 82,
   "topics": [
-    "architecture",
-    "history"
+    "towers",
+    "work"
   ],
-  "strand": "after-1989",
   "wiki": {
     "pl": "Centrum LIM",
     "en": "LIM Center"

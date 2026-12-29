@@ -11,11 +11,11 @@
   },
   "pointsAt": false,
   "reachM": 100,
-  "priority": 80,
+  "priority": 86,
   "topics": [
-    "architecture"
+    "work",
+    "history"
   ],
-  "strand": "partitions",
   "wiki": {
     "pl": "Rogatki Mokotowskie",
     "en": "Mokotów Tollhouses"

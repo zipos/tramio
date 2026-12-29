@@ -117,12 +117,12 @@ class ProgrammeTest {
 
     @Test fun onlyChosenTopicsAreTold() {
         val stories = arrayOf(
-            story("tower", 1000.0, 30.0, topics = listOf(Topic.ARCHITECTURE)),
+            story("tower", 1000.0, 30.0, topics = listOf(Topic.TOWERS)),
             story("battle", 2000.0, 30.0, topics = listOf(Topic.HISTORY)),
-            story("station", 3000.0, 30.0, topics = listOf(Topic.TRANSPORT, Topic.ARCHITECTURE)),
+            story("station", 3000.0, 30.0, topics = listOf(Topic.RAILS, Topic.TOWERS)),
             story("untold", 4000.0, 30.0),
         )
-        assertEquals(listOf("tower", "station", "untold"), tasteful(Taste(setOf(Topic.ARCHITECTURE)), *stories).cues.map { it.story.id })
+        assertEquals(listOf("tower", "station", "untold"), tasteful(Taste(setOf(Topic.TOWERS)), *stories).cues.map { it.story.id })
         assertEquals(4, tasteful(Taste(), *stories).cues.size)
     }
 
@@ -137,9 +137,55 @@ class ProgrammeTest {
         }
     }
 
+    /** An hour through a city where something terrible happened on every corner. */
+    @Test fun historyComesInPinchesUnlessItIsAllOneWants() {
+        val long = Sample.pattern(9, "9", "Long", app.tramio.core.geo.Point(0.0, 0.0), app.tramio.core.geo.Point(36_000.0, 0.0))
+        val past = (1..35).map { story("past$it", it * 1000.0, 30.0, priority = 60 + it % 7, topics = listOf(Topic.HISTORY)) }
+        val rest = (1..35).map { story("now$it", it * 1000.0 + 500, 30.0, priority = 40, topics = listOf(Topic.HOW, Topic.HISTORY)) }
+        val stories = (past + rest).toTypedArray()
+        fun told(taste: Taste, heard: Set<String> = emptySet()) = Programme(long, library(*stories), Language.PL, heard, taste).plan()
+        val mixed = told(Taste()).filter { it.story.id.startsWith("past") }
+        assertTrue(mixed.size in 2..3, "${mixed.map { it.story.id }}")
+        for ((a, b) in mixed.zipWithNext()) assertTrue(b.start - a.start >= 1190, "${a.story.id}, ${b.story.id}")
+        assertTrue(mixed.all { it.story.priority >= 65 }, "the best of them: ${mixed.map { it.story.id }}")
+        assertEquals(35, told(Taste()).size - mixed.size, "the rest is all there")
+        // Tomorrow it is somebody else's turn.
+        val again = told(Taste(), mixed.map { it.story.id }.toSet()).filter { it.story.id.startsWith("past") }
+        assertTrue(again.size >= 2 && again.none { it in mixed }, "${again.map { it.story.id }}")
+        assertEquals(35, told(Taste(setOf(Topic.HISTORY))).count { it.story.id.startsWith("past") })
+        assertTrue(told(Taste(Topic.entries.toSet() - Topic.HISTORY)).none { it.story.id.startsWith("past") })
+    }
+
+    /** Boarding half way, or missing the best of them, must not cost the rider the rest of the past. */
+    @Test fun thePastThatWentByUntoldStandsInNobodysWay() {
+        val p = plan(story("best", 600.0, 30.0, priority = 90, topics = listOf(Topic.HISTORY)), story("next", 4000.0, 30.0, priority = 50, topics = listOf(Topic.HISTORY)))
+        assertEquals(listOf("best"), p.plan().map { it.story.id })
+        val behind = p.cues.first().latest + 1
+        assertEquals(listOf("next"), p.plan(behind).map { it.story.id })
+        assertEquals(emptyList(), p.plan(behind, done = setOf("best")).map { it.story.id }, "one has just been told")
+        assertEquals(listOf("best"), p.plan().map { it.story.id }, "and it can be asked about the beginning again")
+    }
+
+    @Test fun thePastThatFindsNoRoomGivesItsTurnToTheNext() {
+        // Two long stories about the present on either side leave no room for the best one about the past.
+        val told = plan(
+            story("before", 2700.0, 30.0, seconds = 40.0, priority = 95), story("best", 3000.0, 30.0, seconds = 40.0, priority = 60, topics = listOf(Topic.HISTORY)), story("after", 3300.0, 30.0, seconds = 40.0, priority = 95),
+            story("next", 5000.0, 30.0, priority = 40, topics = listOf(Topic.HISTORY)),
+        ).plan().map { it.story.id }
+        assertEquals(listOf("before", "after", "next"), told)
+    }
+
+    @Test fun ofASubjectWithAPastAndAPresentThePresentComesFirst() {
+        val now = story("now", 1000.0, 30.0, group = "castle", priority = 40, topics = listOf(Topic.SOON))
+        val then = story("then", 1000.0, 30.0, group = "castle", priority = 90, topics = listOf(Topic.HISTORY))
+        assertEquals(listOf("now"), plan(now, then).cues.map { it.story.id })
+        assertEquals(listOf("then"), plan(now, then, heard = setOf("now")).cues.map { it.story.id })
+        assertEquals(listOf("then"), tasteful(Taste(setOf(Topic.HISTORY)), now, then).cues.map { it.story.id })
+    }
+
     /** Pairs of places side by side, so that only one of each pair can be told. */
     @Test fun noChapterOfThePastDrownsOutTheOthers() {
-        val pairs = (1..5).flatMap { listOf(story("war$it", it * 900.0, 30.0, seconds = 80.0, priority = 80 - it, strand = if (it % 2 == 0) "occupation" else "uprising-1944"), story("other$it", it * 900.0, 30.0, seconds = 80.0, priority = 60, topics = listOf(Topic.CITY))) }
+        val pairs = (1..5).flatMap { listOf(story("war$it", it * 900.0, 30.0, seconds = 75.0, priority = 80 - it, strand = if (it % 2 == 0) "occupation" else "uprising-1944"), story("other$it", it * 900.0, 30.0, seconds = 75.0, priority = 60, topics = listOf(Topic.WORK))) }
         val told = plan(*pairs.toTypedArray()).plan().map { it.story.id }
         assertEquals(5, told.size)
         assertTrue("war1" in told, "the best of them is still told: $told")

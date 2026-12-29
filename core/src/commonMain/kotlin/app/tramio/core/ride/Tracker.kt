@@ -116,7 +116,7 @@ class Tracker(private val pattern: Pattern) {
     fun onTick(now: Long) {
         val gap = (now - lastFix) / 1000.0
         if (along == null || awaySince != null || gap < SILENT) return
-        val blind = (gap - SILENT).coerceAtMost(LOST)
+        val blind = gap.coerceAtMost(SILENT + LOST)
         along = pattern.alongAt(pattern.timeAt(fixAlong) + blind * 0.9).coerceAtLeast(fixAlong)
     }
 

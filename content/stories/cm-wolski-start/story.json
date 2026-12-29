@@ -11,12 +11,13 @@
   },
   "pointsAt": false,
   "reachM": 80,
-  "priority": 62,
-  "topics": [
-    "transport",
-    "history"
+  "modes": [
+    "tram"
   ],
-  "strand": "uprising-1944",
+  "priority": 70,
+  "topics": [
+    "rails"
+  ],
   "wiki": {
     "pl": "Trasa W-Z w Warszawie",
     "en": "East–West Route, Warsaw"
@@ -62,8 +63,5 @@
       "heading": 197
     },
     "cues": []
-  },
-  "modes": [
-    "tram"
-  ]
+  }
 }

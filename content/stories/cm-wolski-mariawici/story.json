@@ -12,15 +12,13 @@
   "pointsAt": true,
   "reachM": 110,
   "priority": 60,
-  "topics": [
-    "transport",
-    "architecture"
-  ],
-  "strand": "after-1989",
+  "topics": [],
   "wiki": {
     "pl": "Kościół Matki Boskiej Nieustającej Pomocy w Warszawie (stary)"
   },
   "tone": "standard",
+  "retired": true,
+  "retiredBecause": "A second story about the same church; the one about the cracks is kept.",
   "text": {
     "pl": "Te dwa kościoły należą do mariawitów. Starszy zaczął pękać, gdy obok puszczono tramwaje, więc parafia zbudowała drugi. Miasto też budowało po dwa razy. Na Kasprzaka i na Spacerowej zrezygnowało kiedyś z tramwaju, a po kilkudziesięciu latach ułożyło tory od nowa.",
     "en": "The two churches here belong to the Mariavites, a small Polish denomination. The older began to crack when trams started running past it, so the parish built a second. The city has had to build twice, too. On two streets it gave up its trams, then relaid the tracks decades later."

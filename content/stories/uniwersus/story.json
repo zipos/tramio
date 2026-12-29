@@ -11,11 +11,10 @@
   },
   "pointsAt": true,
   "reachM": 90,
-  "priority": 75,
+  "priority": 82,
   "topics": [
-    "architecture"
+    "towers"
   ],
-  "strand": "communist",
   "wiki": {
     "pl": "Uniwersus"
   },

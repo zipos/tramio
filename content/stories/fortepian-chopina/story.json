@@ -11,10 +11,9 @@
   },
   "pointsAt": true,
   "reachM": 100,
-  "priority": 80,
+  "priority": 86,
   "topics": [
-    "history",
-    "culture"
+    "history"
   ],
   "strand": "partitions",
   "wiki": {

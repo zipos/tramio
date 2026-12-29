@@ -11,12 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 150,
-  "priority": 80,
+  "priority": 88,
   "topics": [
-    "culture",
-    "history"
+    "screen",
+    "wild"
   ],
-  "strand": "occupation",
   "wiki": {
     "pl": "Pomnik Fryderyka Chopina w Warszawie",
     "en": "Statue of Frédéric Chopin (Warsaw)"

@@ -37,7 +37,7 @@ object Timing {
             .map { Drive(it.pattern, it.begins, it.ends, it::alongAt) }
     }
 
-    /** Rides that really took place: the positions of vehicles as written down by build/record_traces.py. */
+    /** Rides that really took place: the positions of vehicles as written down by tooling/record_traces.py. */
     fun recorded(network: Network, file: File): List<Drive> {
         class Seen(val at: Double, val here: Point)
         val seen = HashMap<Triple<String, String, String>, MutableMap<Long, Seen>>()

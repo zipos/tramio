@@ -11,12 +11,11 @@
   },
   "pointsAt": false,
   "reachM": 100,
-  "priority": 75,
+  "priority": 88,
   "topics": [
-    "history",
-    "transport"
+    "glitches",
+    "rails"
   ],
-  "strand": "occupation",
   "wiki": {
     "pl": "Plac Zbawiciela w Warszawie",
     "en": "Saviour Square"

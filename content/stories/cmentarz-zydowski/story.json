@@ -12,15 +12,14 @@
   "pointsAt": true,
   "reachM": 120,
   "priority": 90,
-  "topics": [
-    "history"
-  ],
-  "strand": "ghetto",
+  "topics": [],
   "wiki": {
     "pl": "Cmentarz żydowski w Warszawie (Wola)",
     "en": "Jewish Cemetery, Warsaw"
   },
   "tone": "memorial",
+  "retired": true,
+  "retiredBecause": "One story about the cemetery is enough.",
   "text": {
     "pl": "Cmentarz żydowski przy Okopowej założono w {1806|tysiąc osiemset szóstym} roku. Jest na nim około dwustu tysięcy nagrobków. Są też mogiły zbiorowe z getta. Leży w nich od kilkunastu do kilkudziesięciu tysięcy ludzi, bez nazwisk. Dokładne granice tych mogił ustalono dopiero w {2021|dwa tysiące dwudziestym pierwszym} roku.",
     "en": "The Jewish cemetery on Okopowa was founded in {1806|eighteen oh six} and has about two hundred thousand gravestones. It also holds mass graves from the ghetto. The estimates run from over ten thousand to several tens of thousands of people, without names. The exact outline of those graves was only established in {2021|twenty twenty-one}."

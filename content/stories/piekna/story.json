@@ -9,13 +9,13 @@
     "lat": 52.22454,
     "lon": 21.02365
   },
-  "pointsAt": true,
+  "pointsAt": false,
   "reachM": 100,
-  "priority": 70,
+  "priority": 74,
   "topics": [
-    "history"
+    "walls",
+    "names"
   ],
-  "strand": "after-1989",
   "wiki": {
     "pl": "Ambasada Stanów Zjednoczonych w Warszawie",
     "en": "Embassy of the United States, Warsaw"

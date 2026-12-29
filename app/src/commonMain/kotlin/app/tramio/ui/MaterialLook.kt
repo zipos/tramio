@@ -43,6 +43,7 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
@@ -89,6 +90,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.tramio.core.network.Service
 import app.tramio.core.story.Photo
+import app.tramio.core.story.Story
 import app.tramio.res.Res
 import app.tramio.res.flex_medium
 import app.tramio.res.flex_regular
@@ -309,7 +311,7 @@ class MaterialLook(private val colours: @Composable (dark: Boolean) -> ColorSche
         val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
         Column(Modifier.fillMaxSize().background(page).nestedScroll(scroll.nestedScrollConnection)) {
             LargeFlexibleTopAppBar(
-                { androidx.compose.material3.Text(title, Modifier.padding(start = 4.dp), maxLines = 2, overflow = TextOverflow.Ellipsis) },
+                { androidx.compose.material3.Text(title, Modifier.padding(start = 4.dp), maxLines = 1, overflow = TextOverflow.Ellipsis, autoSize = fitting(LocalTextStyle.current)) },
                 navigationIcon = {
                     val label = Tramio.text.goBack
                     val source = remember { MutableInteractionSource() }
@@ -376,7 +378,7 @@ class MaterialLook(private val colours: @Composable (dark: Boolean) -> ColorSche
     override fun Toggle(icon: ImageVector, name: String, count: Int, on: Boolean, onChange: (Boolean) -> Unit) = ToggleButton(
         on, onChange, icon = { Icon(icon, LocalContentColor.current, 20.dp) },
     ) {
-        Text(name, Tramio.type.label, LocalContentColor.current, lines = 1)
+        Text(name, Tramio.type.label, LocalContentColor.current, Modifier.weight(1f, fill = false), lines = 2)
         Text("  $count", Tramio.type.small, LocalContentColor.current.copy(alpha = 0.7f), lines = 1)
     }
 
@@ -402,10 +404,10 @@ class MaterialLook(private val colours: @Composable (dark: Boolean) -> ColorSche
     }
 
     @Composable
-    override fun StoryRow(photo: Photo?, name: String, detail: String?, end: RowEnd, says: String?, also: Also?, service: Service, place: Place, onClick: (() -> Unit)?) {
+    override fun StoryRow(story: Story, name: String, detail: String?, end: RowEnd, says: String?, also: Also?, service: Service, place: Place, onClick: (() -> Unit)?) {
         val inside: @Composable () -> Unit = {
             Row(Modifier.fillMaxWidth().padding(10.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
-                Thumb(photo, Tramio.colors.of(service).ink)
+                Thumb(story, Tramio.colors.of(service).ink)
                 Column(Modifier.weight(1f)) {
                     Text(name, Tramio.type.strong, lines = if (detail == null) 2 else 1)
                     if (detail != null) Text(detail, Tramio.type.label, Tramio.colors.soft, lines = 1)

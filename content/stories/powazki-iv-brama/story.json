@@ -10,6 +10,7 @@
     "lon": 20.97296
   },
   "pointsAt": true,
+  "reachM": 100,
   "along": [
     [
       52.2542,
@@ -20,16 +21,15 @@
       20.9731
     ]
   ],
-  "reachM": 100,
   "priority": 84,
-  "topics": [
-    "history"
-  ],
+  "topics": [],
   "wiki": {
     "pl": "Cmentarz Powązkowski w Warszawie",
     "en": "Powązki Cemetery"
   },
   "tone": "memorial",
+  "retired": true,
+  "retiredBecause": "One more story about the same cemetery.",
   "text": {
     "pl": "Mur przy ulicy to mur cmentarza Powązkowskiego, a przystanek nosi nazwę jego czwartej bramy. Nie jest to mur getta — najbardziej znane jego resztki stoją przy Siennej, Złotej i Walicowie, w centrum. Ale cmentarz żydowski przy Okopowej przylega do Powązek bezpośrednio. Dwie nekropolie leżą plecami do siebie.",
     "en": "The wall along the street belongs to Powązki cemetery, and the stop is named after its fourth gate. It is not a ghetto wall — the best-known fragments of that stand on Sienna, Złota and Waliców streets, in the centre. But the Jewish cemetery on Okopowa borders Powązki directly. The two burial grounds lie back to back."

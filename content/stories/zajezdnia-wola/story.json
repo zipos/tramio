@@ -11,11 +11,10 @@
   },
   "pointsAt": true,
   "reachM": 90,
-  "priority": 70,
+  "priority": 68,
   "topics": [
-    "transport"
+    "rails"
   ],
-  "strand": "partitions",
   "wiki": {
     "pl": "Wola (zajezdnia tramwajowa)",
     "en": "Trams in Warsaw"

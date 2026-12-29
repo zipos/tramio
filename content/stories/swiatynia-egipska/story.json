@@ -12,15 +12,14 @@
   "pointsAt": true,
   "reachM": 150,
   "priority": 66,
-  "topics": [
-    "architecture"
-  ],
-  "strand": "partitions",
+  "topics": [],
   "wiki": {
     "pl": "Świątynia Egipska w Warszawie",
     "en": "Łazienki Park"
   },
   "tone": "standard",
+  "retired": true,
+  "retiredBecause": "Cannot be seen, and too thin.",
   "text": {
     "pl": "Naprzeciwko ambasady Rosji, w głębi parku, jest Egipt. Świątynia Egipska z około {1822|tysiąc osiemset dwudziestego drugiego} roku ma kolumny w kształcie lotosu, obelisk na dachu i lwy, którym z pysków leje się woda. W jej tylnej części była szklarnia z figowcami. Całość postawiono na resztkach wału, który kiedyś opasywał Warszawę.",
     "en": "Across the road from the Russian embassy, deep in the park, is Egypt. The Egyptian Temple dates from about {1822|eighteen twenty-two}. It has lotus columns, an obelisk on the roof and lions that pour water from their mouths. Behind the façade there used to be a hothouse for fig trees. The whole thing sits on what was left of the earthwork that once ringed Warsaw."

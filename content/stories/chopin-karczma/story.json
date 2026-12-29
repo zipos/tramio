@@ -11,12 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 90,
-  "priority": 80,
+  "priority": 74,
   "topics": [
-    "people",
-    "culture"
+    "glitches",
+    "names"
   ],
-  "strand": "partitions",
   "wiki": {
     "pl": "Fryderyk Chopin",
     "en": "Frédéric Chopin"

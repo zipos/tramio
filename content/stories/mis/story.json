@@ -11,11 +11,10 @@
   },
   "pointsAt": true,
   "reachM": 80,
-  "priority": 85,
+  "priority": 90,
   "topics": [
-    "culture"
+    "screen"
   ],
-  "strand": "communist",
   "wiki": {
     "pl": "Glinianki Sznajdra",
     "en": "Teddy Bear (1981 film)"

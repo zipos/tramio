@@ -11,12 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 200,
-  "priority": 80,
+  "priority": 84,
   "topics": [
-    "architecture",
-    "transport"
+    "rails",
+    "towers"
   ],
-  "strand": "communist",
   "wiki": {
     "pl": "Dworzec Centralny im. Stanisława Moniuszki",
     "en": "Warszawa Centralna railway station"

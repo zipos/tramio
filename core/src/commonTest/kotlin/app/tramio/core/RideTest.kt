@@ -344,12 +344,21 @@ class RideTest {
         }
     }
 
+    /** The light is close enough to the house for the voice to begin, and the timetable says it is time. */
     @Test fun atARedLightItWaitsForTheVehicleToMove() {
         var stood = 0
-        val told = drive(story("house", 3200.0, 25.0, seconds = 15.0)) { along, _ -> if (along > 3040 && stood < 70) { stood++; 0.0 } else 9.0 }
+        val told = drive(story("house", 3200.0, 25.0, seconds = 15.0), from = 3175.0) { _, _ -> if (stood < 70) { stood++; 0.0 } else 9.0 }
         val at = told.single().second
         assertEquals(70, stood)
-        assertTrue(at in 3041.0..3190.0, "it begins at $at m")
+        assertTrue(at in 3176.0..3195.0, "it begins at $at m")
+    }
+
+    /** The plan closes a little before the terminus, and a place beside the last stop comes up only then. */
+    @Test fun theLastStopIsToldAboutBeforeTheRideIsOver() {
+        for (v in listOf(6.0, 9.0, 12.0)) {
+            val told = drive(story("loop", 6000.0, 10.0, seconds = 15.0, pointsAt = false, reach = 80.0), from = 4500.0) { _, _ -> v }
+            assertEquals(listOf("loop"), told.map { it.first.story.id }, "at $v m/s")
+        }
     }
 
     @Test fun besideAStopItSpeaksWhileTheVehicleStandsThere() {

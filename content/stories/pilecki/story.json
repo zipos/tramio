@@ -11,9 +11,8 @@
   },
   "pointsAt": true,
   "reachM": 80,
-  "priority": 80,
+  "priority": 84,
   "topics": [
-    "people",
     "history"
   ],
   "strand": "occupation",

@@ -9,13 +9,13 @@
     "lat": 52.2561,
     "lon": 21.0541
   },
-  "pointsAt": true,
+  "pointsAt": false,
   "reachM": 110,
-  "priority": 68,
+  "priority": 82,
   "topics": [
-    "transport"
+    "how",
+    "rails"
   ],
-  "strand": "after-1989",
   "wiki": {
     "pl": "Ulica Kawęczyńska w Warszawie"
   },

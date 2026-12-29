@@ -11,12 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 160,
-  "priority": 70,
+  "priority": 78,
   "topics": [
-    "architecture",
-    "history"
+    "towers",
+    "work"
   ],
-  "strand": "communist",
   "wiki": {
     "pl": "Ambasada Rosji w Polsce"
   },

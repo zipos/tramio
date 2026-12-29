@@ -11,12 +11,11 @@
   },
   "pointsAt": false,
   "reachM": 150,
-  "priority": 75,
+  "priority": 82,
   "topics": [
-    "history",
-    "city"
+    "names",
+    "history"
   ],
-  "strand": "jewish-warsaw",
   "wiki": {
     "pl": "Bożydar-Kałęczyn",
     "en": "Bożydar-Kałęczyn"

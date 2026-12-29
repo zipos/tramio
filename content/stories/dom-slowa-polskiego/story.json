@@ -11,12 +11,11 @@
   },
   "pointsAt": false,
   "reachM": 180,
-  "priority": 75,
+  "priority": 88,
   "topics": [
-    "city",
-    "transport"
+    "how",
+    "work"
   ],
-  "strand": "communist",
   "wiki": {
     "pl": "Dom Słowa Polskiego"
   },

@@ -11,11 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 70,
-  "priority": 90,
+  "priority": 95,
   "topics": [
-    "architecture"
+    "glitches",
+    "how"
   ],
-  "strand": "communist",
   "wiki": {
     "pl": "Kościół Narodzenia Najświętszej Maryi Panny w Warszawie",
     "en": "Church of the Nativity of the Blessed Virgin Mary, Warsaw"

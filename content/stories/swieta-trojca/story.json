@@ -11,12 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 130,
-  "priority": 70,
+  "priority": 84,
   "topics": [
-    "architecture",
-    "culture"
+    "screen",
+    "how"
   ],
-  "strand": "partitions",
   "wiki": {
     "pl": "Kościół Świętej Trójcy w Warszawie (Śródmieście)",
     "en": "Holy Trinity Church, Warsaw"

@@ -11,12 +11,10 @@
   },
   "pointsAt": false,
   "reachM": 200,
-  "priority": 80,
+  "priority": 84,
   "topics": [
-    "people",
-    "transport"
+    "how"
   ],
-  "strand": "partitions",
   "wiki": {
     "pl": "Fryderyk Chopin",
     "en": "Frédéric Chopin"

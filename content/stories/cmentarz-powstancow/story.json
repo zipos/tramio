@@ -11,7 +11,7 @@
   },
   "pointsAt": true,
   "reachM": 80,
-  "priority": 95,
+  "priority": 88,
   "topics": [
     "history"
   ],
@@ -76,7 +76,5 @@
       "heading": 67
     },
     "cues": []
-  },
-  "retired": true,
-  "retiredBecause": "Says almost the same as cmentarz-powstancow-2, about the same place."
+  }
 }

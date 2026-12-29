@@ -11,11 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 120,
-  "priority": 60,
+  "priority": 86,
   "topics": [
-    "architecture"
+    "glitches",
+    "towers"
   ],
-  "strand": "communist",
   "wiki": {
     "pl": "Kamienica Lejba Osnosa w Warszawie",
     "en": "Leib Osnos Tenement"

@@ -25,11 +25,11 @@
       20.888
     ]
   ],
-  "priority": 70,
+  "priority": 66,
   "topics": [
+    "glitches",
     "history"
   ],
-  "strand": "partitions",
   "wiki": {
     "pl": "Fort IV Twierdzy Warszawa",
     "en": "Warsaw Fortress"

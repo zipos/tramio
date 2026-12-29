@@ -11,12 +11,10 @@
   },
   "pointsAt": false,
   "reachM": 100,
-  "priority": 70,
+  "priority": 78,
   "topics": [
-    "culture",
-    "people"
+    "names"
   ],
-  "strand": "partitions",
   "wiki": {
     "pl": "Ludwik Zamenhof",
     "en": "L. L. Zamenhof"

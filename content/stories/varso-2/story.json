@@ -11,12 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 380,
-  "priority": 70,
+  "priority": 84,
   "topics": [
-    "architecture",
-    "nature"
+    "glitches",
+    "wild"
   ],
-  "strand": "after-1989",
   "wiki": {
     "pl": "Varso",
     "en": "Varso"

@@ -11,11 +11,11 @@
   },
   "pointsAt": false,
   "reachM": 250,
-  "priority": 85,
+  "priority": 88,
   "topics": [
-    "transport"
+    "soon",
+    "rails"
   ],
-  "strand": "interwar",
   "wiki": {
     "pl": "Lotnisko Chopina w Warszawie",
     "en": "Warsaw Chopin Airport"

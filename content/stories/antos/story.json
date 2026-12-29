@@ -11,11 +11,10 @@
   },
   "pointsAt": true,
   "reachM": 60,
-  "priority": 58,
+  "priority": 76,
   "topics": [
-    "culture"
+    "screen"
   ],
-  "strand": "partitions",
   "wiki": {
     "pl": "Antoś pierwszy raz w Warszawie"
   },

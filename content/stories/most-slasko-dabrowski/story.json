@@ -10,6 +10,7 @@
     "lon": 21.022
   },
   "pointsAt": false,
+  "here": true,
   "reachM": 60,
   "along": [
     [
@@ -25,11 +26,11 @@
       21.025
     ]
   ],
-  "priority": 85,
+  "priority": 88,
   "topics": [
-    "transport"
+    "rails",
+    "how"
   ],
-  "strand": "partitions",
   "wiki": {
     "pl": "Most Kierbedzia",
     "en": "Kierbedź Bridge"
@@ -82,6 +83,5 @@
       "heading": 55
     },
     "cues": []
-  },
-  "here": true
+  }
 }

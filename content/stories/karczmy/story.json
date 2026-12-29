@@ -11,11 +11,10 @@
   },
   "pointsAt": true,
   "reachM": 60,
-  "priority": 75,
+  "priority": 80,
   "topics": [
-    "city"
+    "food"
   ],
-  "strand": "partitions",
   "wiki": {
     "pl": "Ulica Połczyńska w Warszawie",
     "en": "Połczyńska Street, Warsaw"

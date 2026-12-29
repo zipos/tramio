@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.Dp
 import app.tramio.core.network.Service
 import app.tramio.core.story.Photo
+import app.tramio.core.story.Story
 
 /** What a big button is for. What that looks like is the look's business. */
 enum class Purpose {
@@ -100,5 +101,5 @@ interface Look {
     @Composable fun OutLink(text: String, icon: ImageVector, onClick: () -> Unit)
     @Composable fun <T> Switch(options: List<Pair<T, String>>, chosen: T, onChoose: (T) -> Unit)
     /** A place in a list, told or still to come. [says]: what a press does, for those who cannot see [end]. */
-    @Composable fun StoryRow(photo: Photo?, name: String, detail: String?, end: RowEnd, says: String?, also: Also?, service: Service, place: Place, onClick: (() -> Unit)?)
+    @Composable fun StoryRow(story: Story, name: String, detail: String?, end: RowEnd, says: String?, also: Also?, service: Service, place: Place, onClick: (() -> Unit)?)
 }

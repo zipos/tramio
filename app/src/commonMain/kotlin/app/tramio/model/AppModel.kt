@@ -26,6 +26,7 @@ import app.tramio.core.ride.Slot
 import app.tramio.core.ride.Taste
 import app.tramio.core.story.Language
 import app.tramio.core.story.Topic
+import app.tramio.core.story.Video
 import app.tramio.core.story.StoryLibrary
 import app.tramio.platform.Card
 import app.tramio.platform.Clip
@@ -68,7 +69,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     /** What the rider wants to hear. Kept as what they do not, so that a new topic is heard by all. */
     var taste by mutableStateOf(
         Taste(
-            Topic.entries.toSet() - phone.read("topics-off").orEmpty().split(' ').mapNotNull { name -> Topic.entries.find { it.name == name } }.toSet(),
+            Topic.entries.toSet() - phone.read("topics-off").orEmpty().split(' ').flatMap { name -> FORMER[name] ?: Topic.entries.filter { it.name == name } }.toSet(),
             phone.read("amount")?.let { name -> Amount.entries.find { it.name == name } } ?: Amount.ALL,
         ),
     ); private set
@@ -331,6 +332,12 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         spoken()
     }
 
+    /** A film and a story at the same time are one too many. The rest of the ride goes on. */
+    fun watch(film: Video) {
+        if (ride?.speaking != null) skip()
+        phone.open(film.url)
+    }
+
     fun back() {
         val p = phone.voice.playback.value
         val to = (p.seconds - 10).coerceAtLeast(0.0)
@@ -403,5 +410,10 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     private companion object {
         const val POLL = 8_000L
         const val DAY = 86_400_000L
+        /** The first seven topics, as an older version may have left them in the phone, and what became of them. */
+        val FORMER = mapOf(
+            "ARCHITECTURE" to listOf(Topic.TOWERS), "TRANSPORT" to listOf(Topic.RAILS, Topic.HOW), "PEOPLE" to listOf(Topic.NAMES),
+            "CULTURE" to listOf(Topic.SCREEN, Topic.WALLS), "NATURE" to listOf(Topic.WILD), "CITY" to listOf(Topic.GLITCHES, Topic.FOOD, Topic.WORK, Topic.SOON),
+        )
     }
 }

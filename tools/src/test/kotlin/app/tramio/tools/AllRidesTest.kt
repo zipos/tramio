@@ -36,7 +36,7 @@ class AllRidesTest {
             planned.addAndGet(plan.size)
             val ride = Ride(run.pattern, library, language)
             val random = Random(run.pattern.id)
-            val phone = city.Phone(8.0)
+            val phone = city.Phone(8.0, Random(1000 + run.pattern.id))
             val gap = run.begins + (run.ends - run.begins) * random.nextDouble(0.2, 0.7)
             var until = Double.MAX_VALUE
             val seen = mutableSetOf<String>()

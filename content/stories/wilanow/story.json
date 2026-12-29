@@ -11,11 +11,11 @@
   },
   "pointsAt": false,
   "reachM": 200,
-  "priority": 88,
+  "priority": 82,
   "topics": [
+    "rails",
     "history"
   ],
-  "strand": "royal",
   "wiki": {
     "pl": "Trakt Królewski w Warszawie",
     "en": "Royal Route, Warsaw"

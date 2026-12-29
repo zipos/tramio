@@ -11,12 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 150,
-  "priority": 84,
+  "priority": 76,
   "topics": [
-    "culture",
-    "people"
+    "screen",
+    "history"
   ],
-  "strand": "communist",
   "wiki": {
     "pl": "Cmentarz Powązkowski w Warszawie",
     "en": "Powązki Cemetery"

@@ -12,16 +12,14 @@
   "pointsAt": true,
   "reachM": 100,
   "priority": 74,
-  "topics": [
-    "architecture",
-    "history"
-  ],
-  "strand": "partitions",
+  "topics": [],
   "wiki": {
     "pl": "Kościół św. Aleksandra w Warszawie",
     "en": "St. Alexander's Church, Warsaw"
   },
   "tone": "standard",
+  "retired": true,
+  "retiredBecause": "A church without anything odd about it.",
   "text": {
     "pl": "Na środku placu stoi kościół świętego Aleksandra. Imię ma po carze. Gdy Aleksander Pierwszy przyjechał w {1815|tysiąc osiemset piętnastym} roku, miasto zbierało na bramę triumfalną, a on kazał za te pieniądze zbudować kościół. Po ostatniej wojnie odbudowano go w pierwotnej, mniejszej wersji. Jedna z nowszych wież przetrwała bomby. Rozebrano ją.",
     "en": "In the middle of the square is Saint Alexander's church. The name is really a tsar's. When Alexander the First came in {1815|eighteen fifteen}, the city wanted to give him a triumphal arch; he told them to spend the money on a church. After the last war it was rebuilt in its first, smaller form. One of the later towers had survived the bombs. It was pulled down."

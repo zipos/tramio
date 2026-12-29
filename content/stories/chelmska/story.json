@@ -11,12 +11,11 @@
   },
   "pointsAt": false,
   "reachM": 390,
-  "priority": 55,
+  "priority": 80,
   "topics": [
-    "culture",
-    "city"
+    "screen",
+    "names"
   ],
-  "strand": "communist",
   "wiki": {
     "pl": "Wytwórnia Filmów Dokumentalnych i Fabularnych",
     "en": "Documentary and Feature Film Studios"

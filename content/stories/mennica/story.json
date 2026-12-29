@@ -11,12 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 100,
-  "priority": 80,
+  "priority": 95,
   "topics": [
-    "city",
-    "history"
+    "work",
+    "glitches"
   ],
-  "strand": "after-1989",
   "wiki": {
     "pl": "Denominacja złotego w 1995 roku",
     "en": "Polish złoty"

@@ -12,15 +12,14 @@
   "pointsAt": true,
   "reachM": 110,
   "priority": 80,
-  "topics": [
-    "history"
-  ],
-  "strand": "uprising-1944",
+  "topics": [],
   "wiki": {
     "pl": "Zbrodnie niemieckie w rejonie placu Teatralnego w Warszawie (1944)",
     "en": "Nazi war crimes at Theatre Square in Warsaw"
   },
   "tone": "memorial",
+  "retired": true,
+  "retiredBecause": "One story about the theatre is enough.",
   "text": {
     "pl": "Teatr Wielki. Na początku sierpnia {1944|tysiąc dziewięćset czterdziestego czwartego} roku w jego ruinach Niemcy zamordowali około trzystu pięćdziesięciu cywilów. Tablica jest na ścianie od strony Wierzbowej. Odbudowa teatru trwała do {1965|tysiąc dziewięćset sześćdziesiątego piątego} roku.",
     "en": "The Teatr Wielki is the opera house. Early in August {1944|nineteen forty-four}, in its ruins, the Germans murdered about three hundred and fifty civilians. The plaque is on the side wall, along Wierzbowa Street. Rebuilding the theatre lasted until {1965|nineteen sixty-five}."

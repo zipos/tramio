@@ -11,10 +11,9 @@
   },
   "pointsAt": true,
   "reachM": 80,
-  "priority": 65,
+  "priority": 84,
   "topics": [
-    "history",
-    "city"
+    "history"
   ],
   "strand": "communist",
   "wiki": {

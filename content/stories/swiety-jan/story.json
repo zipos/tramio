@@ -11,11 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 90,
-  "priority": 58,
+  "priority": 80,
   "topics": [
-    "culture"
+    "glitches",
+    "screen"
   ],
-  "strand": "partitions",
   "wiki": {
     "pl": "Ulica Wiertnicza w Warszawie",
     "en": "John of Nepomuk"

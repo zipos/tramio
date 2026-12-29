@@ -11,10 +11,9 @@
   },
   "pointsAt": false,
   "reachM": 160,
-  "priority": 86,
+  "priority": 82,
   "topics": [
-    "history",
-    "architecture"
+    "history"
   ],
   "strand": "interwar",
   "wiki": {

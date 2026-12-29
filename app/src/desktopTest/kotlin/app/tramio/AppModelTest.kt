@@ -261,9 +261,9 @@ class AppModelTest {
     @Test fun tellsOnlyWhatTheRiderHasChosen() = bench {
         val p = route("180", "Wilanów")
         val all = model.stories(p).size
-        model.choose(Taste(setOf(Topic.NATURE), Amount.ALL))
+        model.choose(Taste(setOf(Topic.GLITCHES), Amount.ALL))
         val some = model.stories(p)
-        assertTrue(some.isNotEmpty() && some.size < all / 2 && some.all { Topic.NATURE in it.story.topics }, "${some.map { it.story.id }}")
+        assertTrue(some.isNotEmpty() && some.size < all / 2 && some.all { Topic.GLITCHES in it.story.topics }, "${some.map { it.story.id }}")
         model.choose(Taste(amount = Amount.FEW))
         assertTrue(model.stories(p).size < all / 2)
         // The next time the app is opened it still knows.
@@ -272,14 +272,14 @@ class AppModelTest {
 
     @Test fun tellsNothingAboutTheTopicsSwitchedOff() = bench {
         val p = route("180", "Wilanów")
-        model.choose(Taste(setOf(Topic.ARCHITECTURE), Amount.ALL))
+        model.choose(Taste(setOf(Topic.TOWERS), Amount.ALL))
         assertTrue("180" in model.linesWithStories())
         model.rehearse(p, 0.0)
         repeat(2400) { second() }
         val told = phone.voice.played.map { it.last().split('/')[1] }
         assertTrue(told.size >= 4, "$told")
         val topics = model.library.stories.associate { it.id to it.topics }
-        assertTrue(told.all { Topic.ARCHITECTURE in topics.getValue(it) }, "$told")
+        assertTrue(told.all { Topic.TOWERS in topics.getValue(it) }, "$told")
     }
 
     @Test fun saysWhetherThereIsNothingOrOnlyNothingChosen() = bench {
@@ -289,6 +289,26 @@ class AppModelTest {
         val without = Topic.entries.filter { topic -> model.choose(Taste(setOf(topic), Amount.ALL)); model.stories(p, p.length * 0.9).isEmpty() }
         assertTrue(about.size == Topic.entries.size)
         for (topic in without) { model.choose(Taste(setOf(topic), Amount.ALL)); assertEquals(model.stories(p, p.length * 0.9, Taste()).isNotEmpty(), model.hiddenByTaste(p, p.length * 0.9)) }
+    }
+
+    @Test fun whatWasSwitchedOffStaysOffUnderItsNewNames() {
+        fun with(off: String) = AppModel(LaptopPhone(File(System.getProperty("content"))).apply { notes["topics-off"] = off }, CoroutineScope(Dispatchers.Default)).taste.topics
+        assertEquals(setOf(Topic.HISTORY), with("ARCHITECTURE TRANSPORT PEOPLE CULTURE NATURE CITY"))
+        assertEquals(Topic.entries.toSet() - Topic.RAILS - Topic.HOW, with("TRANSPORT"))
+        assertEquals(Topic.entries.toSet() - Topic.HISTORY - Topic.FOOD, with("HISTORY FOOD"))
+    }
+
+    @Test fun aFilmEndsTheStoryAndNotTheRide() = bench {
+        val p = route("180", "Wilanów")
+        val film = model.library.stories.firstNotNullOf { it.video }
+        model.rehearse(p, p.alongAt(model.stories(p).first().start - 3))
+        repeat(9) { second() }
+        assertTrue(phone.voice.playback.value.busy)
+        model.watch(film)
+        assertEquals(listOf(film.url), phone.opened)
+        assertFalse(phone.voice.playback.value.busy || model.held)
+        repeat(600) { second() }
+        assertTrue(phone.voice.played.size > 1, "the next stories come as if nothing had happened")
     }
 
     @Test fun speaksTheChosenLanguage() = bench {

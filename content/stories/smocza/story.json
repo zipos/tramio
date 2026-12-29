@@ -11,11 +11,10 @@
   },
   "pointsAt": false,
   "reachM": 120,
-  "priority": 60,
+  "priority": 78,
   "topics": [
-    "city"
+    "names"
   ],
-  "strand": "royal",
   "wiki": {
     "pl": "Ulica Smocza w Warszawie"
   },

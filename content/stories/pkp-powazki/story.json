@@ -12,9 +12,7 @@
   "pointsAt": false,
   "reachM": 150,
   "priority": 95,
-  "topics": [
-    "city"
-  ],
+  "topics": [],
   "wiki": {
     "pl": "Warszawa Powązki"
   },

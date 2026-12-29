@@ -11,11 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 80,
-  "priority": 85,
+  "priority": 92,
   "topics": [
-    "culture"
+    "walls",
+    "history"
   ],
-  "strand": "after-1989",
   "wiki": {
     "pl": "Pozdrowienia z Alej Jerozolimskich",
     "en": "Greetings from Jerusalem Avenue"

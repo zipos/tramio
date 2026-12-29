@@ -12,15 +12,14 @@
   "pointsAt": true,
   "reachM": 80,
   "priority": 90,
-  "topics": [
-    "history"
-  ],
-  "strand": "uprising-1944",
+  "topics": [],
   "wiki": {
     "pl": "Cmentarz Powstańców Warszawy",
     "en": "Warsaw Insurgents Cemetery"
   },
   "tone": "memorial",
+  "retired": true,
+  "retiredBecause": "One story about the cemetery is enough.",
   "text": {
     "pl": "To Cmentarz Powstańców Warszawy. Według ksiąg leży tu {104 105|sto cztery tysiące sto pięć} osób. Osiem na dziesięć to cywile, w większości pochowani bezimiennie. W kurhanie złożono około dwunastu ton prochów. Przez dziesiątki lat nic od ulicy nie mówiło, co to za miejsce. Kamienny blok przy Wolskiej ustawiono w {2004|dwa tysiące czwartym} roku.",
     "en": "This is the Warsaw Insurgents' Cemetery. Its books list {104,105|one hundred and four thousand, one hundred and five} people, most of them killed in the Uprising of {1944|nineteen forty-four}. Eight in ten were civilians, mostly buried without a name. The mound holds about twelve tonnes of ashes. For decades nothing on the street said what this place was. The stone block by the road dates from {2004|two thousand and four}."

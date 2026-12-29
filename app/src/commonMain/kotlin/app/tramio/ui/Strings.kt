@@ -162,10 +162,11 @@ private val PL = Strings(
     someTopics = { n, all -> "$n z $all tematów" },
     topics = "Tematy",
     topic = { when (it) {
-        Topic.ARCHITECTURE -> "Architektura"; Topic.TRANSPORT -> "Transport i infrastruktura"; Topic.HISTORY -> "Historia"; Topic.PEOPLE -> "Ludzie"
-        Topic.CULTURE -> "Kultura"; Topic.NATURE -> "Przyroda"; Topic.CITY -> "Życie miasta"
+        Topic.HOW -> "Jak to działa"; Topic.RAILS -> "Transport"; Topic.TOWERS -> "Wieżowce i budynki"; Topic.GLITCHES -> "Osobliwości"; Topic.NAMES -> "Nazwy miejsc"
+        Topic.SCREEN -> "Film, gry i muzyka"; Topic.FOOD -> "Jedzenie i zakupy"; Topic.WALLS -> "Murale i neony"; Topic.WILD -> "Przyroda"
+        Topic.WORK -> "Praca i pieniądze"; Topic.SOON -> "Nowe i planowane"; Topic.HISTORY -> "Historia"
     } },
-    mixed = "Tramio miesza wątki, żeby żaden rozdział historii miasta nie zagłuszył pozostałych.",
+    mixed = "Historia odzywa się najwyżej raz na dwadzieścia minut, chyba że wybierzesz tylko ją.",
     howMuch = "Jak często",
     amount = { when (it) { Amount.FEW -> "Tylko najlepsze"; Amount.SOME -> "Od czasu do czasu"; Amount.MANY -> "Często"; Amount.ALL -> "Ile się zmieści" } },
     silenceAfter = { when (it) { Amount.FEW -> "Po opowieści około pięciu minut ciszy."; Amount.SOME -> "Po opowieści około dwóch minut ciszy."; Amount.MANY -> "Po opowieści trochę ciszy."; Amount.ALL -> "Po opowieści tylko chwila oddechu." } },
@@ -174,7 +175,7 @@ private val PL = Strings(
     changeTopics = "Tematy zmienisz w ustawieniach.",
     wikipedia = "Wikipedia",
     wikipediaOther = "Wikipedia (po angielsku)",
-    video = { by -> "YouTube: $by" },
+    video = { by -> "YouTube (po angielsku): $by" },
     language = "Język",
     done = "Gotowe",
     goBack = "Wróć",
@@ -257,10 +258,11 @@ private val EN = Strings(
     someTopics = { n, all -> "$n of $all topics" },
     topics = "Topics",
     topic = { when (it) {
-        Topic.ARCHITECTURE -> "Architecture"; Topic.TRANSPORT -> "Transport and infrastructure"; Topic.HISTORY -> "History"; Topic.PEOPLE -> "People"
-        Topic.CULTURE -> "Culture"; Topic.NATURE -> "Nature"; Topic.CITY -> "City life"
+        Topic.HOW -> "How it works"; Topic.RAILS -> "Transport"; Topic.TOWERS -> "Towers and buildings"; Topic.GLITCHES -> "Oddities"; Topic.NAMES -> "Place names"
+        Topic.SCREEN -> "Film, games and music"; Topic.FOOD -> "Food and shops"; Topic.WALLS -> "Murals and neon signs"; Topic.WILD -> "Nature"
+        Topic.WORK -> "Work and money"; Topic.SOON -> "New and planned"; Topic.HISTORY -> "History"
     } },
-    mixed = "Tramio mixes its subjects, so that no chapter of the city's past drowns out the others.",
+    mixed = "History comes up at most once in twenty minutes, unless it is all you pick.",
     howMuch = "How often",
     amount = { when (it) { Amount.FEW -> "Only the best"; Amount.SOME -> "Now and then"; Amount.MANY -> "Often"; Amount.ALL -> "As many as fit" } },
     silenceAfter = { when (it) { Amount.FEW -> "About five minutes of silence after a story."; Amount.SOME -> "About two minutes of silence after a story."; Amount.MANY -> "A little silence after a story."; Amount.ALL -> "Just a breath after a story." } },

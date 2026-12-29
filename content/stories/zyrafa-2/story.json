@@ -12,15 +12,13 @@
   "pointsAt": true,
   "reachM": 90,
   "priority": 80,
-  "topics": [
-    "culture",
-    "city"
-  ],
-  "strand": "communist",
+  "topics": [],
   "wiki": {
     "pl": "Metalowe rzeźby uliczne na Woli w Warszawie"
   },
   "tone": "standard",
+  "retired": true,
+  "retiredBecause": "A second story about the same giraffe.",
   "text": {
     "pl": "Wśród metalowych rzeźb stoi żyrafa. W {1968|tysiąc dziewięćset sześćdziesiątym ósmym} roku rzeźbiarzom otwarto warszawskie fabryki i pozwolono brać złom. Żyrafa trafiła potem na Górczewską i zaczęła zarabiać. W latach dziewięćdziesiątych właściciel myjni przemalował ją na żółto w niebieskie łaty i założył jej lampki na rożki, a handlarze wieszali na niej ubrania. Dziś znów jest tylko rzeźbą.",
     "en": "Among the metal sculptures here is a giraffe. In {1968|nineteen sixty-eight} artists were let into Warsaw’s factories and their scrap heaps, and this is what came out. Later it was moved to another street and had to earn its keep. In the {1990s|nineteen nineties} the owner of a car wash painted it yellow with blue patches and put lamps on its horns, and market traders hung clothes on it. Now it is just a sculpture again."

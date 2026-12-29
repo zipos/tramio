@@ -11,12 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 120,
-  "priority": 74,
+  "priority": 90,
   "topics": [
-    "history",
-    "architecture"
+    "work",
+    "history"
   ],
-  "strand": "communist",
   "wiki": {
     "pl": "Gmach dawnego Domu Partii w Warszawie",
     "en": "Central Committee of the Polish United Workers' Party"

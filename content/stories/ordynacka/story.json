@@ -11,9 +11,9 @@
   },
   "pointsAt": true,
   "reachM": 80,
-  "priority": 62,
+  "priority": 88,
   "topics": [
-    "city"
+    "food"
   ],
   "wiki": {
     "pl": "Pawilony Nowy Świat"

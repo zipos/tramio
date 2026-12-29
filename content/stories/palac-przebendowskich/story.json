@@ -11,12 +11,10 @@
   },
   "pointsAt": true,
   "reachM": 80,
-  "priority": 80,
+  "priority": 90,
   "topics": [
-    "architecture",
-    "transport"
+    "glitches"
   ],
-  "strand": "communist",
   "wiki": {
     "pl": "Pałac Przebendowskich w Warszawie",
     "en": "Przebendowski Palace"

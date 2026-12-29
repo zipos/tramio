@@ -11,12 +11,10 @@
   },
   "pointsAt": true,
   "reachM": 80,
-  "priority": 80,
+  "priority": 88,
   "topics": [
-    "culture",
-    "city"
+    "walls"
   ],
-  "strand": "after-1989",
   "wiki": {
     "pl": "Metalowe rzeźby uliczne na Woli w Warszawie"
   },

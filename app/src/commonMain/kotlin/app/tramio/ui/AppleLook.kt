@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
@@ -70,11 +71,13 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.tramio.core.network.Service
 import app.tramio.core.story.Photo
+import app.tramio.core.story.Story
 import app.tramio.res.Res
 import app.tramio.res.display_bold
 import app.tramio.res.display_semibold
@@ -234,7 +237,7 @@ object AppleLook : Look {
     @Composable
     override fun Photos(photos: List<Photo?>, service: Service, size: Dp) = Row(horizontalArrangement = Arrangement.spacedBy((-14).dp)) {
         photos.forEachIndexed { i, photo ->
-            Box(Modifier.rotate(if (i % 2 == 0) -3f else 3f).shadow(6.dp, Smooth(15.dp)).clip(Smooth(15.dp))) { Thumb(photo, Tramio.colors.of(service).ink, size) }
+            Box(Modifier.rotate(if (i % 2 == 0) -3f else 3f).shadow(6.dp, Smooth(15.dp)).clip(Smooth(15.dp))) { Picture(photo, Tramio.colors.of(service).ink, Modifier.size(size).clip(Tramio.look.thumb)) }
         }
     }
 
@@ -249,7 +252,7 @@ object AppleLook : Look {
         val c = Tramio.colors
         Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = top + 14.dp, bottom = 12.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
             if (back != null) Round(icons.left, Tramio.text.goBack, 40.dp, c.fill, c.ink, onClick = back)
-            Text(title, Tramio.type.title, modifier = Modifier.weight(1f), lines = 1)
+            BasicText(title, Modifier.weight(1f), Tramio.type.title.copy(color = c.ink), maxLines = 1, overflow = TextOverflow.Ellipsis, autoSize = fitting(Tramio.type.title))
             Round(icons.close, Tramio.text.done, 40.dp, c.fill, c.ink, onClick = onClose)
         }
         content()
@@ -299,11 +302,11 @@ object AppleLook : Look {
         val c = Tramio.colors
         val ink = if (on) c.sheet else c.ink
         Row(
-            Modifier.semantics { role = Role.Checkbox; toggleableState = ToggleableState(on) }.press { onChange(!on) }.background(if (on) c.ink else c.sheet, CircleShape).heightIn(min = 40.dp).padding(horizontal = 14.dp),
+            Modifier.semantics { role = Role.Checkbox; toggleableState = ToggleableState(on) }.press { onChange(!on) }.background(if (on) c.ink else c.sheet, CircleShape).heightIn(min = 40.dp).padding(horizontal = 14.dp, vertical = 6.dp),
             Arrangement.spacedBy(7.dp), Alignment.CenterVertically,
         ) {
             Icon(icon, ink, 16.dp)
-            Text(name, Tramio.type.label, ink, lines = 1)
+            Text(name, Tramio.type.label, ink, Modifier.weight(1f, fill = false), lines = 2)
             Text("$count", Tramio.type.small, ink.copy(alpha = 0.6f), lines = 1)
         }
     }
@@ -352,10 +355,10 @@ object AppleLook : Look {
     }
 
     @Composable
-    override fun StoryRow(photo: Photo?, name: String, detail: String?, end: RowEnd, says: String?, also: Also?, service: Service, place: Place, onClick: (() -> Unit)?) = Row(
+    override fun StoryRow(story: Story, name: String, detail: String?, end: RowEnd, says: String?, also: Also?, service: Service, place: Place, onClick: (() -> Unit)?) = Row(
         Modifier.fillMaxWidth().then(if (onClick != null) Modifier.press(onClick = onClick) else Modifier).padding(horizontal = 20.dp, vertical = 7.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
     ) {
-        Thumb(photo, Tramio.colors.of(service).ink)
+        Thumb(story, Tramio.colors.of(service).ink)
         Column(Modifier.weight(1f)) {
             Text(name, Tramio.type.strong, lines = if (detail == null) 2 else 1)
             if (detail != null) Text(detail, Tramio.type.label, Tramio.colors.soft, lines = 1)

@@ -5,7 +5,9 @@ import app.tramio.core.geo.toLatLon
 import app.tramio.core.network.Network
 import app.tramio.core.network.NetworkFile
 import app.tramio.core.recognise.Recogniser
+import app.tramio.core.ride.Amount
 import app.tramio.core.ride.Programme
+import app.tramio.core.ride.Taste
 import app.tramio.core.story.Language
 import okio.buffer
 import okio.sink
@@ -14,6 +16,7 @@ import java.io.File
 import java.time.LocalDate
 import java.time.ZoneId
 import kotlin.math.abs
+import kotlin.random.Random
 
 fun loadNetwork(file: File = File("content/network.bin")): Network = file.source().buffer().use(NetworkFile::read)
 
@@ -31,7 +34,8 @@ fun main(args: Array<String>) {
         "due" -> due(args[1], args[2])
         "ride" -> plan(args[1], args.getOrElse(2) { "" })
         "timing" -> timing(args.getOrNull(1)?.let(::File))
-        else -> println("usage: network <warsaw-gtfs.zip> | content <folder> | simulate [rides] | ride <line> [headsign] | timing [positions.jsonl]")
+        "mix" -> for (amount in Amount.entries.reversed()) mix(args.getOrNull(1)?.toInt() ?: 25, Taste(amount = amount))
+        else -> println("usage: network <warsaw-gtfs.zip> | content <folder> | simulate [rides] | ride <line> [headsign] | timing [positions.jsonl] | mix [minutes]")
     }
 }
 
@@ -66,6 +70,23 @@ private fun timing(positions: File?) {
     Timing.report(if (positions != null) "recorded" else "pretended", hits, drives.size)
     Timing.worst(hits)
     Timing.soonest(hits)
+}
+
+/** What somebody hears who rides for so many [minutes] on any line, the busy ones more often: how much, and about what. */
+private fun mix(minutes: Int, taste: Taste) {
+    val library = Library.read(File("content/stories"))
+    val routes = loadNetwork().patterns.filter { it.seconds > minutes * 60 }
+    val often = routes.runningFold(0) { sum, p -> sum + p.starts.values.maxOf { it.size } }
+    val random = Random(5)
+    val rides = List(4000) {
+        val n = random.nextInt(often.last())
+        val p = routes[often.indexOfLast { it <= n }]
+        p to random.nextDouble(p.seconds - minutes * 60)
+    }.parallelStream().map { (p, from) -> Programme(p, library, Language.PL, taste = taste).plan(from).filter { it.start < from + minutes * 60 } }.toList()
+    val told = rides.map { it.size }.sorted()
+    val topics = rides.flatten().groupingBy { it.story.topics.first() }.eachCount()
+    println("${taste.amount}: in $minutes minutes ${told[400]} to ${told[3600]} stories, half of the rides at least ${told[2000]}, none on ${told.count { it == 0 } / 40}% of them; speaking ${(rides.sumOf { r -> r.sumOf { it.cue.seconds } } / rides.size / minutes / 0.6).toInt()}% of the time")
+    println("  " + topics.entries.sortedByDescending { it.value }.joinToString { "${it.key.name.lowercase()} ${it.value * 100 / told.sum()}%" })
 }
 
 private fun Network.usual(line: String, headsign: String) = line(line).filter { it.headsign.contains(headsign, true) }.maxBy { p -> p.starts.values.maxOf { it.size } }

@@ -11,12 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 100,
-  "priority": 74,
+  "priority": 86,
   "topics": [
-    "architecture",
-    "culture"
+    "glitches",
+    "towers"
   ],
-  "strand": "partitions",
   "wiki": {
     "pl": "Teatr Wielki w Warszawie",
     "en": "Grand Theatre, Warsaw"

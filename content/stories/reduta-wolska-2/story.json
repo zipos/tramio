@@ -1,6 +1,6 @@
 {
   "id": "reduta-wolska-2",
-  "group": "reduta-wolska",
+  "group": "wykop-wolska",
   "name": {
     "pl": "Wykop i Reduta Wolska",
     "en": "The trench at Reduta Wolska"
@@ -9,14 +9,13 @@
     "lat": 52.22694,
     "lon": 20.944
   },
-  "pointsAt": true,
+  "pointsAt": false,
   "reachM": 110,
-  "priority": 75,
+  "priority": 80,
   "topics": [
-    "history",
-    "transport"
+    "rails",
+    "glitches"
   ],
-  "strand": "partitions",
   "wiki": {
     "pl": "Kościół św. Wawrzyńca w Warszawie",
     "en": "St. Lawrence's Church, Warsaw"

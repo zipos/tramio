@@ -11,12 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 160,
-  "priority": 75,
+  "priority": 80,
   "topics": [
-    "history",
-    "architecture"
+    "towers",
+    "work"
   ],
-  "strand": "uprising-1944",
   "wiki": {
     "pl": "PASTA",
     "en": "PAST (Poland)"

@@ -11,12 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 150,
-  "priority": 92,
+  "priority": 82,
   "topics": [
-    "history",
-    "culture"
+    "names",
+    "history"
   ],
-  "strand": "ghetto",
   "wiki": {
     "pl": "Pomnik Bohaterów Getta w Warszawie",
     "en": "Monument to the Ghetto Heroes"

@@ -218,7 +218,7 @@ private fun StoryPin(story: Story, tint: Color, current: Boolean, onClick: (() -
     Box(
         (if (onClick != null) Modifier.press(story.name[Tramio.language], onClick = onClick) else Modifier).shadow(if (current) 14.dp else 5.dp, CircleShape)
             .background(if (current) tint else Tramio.colors.sheet, shape).padding(if (current) 3.5.dp else 2.5.dp),
-    ) { Picture(story.photo, tint, Modifier.size(size - 6.dp).clip(shape)) }
+    ) { Picture(story, tint, Modifier.size(size - 6.dp).clip(shape)) }
 }
 
 @Composable

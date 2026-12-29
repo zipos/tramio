@@ -12,15 +12,14 @@
   "pointsAt": true,
   "reachM": 170,
   "priority": 65,
-  "topics": [
-    "architecture"
-  ],
-  "strand": "communist",
+  "topics": [],
   "wiki": {
     "pl": "Mury obronne w Warszawie",
     "en": "City walls of Warsaw"
   },
   "tone": "standard",
+  "retired": true,
+  "retiredBecause": "Too far from what it tells about.",
   "text": {
     "pl": "Mury obronne Starego Miasta stoją na końcu krótkich przecznic Miodowej. Przed wojną ginęły między kamienicami. Kiedy kamienice przepadły, postanowiono ich nie odbudowywać i odsłonić to, co stało za nimi.",
     "en": "The defensive walls of the Old Town stand at the end of the short side streets off Miodowa. Before the war they were lost among tenement houses. When the houses were destroyed, the planners chose not to rebuild them, and left the walls showing."

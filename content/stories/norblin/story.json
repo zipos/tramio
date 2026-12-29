@@ -11,11 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 90,
-  "priority": 80,
+  "priority": 86,
   "topics": [
-    "city"
+    "food",
+    "work"
   ],
-  "strand": "partitions",
   "wiki": {
     "pl": "Norblin, Bracia Buch i T. Werner"
   },

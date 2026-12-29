@@ -12,16 +12,14 @@
   "pointsAt": true,
   "reachM": 120,
   "priority": 72,
-  "topics": [
-    "people",
-    "culture"
-  ],
-  "strand": "partitions",
+  "topics": [],
   "wiki": {
     "pl": "Pałac Wesslów",
     "en": "Frédéric Chopin"
   },
   "tone": "standard",
+  "retired": true,
+  "retiredBecause": "Nothing in the window belongs to it.",
   "text": {
     "pl": "Dawna Poczta Saska stoi na rogu Trębackiej i Krakowskiego Przedmieścia. {2|Drugiego} listopada {1830|tysiąc osiemset trzydziestego} roku Chopin nadał tu bagaż i wyjechał na zawsze. Jako dziecko mieszkał niedaleko, w Pałacu Saskim, gdzie jego ojciec uczył francuskiego. Lotnisko z jego nazwiskiem jest gdzie indziej. Okienko bagażowe było tutaj.",
     "en": "The building where Trębacka Street meets Krakowskie Przedmieście was once the Saxon Post Office. On the second of November {1830|eighteen thirty} Chopin handed in his luggage here and left the city for good. As a small boy he had lived nearby, in the vanished Saxon Palace, where his father taught French. The airport with his name on it is somewhere else. His baggage desk was here."

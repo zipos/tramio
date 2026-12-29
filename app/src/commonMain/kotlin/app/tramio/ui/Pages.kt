@@ -96,8 +96,8 @@ private fun Way(model: AppModel, p: Pattern, onClose: () -> Unit) {
         Text(t.towards, Tramio.type.label, c.soft)
         Text(p.headsign, Tramio.type.heading, lines = 1)
         Text("${p.stops.first().name}  ·  ${t.minutes((p.seconds / 60).roundToInt())}  ·  ${if (stories.isNotEmpty()) t.stories(stories.size) else if (model.hiddenByTaste(p)) t.noneOfYoursShort else t.noStories.lowercase()}", Tramio.type.label, c.soft, Modifier.padding(top = 3.dp), lines = 2)
-        if (stories.isNotEmpty()) Row(Modifier.padding(top = 14.dp), Arrangement.spacedBy(8.dp)) {
-            stories.filter { it.story.photo != null }.take(5).forEach { Thumb(it.story.photo, c.of(p.service).ink, 50.dp) }
+        if (stories.isNotEmpty()) FlowRow(Modifier.padding(top = 14.dp), Arrangement.spacedBy(8.dp), maxLines = 1) {
+            stories.filter { it.story.photo != null }.take(5).forEach { Thumb(it.story, c.of(p.service).ink, 50.dp) }
         }
         Tramio.look.Choices(
             t.ride, { model.begin(p); onClose() },
@@ -149,7 +149,8 @@ private fun Menu(model: AppModel, top: Dp, bottom: Dp, open: (Inside) -> Unit, o
             }
             item {
                 Tramio.look.Card(Place(1, 5)) {
-                    Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+                    // With large letters the switch does not fit beside its name and goes below it.
+                    FlowRow(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
                         Text(t.language, Tramio.type.strong)
                         Tramio.look.Switch(listOf(Language.PL to "Polski", Language.EN to "English"), model.language) { model.choose(it) }
                     }

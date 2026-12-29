@@ -11,10 +11,9 @@
   },
   "pointsAt": false,
   "reachM": 100,
-  "priority": 84,
+  "priority": 82,
   "topics": [
-    "history",
-    "culture"
+    "history"
   ],
   "strand": "ghetto",
   "wiki": {

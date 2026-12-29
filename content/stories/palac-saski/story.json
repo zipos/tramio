@@ -11,12 +11,11 @@
   },
   "pointsAt": true,
   "reachM": 180,
-  "priority": 90,
+  "priority": 86,
   "topics": [
-    "history",
-    "architecture"
+    "soon",
+    "towers"
   ],
-  "strand": "occupation",
   "wiki": {
     "pl": "Pałac Saski w Warszawie",
     "en": "Saxon Palace"

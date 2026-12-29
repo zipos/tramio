@@ -9,7 +9,7 @@
     "lat": 52.216,
     "lon": 20.8906
   },
-  "pointsAt": true,
+  "pointsAt": false,
   "reachM": 80,
   "along": [
     [
@@ -21,9 +21,10 @@
       20.893
     ]
   ],
-  "priority": 70,
+  "priority": 66,
   "topics": [
-    "city"
+    "names",
+    "work"
   ],
   "wiki": {
     "pl": "Karolin (Warszawa)",

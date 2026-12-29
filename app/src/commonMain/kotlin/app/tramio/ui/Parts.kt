@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import app.tramio.core.network.Mode
 import app.tramio.core.network.Service
 import app.tramio.core.story.Photo
+import app.tramio.core.story.Story
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
@@ -99,18 +100,22 @@ class Pictures(private val read: suspend (String) -> ByteArray) {
     }
 }
 
+/** The photo of a story, or the sign of what it is about. */
+@Composable
+fun Picture(story: Story, tint: Color, modifier: Modifier = Modifier) = Picture(story.photo, tint, modifier, story.topics.firstOrNull()?.let(Tramio.icons.topics::get) ?: Tramio.icons.pin)
+
 /** A photo of a place, or its quiet stand-in. */
 @Composable
-fun Picture(photo: Photo?, tint: Color, modifier: Modifier = Modifier) {
+fun Picture(photo: Photo?, tint: Color, modifier: Modifier = Modifier, standIn: ImageVector = Tramio.icons.pin) {
     val pictures = LocalPictures.current
     val image by produceState(photo?.let { pictures.ready(it.file) }, photo) { value = photo?.let { pictures.load(it.file) } }
     Crossfade(image, modifier.background(tint.copy(alpha = 0.12f).compositeOver(Tramio.colors.sheet)), tween(260)) { bitmap ->
         if (bitmap != null && photo != null) {
             val (x, y) = photo.focus.map { (it * 2 - 1).toFloat() }
             Image(bitmap, null, Modifier.fillMaxSize(), BiasAlignment(x, y), ContentScale.Crop)
-        } else Box(Modifier.fillMaxSize(), Alignment.Center) { Icon(Tramio.icons.pin, tint.copy(alpha = 0.45f), 24.dp) }
+        } else Box(Modifier.fillMaxSize(), Alignment.Center) { Icon(standIn, tint.copy(alpha = 0.45f), 24.dp) }
     }
 }
 
 @Composable
-fun Thumb(photo: Photo?, tint: Color, size: Dp = 52.dp, modifier: Modifier = Modifier) = Picture(photo, tint, modifier.size(size).clip(Tramio.look.thumb))
+fun Thumb(story: Story, tint: Color, size: Dp = 52.dp) = Picture(story, tint, Modifier.size(size).clip(Tramio.look.thumb))

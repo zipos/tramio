@@ -11,12 +11,10 @@
   },
   "pointsAt": false,
   "reachM": 180,
-  "priority": 75,
+  "priority": 66,
   "topics": [
-    "transport",
-    "city"
+    "rails"
   ],
-  "strand": "interwar",
   "wiki": {
     "pl": "Ulica Połczyńska w Warszawie",
     "en": "Połczyńska Street, Warsaw"

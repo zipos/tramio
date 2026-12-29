@@ -41,13 +41,26 @@ data class Photo(
 /** What a story is about. A rider can choose among these. */
 @Serializable
 enum class Topic {
-    @SerialName("architecture") ARCHITECTURE,
-    @SerialName("transport") TRANSPORT,
+    /** Water, heat, power, machines: how the city works. */
+    @SerialName("how") HOW,
+    /** Trams, metro, trains and the routes they take. */
+    @SerialName("rails") RAILS,
+    @SerialName("towers") TOWERS,
+    /** What makes no sense until somebody explains it. */
+    @SerialName("glitches") GLITCHES,
+    /** Why a place is called that, and what people really call it. */
+    @SerialName("names") NAMES,
+    /** Film, television, music, games. */
+    @SerialName("screen") SCREEN,
+    @SerialName("food") FOOD,
+    /** Murals, neon signs, art in the street. */
+    @SerialName("walls") WALLS,
+    @SerialName("wild") WILD,
+    @SerialName("work") WORK,
+    /** What is being built. */
+    @SerialName("soon") SOON,
+    /** The only one with wars and kings in it. */
     @SerialName("history") HISTORY,
-    @SerialName("people") PEOPLE,
-    @SerialName("culture") CULTURE,
-    @SerialName("nature") NATURE,
-    @SerialName("city") CITY,
 }
 
 /** Titles of the Wikipedia articles to go on reading in. Not every subject has one in both languages. */

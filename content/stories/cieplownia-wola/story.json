@@ -11,9 +11,9 @@
   },
   "pointsAt": true,
   "reachM": 350,
-  "priority": 65,
+  "priority": 90,
   "topics": [
-    "transport"
+    "how"
   ],
   "wiki": {
     "pl": "Ciepłownia Wola"
