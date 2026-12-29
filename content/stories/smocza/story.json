@@ -1,0 +1,43 @@
+{
+  "id": "smocza",
+  "group": "smocza",
+  "name": {
+    "pl": "Smocza",
+    "en": "Smocza"
+  },
+  "place": {
+    "lat": 52.24641,
+    "lon": 20.98569
+  },
+  "pointsAt": false,
+  "reachM": 120,
+  "priority": 60,
+  "tone": "standard",
+  "text": {
+    "pl": "Smocza — od smoka, choć nikt nie wie którego. Może od domu pod znakiem smoka, a może od tego, że ulica wiła się jak on. Nazwę zapisano urzędowo w {1771|tysiąc siedemset siedemdziesiątym pierwszym} roku. Przetrwała, choć z zabudowy ulicy, która ją nosiła, nie zostało nic.",
+    "en": "Smocza — \"Dragon Street\", though nobody knows which dragon. Perhaps there was a house with a dragon for its sign; perhaps the street itself used to twist like one. The name was made official in {1771|seventeen seventy-one}. It has survived, even though not one house of the old street did."
+  },
+  "claims": [
+    {
+      "id": "smocza",
+      "text": "The official name dates from 1771; its origin is unknown and is explained either by the street's bent course or by a house under the sign of a dragon. Its buildings were completely destroyed in 1943-1944.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Smocza_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-smocza",
+    "heardAt": {
+      "lat": 52.24641,
+      "lon": 20.98569,
+      "heading": 243
+    },
+    "cues": []
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "trzech-krzyzy",
+  "group": "trzech-krzyzy",
+  "name": {
+    "pl": "Plac Trzech Krzyży",
+    "en": "Three Crosses Square"
+  },
+  "place": {
+    "lat": 52.2282,
+    "lon": 21.02271
+  },
+  "pointsAt": false,
+  "reachM": 130,
+  "priority": 78,
+  "tone": "standard",
+  "text": {
+    "pl": "Plac Trzech Krzyży, z kościołem świętego Aleksandra na środku jak wyspa. Krzyże trzeba policzyć: dwa stoją na kolumnach, a trzeci trzyma w rękach święty Jan Nepomucen przed kościołem. Postawiono go w {1756|tysiąc siedemset pięćdziesiątym szóstym} roku, żeby uczcić brukowanie ulic, które właśnie dotarło aż tutaj.",
+    "en": "Three Crosses Square, with Saint Alexander's church sitting in the middle like an island. The crosses need counting. Two are on columns, and the third is in the hands of Saint John of Nepomuk, in front of the church. He was put there in {1756|seventeen fifty-six} to celebrate paving: the cobbles of the city streets had just reached this far."
+  },
+  "claims": [
+    {
+      "id": "trzy-krzyze",
+      "text": "Two columns with gilded crosses date from about 1725; the third cross is held by a statue of St John of Nepomuk.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Plac_Trzech_Krzy%C5%BCy_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "bruk-1756",
+      "text": "The statue was put up in 1756 to mark the completion of the paving of Warsaw's streets up to this point.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Plac_Trzech_Krzy%C5%BCy_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-trzech-krzyzy",
+    "heardAt": {
+      "lat": 52.22818,
+      "lon": 21.02299,
+      "heading": 347
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2282,
+        "lon": 21.02271,
+        "what": "St John of Nepomuk statue and the two columns"
+      }
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "plac-na-rozdrozu",
+  "group": "plac-na-rozdrozu",
+  "name": {
+    "pl": "Plac Na Rozdrożu",
+    "en": "Plac Na Rozdrożu"
+  },
+  "place": {
+    "lat": 52.2193,
+    "lon": 21.0252
+  },
+  "pointsAt": false,
+  "reachM": 100,
+  "along": [
+    [
+      52.21878,
+      21.02538
+    ],
+    [
+      52.21939,
+      21.02515
+    ],
+    [
+      52.22011,
+      21.02493
+    ]
+  ],
+  "priority": 70,
+  "tone": "standard",
+  "text": {
+    "pl": "Plac Na Rozdrożu. Wytyczono go w {1768|tysiąc siedemset sześćdziesiątym ósmym} roku, jeszcze za miastem, tam gdzie droga do Wilanowa przecinała królewską aleję do Zamku Ujazdowskiego. Przed wojną nazywał się placem Wolności. Dziś zbiega się tu głównie ruch: pod nami przechodzi Trasa Łazienkowska.",
+    "en": "Plac Na Rozdrożu — the Crossroads Square. It was laid out in {1768|seventeen sixty-eight}, still outside the town, where the road to Wilanów crossed the king's own avenue to Ujazdów Castle. Before the war it was called Freedom Square. Today it is mostly traffic that meets here, with the Łazienkowska expressway passing underneath us."
+  },
+  "claims": [
+    {
+      "id": "rozdroze-1768",
+      "text": "The square was laid out in 1768 where the Royal Route crossed the Droga Królewska, the axis leading to Ujazdów Castle.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Plac_Na_Rozdro%C5%BCu_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "plac-wolnosci",
+      "text": "Before the Second World War it was called Plac Wolności.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Plac_Na_Rozdro%C5%BCu_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "trasa-lazienkowska",
+      "text": "Trasa Łazienkowska passes in a tunnel under the square.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Plac_Na_Rozdro%C5%BCu_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-plac-na-rozdrozu",
+    "heardAt": {
+      "lat": 52.21886,
+      "lon": 21.02538,
+      "heading": 359
+    },
+    "cues": []
+  }
+}

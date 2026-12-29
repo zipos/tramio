@@ -1,0 +1,79 @@
+{
+  "id": "metro-karolin",
+  "group": "metro-mory",
+  "name": {
+    "pl": "Metro Karolin",
+    "en": "Karolin metro station"
+  },
+  "place": {
+    "lat": 52.21704,
+    "lon": 20.88622
+  },
+  "pointsAt": true,
+  "reachM": 90,
+  "priority": 85,
+  "tone": "standard",
+  "text": {
+    "pl": "To stacja metra Karolin. Budowę skończono jesienią {2026|dwa tysiące dwudziestego szóstego} roku, a otwarcie zapowiedziano na początek następnego. W wykopach trafiono na śmietnik z późnego średniowiecza: zdobioną ceramikę, kości zwierząt i osełkę. Stacja powstała na terenie dawnego folwarku. Śmietnik zachował się lepiej.",
+    "en": "This is Karolin metro station. Its stretch of the line was finished in the autumn of {2026|twenty twenty-six}, with the first passengers promised for early the next year. The digging turned up a late medieval rubbish pit, with decorated pottery, animal bones and a whetstone. The station stands where a manor farm used to be. The rubbish has lasted better."
+  },
+  "claims": [
+    {
+      "id": "metro-koniec-budowy",
+      "text": "On 12 November 2026 the city announced that construction of the Bemowo section with Lazurowa, Chrzanów and Karolin stations was finished.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://um.warszawa.pl/-/budowa-bemowskiego-odcinka-linii-m2-zakonczona-teraz-odbiory-techniczne-nowej-trasy",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "metro-pasazerowie",
+      "text": "The city said the first passengers would use the new section at the beginning of the following year, 2027.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://um.warszawa.pl/-/budowa-bemowskiego-odcinka-linii-m2-zakonczona-teraz-odbiory-techniczne-nowej-trasy",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "metro-znaleziska",
+      "text": "Archaeological finds during the works included fragments of decorated pottery, animal bones and a whetstone.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://um.warszawa.pl/-/budowa-bemowskiego-odcinka-linii-m2-zakonczona-teraz-odbiory-techniczne-nowej-trasy",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "karolin-folwark",
+      "text": "Karolin was formerly a separate manor farm and settlement; the metro station stands there.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Karolin_(Warszawa)",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "metro-smietnik",
+      "text": "Two rubbish pits were found during the works at Karolin; the finds are dated to the late Middle Ages, mainly the 15th century.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://dzieje.pl/wiadomosci/przy-budowie-nowej-linii-warszawskiego-metra-odkryto-smietnisko-z-czasow-jagiellonow",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-713-716-west",
+    "lines": [
+      "713",
+      "716"
+    ],
+    "mode": "bus",
+    "poi": "poi-metro-karolin",
+    "heardAt": {
+      "lat": 52.21655,
+      "lon": 20.8857,
+      "heading": 270
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.21704,
+        "lon": 20.88622,
+        "what": "Karolin metro station"
+      }
+    ]
+  }
+}

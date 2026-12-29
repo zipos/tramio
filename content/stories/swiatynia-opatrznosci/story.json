@@ -1,0 +1,57 @@
+{
+  "id": "swiatynia-opatrznosci",
+  "group": "swiatynia-opatrznosci",
+  "name": {
+    "pl": "Kamień z 1792 roku",
+    "en": "The stone of 1792"
+  },
+  "place": {
+    "lat": 52.2177,
+    "lon": 21.0264
+  },
+  "pointsAt": true,
+  "reachM": 90,
+  "priority": 74,
+  "tone": "standard",
+  "text": {
+    "pl": "Ogród Botaniczny oprócz roślin ma ruinę kościoła, którego nie było. Trzeciego maja {1792|tysiąc siedemset dziewięćdziesiątego drugiego} roku król położył tu kamień węgielny Świątyni Opatrzności Bożej, w podzięce za konstytucję. Po sześciu tygodniach prace przerwała wojna z Rosją. Kościół stanął w naszym stuleciu, w Wilanowie.",
+    "en": "The Botanical Garden keeps, among its plants, the ruin of a church that was never built. On the third of May {1792|seventeen ninety-two} the king laid the first stone of a Temple of Divine Providence, in thanks for Poland's new constitution. Six weeks later a war with Russia stopped the work. The church did get built in the end, in our own century, out in Wilanów."
+  },
+  "claims": [
+    {
+      "id": "kamien-wegielny",
+      "text": "King Stanisław August laid the cornerstone in what is now the Botanical Garden on 3 May 1792, the first anniversary of the constitution; the ruins are there today.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ogr%C3%B3d_Botaniczny_Uniwersytetu_Warszawskiego",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "przerwana-budowa",
+      "text": "Work stopped on 16 June 1792 because of the war with Russia; the temple was finally built in Wilanów, with a cornerstone laid on 2 May 2002.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/%C5%9Awi%C4%85tynia_Opatrzno%C5%9Bci_Bo%C5%BCej_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-swiatynia-opatrznosci",
+    "heardAt": {
+      "lat": 52.21826,
+      "lon": 21.02551,
+      "heading": 171
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.21844,
+        "lon": 21.02602,
+        "what": "University Botanical Garden"
+      }
+    ]
+  }
+}

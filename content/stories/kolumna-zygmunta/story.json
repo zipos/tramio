@@ -1,0 +1,50 @@
+{
+  "id": "kolumna-zygmunta",
+  "group": "kolumna-zygmunta",
+  "name": {
+    "pl": "Kolumna Zygmunta",
+    "en": "Sigismund's Column"
+  },
+  "place": {
+    "lat": 52.24725,
+    "lon": 21.01338
+  },
+  "pointsAt": false,
+  "reachM": 160,
+  "priority": 82,
+  "tone": "standard",
+  "text": {
+    "pl": "Kolumna Zygmunta stoi na placu Zamkowym. Do {1944|tysiąc dziewięćset czterdziestego czwartego} roku król patrzył z niej w stronę Senatorskiej. We wrześniu runął razem z kolumną, ale stracił tylko szablę i kawałek ręki. Po wojnie stanął sześć metrów dalej, przodem do Krakowskiego Przedmieścia.",
+    "en": "Sigismund's Column stands on Castle Square, with a king on top. Until {1944|nineteen forty-four} he faced Senatorska Street. That September he came down with his column and lost little more than his sabre and part of an arm. After the war he was put back six metres away, turned to face Krakowskie Przedmieście."
+  },
+  "claims": [
+    {
+      "id": "kolumna-obrot",
+      "text": "In 1949 the statue was moved six metres because of the W-Z route and turned to face Krakowskie Przedmieście; until 1944 it had faced Senatorska.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Kolumna_Zygmunta_III_Wazy",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "kolumna-1944",
+      "text": "The column was destroyed on the night of 1-2 September 1944; the statue lost only part of the left forearm with the cross and the sabre.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Kolumna_Zygmunta_III_Wazy",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-kolumna-zygmunta",
+    "heardAt": {
+      "lat": 52.2455,
+      "lon": 21.01151,
+      "heading": 36
+    },
+    "cues": []
+  }
+}

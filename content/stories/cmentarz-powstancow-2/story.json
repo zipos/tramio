@@ -1,0 +1,71 @@
+{
+  "id": "cmentarz-powstancow-2",
+  "group": "cmentarz-powstancow",
+  "name": {
+    "pl": "Cmentarz Powstańców Warszawy",
+    "en": "Warsaw Insurgents’ Cemetery"
+  },
+  "place": {
+    "lat": 52.22534,
+    "lon": 20.93559
+  },
+  "pointsAt": true,
+  "reachM": 80,
+  "priority": 90,
+  "tone": "memorial",
+  "text": {
+    "pl": "To Cmentarz Powstańców Warszawy. Według ksiąg leży tu {104 105|sto cztery tysiące sto pięć} osób. Osiem na dziesięć to cywile, w większości pochowani bezimiennie. W kurhanie złożono około dwunastu ton prochów. Przez dziesiątki lat nic od ulicy nie mówiło, co to za miejsce. Kamienny blok przy Wolskiej ustawiono w {2004|dwa tysiące czwartym} roku.",
+    "en": "This is the Warsaw Insurgents' Cemetery. Its books list {104,105|one hundred and four thousand, one hundred and five} people, most of them killed in the Uprising of {1944|nineteen forty-four}. Eight in ten were civilians, mostly buried without a name. The mound holds about twelve tonnes of ashes. For decades nothing on the street said what this place was. The stone block by the road dates from {2004|two thousand and four}."
+  },
+  "claims": [
+    {
+      "id": "cmentarz-powstancow-1",
+      "text": "According to the cemetery books 104,105 people are buried there, killed mainly during the Warsaw Uprising.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Cmentarz_Powsta%C5%84c%C3%B3w_Warszawy",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "cmentarz-powstancow-2",
+      "text": "About 80 per cent of the buried are civilians, most of them buried anonymously.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Cmentarz_Powsta%C5%84c%C3%B3w_Warszawy",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "cmentarz-powstancow-3",
+      "text": "The burial mound holds about 12 tonnes of human ashes.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Cmentarz_Powsta%C5%84c%C3%B3w_Warszawy",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "cmentarz-powstancow-4",
+      "text": "The cemetery was not marked from the outside for decades; a stone block by Wolska Street announcing it was set up only in 2004.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Cmentarz_Powsta%C5%84c%C3%B3w_Warszawy",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-13-east",
+    "lines": [
+      "13"
+    ],
+    "mode": "tram",
+    "poi": "poi-cmentarz-powstancow",
+    "heardAt": {
+      "lat": 52.22498,
+      "lon": 20.93505,
+      "heading": 65
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2253423,
+        "lon": 20.935591,
+        "what": "the stone block naming the Warsaw Insurgents' Cemetery, by Wolska Street"
+      }
+    ]
+  }
+}

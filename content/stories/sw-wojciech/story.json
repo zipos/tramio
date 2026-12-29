@@ -1,0 +1,77 @@
+{
+  "id": "sw-wojciech",
+  "group": "sw-wojciech",
+  "name": {
+    "pl": "Kościół św. Wojciecha",
+    "en": "St Adalbert’s church"
+  },
+  "place": {
+    "lat": 52.23309,
+    "lon": 20.96129
+  },
+  "pointsAt": true,
+  "reachM": 80,
+  "priority": 85,
+  "tone": "memorial",
+  "text": {
+    "pl": "To neogotycki kościół świętego Wojciecha. W sierpniu {1944|tysiąc dziewięćset czterdziestego czwartego} roku Niemcy trzymali w nim mieszkańców Woli przed wywózką do obozu w Pruszkowie. Naprzeciwko była fabryka. Zabito w niej i spalono około dwóch tysięcy osób. Szóstego sierpnia rozstrzelano tam redemptorystów z pobliskiego klasztoru. W rzezi Woli zginęło ich trzydziestu. Przy ulicy stoi pomnik.",
+    "en": "This is the neo-Gothic church of {St|Saint} Adalbert. In August {1944|nineteen forty-four} German forces held people from Wola in it before sending them to a transit camp at Pruszków. Across the street there was a factory. About two thousand people were shot and burned there. Priests and brothers from a nearby monastery were shot there on the sixth of August. Thirty of them died in the massacre. A memorial stands by the street."
+  },
+  "claims": [
+    {
+      "id": "sw-wojciech-1",
+      "text": "In August 1944 St Adalbert's church served as a transit camp where residents of Wola waited for transport to the camp in Pruszków.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://dzieje.pl/node/64396",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "sw-wojciech-2",
+      "text": "On 6 August 1944 Redemptorists from the monastery on Karolkowa Street were shot on the grounds of the Kirchmayer and Marczewski factory opposite the church.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://dzieje.pl/node/129403",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "sw-wojciech-3",
+      "text": "About 2,000 people were shot and burned in the same place; a memorial stands at Wolska 79, opposite St Adalbert's church.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://dzieje.pl/node/129403",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "sw-wojciech-4",
+      "text": "Thirty Redemptorists from the monastery died in the Wola massacre. More than twenty of them were shot at the factory; the others died or disappeared that day and in the days after.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/30_redemptoryst%C3%B3w_zamordowanych_w_powstaniu_warszawskim",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-13-east",
+    "lines": [
+      "13"
+    ],
+    "mode": "tram",
+    "poi": "poi-sw-wojciech",
+    "heardAt": {
+      "lat": 52.2323,
+      "lon": 20.96035,
+      "heading": 63
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2330933,
+        "lon": 20.9612861,
+        "what": "St Adalbert's church"
+      },
+      {
+        "side": "right",
+        "lat": 52.2325257,
+        "lon": 20.9617349,
+        "what": "the memorial at Wolska 79, opposite the church"
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "piekna",
+  "group": "piekna",
+  "name": {
+    "pl": "Ambasada USA",
+    "en": "The US embassy"
+  },
+  "place": {
+    "lat": 52.22454,
+    "lon": 21.02365
+  },
+  "pointsAt": true,
+  "reachM": 100,
+  "priority": 70,
+  "tone": "standard",
+  "text": {
+    "pl": "Ambasada amerykańska. Żeby ją postawić, rozebrano dwie wille. Naprzeciwko, po drugiej stronie Alei Ujazdowskich, Ronald {Reagan|Regan} przemawia, tak jak w {1987|tysiąc dziewięćset osiemdziesiątym siódmym} roku pod Bramą Brandenburską. Pomnik odsłonił Lech Wałęsa.",
+    "en": "The American embassy. Two villas were pulled down to make room for it. Facing it across Aleje Ujazdowskie, Ronald Reagan stands giving a speech, as he did in {1987|nineteen eighty-seven} at the Brandenburg Gate. The man who unveiled him was Lech Wałęsa."
+  },
+  "claims": [
+    {
+      "id": "ambasada-usa",
+      "text": "Two villas on the site were demolished in 1963 for the US embassy.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ambasada_Stan%C3%B3w_Zjednoczonych_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "reagan",
+      "text": "The monument opposite the embassy shows Reagan speaking in West Berlin in 1987 before the Brandenburg Gate; Lech Wałęsa unveiled it on 21 November 2011.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pomnik_Ronalda_Reagana_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-piekna",
+    "heardAt": {
+      "lat": 52.22414,
+      "lon": 21.02402,
+      "heading": 351
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.22454,
+        "lon": 21.02365,
+        "what": "US embassy"
+      },
+      {
+        "side": "right",
+        "lat": 52.22465,
+        "lon": 21.02416,
+        "what": "Ronald Reagan monument"
+      }
+    ]
+  }
+}

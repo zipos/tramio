@@ -1,0 +1,57 @@
+{
+  "id": "trasa-lazienkowska",
+  "group": "trasa-lazienkowska",
+  "name": {
+    "pl": "Inżynier Karwowski",
+    "en": "The engineer who never was"
+  },
+  "place": {
+    "lat": 52.21795,
+    "lon": 21.01898
+  },
+  "pointsAt": false,
+  "reachM": 100,
+  "priority": 60,
+  "tone": "standard",
+  "text": {
+    "pl": "Trasa Łazienkowska biegnie tu w wykopie. Budował ją inżynier Karwowski, tyle że w telewizji: to na niej pracuje bohater „Czterdziestolatka”. W odcinku o otwarciu trasy widać prawdziwą uroczystość z lipca {1974|tysiąc dziewięćset siedemdziesiątego czwartego} roku. Inżynier jest zmyślony, ale rondo koło Dworca Centralnego ma prawdziwe.",
+    "en": "The expressway in the cutting here is the Trasa Łazienkowska. It was built by an engineer named Karwowski, who never existed. He is the hero of a {1970s|nineteen seventies} television series called The Forty-Year-Old. The episode about the opening of the road shows the real ceremony, from July {1974|nineteen seventy-four}. The roundabout named after him, by the Central Station, is real too."
+  },
+  "claims": [
+    {
+      "id": "series",
+      "text": "The building of the Trasa Łazienkowska is the background of the series Czterdziestolatek, whose hero, engineer Stefan Karwowski, works on it; episode 8 documents the real opening ceremony of 22 July 1974.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Trasa_%C5%81azienkowska",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "cutting",
+      "text": "The road runs in a cutting on the long section from Rondo Jazdy Polskiej to the escarpment.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Trasa_%C5%81azienkowska",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "roundabout",
+      "text": "Rondo Czterdziestolatka was given its name, after the hero of the series, in 2014.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Rondo_Czterdziestolatka_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-11-south",
+    "lines": [
+      "11"
+    ],
+    "mode": "tram",
+    "poi": "poi-trasa-lazienkowska",
+    "heardAt": {
+      "lat": 52.21795,
+      "lon": 21.01898,
+      "heading": 160
+    },
+    "cues": []
+  }
+}

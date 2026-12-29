@@ -1,0 +1,64 @@
+{
+  "id": "wirnik-turbiny",
+  "group": "wirnik-turbiny",
+  "name": {
+    "pl": "Wirnik na chodniku",
+    "en": "The rotor on the pavement"
+  },
+  "place": {
+    "lat": 52.21988,
+    "lon": 21.00986
+  },
+  "pointsAt": true,
+  "reachM": 60,
+  "priority": 70,
+  "tone": "standard",
+  "text": {
+    "pl": "Na chodniku, pod oknami Politechniki, leży na podporach stalowy wał najeżony łopatkami. To wirnik turbiny parowej. Przez czterdzieści lat obracał się w elektrociepłowni Żerań i robił dla Warszawy prąd. W {2005|dwa tysiące piątym} roku go zdemontowano i podarowano Instytutowi Techniki Cieplnej, który mieści się za tą ścianą.",
+    "en": "On the pavement, under the technical university’s windows, a steel shaft bristling with blades lies on two supports. It is the rotor of a steam turbine. For forty years it spun inside the Żerań power station, making electricity for Warsaw. It was taken out in {2005|two thousand and five} and given to the Institute of Heat Engineering, which is behind that wall."
+  },
+  "claims": [
+    {
+      "id": "rotor",
+      "text": "The rotor of a TC 25 steam turbine of 25 MW ran for 40 years at the Żerań combined heat and power plant, was dismantled in 2005 and was given to the Institute of Heat Engineering by Vattenfall (inscription on the plaque).",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.openstreetmap.org/node/5020834694",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "rotor-photo",
+      "text": "It is displayed in front of the Institute of Heat Engineering on Nowowiejska.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2018_Warszawa_Nowowiejska_wirnik_turbiny_parowej,_Instytut_Techniki_Cieplnej.jpg",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "institute",
+      "text": "The building of the Institute of Heat Engineering stands at Nowowiejska 21/25.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Gmach_Instytutu_Techniki_Cieplnej_Politechniki_Warszawskiej",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-11-south",
+    "lines": [
+      "11"
+    ],
+    "mode": "tram",
+    "poi": "poi-wirnik-turbiny",
+    "heardAt": {
+      "lat": 52.22011,
+      "lon": 21.00877,
+      "heading": 92
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.219879,
+        "lon": 21.0098631,
+        "what": "the steam turbine rotor in front of the Institute of Heat Engineering"
+      }
+    ]
+  }
+}

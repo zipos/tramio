@@ -1,0 +1,78 @@
+{
+  "id": "mennica",
+  "group": "mennica",
+  "name": {
+    "pl": "Tajne złotówki",
+    "en": "The secret coins"
+  },
+  "place": {
+    "lat": 52.23262,
+    "lon": 20.99333
+  },
+  "pointsAt": true,
+  "reachM": 100,
+  "priority": 80,
+  "tone": "standard",
+  "text": {
+    "pl": "Ten wieżowiec stoi na miejscu Mennicy Państwowej. Pod koniec {1990|tysiąc dziewięćset dziewięćdziesiątego} roku zaczęto tu w tajemnicy bić grosze i złotówki na denominację, której jeszcze nie uchwalono. Weszły do obiegu w {1995|tysiąc dziewięćset dziewięćdziesiątym piątym}. Dlatego w portfelu może się trafić złotówka z datą {1990|tysiąc dziewięćset dziewięćdziesiąt}. Przez cztery lata nie dało się za nią nic kupić.",
+    "en": "This tower stands on the site of the State Mint. In December {1990|nineteen ninety}, in secret, it began striking small change for a currency reform that had not yet been passed. The coins went into circulation only in {1995|nineteen ninety-five}. That is why a one-złoty piece can be dated {1990|nineteen ninety}, although for four years it bought nothing at all."
+  },
+  "claims": [
+    {
+      "id": "mint-site",
+      "text": "The complex was built on the site of the former seat of Mennica Polska, demolished in 2016.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Mennica_Legacy_Tower",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "secret",
+      "text": "From 27 December 1990 to 1994 the mint produced the redenomination coins in complete secrecy.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Mennica_Polska",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "decision-1994",
+      "text": "Coins of 1 grosz to 1 złoty were struck from December 1990; the decision to redenominate was taken in 1994. In the early 1990s the lowest denomination in common use was the 50-złoty note.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Denominacja_z%C5%82otego_w_1995",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "dated-1990",
+      "text": "One-złoty coins dated 1990 were struck in 20,240,000 pieces and entered circulation on 1 January 1995.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Monety_obiegowe_III_Rzeczypospolitej",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "secret-mint",
+      "text": "The mint’s own chronicle, under 1990: production of the new redenomination coins, still legal tender today, “covered by complete secrecy”.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://web.archive.org/web/2012/http://www.mennica.com.pl/historia/",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-11-south",
+    "lines": [
+      "11"
+    ],
+    "mode": "tram",
+    "poi": "poi-mennica",
+    "heardAt": {
+      "lat": 52.2322,
+      "lon": 20.9939,
+      "heading": 71
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2326181,
+        "lon": 20.9933266,
+        "what": "the office tower on the site of the State Mint"
+      }
+    ]
+  }
+}

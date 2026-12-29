@@ -1,0 +1,67 @@
+{
+  "id": "cmentarz-powstancow",
+  "group": "cmentarz-powstancow",
+  "name": {
+    "pl": "Cmentarz Powstańców Warszawy",
+    "en": "Warsaw Insurgents Cemetery"
+  },
+  "place": {
+    "lat": 52.22534,
+    "lon": 20.93559
+  },
+  "pointsAt": true,
+  "reachM": 80,
+  "priority": 95,
+  "tone": "memorial",
+  "text": {
+    "pl": "To Cmentarz Powstańców Warszawy, tuż obok Cmentarza Wolskiego. Według ksiąg spoczywa tu {104 105|sto cztery tysiące sto pięć} osób, w większości cywilów, w większości bezimiennych. Pod kurhanem jest około dwunastu ton prochów ludzi zamordowanych i spalonych w {1944|tysiąc dziewięćset czterdziestym czwartym} roku, głównie na Woli.",
+    "en": "This is the Warsaw Insurgents Cemetery, next to the Wolski cemetery. Its books list {104,105|one hundred and four thousand, one hundred and five} people, most of them civilians, most of them without a name. One mound holds about twelve tonnes of ashes, of people murdered and burned in {1944|nineteen forty-four}, mainly here in Wola."
+  },
+  "claims": [
+    {
+      "id": "cpw-104105",
+      "text": "According to its books, 104,105 people are buried in the Warsaw Insurgents Cemetery, about 80 percent of them civilians, mostly buried anonymously.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Cmentarz_Powsta%C5%84c%C3%B3w_Warszawy",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "cpw-prochy",
+      "text": "A mound holds about 12 tonnes of ashes of people murdered and burned mainly in Wola.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Cmentarz_Powsta%C5%84c%C3%B3w_Warszawy",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "cpw-polozenie",
+      "text": "The cemetery borders the Wolski cemetery and Wolska street.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Cmentarz_Powsta%C5%84c%C3%B3w_Warszawy",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "cpw-prochy-2",
+      "text": "The Mazovian provincial office also gives about 12 tonnes of ashes of people murdered above all in Wola.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.gov.pl/web/uw-mazowiecki/przywrocenie-krzyza-na-cmentarzu-powstancow-warszawy-na-woli",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-713-716-east",
+    "lines": [
+      "713",
+      "716"
+    ],
+    "mode": "bus",
+    "poi": "poi-cmentarz-powstancow",
+    "heardAt": {
+      "lat": 52.22324,
+      "lon": 20.92977,
+      "heading": 67
+    },
+    "cues": []
+  },
+  "retired": true,
+  "retiredBecause": "Says almost the same as cmentarz-powstancow-2, about the same place."
+}

@@ -1,0 +1,57 @@
+{
+  "id": "mozdzierz",
+  "group": "fort-czerniakow",
+  "name": {
+    "pl": "Moździerz w forcie",
+    "en": "The mortar in the fort"
+  },
+  "place": {
+    "lat": 52.18322,
+    "lon": 21.06717
+  },
+  "pointsAt": true,
+  "reachM": 80,
+  "priority": 68,
+  "tone": "standard",
+  "text": {
+    "pl": "Przy forcie stoi stara artyleria, a w niej moździerz oblężniczy wzoru z {1914|tysiąc dziewięćset czternastego} roku, zbudowany do rozbijania takich fortów jak ten. Tutaj by się spóźnił. Rosjanie sami zlikwidowali swoją twierdzę i w {1913|tysiąc dziewięćset trzynastym} wysadzili większość tego fortu, rok przed wojną, w której mógł się przydać.",
+    "en": "By the fort is a collection of old artillery. Among it is a siege mortar, the model of {1914|nineteen fourteen}, made for smashing forts like this one. Here it would have come too late. The Russians had decided to give up their Warsaw fortress, and in {1913|nineteen thirteen} they blew up most of this fort themselves, a year before a war in which it might have been useful."
+  },
+  "claims": [
+    {
+      "id": "mozdzierz",
+      "text": "The museum's collection in the fort includes a 279.4 mm Schneider siege mortar, model 1914.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Muzeum_Polskiej_Techniki_Wojskowej",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "fort-1913",
+      "text": "Following the decision of 1909 to abolish the fortress, most of the fort's combat structures were blown up in 1913.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Fort_IX_Twierdzy_Warszawa",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-mozdzierz",
+    "heardAt": {
+      "lat": 52.18392,
+      "lon": 21.06683,
+      "heading": 147
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.18322,
+        "lon": 21.06717,
+        "what": "280 mm Schneider siege mortar"
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "ordynacka",
+  "group": "ordynacka",
+  "name": {
+    "pl": "Pawilony na Nowym Świecie",
+    "en": "The Nowy Świat pavilions"
+  },
+  "place": {
+    "lat": 52.2328,
+    "lon": 21.0201
+  },
+  "pointsAt": true,
+  "reachM": 80,
+  "priority": 62,
+  "tone": "standard",
+  "text": {
+    "pl": "Brama przy Nowym Świecie dwadzieścia dwa. Tu Warszawa przychodzi wieczorem — bez pretensji, bez listy gości. Bary mieszczą się na podwórzu, w dawnych pawilonach usługowych. Kiedyś siedzieli tam szewcy i krawcy.",
+    "en": "Behind the gate at twenty-two Nowy Świat is where Warsaw goes out in the evening — no pretension, no guest lists. The bars are packed into old workshop units in a courtyard. Shoemakers and tailors used to work there."
+  },
+  "claims": [
+    {
+      "id": "pawilony",
+      "text": "The Pavilions behind Nowy Świat 22/28 were shop units of shoemakers and tailors, later turned into almost 20 bars.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.inyourpocket.com/warsaw/the-pavilions_156516v",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-ordynacka",
+    "heardAt": {
+      "lat": 52.23499,
+      "lon": 21.0186,
+      "heading": 347
+    },
+    "cues": []
+  }
+}

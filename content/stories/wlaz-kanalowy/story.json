@@ -1,0 +1,57 @@
+{
+  "id": "wlaz-kanalowy",
+  "group": "wlaz-kanalowy",
+  "name": {
+    "pl": "Właz do kanału",
+    "en": "The sewer manhole"
+  },
+  "place": {
+    "lat": 52.24865,
+    "lon": 21.00589
+  },
+  "pointsAt": true,
+  "reachM": 50,
+  "priority": 82,
+  "tone": "memorial",
+  "text": {
+    "pl": "Na rogu Długiej i placu Krasińskich od ściany domu prowadzi na jezdnię pas ciemnej kostki. Kończy się na włazie do kanału. Pod koniec obrony Starego Miasta, latem {1944|tysiąc dziewięćset czterdziestego czwartego} roku, zeszło tędy kilka tysięcy ludzi. Wychodzili w Śródmieściu i na Żoliborzu. Drugiego września rano na plac weszli Niemcy.",
+    "en": "At the corner of Długa and Krasiński Square a strip of dark paving runs from the wall of a house into the roadway. It ends at a manhole. In the last days of the Old Town's defence, in the summer of {1944|nineteen forty-four}, several thousand people went down it and escaped through the sewers to other parts of the city. On the morning of the second of September the Germans took the square."
+  },
+  "claims": [
+    {
+      "id": "wlaz",
+      "text": "Through a manhole at the junction with Długa several thousand people were evacuated to Śródmieście and Żoliborz before the Old Town capitulated; the Germans took the square on the morning of 2 September 1944.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Plac_Krasi%C5%84skich_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "wlaz-pas",
+      "text": "A strip of dark basalt setts leads from the plaque on the wall to the manhole in the roadway.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Plac_Krasi%C5%84skich_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-wlaz-kanalowy",
+    "heardAt": {
+      "lat": 52.24869,
+      "lon": 21.00614,
+      "heading": 129
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.24865,
+        "lon": 21.00589,
+        "what": "plaque and manhole at the corner of Długa"
+      }
+    ]
+  }
+}

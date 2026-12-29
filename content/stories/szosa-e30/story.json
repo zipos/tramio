@@ -1,0 +1,68 @@
+{
+  "id": "szosa-e30",
+  "group": "szosa-e30",
+  "name": {
+    "pl": "Szosa Poznańska",
+    "en": "The Poznań road"
+  },
+  "place": {
+    "lat": 52.21647,
+    "lon": 20.88258
+  },
+  "pointsAt": false,
+  "reachM": 80,
+  "along": [
+    [
+      52.21647,
+      20.8815
+    ],
+    [
+      52.21647,
+      20.8865
+    ]
+  ],
+  "priority": 80,
+  "tone": "standard",
+  "text": {
+    "pl": "Tą drogą wjeżdżało się do Warszawy od strony Poznania. Maszerowały nią też wojska, więc Rosjanie postawili przy niej dwa forty. Do końca {2013|dwa tysiące trzynastego} roku należała do trasy {E30|E trzydzieści}, z irlandzkiego portu {Cork|Kork} do Omska na Syberii. Dziś urzędowo jest to droga powiatowa.",
+    "en": "This is how you used to enter Warsaw from Poznań. Armies used it too, which is why the Russians put two forts beside it. Until the end of {2013|twenty thirteen} it was part of the {E30|E thirty}, the European route that runs from the port of Cork in Ireland to Omsk in Siberia. Officially it is now a county road."
+  },
+  "claims": [
+    {
+      "id": "szosa-e30",
+      "text": "Until the end of 2013 Połczyńska was part of national road 2 and European route E30; it now has the category of a county road (droga powiatowa).",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Po%C5%82czy%C5%84ska_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "e30-przebieg",
+      "text": "E30 runs from the port of Cork in Ireland to Omsk in Russia.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://en.wikipedia.org/wiki/European_route_E30",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "szosa-wojska",
+      "text": "The road was a main marching route in successive wars, which is why Fort Wola and Fort Chrzanów of the Warsaw Fortress were built beside it in the 19th century.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Po%C5%82czy%C5%84ska_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-713-716-east",
+    "lines": [
+      "713",
+      "716"
+    ],
+    "mode": "bus",
+    "poi": "poi-szosa-e30",
+    "heardAt": {
+      "lat": 52.21639,
+      "lon": 20.88258,
+      "heading": 90
+    },
+    "cues": []
+  }
+}

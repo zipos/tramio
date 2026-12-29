@@ -1,0 +1,78 @@
+{
+  "id": "garluch",
+  "group": "garluch",
+  "name": {
+    "pl": "Pomnik pułku „Garłuch”",
+    "en": "Garłuch regiment monument"
+  },
+  "place": {
+    "lat": 52.17996,
+    "lon": 20.97742
+  },
+  "pointsAt": true,
+  "reachM": 90,
+  "priority": 75,
+  "tone": "memorial",
+  "text": {
+    "pl": "Pomnik upamiętnia pułk Armii Krajowej „Garłuch”. {1|Pierwszego} sierpnia {1944|tysiąc dziewięćset czterdziestego czwartego} roku pułk miał zdobyć lotnisko. Około szesnastej dowódca odwołał natarcie, bo Niemcy byli zbyt silni. Rozkaz nie dotarł do baterii porucznika Romualda Jakubowskiego. Jego żołnierze ruszyli przez otwarte pole. Było ich {180|stu osiemdziesięciu}. Zginęło około {120|stu dwudziestu}.",
+    "en": "This is a monument to the Garłuch regiment of the Home Army, the Polish underground. On the first of August {1944|nineteen forty-four}, the first day of the Warsaw Uprising, it was to capture the airfield. The Germans were too strong, and its commander called off the attack. The order did not reach Lieutenant Romuald Jakubowski. His {180|hundred and eighty} men advanced across open ground. About {120|a hundred and twenty} were killed."
+  },
+  "claims": [
+    {
+      "id": "garluch-order",
+      "text": "Around 16:00 on 1 August 1944 the commander called off the attack on the airfield because of German strength; the order did not reach Lt Romuald Jakubowski \"Kuba\".",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/7_Pu%C5%82k_Piechoty_Legion%C3%B3w_(Armia_Krajowa)",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "garluch-losses",
+      "text": "Jakubowski's battery attacked across open ground; about 120 of 180 soldiers were killed.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/7_Pu%C5%82k_Piechoty_Legion%C3%B3w_(Armia_Krajowa)",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "garluch-airfield",
+      "text": "The Okęcie airfield was attacked on 1 August 1944 by the 7th Home Army regiment \"Garłuch\"; the attack failed.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Lotnisko_Chopina_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "garluch-square",
+      "text": "The green at the corner of Żwirki i Wigury and Komitetu Obrony Robotników, where the monument stands, is named Skwer 7 Pułku Piechoty Armii Krajowej “Garłuch”.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.openstreetmap.org/way/28797268",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "garluch-monument",
+      "text": "Stone stele: Pomnik 7 Pułku Piechoty AK “Garłuch”.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.openstreetmap.org/node/8862557365",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-175-centre",
+    "lines": [
+      "175"
+    ],
+    "mode": "bus",
+    "poi": "poi-garluch",
+    "heardAt": {
+      "lat": 52.17941,
+      "lon": 20.97836,
+      "heading": 351
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.1799598,
+        "lon": 20.9774231,
+        "what": "monument to the 7th Home Army regiment \"Garłuch\""
+      }
+    ]
+  }
+}

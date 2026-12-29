@@ -1,0 +1,71 @@
+{
+  "id": "zacheta",
+  "group": "zacheta",
+  "name": {
+    "pl": "Zachęta",
+    "en": "Zachęta gallery"
+  },
+  "place": {
+    "lat": 52.2391,
+    "lon": 21.0113
+  },
+  "pointsAt": true,
+  "reachM": 110,
+  "priority": 80,
+  "tone": "standard",
+  "text": {
+    "pl": "Ten gmach to Zachęta. {16|Szesnastego} grudnia {1922|tysiąc dziewięćset dwudziestego drugiego} roku na otwarcie wystawy przyszedł tu Gabriel Narutowicz, pierwszy prezydent Polski, od pięciu dni na urzędzie. Brytyjski poseł i jego żona składali mu gratulacje. Odparł, że prędzej wypadałyby kondolencje. Chwilę później malarz Eligiusz Niewiadomski strzelił do niego trzy razy. Prezydent zmarł na miejscu.",
+    "en": "The Zachęta is an art gallery. On the sixteenth of December {1922|nineteen twenty-two} Gabriel Narutowicz, the first president of Poland, came here for the opening of an exhibition. He had been in office for five days. The British envoy and his wife offered congratulations. Condolences, he said, would be more fitting. Moments later a painter, Eligiusz Niewiadomski, shot him three times. He died where he fell."
+  },
+  "claims": [
+    {
+      "id": "narutowicz-shot",
+      "text": "Narutowicz was shot three times by Eligiusz Niewiadomski at the opening of the annual Salon in Zachęta on 16 December 1922 and died on the spot.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Zamach_na_Gabriela_Narutowicza",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "narutowicz-condolences",
+      "text": "The British envoy William Max Müller came up to him with his wife; congratulated, the president replied “rather offer condolences”. This article gives the words to the wife.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Zamach_na_Gabriela_Narutowicza",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "narutowicz-five-days",
+      "text": "Gabriel Narutowicz held the office of president for five days.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Gabriel_Narutowicz",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "narutowicz-condolences-pap",
+      "text": "The British envoy congratulated him; Narutowicz answered that after the events of the past days condolences would be more in place. Shortly afterwards three shots were fired as he looked at a painting.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://dzieje.pl/node/144665",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-175-centre",
+    "lines": [
+      "175"
+    ],
+    "mode": "bus",
+    "poi": "poi-zacheta",
+    "heardAt": {
+      "lat": 52.23913,
+      "lon": 21.00983,
+      "heading": 63
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.2391,
+        "lon": 21.0113,
+        "what": "Zachęta gallery"
+      }
+    ]
+  }
+}

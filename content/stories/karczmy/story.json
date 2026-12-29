@@ -1,0 +1,65 @@
+{
+  "id": "karczmy",
+  "group": "karczmy",
+  "name": {
+    "pl": "Dwadzieścia siedem karczm",
+    "en": "Twenty-seven taverns"
+  },
+  "place": {
+    "lat": 52.22251,
+    "lon": 20.92556
+  },
+  "pointsAt": true,
+  "reachM": 60,
+  "priority": 75,
+  "tone": "standard",
+  "text": {
+    "pl": "Ta kapliczka ocalała z dawnej drogi, a droga była wesoła. W drugiej połowie {XIX|dziewiętnastego} wieku na czterech kilometrach było przy niej dwadzieścia siedem lokali z wyszynkiem. Kto chciał dojechać trzeźwy, musiał się postarać. Resztki dawnej zabudowy zniknęły, kiedy budowano linię tramwajową. Oszczędzono tylko kapliczki.",
+    "en": "This wayside shrine is left over from an older and livelier road. In the later {19th|nineteenth} century there were twenty-seven places serving alcohol along four kilometres of it. Arriving in Warsaw sober took some effort. What was left of that street went when the tram line, opened in {1992|nineteen ninety-two}, was built alongside. Only the shrines were spared."
+  },
+  "claims": [
+    {
+      "id": "karczmy-27",
+      "text": "In the second half of the 19th century there were 27 establishments serving alcohol between Młynarska and today’s Powstańców Śląskich.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Po%C5%82czy%C5%84ska_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "karczmy-tramwaj",
+      "text": "Building the tram line, opened on 1 August 1992, destroyed the traces of the old street and left only the old shrines.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Po%C5%82czy%C5%84ska_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "karczmy-kapliczka",
+      "text": "A wayside shrine stands beside Połczyńska just east of the railway viaduct.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.openstreetmap.org/node/9893636396",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-713-716-east",
+    "lines": [
+      "713",
+      "716"
+    ],
+    "mode": "bus",
+    "poi": "poi-karczmy",
+    "heardAt": {
+      "lat": 52.22045,
+      "lon": 20.91816,
+      "heading": 68
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.22251,
+        "lon": 20.92556,
+        "what": "the roadside shrine just past the viaduct"
+      }
+    ]
+  }
+}

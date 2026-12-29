@@ -1,0 +1,64 @@
+{
+  "id": "bazylika",
+  "group": "bazylika",
+  "name": {
+    "pl": "Bazylika na Kawęczyńskiej",
+    "en": "The basilica on Kawęczyńska"
+  },
+  "place": {
+    "lat": 52.25855,
+    "lon": 21.05932
+  },
+  "pointsAt": true,
+  "reachM": 100,
+  "priority": 90,
+  "tone": "standard",
+  "text": {
+    "pl": "To bazylika Serca Jezusowego. Granitowe kolumny w jej wnętrzu zrobiono dla bazyliki świętego Pawła za Murami w Rzymie. Okazały się za krótkie, więc kupiła je Maria Radziwiłłowa i trafiły na Szmulowiznę. Tu pasują.",
+    "en": "This is the Basilica of the Sacred Heart. The granite columns inside were made for {St|Saint} Paul Outside the Walls in Rome. They turned out too short, so the Polish aristocrat Maria Radziwiłł bought them for the church she was building here. Here, they fit."
+  },
+  "claims": [
+    {
+      "id": "bazylika-1",
+      "text": "The basilica was built in 1907-1923; Maria Radziwiłł initiated it and her husband Michał Piotr Radziwiłł funded it.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Bazylika_Naj%C5%9Bwi%C4%99tszego_Serca_Jezusowego_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "bazylika-2",
+      "text": "Its 24 columns of Italian granite were originally made for St Paul Outside the Walls in Rome, proved too short and were bought by the founder for this church.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Bazylika_Naj%C5%9Bwi%C4%99tszego_Serca_Jezusowego_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "bazylika-4",
+      "text": "A second source confirms that the 24 columns were made for St Paul Outside the Walls, turned out too short and were bought by Maria Radziwiłł.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://iwaw.pl/obiekt.php?id=bazylika-kaweczynska",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-13-east",
+    "lines": [
+      "13"
+    ],
+    "mode": "tram",
+    "poi": "poi-bazylika",
+    "heardAt": {
+      "lat": 52.25747,
+      "lon": 21.05659,
+      "heading": 64
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2585493,
+        "lon": 21.0593176,
+        "what": "the Basilica of the Sacred Heart"
+      }
+    ]
+  }
+}

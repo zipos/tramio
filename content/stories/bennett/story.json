@@ -1,0 +1,78 @@
+{
+  "id": "bennett",
+  "group": "bennett",
+  "name": {
+    "pl": "Ulica Bennetta",
+    "en": "Bennetta Street"
+  },
+  "place": {
+    "lat": 52.17067,
+    "lon": 20.9793
+  },
+  "pointsAt": false,
+  "reachM": 60,
+  "along": [
+    [
+      52.16966,
+      20.97907
+    ],
+    [
+      52.17096,
+      20.97939
+    ],
+    [
+      52.17192,
+      20.97965
+    ]
+  ],
+  "priority": 60,
+  "tone": "standard",
+  "text": {
+    "pl": "Ulica {Bennetta|Beneta}. {James Gordon Bennett|Dżejms Gordon Benet} był właścicielem „{New York Heralda|Nju Jork Heralda}” i dał nazwisko zawodom balonowym, w których wygrywa ten, kto doleci najdalej. W latach trzydziestych Polacy zwyciężyli trzy razy z rzędu. Start w {1939|tysiąc dziewięćset trzydziestym dziewiątym} roku wyznaczono we Lwowie, na trzeciego września. Dwa dni wcześniej wybuchła wojna.",
+    "en": "Bennetta Street is named after James Gordon Bennett, owner of the New York Herald and sponsor of a balloon race with one simple rule: whoever lands furthest away wins. In the {1930s|nineteen thirties} Polish crews won it three times in a row. The {1939|nineteen thirty-nine} race was due to start from Lwów, then a Polish city, on the third of September. The war began two days earlier."
+  },
+  "claims": [
+    {
+      "id": "bennett-street",
+      "text": "A street named after J.G. Bennett joins Żwirki i Wigury near the airport.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_%C5%BBwirki_i_Wigury_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "bennett-race",
+      "text": "The Gordon Bennett Cup was sponsored by James Gordon Bennett Jr., owner of the New York Herald; the aim is to fly the furthest distance from the launch site.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gordon_Bennett_Cup_(ballooning)",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "bennett-poles",
+      "text": "Polish crews won the Gordon Bennett Cup in 1933, 1934 and 1935.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gordon_Bennett_Cup_(ballooning)",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "bennett-1939",
+      "text": "The 1939 race, set for Lwów on 3 September 1939, was cancelled because of the outbreak of the Second World War.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gordon_Bennett_Cup_(ballooning)",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-175-centre",
+    "lines": [
+      "175"
+    ],
+    "mode": "bus",
+    "poi": "poi-bennett",
+    "heardAt": {
+      "lat": 52.16901,
+      "lon": 20.97916,
+      "heading": 331
+    },
+    "cues": []
+  }
+}

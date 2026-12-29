@@ -1,0 +1,57 @@
+{
+  "id": "swiety-bonifacy",
+  "group": "swiety-antoni",
+  "name": {
+    "pl": "Święty Bonifacy na Czerniakowie",
+    "en": "Saint Boniface at Czerniaków"
+  },
+  "place": {
+    "lat": 52.19416,
+    "lon": 21.05586
+  },
+  "pointsAt": true,
+  "reachM": 100,
+  "priority": 68,
+  "tone": "standard",
+  "text": {
+    "pl": "Kościół na Czerniakowie ma za patrona świętego Antoniego, ale tutejszym bohaterem jest Bonifacy. Jego relikwie fundator dostał w Rzymie od papieża, w {1693|tysiąc sześćset dziewięćdziesiątym trzecim} roku. Leżą pod ołtarzem, a odpust jest czternastego maja. Ogrodnicy znają tę datę z innego powodu: Bonifacy to ostatni z trzech zimnych ogrodników, tuż przed zimną Zośką.",
+    "en": "The church here is Saint Anthony's, but the local hero is Saint Boniface. The founder was given his relics by the pope, in Rome, in {1693|sixteen ninety-three}. They lie under the altar, and his feast is on the fourteenth of May. Polish gardeners know that date as well. Boniface is the last of the three Ice Saints, whose days are said to bring the last cold spell of spring."
+  },
+  "claims": [
+    {
+      "id": "bonifacy-relikwie",
+      "text": "Lubomirski received the relics of St Boniface from Pope Innocent XII in Rome in 1693; they lie under the high altar and the parish feast is on 14 May.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Antoniego_z_Padwy_w_Warszawie_(Czerniak%C3%B3w)",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "zimni-ogrodnicy",
+      "text": "The Ice Saints are St Pancras (12 May), St Servatius (13 May) and St Boniface (14 May), associated with a cold spell.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Zimni_ogrodnicy",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-swiety-bonifacy",
+    "heardAt": {
+      "lat": 52.19455,
+      "lon": 21.05451,
+      "heading": 145
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.19416,
+        "lon": 21.05586,
+        "what": "St Anthony of Padua church, Czerniakowska"
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "gesiowka",
+  "group": "gesiowka",
+  "name": {
+    "pl": "Gęsiówka",
+    "en": "Gęsiówka"
+  },
+  "place": {
+    "lat": 52.2446,
+    "lon": 20.97829
+  },
+  "pointsAt": true,
+  "reachM": 90,
+  "priority": 86,
+  "tone": "memorial",
+  "text": {
+    "pl": "Na rogu Okopowej i Anielewicza stoi tablica. Od lipca {1943|tysiąc dziewięćset czterdziestego trzeciego} roku był tu obóz koncentracyjny {Warschau|Warszał}, zwany Gęsiówką. Żydzi z wielu krajów Europy musieli rozbierać ruiny getta. Piątego sierpnia następnego roku batalion Armii Krajowej „Zośka” zdobył obóz i uwolnił trzystu czterdziestu ośmiu więźniów.",
+    "en": "A memorial tablet stands at the corner of Okopowa and Anielewicza. From July {1943|nineteen forty-three} this was a concentration camp, {KL Warschau|K L Varshow}, known in the city as Gęsiówka. Jews from many countries of Europe were made to take apart the ruins of the ghetto. On the fifth of August the next year a Home Army battalion, Zośka, took the camp and freed three hundred and forty-eight prisoners."
+  },
+  "claims": [
+    {
+      "id": "kl-warschau",
+      "text": "KL Warschau operated from July 1943 to August 1944 on the site of the former ghetto; Jews from various European countries were forced to dismantle the ruins.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Warschau_(KL)",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "zoska-348",
+      "text": "On 5 August 1944 the \"Zośka\" battalion captured the camp and freed 348 Jews.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Warschau_(KL)",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "tablica-gesiowka",
+      "text": "A free-standing tablet in three languages stands at the corner of Anielewicza and Okopowa.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Warschau_(KL)",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-gesiowka",
+    "heardAt": {
+      "lat": 52.24418,
+      "lon": 20.97714,
+      "heading": 171
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2446,
+        "lon": 20.97829,
+        "what": "tablet at the corner of Anielewicza and Okopowa"
+      }
+    ]
+  }
+}

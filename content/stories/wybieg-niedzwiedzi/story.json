@@ -1,0 +1,57 @@
+{
+  "id": "wybieg-niedzwiedzi",
+  "group": "wybieg-niedzwiedzi",
+  "name": {
+    "pl": "Wybieg niedźwiedzi",
+    "en": "The bear island"
+  },
+  "place": {
+    "lat": 52.25254,
+    "lon": 21.02837
+  },
+  "pointsAt": true,
+  "reachM": 90,
+  "priority": 72,
+  "tone": "standard",
+  "text": {
+    "pl": "Betonowa wyspa tuż przy ulicy to dawny wybieg dla niedźwiedzi. Zoo urządziło go po wojnie i zwierzęta mieszkały tu przez dziesiątki lat, w hałasie trasy. W maju {2020|dwa tysiące dwudziestego} roku pijany mężczyzna wszedł do środka i próbował podtopić niedźwiedzicę Sabinę. Dostał zarzuty. Niedźwiedzie przeniesiono do wnętrza ogrodu, dalej od ludzi.",
+    "en": "The concrete island right beside the road was once a bear enclosure. The zoo set it up after the war, and for decades bears lived here in the noise of the traffic. In May {2020|twenty twenty} a drunk man climbed in and tried to hold one of them, Sabina, under the water. He was charged. The bears were moved inside the zoo, further away from people."
+  },
+  "claims": [
+    {
+      "id": "wybieg-niedzwiedzi-1",
+      "text": "Bears lived in the roadside enclosure by al. Solidarności from the post-war years until 2020.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.inyourpocket.com/warsaw/praski-park-bears_18411v",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "wybieg-niedzwiedzi-2",
+      "text": "In May 2020 a drunk man entered the enclosure and tried to hold the bear Sabina under water; he was charged, and the zoo decided to move the bears inside its grounds.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://oko.press/mezczyzna-szarpal-sabine-za-uszy-i-podtapial-koniec-wybiegu-dla-niedzwiedzi-na-warszawskiej-pradze",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-13-east",
+    "lines": [
+      "13"
+    ],
+    "mode": "tram",
+    "poi": "poi-wybieg-niedzwiedzi",
+    "heardAt": {
+      "lat": 52.25154,
+      "lon": 21.02724,
+      "heading": 55
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.25254,
+        "lon": 21.02837,
+        "what": "the former bear enclosure by the road"
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "rogatki-mokotowskie",
+  "group": "rogatki-mokotowskie",
+  "name": {
+    "pl": "Rogatki mokotowskie",
+    "en": "The Mokotów toll houses"
+  },
+  "place": {
+    "lat": 52.21324,
+    "lon": 21.02144
+  },
+  "pointsAt": false,
+  "reachM": 100,
+  "priority": 80,
+  "tone": "standard",
+  "text": {
+    "pl": "Dwa małe pawilony z kolumnami, po obu stronach ulicy, to rogatki, czyli dawny wjazd do Warszawy. W jednym siedział poborca i brał opłatę, w drugim dozorca policji. Skończono je w {1818|tysiąc osiemset osiemnastym} roku. Takie pary stały przy głównych drogach, każda inna, a zostały tylko dwie. Tutaj dłuższe ściany są lekko wygięte, żeby pasowały do okrągłego placu.",
+    "en": "The two small pavilions with columns, one on each side of the street, are toll houses, and this was the way into Warsaw. In one sat a collector who took the fee for entering the city, in the other a police overseer. They were finished in {1818|eighteen eighteen}. Pairs like this stood on all the main roads, each one different, and only two are left. Here the long walls are slightly curved, to fit the round square."
+  },
+  "claims": [
+    {
+      "id": "tolls",
+      "text": "One pavilion housed a police overseer and the other a tax collector who took fees for entering the city.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Rogatki_mokotowskie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "kubicki",
+      "text": "The Mokotów toll houses were built in 1816–1818 to designs by Jakub Kubicki, who set the pavilions in pairs and gave each pair a different look; only the Mokotów and Grochów pairs survive.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Rogatki_mokotowskie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "curve",
+      "text": "The curve of the longer elevations fits them to the shape of the round square.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Rogatki_mokotowskie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-11-south",
+    "lines": [
+      "11"
+    ],
+    "mode": "tram",
+    "poi": "poi-rogatki-mokotowskie",
+    "heardAt": {
+      "lat": 52.21407,
+      "lon": 21.0213,
+      "heading": 160
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2131892,
+        "lon": 21.0217236,
+        "what": "the eastern toll house, with the Sue Ryder museum"
+      },
+      {
+        "side": "right",
+        "lat": 52.2132949,
+        "lon": 21.0211574,
+        "what": "the western toll house"
+      }
+    ]
+  }
+}

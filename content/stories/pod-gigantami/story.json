@@ -1,0 +1,50 @@
+{
+  "id": "pod-gigantami",
+  "group": "pod-gigantami",
+  "name": {
+    "pl": "Pod Gigantami",
+    "en": "House of the Giants"
+  },
+  "place": {
+    "lat": 52.22699,
+    "lon": 21.02382
+  },
+  "pointsAt": true,
+  "reachM": 80,
+  "priority": 68,
+  "tone": "standard",
+  "text": {
+    "pl": "Numer dwudziesty czwarty to kamienica Pod Gigantami, z początku dwudziestego wieku. Przy wejściu dwaj olbrzymi z piaskowca dźwigają balkon, każdy po swojemu: jeden podpiera go barkiem, drugi trzyma w uniesionych rękach. Od ponad stu lat nie uzgodnili metody.",
+    "en": "Number twenty-four is the House of the Giants, from the first years of the twentieth century. Two sandstone figures flank the door and hold up the balcony, each in his own way: one has it on his shoulder, the other on his raised hands. In more than a hundred years they have not agreed on a method."
+  },
+  "claims": [
+    {
+      "id": "giganci",
+      "text": "Sandstone giants designed by Zygmunt Otto hold up the balcony at Al. Ujazdowskie 24, one with his shoulder, the other with raised hands; the house was built 1904-1907.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Kamienica_pod_Gigantami_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-pod-gigantami",
+    "heardAt": {
+      "lat": 52.22627,
+      "lon": 21.02348,
+      "heading": 351
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.22682,
+        "lon": 21.02359,
+        "what": "Kamienica pod Gigantami, Al. Ujazdowskie 24"
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "cmentarz-zydowski-2",
+  "group": "cmentarz-zydowski",
+  "name": {
+    "pl": "Cmentarz Żydowski",
+    "en": "The Jewish Cemetery"
+  },
+  "place": {
+    "lat": 52.2465,
+    "lon": 20.977
+  },
+  "pointsAt": true,
+  "reachM": 80,
+  "priority": 90,
+  "tone": "memorial",
+  "text": {
+    "pl": "Za murem jest cmentarz żydowski, założony w {1806|tysiąc osiemset szóstym} roku. W listopadzie {1940|tysiąc dziewięćset czterdziestego} znalazł się w granicach getta, rok później go z nich wyłączono. Był jedną z dróg, którymi szmuglowano do getta żywność. Dziś jest tu około dwustu tysięcy nagrobków i kilka tysięcy drzew.",
+    "en": "Behind the wall is the Jewish cemetery, founded in {1806|eighteen oh six}. In November {1940|nineteen forty} it fell within the ghetto; a year later the boundary was moved and it was left outside. It was one of the ways by which food was smuggled in. Today there are about two hundred thousand gravestones here, and several thousand trees."
+  },
+  "claims": [
+    {
+      "id": "cmentarz-1806",
+      "text": "The cemetery was founded in 1806.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Cmentarz_%C5%BCydowski_w_Warszawie_(Wola)",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "cmentarz-getto",
+      "text": "In November 1940 the cemetery was within the ghetto, from which it was excluded in October 1941; it was an important route for smuggling food.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Cmentarz_%C5%BCydowski_w_Warszawie_(Wola)",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "cmentarz-macewy",
+      "text": "There are about 200,000 gravestones; in 2019 there were about 8,000 trees, of which 716 were to be felled.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Cmentarz_%C5%BCydowski_w_Warszawie_(Wola)",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-cmentarz-zydowski",
+    "heardAt": {
+      "lat": 52.24813,
+      "lon": 20.97883,
+      "heading": 192
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.247,
+        "lon": 20.9755,
+        "what": "Jewish cemetery on Okopowa"
+      }
+    ]
+  }
+}

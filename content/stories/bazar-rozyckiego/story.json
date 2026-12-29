@@ -1,0 +1,71 @@
+{
+  "id": "bazar-rozyckiego",
+  "group": "bazar-rozyckiego",
+  "name": {
+    "pl": "Bazar Różyckiego",
+    "en": "Bazar Różyckiego"
+  },
+  "place": {
+    "lat": 52.25184,
+    "lon": 21.03879
+  },
+  "pointsAt": true,
+  "reachM": 70,
+  "priority": 80,
+  "tone": "standard",
+  "text": {
+    "pl": "Bazar Różyckiego kryje się za linią kamienic. Założył go w {1882|tysiąc osiemset osiemdziesiątym drugim} roku aptekarz. Przy bramie postawił kiosk z wodą sodową w kształcie syfonu, wysoki na siedem metrów. Kupcami byli głównie Żydzi. Jesienią {1940|tysiąc dziewięćset czterdziestego} roku musieli odejść do getta. Po wojnie handlowano dalej. W zakątku zwanym Kanadą dawało się odzyskać to, co ukradli kieszonkowcy.",
+    "en": "Bazar Różyckiego, the market behind this row of houses, was opened in {1882|eighteen eighty-two} by a pharmacist. By the gate he put up a seven-metre kiosk for his soda water, shaped like a siphon. Most of the traders were Jewish. In the autumn of {1940|nineteen forty} they were forced to leave for the ghetto. The market carried on after the war. In a corner nicknamed Canada you could get back what the pickpockets had taken."
+  },
+  "claims": [
+    {
+      "id": "bazar-rozyckiego-1",
+      "text": "The market was officially opened in 1882 on land bought by the pharmacist Julian Józef Różycki.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Bazar_R%C3%B3%C5%BCyckiego",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "bazar-rozyckiego-2",
+      "text": "Probably around 1901 the owner built a seven-metre blue kiosk shaped like a soda siphon by the Targowa Street gate, selling his own carbonated water.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Bazar_R%C3%B3%C5%BCyckiego",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "bazar-rozyckiego-3",
+      "text": "After the war pickpockets and fences worked the market, and in the part called 'Kanada' stolen things could be recovered.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Bazar_R%C3%B3%C5%BCyckiego",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "bazar-rozyckiego-4",
+      "text": "Most traders were Jewish; after the ghetto was created in autumn 1940 they had to leave Praga.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Bazar_R%C3%B3%C5%BCyckiego",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-13-east",
+    "lines": [
+      "13"
+    ],
+    "mode": "tram",
+    "poi": "poi-bazar-rozyckiego",
+    "heardAt": {
+      "lat": 52.25201,
+      "lon": 21.03776,
+      "heading": 141
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.25184,
+        "lon": 21.03879,
+        "what": "the Targowa Street side of Bazar Różyckiego"
+      }
+    ]
+  }
+}

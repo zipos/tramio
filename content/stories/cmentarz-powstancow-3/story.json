@@ -1,0 +1,85 @@
+{
+  "id": "cmentarz-powstancow-3",
+  "group": "cmentarz-powstancow",
+  "name": {
+    "pl": "Cmentarz Powstańców Warszawy",
+    "en": "Cemetery of the Warsaw Insurgents"
+  },
+  "place": {
+    "lat": 52.22534,
+    "lon": 20.93559
+  },
+  "pointsAt": true,
+  "reachM": 100,
+  "priority": 90,
+  "tone": "memorial",
+  "text": {
+    "pl": "Cmentarz Powstańców Warszawy to największy cmentarz wojenny w Polsce. Według ksiąg leży tu {104 105|sto cztery tysiące sto pięć} osób, większość w bezimiennych mogiłach. Cztery na pięć to cywile. W {1946|tysiąc dziewięćset czterdziestym szóstym} roku przywieziono tu w stu siedemnastu trumnach prochy zamordowanych i spalonych w czasie powstania. Kondukt wyruszył z kościoła Zbawiciela.",
+    "en": "The Cemetery of the Warsaw Insurgents is the largest war cemetery in Poland. Its registers count {104,105|one hundred and four thousand, one hundred and five} dead, most of them in unnamed graves. Four in five were civilians. In {1946|nineteen forty-six}, one hundred and seventeen coffins were brought here with the ashes of people murdered and burned in the {1944|nineteen forty-four} rising. The funeral procession set out from the Church of the Holy Saviour."
+  },
+  "claims": [
+    {
+      "id": "largest",
+      "text": "It is the largest war cemetery in Poland.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Cmentarz_Powsta%C5%84c%C3%B3w_Warszawy",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "registers",
+      "text": "According to the cemetery registers 104,105 people are buried there; 80 per cent are civilians, mostly buried anonymously.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Cmentarz_Powsta%C5%84c%C3%B3w_Warszawy",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "coffins",
+      "text": "On 6 August 1946, 117 coffins with the ashes of people murdered and burned in the first days of the Warsaw Uprising were brought to the cemetery.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Cmentarz_Powsta%C5%84c%C3%B3w_Warszawy",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "funeral",
+      "text": "The funeral of the ashes was held on 6 August 1946 at the Church of the Holy Saviour, from where 117 coffins were taken to the cemetery on Wolska.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_Naj%C5%9Bwi%C4%99tszego_Zbawiciela_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "largest-city",
+      "text": "The City of Warsaw’s culture portal calls it the largest war necropolis in Poland, with more than 104,000 people buried there.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pik.warszawa.pl/miejsca/izba-pamieci-przy-cmentarzu-powstancow-warszawy/",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "funeral-ipn",
+      "text": "IPN: the largest funeral was held in the summer of 1946, when more than a hundred coffins with nearly five tonnes of human ashes, about 15,000 people, were brought to the cemetery.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://przystanekhistoria.pl/pa2/tematy/powstanie-warszawskie/96966,Nekropolia-Powstania-Warszawskiego.pdf",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-11-south",
+    "lines": [
+      "11"
+    ],
+    "mode": "tram",
+    "poi": "poi-cmentarz-powstancow",
+    "heardAt": {
+      "lat": 52.22494,
+      "lon": 20.93491,
+      "heading": 65
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2253423,
+        "lon": 20.935591,
+        "what": "the stone at the entrance to the Cemetery of the Warsaw Insurgents"
+      }
+    ]
+  }
+}

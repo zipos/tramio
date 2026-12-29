@@ -1,0 +1,64 @@
+{
+  "id": "palac-kultury",
+  "group": "palac-kultury",
+  "name": {
+    "pl": "Pałac Kultury",
+    "en": "Palace of Culture"
+  },
+  "place": {
+    "lat": 52.2319,
+    "lon": 21.0067
+  },
+  "pointsAt": true,
+  "reachM": 400,
+  "priority": 90,
+  "tone": "standard",
+  "text": {
+    "pl": "Wysokość Pałacu Kultury ustalano na oko. Architekci stanęli na praskim brzegu Wisły, a nad miejscem budowy krążył samolot ciągnący balon: najpierw na stu metrach, potem na stu dziesięciu i stu dwudziestu. Radzieccy projektanci uznali, że wystarczy. Polacy po każdym przelocie wołali: wyżej. Stanęło na {237|dwustu trzydziestu siedmiu} metrach, z iglicą.",
+    "en": "The Palace of Culture was a gift from the Soviet Union, completed in {1955|nineteen fifty-five}. Its height was settled by eye. The architects stood across the river while a small plane towed a balloon over the site, at a hundred metres, then a hundred and ten, then a hundred and twenty. The Soviets said that was enough. The Poles kept shouting: higher. With its spire it reached {237|two hundred and thirty-seven}."
+  },
+  "claims": [
+    {
+      "id": "pkin-balloon",
+      "text": "Soviet and Polish architects on the right bank watched a small aircraft tow a balloon at 100, 110 and 120 m; the Soviets were satisfied with 120 m, the Poles kept shouting \"Higher!\".",
+      "verdict": "confirmed",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Palace_of_Culture_and_Science",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "pkin-height",
+      "text": "The building is 237 m high including the spire and antenna mount.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pa%C5%82ac_Kultury_i_Nauki",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "pkin-gift",
+      "text": "It was built in 1952–1955 as a gift of the Soviet people to the Polish people.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pa%C5%82ac_Kultury_i_Nauki",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-175-centre",
+    "lines": [
+      "175"
+    ],
+    "mode": "bus",
+    "poi": "poi-palac-kultury",
+    "heardAt": {
+      "lat": 52.23044,
+      "lon": 21.01162,
+      "heading": 327
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2319,
+        "lon": 21.0067,
+        "what": "Palace of Culture and Science"
+      }
+    ]
+  }
+}

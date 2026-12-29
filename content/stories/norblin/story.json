@@ -1,0 +1,64 @@
+{
+  "id": "norblin",
+  "group": "norblin",
+  "name": {
+    "pl": "Fabryka Norblina",
+    "en": "The Norblin factory"
+  },
+  "place": {
+    "lat": 52.23221,
+    "lon": 20.99143
+  },
+  "pointsAt": true,
+  "reachM": 90,
+  "priority": 80,
+  "tone": "standard",
+  "text": {
+    "pl": "Między szkłem stoją stare hale fabryki Norblina. Robiono tu platery, czyli sztućce i zastawy powleczone srebrem, tak dobre, że wolno było wybijać na nich carskiego orła. W niepodległej Polsce doszły łuski i pociski, około dwóch milionów miesięcznie. Od strony Prostej brakuje muru i kawałka hali. Rozebrano je w {2014|dwa tysiące czternastym} roku, żeby poszerzyć ulicę.",
+    "en": "Between the glass stand the old halls of the Norblin factory. It made silver-plated cutlery, good enough to be stamped with the tsar’s two-headed eagle. In independent Poland it also turned out cartridge cases and bullets for army rifles, about two million a month. On the Prosta Street side a wall is missing, and so is a slice of one hall. Both were pulled down in {2014|twenty fourteen} so that the street could be widened."
+  },
+  "claims": [
+    {
+      "id": "eagle",
+      "text": "In 1896 Norblin’s plated wares were given the right to be stamped with the imperial two-headed eagle.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Fabryka_Norblina",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "ammunition",
+      "text": "In 1927 average monthly output for the army was about 2 million Mauser cartridge cases and bullets.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Fabryka_Norblina",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "wall",
+      "text": "In 2014 the brick wall on the southern side and part of one hall were demolished for the widening of Prosta Street.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Fabryka_Norblina",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-11-south",
+    "lines": [
+      "11"
+    ],
+    "mode": "tram",
+    "poi": "poi-norblin",
+    "heardAt": {
+      "lat": 52.23156,
+      "lon": 20.99085,
+      "heading": 74
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2322149,
+        "lon": 20.9914323,
+        "what": "the old halls of the Norblin factory"
+      }
+    ]
+  }
+}

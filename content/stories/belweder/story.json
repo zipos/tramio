@@ -1,0 +1,63 @@
+{
+  "id": "belweder",
+  "group": "belweder",
+  "name": {
+    "pl": "Belweder",
+    "en": "Belweder"
+  },
+  "place": {
+    "lat": 52.21346,
+    "lon": 21.02702
+  },
+  "pointsAt": true,
+  "reachM": 120,
+  "priority": 80,
+  "tone": "standard",
+  "text": {
+    "pl": "Belweder stoi na skraju skarpy. W listopadową noc {1830|tysiąc osiemset trzydziestego} roku spiskowcy wpadli tu po wielkiego księcia Konstantego, ale zdążył się schować. Powstanie i tak wybuchło. Sto lat później mieszkał tu marszałek Piłsudski, a w jednym ze skrzydeł działało przedszkole. Marszałek stoi dziś przed pałacem na cokole.",
+    "en": "The Belweder stands at the edge of the escarpment. One night in November {1830|eighteen thirty} conspirators burst in to seize Grand Duke Constantine, the tsar's brother. He managed to hide, and the uprising broke out without him. A century later this was the home of Marshal Piłsudski, who ran the country, with a nursery school in one of the wings. That is him on the pedestal."
+  },
+  "claims": [
+    {
+      "id": "noc-listopadowa",
+      "text": "On 29 November 1830 the insurgents who attacked the Belweder failed to capture Grand Duke Constantine, who hid.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Belweder_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "pilsudski-belweder",
+      "text": "Piłsudski lived there from 1926 until his death in 1935; a kindergarten for about 20 children was set up in the right wing in September 1926.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Belweder_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-belweder",
+    "heardAt": {
+      "lat": 52.21255,
+      "lon": 21.02663,
+      "heading": 356
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.21346,
+        "lon": 21.02702,
+        "what": "Belweder palace"
+      },
+      {
+        "side": "right",
+        "lat": 52.21349,
+        "lon": 21.02678,
+        "what": "Piłsudski monument"
+      }
+    ]
+  }
+}

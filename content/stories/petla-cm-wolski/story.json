@@ -1,0 +1,72 @@
+{
+  "id": "petla-cm-wolski",
+  "group": "petla-cm-wolski",
+  "name": {
+    "pl": "Pętla Cm. Wolski",
+    "en": "Wolski Cemetery loop"
+  },
+  "place": {
+    "lat": 52.22537,
+    "lon": 20.93093
+  },
+  "pointsAt": false,
+  "reachM": 180,
+  "priority": 75,
+  "tone": "standard",
+  "text": {
+    "pl": "Tutejsza pętla leży między dwoma cmentarzami. Tramwaje dojechały tu w {1924|tysiąc dziewięćset dwudziestym czwartym} roku i przez prawie siedemdziesiąt lat nie jeździły dalej. Pobliska Połczyńska, dawna Szosa Poznańska, należy do Warszawy dopiero od {1951|tysiąc dziewięćset pięćdziesiątego pierwszego} roku. Stało przy niej to, co miasta wolą mieć na uboczu: cmentarze, fort, cegielnie.",
+    "en": "The loop here sits between two cemeteries, one Roman Catholic, the other belonging to a smaller church, the Mariavites. Trams reached it in {1924|nineteen twenty-four} and for nearly seventy years went no farther. Nearby Połczyńska Street, once the Poznań road, has only belonged to Warsaw since {1951|nineteen fifty-one}. Along it stood the things a city prefers to keep outside: graveyards, a fort, brickworks."
+  },
+  "claims": [
+    {
+      "id": "szosa-1951",
+      "text": "Połczyńska was incorporated into Warsaw on 15 May 1951 under its traditional name Szosa Poznańska.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Po%C5%82czy%C5%84ska_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "szosa-otoczenie",
+      "text": "The road had an inner-ring fort (Fort Wola) and brickworks in Chrzanów and Jelonki beside it.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Po%C5%82czy%C5%84ska_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "cmentarz-1854",
+      "text": "The Wolski cemetery on Wolska was founded in 1854.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Cmentarz_Wolski_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "petla-1924",
+      "text": "The tram loop was laid out in 1924 between the Mariavite cemetery and the Wolski cemetery (it is already in today's place on the city's 1935 aerial photographs).",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Cmentarz_mariawicki_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "petla-1992",
+      "text": "The tram line was extended beyond the loop at the Wolski cemetery only on 1 August 1992.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Po%C5%82czy%C5%84ska_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-713-716-west",
+    "lines": [
+      "713",
+      "716"
+    ],
+    "mode": "bus",
+    "poi": "poi-petla-cm-wolski",
+    "heardAt": {
+      "lat": 52.22537,
+      "lon": 20.93093,
+      "heading": 335
+    },
+    "cues": []
+  }
+}

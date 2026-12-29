@@ -1,0 +1,57 @@
+{
+  "id": "wilanow",
+  "group": "wilanow",
+  "name": {
+    "pl": "Wilanów",
+    "en": "Wilanów"
+  },
+  "place": {
+    "lat": 52.1672,
+    "lon": 21.0855
+  },
+  "pointsAt": false,
+  "reachM": 200,
+  "priority": 88,
+  "tone": "standard",
+  "text": {
+    "pl": "Pałac w Wilanowie zbudowano dla króla Jana Trzeciego Sobieskiego. Do miasta królowie jeździli stąd Drogą Królewską. Biegła bliżej skarpy niż Wiertnicza, a dziś nosi nazwisko gospodarza pałacu: to ulica Sobieskiego. Trakt Królewski wciąż tamtędy prowadzi, a potem Belwederską i Alejami Ujazdowskimi, aż pod Zamek.",
+    "en": "The palace at Wilanów was built for King Jan Sobieski. When the kings went to town, they took the Royal Road. It ran closer to the escarpment than Wiertnicza does, and now carries the name of the man the palace was built for: it is Sobieskiego Street. The Royal Route still goes that way, then along Belwederska and Aleje Ujazdowskie, all the way to the Castle."
+  },
+  "claims": [
+    {
+      "id": "trakt-krolewski",
+      "text": "Trakt Królewski runs from the Castle through Aleje Ujazdowskie, Belwederska and Sobieskiego to Wilanów.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Trakt_Kr%C3%B3lewski_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "droga-krolewska",
+      "text": "Today's Jana Sobieskiego street used to be called Droga Królewska, the Royal Road.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Che%C5%82mska_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "palac-krolewski",
+      "text": "Wilanów is the royal palace built for Jan III Sobieski.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pa%C5%82ac_w_Wilanowie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-wilanow",
+    "heardAt": {
+      "lat": 52.16756,
+      "lon": 21.08456,
+      "heading": 51
+    },
+    "cues": []
+  }
+}

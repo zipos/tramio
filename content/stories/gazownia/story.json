@@ -1,0 +1,64 @@
+{
+  "id": "gazownia",
+  "group": "gazownia",
+  "name": {
+    "pl": "Gazownia na Woli",
+    "en": "The Wola gasworks"
+  },
+  "place": {
+    "lat": 52.22806,
+    "lon": 20.96401
+  },
+  "pointsAt": true,
+  "reachM": 90,
+  "priority": 80,
+  "tone": "standard",
+  "text": {
+    "pl": "Cegła i komin to gazownia. Zbudowała ją w latach osiemdziesiątych dziewiętnastego wieku niemiecka spółka z Dessau, przy bocznicy kolejowej, bo gaz robiono z węgla, a węgiel trzeba było jakoś dowieźć. Sama ulica jest produktem ubocznym. Składała się z dwóch osobnych kawałków. Połączono je i wybrukowano, kiedy stanęły przy niej gazownia i szpital.",
+    "en": "The brick buildings and the chimney are the old gasworks. A German company from Dessau put them up in the {1880s|eighteen eighties}, beside a railway siding, because the gas was made from coal and the coal had to get here somehow. The street itself is a by-product. It used to be two separate pieces of road. They were joined up and cobbled once there was a gasworks and a hospital to reach."
+  },
+  "claims": [
+    {
+      "id": "dessau",
+      "text": "The gasworks on Dworska (now Kasprzaka) was built in 1886–1888 with access to railway sidings; the concession belonged to the German Continental Gas Company of Dessau.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Gazownia_Warszawska",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "street-joined",
+      "text": "The building of the gasworks (1888) and of the hospital at Czyste (1902) led to two parts of the street being joined and paved with fieldstone.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Marcina_Kasprzaka_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "chimney",
+      "text": "The heritage buildings of the former gasworks stand with a distinctive brick chimney.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://muzea.waw.pl/en/museums/gas-works-museum/",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-11-south",
+    "lines": [
+      "11"
+    ],
+    "mode": "tram",
+    "poi": "poi-gazownia",
+    "heardAt": {
+      "lat": 52.22832,
+      "lon": 20.96313,
+      "heading": 84
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.22806,
+        "lon": 20.96401,
+        "what": "the brick street-front buildings of the gasworks; the chimney stands behind them at 52.22659, 20.96425"
+      }
+    ]
+  }
+}

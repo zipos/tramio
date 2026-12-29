@@ -1,0 +1,71 @@
+{
+  "id": "twarda-28",
+  "group": "twarda-28",
+  "name": {
+    "pl": "Dom przy przeciętej ulicy",
+    "en": "The house on the severed street"
+  },
+  "place": {
+    "lat": 52.23311,
+    "lon": 20.99707
+  },
+  "pointsAt": true,
+  "reachM": 120,
+  "priority": 60,
+  "tone": "standard",
+  "text": {
+    "pl": "Ta stara kamienica stoi do ronda na skos, bo trzyma się ulicy, której już tu nie ma. Zbudowano ją przy Twardej w {1911|tysiąc dziewięćset jedenastym} roku. W latach pięćdziesiątych Twardą przecięła nowa arteria, dzisiejsza aleja Jana Pawła, i zostały dwa kawałki, które się nie spotykają. Dom nadal ma adres przy Twardej. Ostatnich lokatorów wykwaterowano w {2009|dwa tysiące dziewiątym}.",
+    "en": "This old tenement stands at an odd angle to the roundabout, because it is lined up with a street that is no longer here. It was built on Twarda Street in {1911|nineteen eleven}. In the {1950s|nineteen fifties} a new artery was driven across Twarda, which was left as two pieces that never meet. The house has kept its old address. It has had no tenants since {2009|two thousand and nine}."
+  },
+  "claims": [
+    {
+      "id": "tenement",
+      "text": "The Osnos tenement at Twarda 28, built in 1911, is a relic of the old course of Twarda. Its residents were moved out in 2009 and it was entered in the register of monuments in 2019.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Kamienica_Lejba_Osnosa_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "street-cut",
+      "text": "After the war Twarda was divided into two unconnected parts by Marchlewskiego (now al. Jana Pawła II) and a new section of Prosta, built in 1953–1956.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Twarda_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "angle",
+      "text": "The street wall of Twarda 28 runs at about 50 degrees to Prosta and to al. Jana Pawła II (building outline, OSM way 767665350).",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.openstreetmap.org/way/767665350",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "empty",
+      "text": "Both Twarda 28 and the neighbouring Ciepła 3 have stood empty for years, with bricked-up windows, and are in the register of monuments.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.se.pl/warszawa/kamienica-bez-okien-w-warszawie-stoi-w-centrum-miasta-posrod-wiezowcow-zostanie-wyburzona-aa-bvVv-GC9V-awb6.html",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-11-south",
+    "lines": [
+      "11"
+    ],
+    "mode": "tram",
+    "poi": "poi-twarda-28",
+    "heardAt": {
+      "lat": 52.23281,
+      "lon": 20.99682,
+      "heading": 71
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2331116,
+        "lon": 20.9970722,
+        "what": "the Osnos tenement at Twarda 28"
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "reduta-wolska",
+  "group": "reduta-wolska",
+  "name": {
+    "pl": "Reduta i kule w murze",
+    "en": "Cannonballs in a church wall"
+  },
+  "place": {
+    "lat": 52.22694,
+    "lon": 20.944
+  },
+  "pointsAt": true,
+  "reachM": 120,
+  "priority": 85,
+  "tone": "standard",
+  "text": {
+    "pl": "To kościół świętego Wawrzyńca. We wrześniu {1831|tysiąc osiemset trzydziestego pierwszego} roku był w środku reduty, której bronił generał Sowiński. Generał zginął, redutę zdobyto. Rosjanie zamienili kościół w cerkiew, a w ściany wmurowali lufy i kule armatnie, na pamiątkę zwycięstwa. Od ponad stu lat znów jest tu kościół. Kule siedzą w murze do dziś.",
+    "en": "This is the church of {St|Saint} Lawrence. In September {1831|eighteen thirty-one} it stood inside a fort, and General Sowiński died there fighting the Russian army. The Russians made the church Orthodox and set gun barrels and cannonballs into its walls to mark the victory. It has been Catholic again for just over a century. The cannonballs are still in the walls."
+  },
+  "claims": [
+    {
+      "id": "reduta-wolska-1",
+      "text": "On 6 September 1831 General Józef Sowiński commanded the defence of Redoubt 56 in Wola against the main Russian assault and died there.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Reduta_nr_56",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "reduta-wolska-2",
+      "text": "After 1831 the Russian authorities turned St Lawrence's church, standing on the site of the redoubt, into an Orthodox church.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Reduta_nr_56",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "reduta-wolska-3",
+      "text": "After the church became Orthodox, gun barrels and cannonballs were set into its walls as a reminder of the Russian victory.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://czasopisma.uni.lodz.pl/tech/article/download/29030/28406/75559",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "reduta-wolska-5",
+      "text": "Cannonballs can still be seen in the church walls. Whether any of the gun barrels are still there is not certain, so the narration does not say so.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://warszawa.naszemiasto.pl/skwer-im-pulkownika-zdzislawa-pacak-kuzmirskiego/ar/c1-6245619",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "reduta-wolska-6",
+      "text": "The church was returned to the Catholics between 1916 and 1923; sources differ on the exact date.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Wawrzy%C5%84ca_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-13-east",
+    "lines": [
+      "13"
+    ],
+    "mode": "tram",
+    "poi": "poi-reduta-wolska",
+    "heardAt": {
+      "lat": 52.22642,
+      "lon": 20.94239,
+      "heading": 82
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2269381,
+        "lon": 20.9440046,
+        "what": "St Lawrence's church, above the wall of the tram cutting"
+      }
+    ]
+  }
+}

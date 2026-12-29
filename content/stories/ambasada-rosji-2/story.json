@@ -1,0 +1,64 @@
+{
+  "id": "ambasada-rosji-2",
+  "group": "ambasada-rosji",
+  "name": {
+    "pl": "Ambasada Rosji",
+    "en": "The Russian embassy"
+  },
+  "place": {
+    "lat": 52.21082,
+    "lon": 21.02723
+  },
+  "pointsAt": true,
+  "reachM": 100,
+  "priority": 74,
+  "tone": "standard",
+  "text": {
+    "pl": "Ambasada Rosji stoi za ogrodzeniem. Gmach w stylu klasycznego pałacu postawił sobie Związek Radziecki w {1955|tysiąc dziewięćset pięćdziesiątym piątym} roku. W adresie ma Belwederską. Ale chodnik tuż przed bramą nosi od {2022|dwa tysiące dwudziestego drugiego} roku własną nazwę, nadaną przez radnych Warszawy: aleja Ofiar Rosyjskiej Agresji.",
+    "en": "The Russian embassy, behind the fence, was put up in {1955|nineteen fifty-five} for the Soviet Union in the manner of a classical palace. Its address is Belwederska Street. But since {2022|twenty twenty-two} the path right outside the gate has had a name of its own, voted in by the city council: Avenue of the Victims of Russian Aggression."
+  },
+  "claims": [
+    {
+      "id": "ambasada-1955",
+      "text": "The USSR embassy, a monumental building in a classicising style, went up on Belwederska in 1955.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Belwederska_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "aleja-ofiar",
+      "text": "On 13 October 2022 the city council named the path between Spacerowa and Bagatela \"aleja Ofiar Rosyjskiej Agresji\".",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Belwederska_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "aleja-ofiar-brama",
+      "text": "One of the signs stands directly outside the embassy's main gate.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://notesfrompoland.com/2022/11/21/warsaw-names-lane-in-front-of-russias-embassy-victims-of-russian-aggression-avenue/",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-ambasada-rosji",
+    "heardAt": {
+      "lat": 52.20983,
+      "lon": 21.02836,
+      "heading": 332
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.21082,
+        "lon": 21.02723,
+        "what": "Russian embassy, Belwederska 49"
+      }
+    ]
+  }
+}

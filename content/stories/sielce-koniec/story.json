@@ -1,0 +1,71 @@
+{
+  "id": "sielce-koniec",
+  "group": "gagarina",
+  "name": {
+    "pl": "Sielce, koniec bez pętli",
+    "en": "Sielce, a terminus without a loop"
+  },
+  "place": {
+    "lat": 52.20674,
+    "lon": 21.04491
+  },
+  "pointsAt": false,
+  "reachM": 120,
+  "along": [
+    [
+      52.20665,
+      21.0395
+    ],
+    [
+      52.2067,
+      21.04285
+    ],
+    [
+      52.20674,
+      21.0449
+    ]
+  ],
+  "priority": 70,
+  "tone": "standard",
+  "text": {
+    "pl": "Tory na Sielcach kończą się bez pętli. Tramwaj nie ma gdzie zawrócić, więc motorniczy przechodzi na drugi koniec wagonu i tył staje się przodem. Dlatego jeżdżą tu tylko tramwaje dwukierunkowe. Ulica dostała imię Gagarina w czerwcu {1961|tysiąc dziewięćset sześćdziesiątego pierwszego} roku, niecałe dwa miesiące po jego locie. On okrążył Ziemię. Tramwaj wraca tą samą drogą.",
+    "en": "At Sielce the tram line ends without a loop. There is nowhere to turn round, so the driver walks to the other end of the tram and the back becomes the front. Only trams with a cab at each end can run here. The street was named after Yuri Gagarin in June {1961|nineteen sixty-one}, less than two months after his flight. He went round the Earth. The tram goes back the way it came."
+  },
+  "claims": [
+    {
+      "id": "bidirectional",
+      "text": "Lines 11, 14 and 16, which use the line opened in 2024 with its branch to Sielce on Gagarina, are worked only by bidirectional trams, as there is no loop.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Tramwaje_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "gagarina",
+      "text": "The street, built in 1956–1957 as Nowoparkowa, was named after Yuri Gagarin by a resolution of 8 June 1961.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Gagarina_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "flight",
+      "text": "Gagarin orbited the Earth on 12 April 1961.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Jurij_Gagarin",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-11-south",
+    "lines": [
+      "11"
+    ],
+    "mode": "tram",
+    "poi": "poi-sielce-koniec",
+    "heardAt": {
+      "lat": 52.20674,
+      "lon": 21.04491,
+      "heading": 88
+    },
+    "cues": []
+  }
+}

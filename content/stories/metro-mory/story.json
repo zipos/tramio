@@ -1,0 +1,82 @@
+{
+  "id": "metro-mory",
+  "group": "metro-mory",
+  "name": {
+    "pl": "Metro Karolin i Mory",
+    "en": "Karolin station and the depot"
+  },
+  "place": {
+    "lat": 52.21704,
+    "lon": 20.88622
+  },
+  "pointsAt": true,
+  "reachM": 90,
+  "along": [
+    [
+      52.21647,
+      20.884
+    ],
+    [
+      52.21647,
+      20.8885
+    ]
+  ],
+  "priority": 80,
+  "tone": "standard",
+  "text": {
+    "pl": "To stacja metra Karolin. Tory nie kończą się przy peronie: przechodzą pod szosą i po drugiej stronie wychodzą na powierzchnię, w bazie Mory. Wcześniej pociągi drugiej linii serwisowano aż na Kabatach, w bazie pierwszej. Mory mają ponad dwadzieścia kilometrów torów, prawie tyle co cała druga linia. Tyle miejsca zajmuje metro, kiedy nigdzie nie jedzie.",
+    "en": "This is Karolin metro station. Its tracks do not stop at the platform. They run on under this road and come up on the other side, in a depot called Mory. Until it was built, the trains of this line, the second, had to be serviced on the first. The depot has more than twenty kilometres of track, almost as much as the whole line it serves. That is how much room a metro takes up when it is going nowhere."
+  },
+  "claims": [
+    {
+      "id": "mory-tory",
+      "text": "The Mory depot covers about 25 hectares on the border of Bemowo and Ożarów Mazowiecki and has over 20 km of track, almost as much as the whole M2 line.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://metro.waw.pl/aktualnosci/stacja-techniczno-postojowa-mory-dla-linii-metra-m2-niemal-gotowa-pora-na-inspekcje-i-odbiory/",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "mory-kabaty",
+      "text": "Before the Mory depot, trains of both lines were serviced at the Kabaty depot of line M1.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://metro.waw.pl/aktualnosci/stacja-techniczno-postojowa-mory-dla-linii-metra-m2-niemal-gotowa-pora-na-inspekcje-i-odbiory/",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "mory-tunel",
+      "text": "Underground access tracks to the Mory depot run from behind Karolin station.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://metro.waw.pl/aktualnosci/stacja-techniczno-postojowa-mory-dla-linii-metra-m2-niemal-gotowa-pora-na-inspekcje-i-odbiory/",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "mory-polozenie",
+      "text": "The Mory depot lies south of Połczyńska, on the other side of the road from Karolin station, so its access tunnels pass under the road.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Stacja_Techniczno-Postojowa_Mory",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-713-716-east",
+    "lines": [
+      "713",
+      "716"
+    ],
+    "mode": "bus",
+    "poi": "poi-metro-mory",
+    "heardAt": {
+      "lat": 52.21639,
+      "lon": 20.88618,
+      "heading": 90
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.21704,
+        "lon": 20.88622,
+        "what": "Karolin metro station"
+      }
+    ]
+  }
+}

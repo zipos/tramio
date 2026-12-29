@@ -1,0 +1,85 @@
+{
+  "id": "marcin-kasprzak",
+  "group": "marcin-kasprzak",
+  "name": {
+    "pl": "Marcin Kasprzak",
+    "en": "Marcin Kasprzak"
+  },
+  "place": {
+    "lat": 52.22927,
+    "lon": 20.97274
+  },
+  "pointsAt": true,
+  "reachM": 90,
+  "priority": 75,
+  "tone": "standard",
+  "text": {
+    "pl": "Człowiek z pomnika to Marcin Kasprzak, dekarz i socjalista. W {1904|tysiąc dziewięćset czwartym} roku prowadził przy tej ulicy tajną drukarnię. Kiedy otoczyła ją policja, zaczął strzelać. Zginęło czterech żandarmów, a jego w następnym roku powieszono. W Polsce Ludowej dostał ulicę, pomnik i zakłady radiowe. Zakłady robiły magnetofony, więc w wielu domach Kasprzak stał na półce i grał z kasety.",
+    "en": "The man on the monument is Marcin Kasprzak, a roofer and a socialist. In {1904|nineteen oh four} he ran a secret printing press on this street. When the police surrounded it, he opened fire. Four of them died, and the next year he was hanged. Communist Poland gave him a street, a monument and a radio factory, which put his name on its tape recorders. In many Polish homes Kasprzak sat on a shelf and played cassettes."
+  },
+  "claims": [
+    {
+      "id": "press",
+      "text": "Kasprzak, a roofer by trade, ran the SDKPiL printing house at Dworska 6. When it was surrounded on 27 April 1904 he opened fire and four gendarmes died. He was hanged at the Warsaw Citadel on 8 September 1905.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Marcin_Kasprzak",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "street-name",
+      "text": "Dworska was renamed after Kasprzak in September 1950, and the radio works between Kasprzaka, Karolkowa and Skierniewicka got the same patron.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Marcina_Kasprzaka_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "monument",
+      "text": "A monument and a bust of Kasprzak stand on Kasprzaka Street.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pomnik_Marcina_Kasprzaka_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "tape-recorders",
+      "text": "From the late 1960s the Kasprzak radio works specialised in reel-to-reel and cassette recorders and portable radio-cassette players.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Zak%C5%82ady_Radiowe_im._Marcina_Kasprzaka",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "homes",
+      "text": "The Kasprzak radio-cassette recorder was a common device in Polish homes in the communist era.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://android.com.pl/tech/899872-zapomniane-wynalazki-prl/",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "press-pap",
+      "text": "He shot two gendarmes dead on the spot and wounded several, two of them fatally; the execution took place on 8 September 1905.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://dzieje.pl/node/19745",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-11-south",
+    "lines": [
+      "11"
+    ],
+    "mode": "tram",
+    "poi": "poi-marcin-kasprzak",
+    "heardAt": {
+      "lat": 52.22885,
+      "lon": 20.9719,
+      "heading": 84
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2292711,
+        "lon": 20.9727354,
+        "what": "the bust of Marcin Kasprzak; his statue is a little further on the same side, at 52.2296804, 20.9738855"
+      }
+    ]
+  }
+}

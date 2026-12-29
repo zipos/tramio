@@ -1,0 +1,78 @@
+{
+  "id": "pilecki",
+  "group": "pilecki",
+  "name": {
+    "pl": "Reduta Witolda",
+    "en": "Pilecki's redoubt"
+  },
+  "place": {
+    "lat": 52.22613,
+    "lon": 20.99544
+  },
+  "pointsAt": true,
+  "reachM": 80,
+  "priority": 80,
+  "tone": "memorial",
+  "text": {
+    "pl": "Na rogu placu Starynkiewicza stoi dawny Dom Turystyczny. W powstaniu {1944|tysiąc dziewięćset czterdziestego czwartego} roku bronił go oddział Witolda Pileckiego i Niemcy go nie zdobyli. Cztery lata wcześniej Pilecki na ochotnika trafił do Auschwitz, zorganizował tam konspirację, wysyłał raporty o obozie i w {1943|czterdziestym trzecim} uciekł. W {1948|czterdziestym ósmym} stracono go z wyroku komunistycznego sądu.",
+    "en": "On the corner of the square stands a former hostel for tourists. In the {1944|nineteen forty-four} Uprising a unit led by Witold Pilecki held it, and the Germans never took it. Four years earlier he had volunteered to be sent to Auschwitz. He organised a resistance network there, sent out reports on the camp, and escaped in {1943|nineteen forty-three}. In {1948|nineteen forty-eight} the communist authorities had him executed."
+  },
+  "claims": [
+    {
+      "id": "pilecki-building",
+      "text": "The Dom Turystyczny at pl. Starynkiewicza 7 was built in 1936 as a hostel for visiting groups and later housed the editorial office of Rzeczpospolita.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Plac_Sokratesa_Starynkiewicza_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "pilecki-redoubt",
+      "text": "The building Pilecki defended, which housed the Rzeczpospolita editorial office, became known as Witold's Redoubt and was never captured.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://ipn.gov.pl/download/1/889000/broszuraPilecki-3-1.pdf",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "pilecki-auschwitz",
+      "text": "Pilecki volunteered in 1940 to enter Auschwitz, built a resistance organisation there, sent reports and escaped in April 1943.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Witold_Pilecki",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "pilecki-death",
+      "text": "He was executed on 25 May 1948 under a death sentence of the communist authorities (annulled in 1990).",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Witold_Pilecki",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "pilecki-corner",
+      "text": "The building at the corner of plac Starynkiewicza and Aleje Jerozolimskie was called “Witold’s Redoubt”, so stubbornly did Pilecki’s unit defend it.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://instytutpileckiego.pl/public/upload/articles_files/Witold%20Pilecki%20(1901-1948)%20PL(2).pdf",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-175-centre",
+    "lines": [
+      "175"
+    ],
+    "mode": "bus",
+    "poi": "poi-pilecki",
+    "heardAt": {
+      "lat": 52.22602,
+      "lon": 20.99433,
+      "heading": 68
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.2261326,
+        "lon": 20.9954355,
+        "what": "corner building at pl. Starynkiewicza 7"
+      }
+    ]
+  }
+}

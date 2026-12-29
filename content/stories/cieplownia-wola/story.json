@@ -1,0 +1,65 @@
+{
+  "id": "cieplownia-wola",
+  "group": "cieplownia-wola",
+  "name": {
+    "pl": "Ciepłownia Wola",
+    "en": "Wola heating plant"
+  },
+  "place": {
+    "lat": 52.21978,
+    "lon": 20.9207
+  },
+  "pointsAt": true,
+  "reachM": 350,
+  "priority": 65,
+  "tone": "standard",
+  "text": {
+    "pl": "Ten komin należy do Ciepłowni Wola, która przez większą część roku stoi bezczynnie, i to zgodnie z planem. Na co dzień miasto grzeją dwie duże elektrociepłownie, Siekierki i Żerań. Tę uruchamia się dopiero w porządny mróz, gdy tamte przestają nadążać. Jeżeli więc z komina coś leci, nie trzeba sprawdzać prognozy.",
+    "en": "This chimney belongs to the Wola heating plant, which spends most of the year doing nothing, as intended. Two big power stations elsewhere in the city supply Warsaw with its everyday heat. This one is fired up only in a hard frost, when the other two cannot keep pace. If something is coming out of the chimney, there is no need to check the forecast."
+  },
+  "claims": [
+    {
+      "id": "cieplownia-szczyt",
+      "text": "The Wola plant is a peak heat source, activated when the average 24-hour temperature over three days falls below -9 °C.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://termika.orlen.pl/en/wola-heating-plant/",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "cieplownia-godziny",
+      "text": "It is classed among peak sources that run for up to 1500 hours a year, less than a fifth of the year.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ciep%C5%82ownia_Wola",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "cieplownia-siekierki-zeran",
+      "text": "The plant is started when the Siekierki and Żerań combined heat and power plants cannot meet the demand of the Warsaw heating network.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ciep%C5%82ownia_Wola",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-713-716-west",
+    "lines": [
+      "713",
+      "716"
+    ],
+    "mode": "bus",
+    "poi": "poi-cieplownia-wola",
+    "heardAt": {
+      "lat": 52.22143,
+      "lon": 20.92164,
+      "heading": 249
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.21978,
+        "lon": 20.9207,
+        "what": "the chimney of the Wola heating plant"
+      }
+    ]
+  }
+}

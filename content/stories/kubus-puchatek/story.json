@@ -1,0 +1,57 @@
+{
+  "id": "kubus-puchatek",
+  "group": "kubus-puchatek",
+  "name": {
+    "pl": "Ulica Kubusia Puchatka",
+    "en": "Winnie-the-Pooh Street"
+  },
+  "place": {
+    "lat": 52.23663,
+    "lon": 21.01668
+  },
+  "pointsAt": true,
+  "reachM": 60,
+  "priority": 66,
+  "tone": "standard",
+  "text": {
+    "pl": "Krótka ulica Kubusia Puchatka powstała w latach pięćdziesiątych na miejscu zburzonych oficyn, a o nazwę zapytano czytelników popołudniówki. Był rok {1954|tysiąc dziewięćset pięćdziesiąty czwarty}. Spory odcinek Alei Ujazdowskich nosił wtedy imię Stalina. Stalin zniknął z planu po dwóch latach. Puchatek został.",
+    "en": "The short side street here is called Kubusia Puchatka: Winnie-the-Pooh Street. It was laid out in the fifties, over the ruins of back buildings, and the readers of an evening paper were asked to name it. That was {1954|nineteen fifty-four}, when a long stretch of Aleje Ujazdowskie, the grandest avenue in the city, was named after Stalin. Two years later Stalin was gone from the map. Pooh stayed."
+  },
+  "claims": [
+    {
+      "id": "puchatek",
+      "text": "The street was laid out in the early 1950s on the ruins of back buildings; its name was chosen in 1954 in a competition among readers of \"Express Wieczorny\".",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Kubusia_Puchatka_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "stalin",
+      "text": "Aleje Ujazdowskie between plac Trzech Krzyży and plac Na Rozdrożu was named after Stalin from 5 March 1945 until 1956.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Aleje_Ujazdowskie_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-kubus-puchatek",
+    "heardAt": {
+      "lat": 52.23666,
+      "lon": 21.01603,
+      "heading": 73
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.23663,
+        "lon": 21.01668,
+        "what": "Kubusia Puchatka street"
+      }
+    ]
+  }
+}

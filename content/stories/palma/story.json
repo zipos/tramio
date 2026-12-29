@@ -1,0 +1,71 @@
+{
+  "id": "palma",
+  "group": "palma",
+  "name": {
+    "pl": "Palma",
+    "en": "The palm tree"
+  },
+  "place": {
+    "lat": 52.23185,
+    "lon": 21.02086
+  },
+  "pointsAt": true,
+  "reachM": 80,
+  "priority": 85,
+  "tone": "standard",
+  "text": {
+    "pl": "Palma na rondzie stoi od {2002|dwa tysiące drugiego} roku i nigdy nie była prawdziwa: liście są z włókna szklanego i żywicy, w środku jest stal. Pień przyjechał z Kalifornii. Joanna Rajkowska postawiła ją, żeby ktoś w końcu usłyszał nazwę Aleje Jerozolimskie i zapytał, gdzie się podziali warszawscy Żydzi.",
+    "en": "The palm tree on the roundabout has stood there since {2002|two thousand and two} and was never a real one: the leaves are fibreglass and resin, the core is steel. The trunk was made in California. The artist, Joanna Rajkowska, put it there so that someone would finally hear the name Jerusalem Avenue and ask where Warsaw's Jews had gone."
+  },
+  "claims": [
+    {
+      "id": "palma-2002",
+      "text": "Joanna Rajkowska's artificial palm was unveiled on 12 December 2002 at rondo de Gaulle'a.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pozdrowienia_z_Alej_Jerozolimskich",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "palma-konstrukcja",
+      "text": "The leaves are fibreglass and resin and the core is steel; the trunk was made in Escondido, California.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Greetings_from_Jerusalem_Avenue",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "palma-pytanie",
+      "text": "The work refers to the name of Aleje Jerozolimskie and to the absence of Warsaw's Jews.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Greetings_from_Jerusalem_Avenue",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "palma-liscie-2024",
+      "text": "The leaves were replaced in 2024 with new ones, again of glass fabric in polyurethane resin on steel rods.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.wim.pw.edu.pl/wim/switchlanguage/to/wim_en/5758",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-palma",
+    "heardAt": {
+      "lat": 52.23131,
+      "lon": 21.0212,
+      "heading": 343
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.23185,
+        "lon": 21.02086,
+        "what": "the palm on rondo de Gaulle'a"
+      }
+    ]
+  }
+}

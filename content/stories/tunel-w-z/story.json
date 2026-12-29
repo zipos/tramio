@@ -1,0 +1,85 @@
+{
+  "id": "tunel-w-z",
+  "group": "tunel-w-z",
+  "name": {
+    "pl": "Tunel Trasy W-Z",
+    "en": "The W-Z tunnel"
+  },
+  "place": {
+    "lat": 52.2466,
+    "lon": 21.0126
+  },
+  "pointsAt": false,
+  "reachM": 60,
+  "along": [
+    [
+      52.2465,
+      21.0112
+    ],
+    [
+      52.2466,
+      21.0126
+    ],
+    [
+      52.2467,
+      21.014
+    ]
+  ],
+  "priority": 90,
+  "tone": "standard",
+  "text": {
+    "pl": "Tunel ma niecałe dwieście metrów i biegnie pod Miodową, Senatorską i Krakowskim Przedmieściem. Nikt go nie drążył. W {1948|tysiąc dziewięćset czterdziestym ósmym} roku wykopano otwarty rów, a uszkodzone w czasie wojny kamienice, które stały na drodze, rozebrano. Potem postawiono ich kopie. Dlatego stare domy nad tunelem są od niego młodsze. Ściany wyłożono szkliwionymi kaflami, przy remoncie odtworzonymi według pierwszych.",
+    "en": "The tunnel here is just under two hundred metres long and runs beneath three streets at the edge of the Old Town. Nobody bored it. In {1948|nineteen forty-eight} they dug an open trench, took down the war-damaged houses in the way, and afterwards put up copies. So the old houses above are younger than the tunnel. The tunnel walls are glazed ceramic tile, copied from the originals during a later repair."
+  },
+  "claims": [
+    {
+      "id": "tunel-w-z-1",
+      "text": "The tunnel is 196 metres long and passes under Miodowa, Senatorska and Krakowskie Przedmieście.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Tunel_Trasy_W-Z_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "tunel-w-z-2",
+      "text": "It was built in 1948 in an open trench; the tenements in the way were demolished and rebuilt after the original ones.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Tunel_Trasy_W-Z_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "tunel-w-z-3",
+      "text": "The walls are lined with glazed ceramic tiles; the 2004 renovation used tiles faithfully imitating the original ones.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Trasa_W-Z_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "tunel-w-z-4",
+      "text": "The house at Krakowskie Przedmieście 83 was taken down in 1948 and rebuilt above the finished tunnel as an imitation of the old building, with a fairly exact copy of its street fronts.",
+      "verdict": "confirmed",
+      "sourceUrl": "http://lapidarium.fundacja-hereditas.pl/index.php/2023/10/21/kamienica-ul-krakowskie-przedmiescie-83-warszawa/",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "tunel-w-z-5",
+      "text": "The buildings cleared for the tunnel on Krakowskie Przedmieście and Miodowa were war ruins; they were put up again after the tunnel had been built in an open trench.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://mwfc.pl/lokacja/tunel-pod-starym-miastem/",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-13-east",
+    "lines": [
+      "13"
+    ],
+    "mode": "tram",
+    "poi": "poi-tunel-w-z",
+    "heardAt": {
+      "lat": 52.24641,
+      "lon": 21.01043,
+      "heading": 81
+    },
+    "cues": []
+  }
+}

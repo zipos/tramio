@@ -1,0 +1,71 @@
+{
+  "id": "prosta-51",
+  "group": "prosta-51",
+  "name": {
+    "pl": "Prosta 51: wyjście z kanału",
+    "en": "Prosta 51: the way out of the sewer"
+  },
+  "place": {
+    "lat": 52.23074,
+    "lon": 20.98767
+  },
+  "pointsAt": true,
+  "reachM": 80,
+  "priority": 95,
+  "tone": "memorial",
+  "text": {
+    "pl": "Skośnie ścięty walec z brązu przedstawia wejście do kanału, stopni trzymają się rzeźbione dłonie. Dziesiątego maja {1943|tysiąc dziewięćset czterdziestego trzeciego} roku włazem w tej ulicy wyszło kilkudziesięciu bojowców Żydowskiej Organizacji Bojowej. Uciekli z płonącego getta i spędzili w kanałach ponad dobę. Część grupy była jeszcze pod ziemią, kiedy odjechała ciężarówka.",
+    "en": "The bronze cylinder, cut at a slant, stands for the way into a sewer, and sculpted hands grip its rungs. On the tenth of May {1943|nineteen forty-three}, several dozen fighters of the Jewish Combat Organisation climbed out of a manhole in this street. They had escaped the burning ghetto and spent more than a day underground. Some of the group were still in the sewers when the lorry sent for them drove away."
+  },
+  "claims": [
+    {
+      "id": "memorial",
+      "text": "The memorial is a slanted-cut bronze cylinder about 2 m high symbolising the entrance to a sewer, with metal steps to which sculpted human hands are attached.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pomnik_Ewakuacji_Bojownik%C3%B3w_Getta_Warszawskiego",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "evacuation",
+      "text": "On 10 May 1943 at 10.00 Simcha Rotem-Ratajzer, “Kazik”, brought fighters of the Jewish Combat Organisation out through a manhole in the roadway of Prosta. They had entered the sewers in the night of 8–9 May. This article gives about 40 people; other accounts range from 50 to 80, so the narration says several dozen.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pomnik_Ewakuacji_Bojownik%C3%B3w_Getta_Warszawskiego",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "left-behind",
+      "text": "When Kazik called into the sewer nobody answered; Cywia Lubetkin said there were still people in the side sewers, but he could not wait any longer and ordered the lorry to leave.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://jhi.pl/en/articles/burning-ghetto-sewers-kazik-ratajzer,2431",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "several-dozen",
+      "text": "Kazik Ratajzer evacuated several dozen (“kilkudziesięciu”) ghetto fighters through the manhole at Prosta 51 on 10 May 1943.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://dzieje.pl/node/4064",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-11-south",
+    "lines": [
+      "11"
+    ],
+    "mode": "tram",
+    "poi": "poi-prosta-51",
+    "heardAt": {
+      "lat": 52.23091,
+      "lon": 20.98733,
+      "heading": 71
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.2307388,
+        "lon": 20.9876746,
+        "what": "the bronze sewer-shaft memorial at Prosta 51"
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "nowy-swiat",
+  "group": "nowy-swiat",
+  "name": {
+    "pl": "Nowy Świat",
+    "en": "Nowy Świat"
+  },
+  "place": {
+    "lat": 52.2354,
+    "lon": 21.01844
+  },
+  "pointsAt": false,
+  "reachM": 60,
+  "along": [
+    [
+      52.23272,
+      21.01984
+    ],
+    [
+      52.23465,
+      21.01875
+    ],
+    [
+      52.23661,
+      21.01806
+    ]
+  ],
+  "priority": 68,
+  "tone": "standard",
+  "text": {
+    "pl": "Nowy Świat wygląda na stary i równy. Równy jest od niedawna. Przed wojną kamienice miały tu różną wysokość. Od {1947|tysiąc dziewięćset czterdziestego siódmego} roku odbudowywano je tylko do dwóch pięter, tak jak ponad sto lat wcześniej, a części fasad dorobiono dziewiętnastowieczny wygląd. To wiek dziewiętnasty, tylko wykonany w dwudziestym.",
+    "en": "Nowy Świat, \"New World Street\", looks old and even. The evenness is recent. Before the war its houses were all sorts of heights. From {1947|nineteen forty-seven} they were rebuilt to just two upper floors, as they had been more than a century before, and some of the façades were given a period look they had lost. It is a nineteenth-century street, made in the twentieth."
+  },
+  "claims": [
+    {
+      "id": "nowy-swiat-odbudowa",
+      "text": "From March 1947 the street was rebuilt with heights evened out to two upper floors, the maximum of the Congress Kingdom period, and some façades changed to restore a nineteenth-century character.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Nowy_%C5%9Awiat_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-nowy-swiat",
+    "heardAt": {
+      "lat": 52.2354,
+      "lon": 21.01844,
+      "heading": 169
+    },
+    "cues": []
+  }
+}

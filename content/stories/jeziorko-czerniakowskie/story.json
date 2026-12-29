@@ -1,0 +1,50 @@
+{
+  "id": "jeziorko-czerniakowskie",
+  "group": "sadyba",
+  "name": {
+    "pl": "Jeziorko Czerniakowskie",
+    "en": "Lake Czerniaków"
+  },
+  "place": {
+    "lat": 52.18789,
+    "lon": 21.0625
+  },
+  "pointsAt": false,
+  "reachM": 170,
+  "priority": 62,
+  "tone": "standard",
+  "text": {
+    "pl": "Kilkaset metrów stąd, za domami, leży Jeziorko Czerniakowskie: kawałek dawnego koryta Wisły, który rzeka zostawiła, kiedy się przesunęła. Prawie dwa kilometry długości, największa głębokość niecałe cztery metry. Latem jest tu plaża. W styczniu prawosławna parafia obchodzi nad wodą święto Jordanu.",
+    "en": "A few hundred metres from here, behind the houses, is Lake Czerniaków: a piece of the Vistula's old bed, left behind when the river moved. It is almost two kilometres long and nowhere as much as four metres deep. In summer it has a beach. In January an Orthodox parish comes down to the water to celebrate the baptism of Christ in the Jordan."
+  },
+  "claims": [
+    {
+      "id": "starorzecze",
+      "text": "The lake is an old bed of the Vistula about 1,780 metres long with a maximum depth of 3.75 metres.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Rezerwat_przyrody_Jeziorko_Czerniakowskie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "jordan",
+      "text": "There is a beach and bathing place; on 19 January the Orthodox parish of St Sophia celebrates the feast of the Jordan there.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Rezerwat_przyrody_Jeziorko_Czerniakowskie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-jeziorko-czerniakowskie",
+    "heardAt": {
+      "lat": 52.18789,
+      "lon": 21.0625,
+      "heading": 146
+    },
+    "cues": []
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "chopin-przyloty",
+  "group": "okecie",
+  "name": {
+    "pl": "Imię Chopina",
+    "en": "The name on the airport"
+  },
+  "place": {
+    "lat": 52.16968,
+    "lon": 20.97373
+  },
+  "pointsAt": false,
+  "reachM": 200,
+  "priority": 80,
+  "tone": "standard",
+  "text": {
+    "pl": "Lotnisko nosi imię Chopina od {2001|dwa tysiące pierwszego} roku, ale w Warszawie dalej lata się z Okęcia. Sam patron wyjechał z miasta dyliżansem, w listopadzie {1830|tysiąc osiemset trzydziestego} roku. Miał dwadzieścia lat i nie wiedział, że nie wróci.",
+    "en": "The airport has carried Chopin's name since {2001|two thousand and one}, though many people here still call it Okęcie. Chopin himself left Warsaw by mail coach, in November {1830|eighteen thirty}. He was twenty, and did not know that he would never come back."
+  },
+  "claims": [
+    {
+      "id": "chopin-name-2001",
+      "text": "The airport was named after Fryderyk Chopin in 2001; residents still commonly call it Okęcie.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Lotnisko_Chopina_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "chopin-left-1830",
+      "text": "Chopin left Warsaw by mail coach on 2 November 1830 and never returned to Poland.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://greatcomposers.nifc.pl/en/chopin/routes/59_wyjazd",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "chopin-unaware",
+      "text": "He sent his baggage from the Saxon Post Office on 2 November 1830, unaware that he was leaving for good.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://greatcomposers.nifc.pl/en/chopin/catalogs/places/200",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "chopin-born-1810",
+      "text": "Chopin was born in February or March 1810.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Fryderyk_Chopin",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-175-centre",
+    "lines": [
+      "175"
+    ],
+    "mode": "bus",
+    "poi": "poi-chopin-przyloty",
+    "heardAt": {
+      "lat": 52.16968,
+      "lon": 20.97373,
+      "heading": 152
+    },
+    "cues": []
+  }
+}

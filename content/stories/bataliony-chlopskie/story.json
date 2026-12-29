@@ -1,0 +1,57 @@
+{
+  "id": "bataliony-chlopskie",
+  "group": "bataliony-chlopskie",
+  "name": {
+    "pl": "Bataliony Chłopskie",
+    "en": "The Peasant Battalions"
+  },
+  "place": {
+    "lat": 52.20672,
+    "lon": 21.04937
+  },
+  "pointsAt": true,
+  "reachM": 110,
+  "priority": 62,
+  "tone": "standard",
+  "text": {
+    "pl": "Ogromny kłos zboża, przed którym idą żołnierze i sanitariuszki, to pomnik Batalionów Chłopskich, drugiej co do wielkości podziemnej armii w okupowanej Polsce. Broniły wsi przed rabunkiem i wysiedleniami. Pomnik odsłonięto w {2019|dwa tysiące dziewiętnastym} roku, siedemdziesiąt dziewięć lat po ich powstaniu.",
+    "en": "The giant ear of grain, with soldiers and nurses marching in front of it, commemorates the Peasant Battalions, the second-largest underground army in occupied Poland. They defended villages against plunder and against the expulsion of whole communities. Their monument in Warsaw went up in {2019|twenty nineteen}, seventy-nine years after they were formed."
+  },
+  "claims": [
+    {
+      "id": "bch-pomnik",
+      "text": "The monument at Czerniakowska and aleja Polski Walczącej shows marching soldiers and nurses in front of a monumental ear of grain; it was unveiled on 8 October 2019, the 79th anniversary of the formation.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Memorial_to_the_Soldiers_of_the_Peasant_Battalions_and_the_People%27s_Union_of_Women",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "bch",
+      "text": "The Peasant Battalions were the second largest underground formation in Poland; their aim was to defend the rural population against terror and exploitation, including the expulsions in the Zamość region.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Bataliony_Ch%C5%82opskie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-bataliony-chlopskie",
+    "heardAt": {
+      "lat": 52.20689,
+      "lon": 21.04748,
+      "heading": 81
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.20672,
+        "lon": 21.04937,
+        "what": "Peasant Battalions monument"
+      }
+    ]
+  }
+}

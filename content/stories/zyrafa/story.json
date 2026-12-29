@@ -1,0 +1,71 @@
+{
+  "id": "zyrafa",
+  "group": "zyrafa",
+  "name": {
+    "pl": "Żyrafa i metalowe rzeźby",
+    "en": "The giraffe and the metal sculptures"
+  },
+  "place": {
+    "lat": 52.22744,
+    "lon": 20.94791
+  },
+  "pointsAt": true,
+  "reachM": 80,
+  "priority": 80,
+  "tone": "standard",
+  "text": {
+    "pl": "Rzeźby między jezdniami są z {1968|tysiąc dziewięćset sześćdziesiątego ósmego} roku, głównie ze złomu. Wypatruj żyrafy. W latach dziewięćdziesiątych stała przy Górczewskiej. Właściciel myjni obok przemalował ją bez pytania na żółto w niebieskie łaty i dał jej lampki na różki. Miasto pomalowało ją na szaro i przeniosło tu. Mieszkańcy protestowali. Rozbawiony rzeźbiarz uznał, że może być żółta.",
+    "en": "The sculptures between the roadways date from {1968|nineteen sixty-eight} and are made mostly of scrap metal. Look for the giraffe. In the nineties it stood elsewhere in Wola, where the owner of a car wash painted it yellow with blue patches, without asking, and put lamps on its horns. The city turned it grey again and moved it here. The neighbours protested. The sculptor, amused, said it could just as well be yellow."
+  },
+  "claims": [
+    {
+      "id": "zyrafa-1",
+      "text": "The sculptures come from the First Biennale of Metal Sculpture of 1968 and were made with Warsaw factories, above all from metal scrap.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://ochronazabytkow.nid.pl/wp-content/uploads/2024/12/OZ_2-2024_X-Stanczyk.pdf",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "zyrafa-2",
+      "text": "Władysław Frycz's Giraffe was originally graphite in colour.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://ochronazabytkow.nid.pl/wp-content/uploads/2024/12/OZ_2-2024_X-Stanczyk.pdf",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "zyrafa-3",
+      "text": "In the 1990s, when the Giraffe stood by Górczewska Street, the owner of a nearby car wash repainted it bright yellow with blue patches without permission and fixed orange lamps to its horns.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://ochronazabytkow.nid.pl/wp-content/uploads/2024/12/OZ_2-2024_X-Stanczyk.pdf",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "zyrafa-4",
+      "text": "Around 2010 the city's cleansing authority renovated the Giraffe in grey and moved it to the square between Kasprzaka and Wolska; residents protested, and an amused Frycz said it could be yellow if people preferred.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://ochronazabytkow.nid.pl/wp-content/uploads/2024/12/OZ_2-2024_X-Stanczyk.pdf",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-13-east",
+    "lines": [
+      "13"
+    ],
+    "mode": "tram",
+    "poi": "poi-zyrafa",
+    "heardAt": {
+      "lat": 52.22759,
+      "lon": 20.94689,
+      "heading": 54
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.2274381,
+        "lon": 20.9479117,
+        "what": "the Giraffe, one of the metal sculptures on the island between the roadways"
+      }
+    ]
+  }
+}

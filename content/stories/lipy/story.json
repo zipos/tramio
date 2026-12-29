@@ -1,0 +1,64 @@
+{
+  "id": "lipy",
+  "group": "lipy",
+  "name": {
+    "pl": "Lipy i latarnie",
+    "en": "Limes and lamps"
+  },
+  "place": {
+    "lat": 52.19651,
+    "lon": 20.98338
+  },
+  "pointsAt": false,
+  "reachM": 80,
+  "along": [
+    [
+      52.1945,
+      20.98252
+    ],
+    [
+      52.1965,
+      20.9832
+    ],
+    [
+      52.198,
+      20.98372
+    ]
+  ],
+  "priority": 55,
+  "tone": "standard",
+  "text": {
+    "pl": "Lipy wzdłuż tej alei zaczęto sadzić w latach trzydziestych. Jest ich ponad tysiąc i od {1988|tysiąc dziewięćset osiemdziesiątego ósmego} roku mają status pomnika przyrody, wszystkie razem, jako jedna aleja. Latarnie też zaprojektowano wtedy specjalnie dla tej ulicy, drugich takich w Warszawie nie było. Oświetlały jezdnię, a przy okazji pomagały pilotom zorientować się, gdzie są.",
+    "en": "The trees along this avenue are limes, first planted in the {1930s|nineteen thirties}. There are more than a thousand of them, and since {1988|nineteen eighty-eight} the whole avenue has been protected by law as one natural monument. The street lamps of that time were designed for this road and stood nowhere else in Warsaw. They lit the traffic, and they also helped pilots work out where they were."
+  },
+  "claims": [
+    {
+      "id": "lipy-planted",
+      "text": "The lime avenue was planted in the 1930s and has been a protected natural monument since 1988; in 2018 it had over 1,050 trees.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_%C5%BBwirki_i_Wigury_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "lipy-lamps",
+      "text": "The 1930s street lamps were designed specially for this road, had no equivalent in Warsaw, and helped aircraft pilots orient themselves.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_%C5%BBwirki_i_Wigury_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-175-centre",
+    "lines": [
+      "175"
+    ],
+    "mode": "bus",
+    "poi": "poi-lipy",
+    "heardAt": {
+      "lat": 52.19651,
+      "lon": 20.98338,
+      "heading": 12
+    },
+    "cues": []
+  }
+}

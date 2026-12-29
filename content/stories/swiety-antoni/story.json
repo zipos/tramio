@@ -1,0 +1,57 @@
+{
+  "id": "swiety-antoni",
+  "group": "swiety-antoni",
+  "name": {
+    "pl": "Kościół św. Antoniego",
+    "en": "St Anthony's church"
+  },
+  "place": {
+    "lat": 52.19413,
+    "lon": 21.05601
+  },
+  "pointsAt": true,
+  "reachM": 100,
+  "priority": 68,
+  "tone": "standard",
+  "text": {
+    "pl": "Kościół świętego Antoniego jest z końca siedemnastego wieku i nigdy go nie przebudowano. Marszałek Lubomirski zamówił go u Tylmana z Gameren jako rodzinne mauzoleum. W środku jest żelazna krata ze śladami kul z powstania. To druga krata: kowal prawdopodobnie pomylił wymiary, pierwsza wyszła za duża i trafiła do dominikanów.",
+    "en": "Saint Anthony's church was finished in the {1690s|sixteen-nineties} and never remodelled. Its founder, a Crown Marshal called Lubomirski, meant it as a mausoleum for his family. Inside is an iron screen marked by bullets from the Uprising of {1944|nineteen forty-four}. It is the second one. The blacksmith apparently got his measurements wrong, and the first, too big for the doorway, went to the Dominicans across town."
+  },
+  "claims": [
+    {
+      "id": "fundacja",
+      "text": "Built 1690-1693 for Stanisław Herakliusz Lubomirski to a design by Tylman van Gameren, intended as a family mausoleum; never remodelled.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Antoniego_z_Padwy_w_Warszawie_(Czerniak%C3%B3w)",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "krata",
+      "text": "The iron grille is the second made; the first was too large, probably by the smith's mistake, and went to the Dominican church of St Hyacinth. The Czerniaków one has bullet marks from the Uprising.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Antoniego_z_Padwy_w_Warszawie_(Czerniak%C3%B3w)",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-swiety-antoni",
+    "heardAt": {
+      "lat": 52.19331,
+      "lon": 21.05622,
+      "heading": 325
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.19416,
+        "lon": 21.05586,
+        "what": "St Anthony of Padua church, Czerniakowska"
+      }
+    ]
+  }
+}

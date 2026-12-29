@@ -1,0 +1,50 @@
+{
+  "id": "chelmska",
+  "group": "chelmska",
+  "name": {
+    "pl": "Wytwórnia na Chełmskiej",
+    "en": "The Chełmska film studio"
+  },
+  "place": {
+    "lat": 52.2021,
+    "lon": 21.0444
+  },
+  "pointsAt": false,
+  "reachM": 390,
+  "priority": 55,
+  "tone": "standard",
+  "text": {
+    "pl": "W wytwórni filmowej przy Chełmskiej powstawała Polska Kronika Filmowa. Sto lat wcześniej na tym samym terenie hodowano jedwabniki; stała tam też przędzalnia. Po jedwabiu została tylko nazwa sąsiedniej ulicy: Jedwabnicza.",
+    "en": "The film studio on Chełmska Street made the Polish Film Chronicle, the newsreel of communist Poland. A century earlier the same plot was a silkworm farm, with a spinning mill beside it. All that is left of the silk is the name of a street nearby: Jedwabnicza, from jedwab, the Polish word for silk."
+  },
+  "claims": [
+    {
+      "id": "wfdif",
+      "text": "The studio at Chełmska 21, founded in 1949, produced documentaries and the Polish Film Chronicle.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Wytw%C3%B3rnia_Film%C3%B3w_Dokumentalnych_i_Fabularnych",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "jedwabniki",
+      "text": "In the mid-nineteenth century the studio site was a silkworm farm with a spinning mill; Jedwabnicza street is named after it.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Che%C5%82mska_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-chelmska",
+    "heardAt": {
+      "lat": 52.20258,
+      "lon": 21.0499,
+      "heading": 350
+    },
+    "cues": []
+  }
+}

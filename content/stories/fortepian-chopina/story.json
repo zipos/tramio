@@ -1,0 +1,57 @@
+{
+  "id": "fortepian-chopina",
+  "group": "fortepian-chopina",
+  "name": {
+    "pl": "Fortepian Chopina",
+    "en": "Chopin's piano"
+  },
+  "place": {
+    "lat": 52.23767,
+    "lon": 21.01751
+  },
+  "pointsAt": true,
+  "reachM": 100,
+  "priority": 80,
+  "tone": "standard",
+  "text": {
+    "pl": "Pałac Zamoyskich. We wrześniu {1863|tysiąc osiemset sześćdziesiątego trzeciego} roku z poddasza rzucono bomby na powóz carskiego namiestnika. Przeżył. Żołnierze za karę wyrzucili z domu wszystko, co się dało, i spalili na ulicy. Mieszkała tu siostra Chopina, więc spłonął i jego fortepian. Cyprian Norwid napisał o tym wiersz.",
+    "en": "The Zamoyski Palace. In September {1863|eighteen sixty-three} bombs were dropped from its attic on the carriage of the tsar's viceroy. He survived. In reprisal the soldiers threw the contents of the house into the street and burned them. Chopin's sister lived here, so his piano went on the fire as well. The poet Cyprian Norwid turned it into one of the best-known poems in Polish."
+  },
+  "claims": [
+    {
+      "id": "zamach-na-berga",
+      "text": "On 19 September 1863 bombs were dropped from the attic of the Zamoyski Palace on Viceroy Berg's carriage; the attempt failed.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Zamach_na_Fiodora_Berga",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "fortepian",
+      "text": "Russian troops threw out and burned the residents' belongings, including Chopin's piano from the flat of his sister Izabela Barcińska; Norwid described it in \"Fortepian Szopena\".",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pa%C5%82ac_Zamoyskich_w_Warszawie_(ul._Nowy_%C5%9Awiat)",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-fortepian-chopina",
+    "heardAt": {
+      "lat": 52.23698,
+      "lon": 21.01795,
+      "heading": 350
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.23713,
+        "lon": 21.01773,
+        "what": "Zamoyski Palace, Nowy Świat 67/69"
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "nowa-jerozolima",
+  "group": "nowa-jerozolima",
+  "name": {
+    "pl": "Skąd Aleje Jerozolimskie",
+    "en": "Why Jerusalem Avenue"
+  },
+  "place": {
+    "lat": 52.22462,
+    "lon": 20.989
+  },
+  "pointsAt": false,
+  "reachM": 150,
+  "priority": 75,
+  "tone": "standard",
+  "text": {
+    "pl": "Aleje Jerozolimskie brzmią biblijnie, a była to po prostu droga do Nowej Jerozolimy, żydowskiego osiedla w okolicy dzisiejszego placu Zawiszy. Żydom nie wolno było wtedy mieszkać ani w Warszawie, ani tuż pod nią, więc magistrat poszedł do sądu i wygrał. W styczniu {1776|tysiąc siedemset siedemdziesiątego szóstego} roku domy zburzono, niedługo po tym, jak stanęły. Nazwa drogi została.",
+    "en": "Aleje Jerozolimskie means Jerusalem Avenue. It sounds biblical, but it was simply the road to New Jerusalem, a Jewish settlement near this junction. Jews were then forbidden to live in Warsaw or close to it, so the city went to court, and won. In January {1776|seventeen seventy-six} the houses were pulled down, not long after they had gone up. The road kept the name."
+  },
+  "claims": [
+    {
+      "id": "jerozolima-name",
+      "text": "Aleje Jerozolimskie is named after Nowa Jerozolima, a short-lived Jewish settlement near today’s plac Zawiszy. This article dates it to 1774; the historian Paweł Fijałkowski puts its founding in 1775, so the narration gives no year.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Aleje_Jerozolimskie_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "jerozolima-ban",
+      "text": "A privilege barred Jews from living in Warsaw and within two miles of it; the magistrate sued and the houses were demolished on 23 January 1776.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Bo%C5%BCydar-Ka%C5%82%C4%99czyn",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "jerozolima-historian",
+      "text": "Historian Paweł Fijałkowski: the settlement was founded in 1775, most probably in the area of today’s plac Zawiszy, though the exact place is not certain; the city sued that autumn and the houses were pulled down in January 1776. Aleje Jerozolimskie is what remains of it.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://dzieje.pl/node/163538",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-175-centre",
+    "lines": [
+      "175"
+    ],
+    "mode": "bus",
+    "poi": "poi-nowa-jerozolima",
+    "heardAt": {
+      "lat": 52.22379,
+      "lon": 20.98997,
+      "heading": 341
+    },
+    "cues": []
+  }
+}

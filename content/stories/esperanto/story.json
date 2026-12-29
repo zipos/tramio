@@ -1,0 +1,50 @@
+{
+  "id": "esperanto",
+  "group": "esperanto",
+  "name": {
+    "pl": "Esperanto",
+    "en": "Esperanto"
+  },
+  "place": {
+    "lat": 52.2449,
+    "lon": 20.9803
+  },
+  "pointsAt": false,
+  "reachM": 100,
+  "priority": 70,
+  "tone": "standard",
+  "text": {
+    "pl": "Ulica Esperanto, od języka, który Ludwik Zamenhof ogłosił w Warszawie w {1887|tysiąc osiemset osiemdziesiątym siódmym} roku. Podręcznik podpisał pseudonimem: Doktor Esperanto, czyli ten, który ma nadzieję. Pseudonim okazał się trwalszy niż tytuł. Zamenhof jest pochowany niedaleko, na cmentarzu żydowskim przy Okopowej.",
+    "en": "Esperanto Street, named after the language Ludwik Zamenhof published in Warsaw in {1887|eighteen eighty-seven}. He signed the textbook with a pen name, Doctor Esperanto, which means the doctor who hopes. His readers kept the pen name and gave it to the language. Zamenhof is buried close by, in the Jewish cemetery on Okopowa."
+  },
+  "claims": [
+    {
+      "id": "unua-libro",
+      "text": "Zamenhof's first textbook appeared in 1887 in Warsaw under the pseudonym \"Doktoro Esperanto\", from which the language took its name.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Unua_Libro",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "esperanto-znaczenie",
+      "text": "The pseudonym means \"the doctor who hopes\"; Zamenhof was buried in 1917 in the Jewish cemetery on Okopowa.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ludwik_Zamenhof",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-esperanto",
+    "heardAt": {
+      "lat": 52.2453,
+      "lon": 20.982,
+      "heading": 249
+    },
+    "cues": []
+  }
+}

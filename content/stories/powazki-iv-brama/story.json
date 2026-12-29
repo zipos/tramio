@@ -1,0 +1,74 @@
+{
+  "id": "powazki-iv-brama",
+  "group": "stare-powazki",
+  "name": {
+    "pl": "Powązki – IV Brama",
+    "en": "Powązki – Gate IV"
+  },
+  "place": {
+    "lat": 52.25446,
+    "lon": 20.97296
+  },
+  "pointsAt": true,
+  "along": [
+    [
+      52.2542,
+      20.9745
+    ],
+    [
+      52.2546,
+      20.9731
+    ]
+  ],
+  "reachM": 100,
+  "priority": 84,
+  "tone": "memorial",
+  "text": {
+    "pl": "Mur przy ulicy to mur cmentarza Powązkowskiego, a przystanek nosi nazwę jego czwartej bramy. Nie jest to mur getta — najbardziej znane jego resztki stoją przy Siennej, Złotej i Walicowie, w centrum. Ale cmentarz żydowski przy Okopowej przylega do Powązek bezpośrednio. Dwie nekropolie leżą plecami do siebie.",
+    "en": "The wall along the street belongs to Powązki cemetery, and the stop is named after its fourth gate. It is not a ghetto wall — the best-known fragments of that stand on Sienna, Złota and Waliców streets, in the centre. But the Jewish cemetery on Okopowa borders Powązki directly. The two burial grounds lie back to back."
+  },
+  "claims": [
+    {
+      "id": "brama-iv",
+      "text": "Gate IV of the Old Powązki cemetery is on Powązkowska, near the corner of Tatarska.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.wz.pw.edu.pl/content/download/14044/89105/file/2a%20spacerownik%20po%20cmentarzu%20Stare%20Pow%C4%85zki.pdf",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "mur-getta",
+      "text": "The three best-known fragments of the ghetto wall are at Sienna 55, Złota 62 and Waliców 11.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Fragments_of_the_ghetto_walls_in_Warsaw",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "sasiedztwo",
+      "text": "In OpenStreetMap the outlines of the Jewish cemetery (way 35487661) and Powązki cemetery (way 93811398) share about one kilometre of boundary.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.openstreetmap.org/way/35487661",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-powazki-iv-brama",
+    "heardAt": {
+      "lat": 52.25378,
+      "lon": 20.97551,
+      "heading": 295
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2541,
+        "lon": 20.9738,
+        "what": "Powązki cemetery behind the wall"
+      }
+    ]
+  }
+}

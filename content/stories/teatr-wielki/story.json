@@ -1,0 +1,57 @@
+{
+  "id": "teatr-wielki",
+  "group": "teatr-wielki",
+  "name": {
+    "pl": "Teatr Wielki",
+    "en": "Teatr Wielki"
+  },
+  "place": {
+    "lat": 52.2439,
+    "lon": 21.0105
+  },
+  "pointsAt": true,
+  "reachM": 100,
+  "priority": 74,
+  "tone": "standard",
+  "text": {
+    "pl": "Na dachu Teatru Wielkiego Apollo powozi czwórką koni i wygląda, jakby był tu od początku. Architekt {Antonio Corazzi|Antonio Koraci} rzeczywiście narysował go w {1825|tysiąc osiemset dwudziestym piątym} roku. Tylko że rzeźbę ustawiono dopiero w {2002|dwa tysiące drugim}. Fasada czekała na nią sto siedemdziesiąt siedem lat, z przerwą na zburzenie i odbudowę.",
+    "en": "On the roof of the Teatr Wielki, the Grand Theatre and opera house, Apollo drives four horses, looking as though he had always been there. The architect, Antonio Corazzi, did draw him, in {1825|eighteen twenty-five}. The sculpture was only installed in {2002|two thousand and two}. The façade had waited a hundred and seventy-seven years, with a break for being destroyed and rebuilt."
+  },
+  "claims": [
+    {
+      "id": "kwadryga",
+      "text": "Corazzi's plans of 1825 included a quadriga with Apollo; it was installed only in 2002.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Teatr_Wielki_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "teatr-zniszczenie",
+      "text": "The building was destroyed in 1939 and 1944 and rebuilt by 1965 with the original façade kept.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Teatr_Wielki_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-teatr-wielki",
+    "heardAt": {
+      "lat": 52.24322,
+      "lon": 21.01209,
+      "heading": 336
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.24363,
+        "lon": 21.01035,
+        "what": "Teatr Wielki"
+      }
+    ]
+  }
+}

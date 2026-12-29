@@ -1,0 +1,78 @@
+{
+  "id": "reduta-wolska-2",
+  "group": "reduta-wolska",
+  "name": {
+    "pl": "Wykop i Reduta Wolska",
+    "en": "The trench at Reduta Wolska"
+  },
+  "place": {
+    "lat": 52.22694,
+    "lon": 20.944
+  },
+  "pointsAt": true,
+  "reachM": 110,
+  "priority": 75,
+  "tone": "standard",
+  "text": {
+    "pl": "Kościół świętego Wawrzyńca stoi na reducie, nad wykopem, który zrobiono dla samochodów. Dopiero w {2024|dwa tysiące dwudziestym czwartym} roku auta przeniesiono na górę, a dołem pojechały tramwaje. Po zdobyciu reduty w {1831|tysiąc osiemset trzydziestym pierwszym} roku Rosjanie zamienili kościół na cerkiew i na pamiątkę wmurowali w ściany lufy i kule armatnie. Kule tkwią tam do dziś.",
+    "en": "The church of Saint Lawrence stands on a redoubt, above a trench that was dug for cars. Only in {2024|twenty twenty-four} were they sent up to ground level, and the trams got the trench. The Russians stormed the redoubt in {1831|eighteen thirty-one}, turned the church into an Orthodox one, and set gun barrels and cannonballs into its walls as a souvenir. The cannonballs are still there."
+  },
+  "claims": [
+    {
+      "id": "road-trench",
+      "text": "The grade-separated junction opened on 15 October 1975 with the northern carriageway of Kasprzaka in a cutting.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Marcina_Kasprzaka_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "tram-trench",
+      "text": "Since February 2024 all carriageways are at ground level; the tram line in the cutting opened on 5 March 2024.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Marcina_Kasprzaka_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "same-cutting",
+      "text": "The tram track uses the existing cutting of the northern carriageway of Kasprzaka.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://nbi.com.pl/content/uploads/assets/NBI-pdf/2023/2_107_2023/pdf/15-Tramwaj-na-Kasprzaka.pdf",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "cannon",
+      "text": "The church was turned into an Orthodox church in 1834 as a monument to the Russian victory of 1831, and gun barrels and cannonballs were built into its walls.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://czasopisma.uni.lodz.pl/tech/article/download/29030/28406/75559",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "cannonballs-today",
+      "text": "Cannonballs are still lodged in the walls of the church. Polish Wikipedia says twelve gun barrels are there too, but no other source confirms it, so the narration only speaks of the balls.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://warszawa.naszemiasto.pl/skwer-im-pulkownika-zdzislawa-pacak-kuzmirskiego/ar/c1-6245619",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-11-south",
+    "lines": [
+      "11"
+    ],
+    "mode": "tram",
+    "poi": "poi-reduta-wolska",
+    "heardAt": {
+      "lat": 52.22629,
+      "lon": 20.94124,
+      "heading": 79
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2269381,
+        "lon": 20.9440046,
+        "what": "the church of St Lawrence on the redoubt, above the retaining wall"
+      }
+    ]
+  }
+}

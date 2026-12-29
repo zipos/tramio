@@ -1,0 +1,64 @@
+{
+  "id": "plac-zbawiciela",
+  "group": "plac-zbawiciela",
+  "name": {
+    "pl": "Bunkier pod placem Zbawiciela",
+    "en": "The bunker under Plac Zbawiciela"
+  },
+  "place": {
+    "lat": 52.21999,
+    "lon": 21.01748
+  },
+  "pointsAt": false,
+  "reachM": 100,
+  "priority": 75,
+  "tone": "standard",
+  "text": {
+    "pl": "Plac Zbawiciela zaplanowano w latach sześćdziesiątych osiemnastego wieku, razem z placem Politechniki. Bunkra w planie nie było. Znaleziono go w {2011|dwa tysiące jedenastym} roku przy remoncie torów, niemiecki, z czasu wojny. Miał trafić do Muzeum Wojska Polskiego, ale wyciąganie mogło opóźnić remont. Został więc pod ziemią, tuż obok szyn. Wygrał rozkład jazdy.",
+    "en": "Plac Zbawiciela, Saviour Square, was planned in the {1760s|seventeen sixties}, together with the square by the technical university. The bunker was not in the plan. It turned up in {2011|twenty eleven}, a German one from the war, when the tram tracks were being repaired. It was meant for the army museum, but lifting it out might have delayed the repairs. So it stayed in the ground, right beside the rails. The timetable won."
+  },
+  "claims": [
+    {
+      "id": "bunker",
+      "text": "In 2011, during repairs of the tram track in the north-western part of the square, a German Ringstand 58c bunker of 1944 was dug up. It was to go to the Polish Army Museum but was left in place because of the risk of delaying the works.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Plac_Zbawiciela_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "planned",
+      "text": "Plac Politechniki was planned in the late 1760s together with the squares Na Rozdrożu and Zbawiciela.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Plac_Politechniki_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "bunker-museum",
+      "text": "April 2011: the German bunker found during repairs of the tram track on plac Zbawiciela was to be dug out and moved to the Polish Army Museum.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://tvn24.pl/polska/bunkier-z-placu-zbawiciela-trafi-do-cytadeli-ra167697-ls3521766",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-11-south",
+    "lines": [
+      "11"
+    ],
+    "mode": "tram",
+    "poi": "poi-plac-zbawiciela",
+    "heardAt": {
+      "lat": 52.2199,
+      "lon": 21.01713,
+      "heading": 92
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2199861,
+        "lon": 21.0174806,
+        "what": "the buried Ringstand 58c bunker beside the tracks"
+      }
+    ]
+  }
+}

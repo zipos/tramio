@@ -1,0 +1,70 @@
+{
+  "id": "zwirek-muchomorek",
+  "group": "zwirek-muchomorek",
+  "name": {
+    "pl": "Akademiki Żwirek i Muchomorek",
+    "en": "Żwirek and Muchomorek halls"
+  },
+  "place": {
+    "lat": 52.21215,
+    "lon": 20.9876
+  },
+  "pointsAt": true,
+  "reachM": 100,
+  "priority": 50,
+  "tone": "standard",
+  "text": {
+    "pl": "Te dwa akademiki Uniwersytetu Warszawskiego nazywają się Żwirek i Muchomorek, tak jak skrzaty z czechosłowackiej kreskówki, którą polska telewizja zaczęła pokazywać w {1970|tysiąc dziewięćset siedemdziesiątym} roku. Oba stoją przy ulicy Żwirki i Wigury, więc z daleka brzmi to jak hołd dla lotników. Wigura musiał ustąpić miejsca Muchomorkowi.",
+    "en": "The University of Warsaw calls these two halls of residence Żwirek and Muchomorek. Those are two forest gnomes from a Czechoslovak cartoon, shown on Polish television from {1970|nineteen seventy}. The street is named after Żwirko, a pilot, and Wigura, an engineer. The pilot has kept most of his name. The engineer has been swapped for a gnome."
+  },
+  "claims": [
+    {
+      "id": "halls-zwirek",
+      "text": "University of Warsaw dormitory no. 2 \"Żwirek\" is at 95/97 Żwirki i Wigury Street.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://bpm.uw.edu.pl/ds2en/",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "halls-muchomorek",
+      "text": "University of Warsaw dormitory no. 1 \"Muchomorek\" is at 97/99 Żwirki i Wigury Street.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://bpm.uw.edu.pl/ds1en/",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "halls-cartoon",
+      "text": "Żwirek and Muchomorek are two gnomes from a Czechoslovak animated series, first broadcast on Polish television in autumn 1970.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Bajki_z_mchu_i_paproci",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-175-centre",
+    "lines": [
+      "175"
+    ],
+    "mode": "bus",
+    "poi": "poi-zwirek-muchomorek",
+    "heardAt": {
+      "lat": 52.21058,
+      "lon": 20.98822,
+      "heading": 10
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2116295,
+        "lon": 20.9875979,
+        "what": "student hall no. 2 \"Żwirek\""
+      },
+      {
+        "side": "left",
+        "lat": 52.2121823,
+        "lon": 20.9878758,
+        "what": "student hall no. 1 \"Muchomorek\""
+      }
+    ]
+  }
+}

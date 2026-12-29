@@ -1,0 +1,77 @@
+{
+  "id": "polin",
+  "group": "polin",
+  "name": {
+    "pl": "POLIN i pomnik Bohaterów Getta",
+    "en": "POLIN and the Ghetto Heroes Monument"
+  },
+  "place": {
+    "lat": 52.24937,
+    "lon": 20.9932
+  },
+  "pointsAt": true,
+  "reachM": 150,
+  "priority": 92,
+  "tone": "memorial",
+  "text": {
+    "pl": "Muzeum {POLIN|Polin} opowiada tysiąc lat historii polskich Żydów, nie tylko Zagładę. Pomnik Bohaterów Getta, który stoi przed nim, odsłonięto w {1948|tysiąc dziewięćset czterdziestym ósmym} roku, w piątą rocznicę wybuchu powstania w getcie. Kamień jest ze Szwecji. Podobno wcześniej zamówili go Niemcy, na pomniki zwycięstwa.",
+    "en": "{POLIN|Poleen}, the Museum of the History of Polish Jews, tells a thousand years of that history, not only the Holocaust. The Ghetto Heroes Monument in front of it was unveiled on the nineteenth of April {1948|nineteen forty-eight}, five years after the ghetto uprising began. The stone is Swedish. It is said the Germans had ordered it earlier, for monuments to their victory."
+  },
+  "claims": [
+    {
+      "id": "polin-1000",
+      "text": "POLIN's permanent exhibition is \"1000 years of the history of Polish Jews\".",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Muzeum_Historii_%C5%BByd%C3%B3w_Polskich_Polin",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "pomnik-1948",
+      "text": "The Ghetto Heroes Monument was unveiled on 19 April 1948, the fifth anniversary of the outbreak of the ghetto uprising.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pomnik_Bohater%C3%B3w_Getta_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "pomnik-kamien",
+      "text": "The stone is Swedish labradorite, bought by the Jewish community of Sweden; by a tradition \"not fully confirmed\" it had first been quarried for a Nazi victory monument.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://1943.pl/en/felietony-historyczne/moje-slowa-sa-z-kamienia-i-brazu-milczace-lecz-wiecznotrwale-natan-rapoport-wybitny-tworca-upamietnien-zaglady/",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "pomnik-kamien-speer",
+      "text": "Polish Wikipedia states without reservation that Albert Speer ordered the stone in Sweden in 1942 for Hitler's victory monuments; the narration therefore says \"podobno\" / \"it is said\".",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pomnik_Bohaterów_Getta_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-polin",
+    "heardAt": {
+      "lat": 52.24885,
+      "lon": 20.99469,
+      "heading": 251
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.24959,
+        "lon": 20.99423,
+        "what": "Ghetto Heroes Monument"
+      },
+      {
+        "side": "right",
+        "lat": 52.24896,
+        "lon": 20.99299,
+        "what": "POLIN Museum"
+      }
+    ]
+  }
+}

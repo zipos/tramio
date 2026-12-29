@@ -1,0 +1,71 @@
+{
+  "id": "cm-wolski-mariawici",
+  "group": "mariawici",
+  "name": {
+    "pl": "Kościoły mariawitów",
+    "en": "The Mariavite churches"
+  },
+  "place": {
+    "lat": 52.22407,
+    "lon": 20.93081
+  },
+  "pointsAt": true,
+  "reachM": 110,
+  "priority": 60,
+  "tone": "standard",
+  "text": {
+    "pl": "Te dwa kościoły należą do mariawitów. Starszy zaczął pękać, gdy obok puszczono tramwaje, więc parafia zbudowała drugi. Miasto też budowało po dwa razy. Na Kasprzaka i na Spacerowej zrezygnowało kiedyś z tramwaju, a po kilkudziesięciu latach ułożyło tory od nowa.",
+    "en": "The two churches here belong to the Mariavites, a small Polish denomination. The older began to crack when trams started running past it, so the parish built a second. The city has had to build twice, too. On two streets it gave up its trams, then relaid the tracks decades later."
+  },
+  "claims": [
+    {
+      "id": "cracks",
+      "text": "In the early 1990s the walls of the old Mariavite church on Wolska began to crack because of traffic on the nearby, newly opened tram line, and a larger church was built.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_Matki_Boskiej_Nieustaj%C4%85cej_Pomocy_w_Warszawie_(stary)",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "new-church",
+      "text": "The new church of the same Mariavite parish got its cornerstone in 1994 and was consecrated in 1997.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_Matki_Boskiej_Nieustaj%C4%85cej_Pomocy_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "kasprzaka-gap",
+      "text": "Trams on this part of Kasprzaka stopped on 30 June 1990 and returned on 5 March 2024.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Marcina_Kasprzaka_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "spacerowa-gap",
+      "text": "The tram line along Spacerowa was closed on 11 November 1973 and the rebuilt line opened on 14 May 2024.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Spacerowa_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-11-south",
+    "lines": [
+      "11"
+    ],
+    "mode": "tram",
+    "poi": "poi-cm-wolski-mariawici",
+    "heardAt": {
+      "lat": 52.22452,
+      "lon": 20.9302,
+      "heading": 155
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.224236,
+        "lon": 20.9315813,
+        "what": "the older of the two Mariavite churches; the newer one is just before it, at 52.2241098, 20.9301997"
+      }
+    ]
+  }
+}

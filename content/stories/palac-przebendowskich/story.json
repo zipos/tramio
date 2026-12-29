@@ -1,0 +1,64 @@
+{
+  "id": "palac-przebendowskich",
+  "group": "palac-przebendowskich",
+  "name": {
+    "pl": "Pałac między jezdniami",
+    "en": "The palace between the lanes"
+  },
+  "place": {
+    "lat": 52.24528,
+    "lon": 21.00417
+  },
+  "pointsAt": true,
+  "reachM": 80,
+  "priority": 80,
+  "tone": "standard",
+  "text": {
+    "pl": "Barokowy pałac między jezdniami to pamiątka po sporze. Trasę chciano poprowadzić jedną stroną, ale swojej oficyny nie dało zburzyć Ministerstwo Finansów. Zaproponowano więc zburzenie pałacu. Nie zgodzili się konserwatorzy. Trasa omija go z obu stron, a pałac stracił boczne skrzydła. W ich miejscu leżą tory.",
+    "en": "This baroque palace stands on an island in the traffic, the result of an argument. The new road was meant to pass on one side, but the Ministry of Finance would not give up a building there. Planners then proposed knocking down the palace, and the conservators refused that. So the road went round both sides. The palace lost its wings. The tram tracks run where they stood."
+  },
+  "claims": [
+    {
+      "id": "palac-przebendowskich-1",
+      "text": "The route was first planned south of the palace, which required demolishing an annexe used by the Ministry of Finance; the ministry objected.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pa%C5%82ac_Przebendowskich_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "palac-przebendowskich-2",
+      "text": "Demolishing the palace was then proposed and conservators refused; the compromise was roadways on both sides.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pa%C5%82ac_Przebendowskich_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "palac-przebendowskich-3",
+      "text": "The side wings and annexes were not rebuilt, and tram tracks were laid in their place.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pa%C5%82ac_Przebendowskich_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-13-east",
+    "lines": [
+      "13"
+    ],
+    "mode": "tram",
+    "poi": "poi-palac-przebendowskich",
+    "heardAt": {
+      "lat": 52.24502,
+      "lon": 21.00365,
+      "heading": 78
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.245278,
+        "lon": 21.004167,
+        "what": "Przebendowski Palace, between the roadways"
+      }
+    ]
+  }
+}

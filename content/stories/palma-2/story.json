@@ -1,0 +1,57 @@
+{
+  "id": "palma-2",
+  "group": "palma",
+  "name": {
+    "pl": "Palma i Nowa Jerozolima",
+    "en": "The palm and New Jerusalem"
+  },
+  "place": {
+    "lat": 52.23185,
+    "lon": 21.02086
+  },
+  "pointsAt": true,
+  "reachM": 80,
+  "priority": 82,
+  "tone": "standard",
+  "text": {
+    "pl": "Sztuczna palma Joanny Rajkowskiej stoi na rondzie w Alejach Jerozolimskich i o tę nazwę właśnie chodzi. W latach siedemdziesiątych osiemnastego wieku za miastem założono żydowską osadę, Nową Jerozolimę. Osady dawno nie ma, została droga, która do niej prowadziła. Palm miał być cały szpaler. Skończyło się na jednej.",
+    "en": "The artificial palm on the roundabout is the work of the artist Joanna Rajkowska. It stands on Jerusalem Avenue, and the name is the point. In the seventeen-seventies a Jewish settlement called New Jerusalem was founded outside the town. The settlement is long gone; the road that led to it is still here. There was meant to be a whole row of palms. It ended up as one."
+  },
+  "claims": [
+    {
+      "id": "nowa-jerozolima",
+      "text": "Aleje Jerozolimskie takes its name from Nowa Jerozolima, a Jewish settlement founded in 1774 (other sources say 1775) west of today's plac Zawiszy.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Aleje_Jerozolimskie_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "palma-szpaler",
+      "text": "Joanna Rajkowska first planned a whole avenue of palms and settled for one, unveiled in 2002.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pozdrowienia_z_Alej_Jerozolimskich",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-palma",
+    "heardAt": {
+      "lat": 52.23254,
+      "lon": 21.01996,
+      "heading": 157
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.23185,
+        "lon": 21.02086,
+        "what": "the palm on rondo de Gaulle'a"
+      }
+    ]
+  }
+}

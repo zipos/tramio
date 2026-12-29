@@ -1,0 +1,82 @@
+{
+  "id": "dostawcza",
+  "group": "dostawcza",
+  "name": {
+    "pl": "Dostawcza",
+    "en": "Dostawcza"
+  },
+  "place": {
+    "lat": 52.216,
+    "lon": 20.8906
+  },
+  "pointsAt": true,
+  "reachM": 80,
+  "along": [
+    [
+      52.21647,
+      20.888
+    ],
+    [
+      52.21647,
+      20.893
+    ]
+  ],
+  "priority": 70,
+  "tone": "standard",
+  "text": {
+    "pl": "To ulica Dostawcza. Nazwa zobowiązuje: obok hurtownia, a wzdłuż Połczyńskiej salony samochodowe. Po sąsiedzku leży Karolin. W {XIX|dziewiętnastym} wieku był to folwark z trzynastoma mieszkańcami, a w {1949|tysiąc dziewięćset czterdziestym dziewiątym} roku stało tam osiem domów. Dostawca objechałby wszystkie w kwadrans.",
+    "en": "This is Dostawcza, roughly Delivery Street, and it lives up to the name: a wholesaler beside it, and one car showroom after another along the main road. Next door is Karolin. In the {19th|nineteenth} century it was a manor farm with thirteen residents, and in {1949|nineteen forty-nine} it still had only eight houses. The deliveries would not have taken long."
+  },
+  "claims": [
+    {
+      "id": "dostawcza-otoczenie",
+      "text": "Car showrooms, dealers and workshops line Połczyńska.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Po%C5%82czy%C5%84ska_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "dostawcza-hurtownia",
+      "text": "The Selgros store at Połczyńska 103, beside Dostawcza, is a wholesaler.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.openstreetmap.org/way/220502628",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "karolin-13",
+      "text": "Before 1877 the manor farm of Karolin had 13 residents.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://wsiewarszawy.pl/wies/karolin/",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "karolin-8-domow",
+      "text": "In 1949 Karolin had 8 residential buildings.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://wsiewarszawy.pl/wies/karolin/",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-713-716-west",
+    "lines": [
+      "713",
+      "716"
+    ],
+    "mode": "bus",
+    "poi": "poi-dostawcza",
+    "heardAt": {
+      "lat": 52.21655,
+      "lon": 20.89157,
+      "heading": 270
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.21646,
+        "lon": 20.89066,
+        "what": "the turning into Dostawcza"
+      }
+    ]
+  }
+}

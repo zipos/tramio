@@ -1,0 +1,50 @@
+{
+  "id": "kanal-czerniakowski",
+  "group": "kanal-czerniakowski",
+  "name": {
+    "pl": "Kanał Czerniakowski",
+    "en": "The Czerniaków Canal"
+  },
+  "place": {
+    "lat": 52.19754,
+    "lon": 21.05311
+  },
+  "pointsAt": false,
+  "reachM": 130,
+  "priority": 55,
+  "tone": "standard",
+  "text": {
+    "pl": "Kanał Czerniakowski biegnie blisko stąd. Rów jest głęboki na dwa metry, ale woda nie sięga w nim zwykle do kolan. Wykopano go w latach trzydziestych, żeby osuszyć podwarszawskie wsie Czerniaków i Siekierki i postawić tam wille. Teraz nad brzegami mieszkają bobry, które w sprawie osuszania mają inne zdanie.",
+    "en": "The Czerniaków Canal runs close by. The channel is two metres deep, though the water in it would not usually reach your knees. It was dug in the nineteen thirties to drain the villages of Czerniaków and Siekierki, then just outside Warsaw, so that villas could go up on the dry land. These days beavers live along its banks. They take a different view of drainage."
+  },
+  "claims": [
+    {
+      "id": "kanal",
+      "text": "The canal was designed in 1934 and completed before 1937 to drain the villages of Czerniaków and Siekierki for villa development; the channel averages 2 metres deep, the water normally 30-40 cm; beavers have been recorded on its banks.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Kanał_Czerniakowski",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-kanal-czerniakowski",
+    "heardAt": {
+      "lat": 52.19787,
+      "lon": 21.05102,
+      "heading": 163
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.19754,
+        "lon": 21.05311,
+        "what": "Kanał Czerniakowski"
+      }
+    ]
+  }
+}

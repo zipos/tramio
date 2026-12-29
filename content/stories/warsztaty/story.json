@@ -1,0 +1,79 @@
+{
+  "id": "warsztaty",
+  "group": "warsztaty",
+  "name": {
+    "pl": "Warsztaty samochodowe",
+    "en": "The repair shops"
+  },
+  "place": {
+    "lat": 52.217,
+    "lon": 20.903
+  },
+  "pointsAt": false,
+  "reachM": 80,
+  "along": [
+    [
+      52.21696,
+      20.901
+    ],
+    [
+      52.21702,
+      20.9032
+    ],
+    [
+      52.2179,
+      20.9068
+    ]
+  ],
+  "priority": 65,
+  "tone": "standard",
+  "text": {
+    "pl": "Warsztaty samochodowe są tu podobno z powodu dziur. Po wojnie nawierzchnia szosy była tak fatalna, że ulica zasłynęła z zakładów, które naprawiały jej ofiary. Tradycja jest zresztą starsza: kiedy jeździły tędy wozy, przy trakcie stały kuźnie. Dziury załatano. Warsztaty zostały na wszelki wypadek.",
+    "en": "The car repair shops along this road are here, the story goes, because of potholes. After the war the surface was so bad that the street became known for the workshops that patched up its victims. The habit is older than the car. When the traffic was carts, there were blacksmiths along here. The potholes have been filled in. The workshops stayed, just in case."
+  },
+  "claims": [
+    {
+      "id": "warsztaty-dziury",
+      "text": "Because of the terrible state of its surface the street was known after the war for its many car repair shops.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Po%C5%82czy%C5%84ska_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "warsztaty-kuznie",
+      "text": "Inns, shops and smithies serving the road always stood along it.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Po%C5%82czy%C5%84ska_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "warsztaty-dzis",
+      "text": "Car workshops, showrooms and dealers still stand along the street.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Po%C5%82czy%C5%84ska_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-713-716-east",
+    "lines": [
+      "713",
+      "716"
+    ],
+    "mode": "bus",
+    "poi": "poi-warsztaty",
+    "heardAt": {
+      "lat": 52.21695,
+      "lon": 20.90199,
+      "heading": 80
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.21635,
+        "lon": 20.90243,
+        "what": "the first of the car repair shops"
+      }
+    ]
+  }
+}

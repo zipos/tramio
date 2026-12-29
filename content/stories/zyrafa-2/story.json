@@ -1,0 +1,64 @@
+{
+  "id": "zyrafa-2",
+  "group": "zyrafa",
+  "name": {
+    "pl": "Żyrafa z Kasprzaka",
+    "en": "The Kasprzaka giraffe"
+  },
+  "place": {
+    "lat": 52.22744,
+    "lon": 20.94791
+  },
+  "pointsAt": true,
+  "reachM": 90,
+  "priority": 80,
+  "tone": "standard",
+  "text": {
+    "pl": "Wśród metalowych rzeźb stoi żyrafa. W {1968|tysiąc dziewięćset sześćdziesiątym ósmym} roku rzeźbiarzom otwarto warszawskie fabryki i pozwolono brać złom. Żyrafa trafiła potem na Górczewską i zaczęła zarabiać. W latach dziewięćdziesiątych właściciel myjni przemalował ją na żółto w niebieskie łaty i założył jej lampki na rożki, a handlarze wieszali na niej ubrania. Dziś znów jest tylko rzeźbą.",
+    "en": "Among the metal sculptures here is a giraffe. In {1968|nineteen sixty-eight} artists were let into Warsaw’s factories and their scrap heaps, and this is what came out. Later it was moved to another street and had to earn its keep. In the {1990s|nineteen nineties} the owner of a car wash painted it yellow with blue patches and put lamps on its horns, and market traders hung clothes on it. Now it is just a sculpture again."
+  },
+  "claims": [
+    {
+      "id": "biennale",
+      "text": "The First Biennale of Sculpture in Metal in 1968 let sculptors use Warsaw factories, their workers and scrap metal; the works were placed along Kasprzaka.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://ochronazabytkow.nid.pl/wp-content/uploads/2024/12/OZ_2-2024_X-Stanczyk.pdf",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "giraffe-moved",
+      "text": "The giraffe by Władysław Frycz stood on Kasprzaka, then by Górczewska near the Olimpia stadium, and was moved to the square at Kasprzaka and Wolska after its 2010 renovation.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://ochronazabytkow.nid.pl/wp-content/uploads/2024/12/OZ_2-2024_X-Stanczyk.pdf",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "car-wash",
+      "text": "In the 1990s the owner of a nearby car wash repainted the giraffe yellow with blue patches and fixed lamps to its horns; traders from the bazaar used it as a clothes hanger.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://ochronazabytkow.nid.pl/wp-content/uploads/2024/12/OZ_2-2024_X-Stanczyk.pdf",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-11-south",
+    "lines": [
+      "11"
+    ],
+    "mode": "tram",
+    "poi": "poi-zyrafa",
+    "heardAt": {
+      "lat": 52.22708,
+      "lon": 20.94757,
+      "heading": 78
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2274381,
+        "lon": 20.9479117,
+        "what": "the metal giraffe by Władysław Frycz"
+      }
+    ]
+  }
+}

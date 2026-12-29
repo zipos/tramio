@@ -1,0 +1,85 @@
+{
+  "id": "pomnik-rzezi-woli",
+  "group": "pomnik-rzezi-woli",
+  "name": {
+    "pl": "Pomnik Ofiar Rzezi Woli",
+    "en": "Wola Massacre memorial"
+  },
+  "place": {
+    "lat": 52.23866,
+    "lon": 20.98355
+  },
+  "pointsAt": true,
+  "reachM": 80,
+  "priority": 95,
+  "tone": "memorial",
+  "text": {
+    "pl": "To pomnik Ofiar Rzezi Woli. Na jego granitowej ścianie wykuto adresy domów i liczby zabitych. Według szacunków w fabryce Ursus zamordowano co najmniej sześć tysięcy osób, w fabryce Franaszka co najmniej cztery tysiące, w zajezdni tramwajowej około tysiąca. Najgorsze były trzy dni, od piątego do siódmego sierpnia {1944|tysiąc dziewięćset czterdziestego czwartego} roku.",
+    "en": "This is the memorial to the Wola massacre. Its granite face lists houses by address, with the number killed from each. Historians estimate at least six thousand murdered at the Ursus factory, at least four thousand at the Franaszek factory, about a thousand at the tram depot. The worst days were the fifth to the seventh of August {1944|nineteen forty-four}."
+  },
+  "claims": [
+    {
+      "id": "pomnik-rzezi-woli-1",
+      "text": "The Monument to the Victims of the Wola Massacre by Ryszard Stryjecki was unveiled on 27 November 2004.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://dzieje.pl/node/159087",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "pomnik-rzezi-woli-2",
+      "text": "Its west face, which an eastbound tram approaches, is polished granite with a carved list of the houses the victims came from and their numbers.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pomnik_Ofiar_Rzezi_Woli",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "pomnik-rzezi-woli-3",
+      "text": "Historians estimate that 6,000 to 7,500 people were murdered at the Ursus factory, Wolska 55, on 5 August 1944.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Rze%C5%BA_Woli",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "pomnik-rzezi-woli-4",
+      "text": "The massacre peaked on 5-7 August 1944.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Rze%C5%BA_Woli",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "pomnik-rzezi-woli-5",
+      "text": "The number murdered at the Franaszek factory, Wolska 41/45, is estimated at 4,000 to 6,000.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Rze%C5%BA_Woli",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "pomnik-rzezi-woli-6",
+      "text": "About 1,000 men, women and children were murdered at the tram depot at Młynarska 2 on 'Black Saturday', 5 August 1944.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Rze%C5%BA_Woli",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-13-east",
+    "lines": [
+      "13"
+    ],
+    "mode": "tram",
+    "poi": "poi-pomnik-rzezi-woli",
+    "heardAt": {
+      "lat": 52.23812,
+      "lon": 20.98284,
+      "heading": 56
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2386558,
+        "lon": 20.9835522,
+        "what": "the Monument to the Victims of the Wola Massacre"
+      }
+    ]
+  }
+}

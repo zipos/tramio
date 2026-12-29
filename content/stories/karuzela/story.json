@@ -1,0 +1,64 @@
+{
+  "id": "karuzela",
+  "group": "karuzela",
+  "name": {
+    "pl": "Karuzela na placu Krasińskich",
+    "en": "The carousel"
+  },
+  "place": {
+    "lat": 52.2492,
+    "lon": 21.0053
+  },
+  "pointsAt": false,
+  "reachM": 100,
+  "priority": 84,
+  "tone": "memorial",
+  "text": {
+    "pl": "Na placu Krasińskich w kwietniu {1943|tysiąc dziewięćset czterdziestego trzeciego} roku, w czasie powstania w getcie, stała pod jego murem karuzela. Marek Edelman, który walczył po drugiej stronie, pamiętał, że się kręciła. Inny świadek zapamiętał ją prawie pustą. Czesław Miłosz napisał o niej wiersz „Campo di Fiori”.",
+    "en": "On Krasiński Square, in April {1943|nineteen forty-three}, while the ghetto uprising was being fought, a carousel stood right beneath the ghetto wall. Marek Edelman, who was fighting on the other side of it, remembered seeing it turn. Another witness remembered it almost empty. The poet Czesław Miłosz wrote about it in \"Campo di Fiori\"."
+  },
+  "claims": [
+    {
+      "id": "karuzela",
+      "text": "In April 1943 a carousel stood in Krasiński Square under the wall of the burning ghetto; it inspired Miłosz's poem \"Campo di Fiori\".",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Plac_Krasińskich_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "karuzela-edelman",
+      "text": "Edelman said that the carousel stood still on the first day of the uprising and began to turn on the second, and that the fighters saw it from the windows.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://repozytorium.uwb.edu.pl/jspui/bitstream/11320/12786/1/J_Miklas_Frankowski_Campo_di_Fiori_Czeslawa_Milosza.pdf",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "edelman-szczotkarze",
+      "text": "Edelman commanded groups of the Jewish Combat Organisation in the brushmakers' area around Świętojerska and Bonifraterska, next to the square.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://1943.pl/en/artykul/marek-edelman/",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "karuzela-swiadkowie",
+      "text": "Witnesses disagree: Zbigniew Wójcik saw it running on 21 April, Ryszard Matuszewski remembered it turning very rarely and empty or nearly empty.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://blogs.timesofisrael.com/did-the-carousel-turn-while-the-warsaw-ghetto-burned/",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-karuzela",
+    "heardAt": {
+      "lat": 52.24984,
+      "lon": 21.00441,
+      "heading": 145
+    },
+    "cues": []
+  }
+}

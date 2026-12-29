@@ -1,0 +1,237 @@
+package app.tramio
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.ImageComposeScene
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
+import app.tramio.core.Fix
+import app.tramio.core.geo.Point
+import app.tramio.core.geo.toLatLon
+import app.tramio.core.network.Pattern
+import app.tramio.core.story.Language
+import app.tramio.model.AppModel
+import app.tramio.model.Stage
+import app.tramio.platform.LocationAccess
+import app.tramio.ui.LocalMapStandIn
+import app.tramio.ui.MapStandIn
+import app.tramio.ui.Root
+import app.tramio.ui.RouteLayers
+import app.tramio.ui.Scene
+import app.tramio.ui.Tramio
+import app.tramio.ui.View
+import app.tramio.ui.mapStyle
+import app.tramio.ui.toPosition
+import java.io.File
+import kotlin.coroutines.ContinuationInterceptor
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.pow
+import kotlin.math.roundToInt
+import kotlin.math.sin
+import kotlin.math.tan
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.yield
+import org.jetbrains.skia.EncodedImageFormat
+import org.maplibre.compose.camera.CameraPosition
+import org.maplibre.compose.map.MapRuntime
+import org.maplibre.compose.map.createMapRuntime
+import org.maplibre.compose.style.BaseStyle
+
+private const val WIDTH = 412
+private const val HEIGHT = 915
+private const val DENSITY = 2f
+
+/** One picture: how to get the app into a state, then what to press. */
+private class Shot(val name: String, val dark: Boolean = false, val language: Language = Language.PL, val press: suspend Stage3.() -> Unit = {}, val setUp: suspend Stage3.() -> Unit)
+
+/** The app on the bench: a model, a phone wound by hand and a scene to draw. */
+private class Stage3(val phone: LaptopPhone, val model: AppModel) {
+    lateinit var scene: ImageComposeScene
+    var nanos = 0L
+
+    suspend fun frames(n: Int) = repeat(n) { nanos += 16_000_000; scene.render(nanos); yield() }
+
+    /** Lets loading and springs finish. */
+    suspend fun settle() { repeat(6) { frames(12); delay(60) } ; frames(30) }
+
+    suspend fun tap(x: Float, y: Float) {
+        scene.sendPointerEvent(PointerEventType.Press, Offset(x * DENSITY, y * DENSITY)); frames(3)
+        scene.sendPointerEvent(PointerEventType.Release, Offset(x * DENSITY, y * DENSITY)); settle()
+    }
+
+    suspend fun drag(fromY: Float, toY: Float, x: Float = 200f) {
+        scene.sendPointerEvent(PointerEventType.Press, Offset(x * DENSITY, fromY * DENSITY)); frames(1)
+        repeat(12) { i -> scene.sendPointerEvent(PointerEventType.Move, Offset(x, fromY + (toY - fromY) * (i + 1) / 12) * DENSITY, timeMillis = nanos / 1_000_000 + 16); frames(1) }
+        scene.sendPointerEvent(PointerEventType.Release, Offset(x, toY) * DENSITY); settle()
+    }
+
+    fun second() { phone.clock += 1000; phone.voice.pass(1.0); model.tick() }
+
+    fun route(line: String, headsign: String): Pattern =
+        model.network.line(line).filter { it.headsign.contains(headsign, true) }.maxBy { p -> p.starts.values.maxOf { it.size } }
+
+    /** Drives a pattern in front of the recogniser, with or without the city's live data. */
+    suspend fun drive(p: Pattern, from: Double, seconds: Int, live: Boolean) {
+        model.onScreen(true)
+        val begin = p.timeAt(from)
+        if (live) phone.network = { traffic(p, begin + (phone.clock - start) / 1000.0) }
+        repeat(seconds) { i ->
+            val along = p.alongAt(begin + i)
+            model.onFix(Fix(p.path.at(along), phone.clock, 6.0, 8.0, p.path.headingAt(along)))
+            second(); yield(); if (i % 8 == 1) delay(25)
+        }
+    }
+
+    val start = phone.clock
+
+    private fun traffic(mine: Pattern, second: Double): String {
+        val others = model.network.near(mine.path.at(mine.alongAt(second))).filter { it.starts.values.maxOf { s -> s.size } > 40 }.distinctBy { it.line }.take(14)
+        fun one(p: Pattern, along: Double, id: String): String {
+            val at = p.path.at(along).toLatLon()
+            val next = p.stopAlong.indexOfFirst { it > along }.coerceAtLeast(0)
+            val calls = (next until minOf(next + 3, p.stops.size)).joinToString(",") { """{"sequence":$it,"name":"${p.stops[it].name}"}""" }
+            return """{"vehicle":{"id":"$id","type":"${if (p.mode == app.tramio.core.network.Mode.TRAM) 0 else 3}","agency":"0"},"routeName":"${p.line}","location":[${at.lon},${at.lat}],"timestamp":${phone.clock},"bearing":${p.path.headingAt(along)},"delay":120000,"headsign":"${p.headsign}","upcomingStops":[$calls]}"""
+        }
+        val rest = others.filter { it.line != mine.line }.mapIndexed { i, p ->
+            val pass = p.path.project(mine.path.at(mine.alongAt(start.let { second }))).along
+            one(p, (pass + (i * 397) % 1500 - 700).coerceIn(0.0, p.length), "4${i}21")
+        }
+        return """{"positions":[${(rest + one(mine, mine.alongAt(second), "9415")).joinToString(",")}]}"""
+    }
+}
+
+private val shots = listOf(
+    Shot("welcome") { phone.access.value = LocationAccess.NOT_ALLOWED; model.load() },
+    Shot("looking") { model.load(); drive(route("716", "Piastów"), 40.0, 12, live = true) },
+    Shot("looking-offline") { model.load(); model.onScreen(true); model.tick() },
+    Shot("found") { model.load(); drive(route("716", "Piastów"), 900.0, 90, live = true) },
+    Shot("found-dark", dark = true) { model.load(); drive(route("13", "Kawęczyńska"), 900.0, 90, live = true) },
+    Shot("riding") { ride("716", "Piastów", 150) },
+    Shot("riding-dark", dark = true) { ride("13", "Kawęczyńska", 420) },
+    Shot("riding-mini", press = { drag(560f, 860f) }) { ride("716", "Piastów", 150) },
+    Shot("riding-tall", press = { drag(560f, 160f) }) { ride("716", "Piastów", 150) },
+    Shot("riding-quiet") { ride("716", "Piastów", 150, quiet = true) },
+    Shot("riding-en", language = Language.EN) { ride("180", "Wilanów", 700) },
+    Shot("ended") { ride("716", "Piastów", 600); model.stopRide() },
+    Shot("lines", press = { tap(206f, 880f) }) { model.load(); model.onScreen(true); model.tick() },
+    Shot("directions", press = { tap(206f, 880f); tap(140f, 300f) }) { model.load(); model.onScreen(true); model.tick() },
+    Shot("settings", press = { tap(376f, 40f) }) { model.load(); model.onScreen(true); model.tick() },
+)
+
+private suspend fun Stage3.ride(line: String, headsign: String, seconds: Int, quiet: Boolean = false) {
+    model.load()
+    val p = route(line, headsign)
+    model.rehearse(p)
+    var i = 0
+    while (i < seconds || (model.ride?.speaking == null) != quiet || !quiet && phone.voice.playback.value.seconds < 7) { second(); if (++i > 3000) break }
+}
+
+fun main(args: Array<String>): Unit = runBlocking {
+    val out = File(args.getOrElse(0) { "build/preview" }).also { it.mkdirs() }
+    val filter = args.getOrNull(1)?.let(::Regex)
+    val content = File("build/content")
+    val maps = createMapRuntime { mainDispatcher = coroutineContext[ContinuationInterceptor] as CoroutineDispatcher }
+    for (shot in shots.filter { filter == null || filter.containsMatchIn(it.name) }) {
+        val phone = LaptopPhone(content, shot.language).apply { clock = 1798540200_000L } // Tuesday 29 December 2026, 11:30
+        val bench = Stage3(phone, AppModel(phone, this))
+        shot.setUp(bench)
+        val still = Still(phone, maps)
+        bench.scene = ImageComposeScene((WIDTH * DENSITY).roundToInt(), (HEIGHT * DENSITY).roundToInt(), Density(DENSITY), coroutineContext) {
+            CompositionLocalProvider(LocalMapStandIn provides still) { Root(bench.model, shot.dark) }
+        }
+        bench.settle()
+        shot.press(bench)
+        var wait = 0
+        while (still.drawing && wait++ < 200) { delay(50); bench.frames(1) }
+        bench.settle()
+        bench.nanos += 16_000_000
+        File(out, "${shot.name}.png").writeBytes(bench.scene.render(bench.nanos).encodeToData(EncodedImageFormat.PNG)!!.bytes)
+        bench.scene.close()
+        println(shot.name)
+    }
+    maps.close()
+    maps.awaitClosed()
+    kotlin.system.exitProcess(0)
+}
+
+/** A still picture of the real map, with the pins put where the camera would show them. */
+private class Still(private val phone: LaptopPhone, private val maps: MapRuntime) : MapStandIn {
+    var drawing = true
+    private var kept: Triple<Any, ImageBitmap, Float>? = null
+
+    @Composable
+    override fun Draw(scene: Scene, view: View, insets: PaddingValues, pins: @Composable (place: @Composable (Point) -> Modifier) -> Unit) = BoxWithConstraints(Modifier.fillMaxSize()) {
+        // The sheet moves the middle of the picture: draw a taller one and show the part that fits.
+        val shift = (insets.calculateTopPadding() - insets.calculateBottomPadding()).value / 2
+        val tall = maxHeight.value + 2 * abs(shift)
+        val dark = Tramio.colors.dark
+        val line = scene.route?.let { Tramio.colors.of(it.mode) } ?: Color.Transparent
+        var image by remember { mutableStateOf(kept?.second) }
+        val density = LocalDensity.current
+        val key = listOf(view, tall.roundToInt(), scene.route?.id, dark)
+        LaunchedEffect(key) {
+            drawing = true
+            delay(120)
+            val shooter = maps.createSnapshotter(BaseStyle.Json(mapStyle(phone, dark))) { RouteLayers(scene, line, dark) }
+            image = shooter.capture(DpSize(maxWidth, tall.dp)) {
+                this.density = density
+                cameraPosition = CameraPosition(view.at.toPosition(), view.zoom, view.bearing, view.pitch)
+            }
+            shooter.close()
+            shooter.awaitClosed()
+            drawing = false
+        }
+        val top = if (shift < 0) 2 * shift else 0f
+        Box(Modifier.fillMaxSize().background(if (dark) Color(0xFF17191E) else Color(0xFFF4F2EC))) {
+            image?.let { Image(it, null, Modifier.layout { m, c -> val p = m.measure(c.copy(minHeight = 0, maxHeight = (tall * DENSITY).roundToInt())); layout(c.maxWidth, c.maxHeight) { p.place(0, (top * DENSITY).roundToInt()) } }, contentScale = ContentScale.FillWidth) }
+        }
+        pins { at ->
+            val (x, y) = onScreen(at, view, maxWidth.value, tall)
+            Modifier.layout { m, c ->
+                val p = m.measure(c.copy(minWidth = 0, minHeight = 0))
+                layout(p.width, p.height) { p.place((x * DENSITY).roundToInt() - p.width / 2, ((y + top) * DENSITY).roundToInt() - p.height / 2) }
+            }
+        }
+    }
+
+    /** MapLibre's camera: a field of view of 36.87 degrees, tilted around the middle of the picture. */
+    private fun onScreen(at: Point, view: View, width: Float, height: Float): Pair<Float, Float> {
+        val lat = view.at.toLatLon().lat * PI / 180
+        val metresPerDp = 40_075_016.686 * cos(lat) / (512 * 2.0.pow(view.zoom))
+        val turn = view.bearing * PI / 180
+        val dx = (at.x - view.at.x) / metresPerDp
+        val dy = (at.y - view.at.y) / metresPerDp
+        val right = dx * cos(turn) - dy * sin(turn)
+        val ahead = dx * sin(turn) + dy * cos(turn)
+        val far = height / 2 / tan(0.6435011087932844 / 2)
+        val tilt = view.pitch * PI / 180
+        val depth = far + ahead * sin(tilt)
+        return Pair((width / 2 + right * far / depth).toFloat(), (height / 2 - ahead * cos(tilt) * far / depth).toFloat())
+    }
+}

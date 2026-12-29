@@ -1,0 +1,57 @@
+{
+  "id": "sadyba",
+  "group": "sadyba",
+  "name": {
+    "pl": "Sadyba",
+    "en": "Sadyba"
+  },
+  "place": {
+    "lat": 52.18617,
+    "lon": 21.06466
+  },
+  "pointsAt": false,
+  "reachM": 200,
+  "priority": 60,
+  "tone": "standard",
+  "text": {
+    "pl": "Sadyba — osiedle-ogród z lat dwudziestych i trzydziestych, wciśnięte między fort z czasów rosyjskich a dawne koryto Wisły. Rzeka odeszła, zostało po niej jeziorko, największe naturalne w Warszawie, kilkaset metrów za domami. Domy niskie, ulice krzywe: to nie jest miasto w wielkim stylu.",
+    "en": "Sadyba — a garden suburb of the twenties and thirties, wedged between a Russian-era fort and an old bed of the Vistula. The river moved away and left a lake behind it, a few hundred metres beyond the houses: the largest natural one in Warsaw. Low houses, crooked streets: the city does not show off here."
+  },
+  "claims": [
+    {
+      "id": "miasto-ogrod",
+      "text": "The garden suburb Miasto-Ogród Czerniaków grew from 1921 along Powsińska.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Powsi%C5%84ska_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "sadyba-oficerska",
+      "text": "From 1924 Sadyba Oficerska was built around the fort; dozens of villas stood there.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Fort_IX_Twierdzy_Warszawa",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "jeziorko",
+      "text": "Jeziorko Czerniakowskie is an old bed of the Vistula and the largest natural body of water in Warsaw.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Rezerwat_przyrody_Jeziorko_Czerniakowskie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-sadyba",
+    "heardAt": {
+      "lat": 52.18617,
+      "lon": 21.06466,
+      "heading": 326
+    },
+    "cues": []
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "skarpa-sw-anny",
+  "group": "skarpa-sw-anny",
+  "name": {
+    "pl": "Skarpa pod św. Anną",
+    "en": "The slope under St Anne’s"
+  },
+  "place": {
+    "lat": 52.24645,
+    "lon": 21.0146
+  },
+  "pointsAt": true,
+  "reachM": 60,
+  "along": [
+    [
+      52.2466,
+      21.0125
+    ],
+    [
+      52.24671,
+      21.0142
+    ],
+    [
+      52.24686,
+      21.0165
+    ]
+  ],
+  "priority": 88,
+  "tone": "standard",
+  "text": {
+    "pl": "Na tej skarpie stoi kościół świętej Anny. Wiosną {1949|tysiąc dziewięćset czterdziestego dziewiątego} roku, przy budowie trasy, zbocze zaczęło się zsuwać, a ściany kościoła pękały z dnia na dzień. Kościołowi dawano najwyżej dwa tygodnie. Profesor Romuald Cebertowicz wbił w skarpę aluminiowe pręty i puścił przez nią prąd. Woda odeszła do studni, grunt stwardniał. Kościół stoi.",
+    "en": "This is the slope below {St|Saint} Anne's church. In the spring of {1949|nineteen forty-nine}, while this road was being built, the hillside began to slide, and the cracks in the church walls grew by the day. Experts gave it two weeks at most. Professor Romuald Cebertowicz drove aluminium rods into the slope and ran an electric current through it. The water drained off, the ground hardened. The church is still up there."
+  },
+  "claims": [
+    {
+      "id": "skarpa-sw-anny-1",
+      "text": "In spring 1949, during the construction of the W-Z route, the slope under St Anne's church began to slide and cracks in the church walls grew from day to day. This source says May; Wikipedia gives 29 April.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://bazhum.muzhp.pl/media/texts/ochrona-zabytkow/1956-tom-9-numer-3-34/ochrona_zabytkow-r1956-t9-n3_34-s133-150.pdf",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "skarpa-sw-anny-2",
+      "text": "It was calculated that without protection the slide would cause a catastrophe within 10 to 14 days.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://bazhum.muzhp.pl/media/texts/ochrona-zabytkow/1956-tom-9-numer-3-34/ochrona_zabytkow-r1956-t9-n3_34-s133-150.pdf",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "skarpa-sw-anny-3",
+      "text": "Prof. Romuald Cebertowicz used electro-osmosis with aluminium rods driven into the slope, moving groundwater to wells and strengthening the ground; the slide slowed within days.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://bazhum.muzhp.pl/media/texts/ochrona-zabytkow/1956-tom-9-numer-3-34/ochrona_zabytkow-r1956-t9-n3_34-s133-150.pdf",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "skarpa-sw-anny-4",
+      "text": "The slide was halted with Cebertowicz's method of ground consolidation.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Trasa_W-Z_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-13-east",
+    "lines": [
+      "13"
+    ],
+    "mode": "tram",
+    "poi": "poi-skarpa-sw-anny",
+    "heardAt": {
+      "lat": 52.24692,
+      "lon": 21.01623,
+      "heading": 71
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.2466,
+        "lon": 21.0147,
+        "what": "the slope below St Anne's church"
+      }
+    ]
+  }
+}

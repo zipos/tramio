@@ -1,0 +1,71 @@
+{
+  "id": "kercelak",
+  "group": "kercelak",
+  "name": {
+    "pl": "Kercelak",
+    "en": "Kercelak"
+  },
+  "place": {
+    "lat": 52.23693,
+    "lon": 20.98
+  },
+  "pointsAt": false,
+  "reachM": 100,
+  "priority": 80,
+  "tone": "standard",
+  "text": {
+    "pl": "Rondo Kercelak nie jest rondem. Nazwę ma po targu, który działał tu przez osiemdziesiąt lat. Sprzedawano na nim żywność, psy, gołębie i rzeczy kradzione. W czasie okupacji także wszy. Kupowali je niemieccy żołnierze, bo zawszony szedł na dwa tygodnie do kwarantanny i na front wracał później. Po wojnie targ zamknięto, a przez jego teren poprowadzono nową trasę.",
+    "en": "This junction is officially the Kercelak Roundabout. It is not a roundabout. The name comes from a market that filled this ground for eighty years, selling food, dogs, pigeons and stolen goods. During the occupation it also sold lice. The customers were German soldiers: an infested man got two weeks of quarantine before going back to the front. After the war the market was closed and a new road driven through it."
+  },
+  "claims": [
+    {
+      "id": "kercelak-1",
+      "text": "The Kercelak market existed from 1867 to 1947 and sold everyday goods, food, animals including dogs and pigeons, and stolen goods.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Kercelak",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "kercelak-2",
+      "text": "During the occupation clothes lice were sold there to German soldiers, because infestation meant a compulsory two-week quarantine and a delayed return to the front.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Kercelak",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "kercelak-3",
+      "text": "The junction has been called rondo Kercelak since 2001, although the planned roundabout was never built.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Kercelak",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "kercelak-4",
+      "text": "The market was closed in 1947 and the W-Z route was led through its site.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Kercelak",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "kercelak-5",
+      "text": "Wartime trade at Kercelak included lice offered to German soldiers, which guaranteed two weeks of quarantine and a longer leave.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://przegladhistoryczny.uw.edu.pl/wp-content/uploads/sites/213/2024/02/ph_2019_1_kochanowski.pdf",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-13-east",
+    "lines": [
+      "13"
+    ],
+    "mode": "tram",
+    "poi": "poi-kercelak",
+    "heardAt": {
+      "lat": 52.23693,
+      "lon": 20.98,
+      "heading": 56
+    },
+    "cues": []
+  }
+}

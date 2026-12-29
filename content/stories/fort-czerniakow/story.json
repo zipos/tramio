@@ -1,0 +1,97 @@
+{
+  "id": "fort-czerniakow",
+  "group": "fort-czerniakow",
+  "name": {
+    "pl": "Fort Czerniaków",
+    "en": "Fort Czerniaków"
+  },
+  "place": {
+    "lat": 52.1831,
+    "lon": 21.068
+  },
+  "pointsAt": false,
+  "reachM": 80,
+  "along": [
+    [
+      52.1819,
+      21.0691
+    ],
+    [
+      52.1831,
+      21.068
+    ],
+    [
+      52.184,
+      21.06702
+    ]
+  ],
+  "priority": 72,
+  "tone": "standard",
+  "text": {
+    "pl": "Ulica Powsińska biegnie przez sam środek rosyjskiego fortu. Przebito ją w {1935|tysiąc dziewięćset trzydziestym piątym} roku: koszary zostały po jednej stronie, po drugiej jest dziś park. Cztery lata później fortu bronił Janusz Kusociński, mistrz olimpijski z {Los Angeles|Los Andżeles} w biegu na dziesięć kilometrów. Zgłosił się na ochotnika i został ranny. Jego kamień stoi przy ulicy.",
+    "en": "Powsińska Street runs straight through a Russian fort. The road was cut right across it in {1935|nineteen thirty-five}: the barracks stayed on one side, and the other half is now a park. Four years later Janusz Kusociński fought here as a volunteer, defending Warsaw against the Germans. He had won Olympic gold over ten thousand metres in Los Angeles. He was wounded at the fort; the stone by the road is his."
+  },
+  "claims": [
+    {
+      "id": "fort",
+      "text": "Fort IX was built by the Russians in 1883-1887; in 1935 Powsińska street was driven through it and the eastern part became a park.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Fort_IX_Twierdzy_Warszawa",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "kusocinski-ranny",
+      "text": "Kusociński volunteered in September 1939 and was wounded defending the fort on 25 September; a stone there commemorates it.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Janusz_Kusoci%C5%84ski",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "kusocinski-zloto",
+      "text": "He won the 10,000 metres at the 1932 Olympics in Los Angeles.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Janusz_Kusoci%C5%84ski",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "kamien",
+      "text": "The commemorative stone was unveiled in 1989.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Fort_IX_Twierdzy_Warszawa",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-fort-czerniakow",
+    "heardAt": {
+      "lat": 52.18166,
+      "lon": 21.0695,
+      "heading": 327
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.18222,
+        "lon": 21.06839,
+        "what": "stone commemorating Janusz Kusociński"
+      },
+      {
+        "side": "left",
+        "lat": 52.1832,
+        "lon": 21.0674,
+        "what": "Fort IX barracks and moat"
+      },
+      {
+        "side": "right",
+        "lat": 52.18379,
+        "lon": 21.06745,
+        "what": "Szczubełek park, the eastern part of the fort"
+      }
+    ]
+  }
+}

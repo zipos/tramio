@@ -1,0 +1,60 @@
+{
+  "id": "cm-wolski-start",
+  "group": "cm-wolski-start",
+  "name": {
+    "pl": "Linia 13",
+    "en": "Tram 13"
+  },
+  "place": {
+    "lat": 52.2246,
+    "lon": 20.93018
+  },
+  "pointsAt": false,
+  "reachM": 80,
+  "priority": 62,
+  "tone": "standard",
+  "text": {
+    "pl": "Trzynastka jedzie stąd przez Warszawę w poprzek: z Woli, pod Krakowskim Przedmieściem i przez Wisłę, na Pragę. Zaczyna w dzielnicy, w której w sierpniu {1944|tysiąc dziewięćset czterdziestego czwartego} roku zamordowano dziesiątki tysięcy ludzi. Środek to trasa przebita przez centrum tuż po wojnie. Kończy na ulicach, które wojna w większości oszczędziła.",
+    "en": "From here tram thirteen crosses Warsaw from side to side: through Wola, under the edge of the Old Town, over the Vistula and into Praga. It starts in a district where tens of thousands of people were murdered in August {1944|nineteen forty-four}. The middle of the route is a road cut through the centre just after the war. The end is in streets the war mostly spared."
+  },
+  "claims": [
+    {
+      "id": "cm-wolski-start-1",
+      "text": "In August 1944 German forces murdered tens of thousands of residents of Wola; Polish historians usually put the number between 30,000 and 65,000.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Rze%C5%BA_Woli",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "cm-wolski-start-2",
+      "text": "The W-Z route, with its tunnel and bridge, was opened on 22 July 1949.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Trasa_W-Z_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "cm-wolski-start-3",
+      "text": "Praga was not destroyed in the Second World War as heavily as the left-bank part of Warsaw.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Praga_(Warszawa)",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-13-east",
+    "lines": [
+      "13"
+    ],
+    "mode": "tram",
+    "poi": "poi-cm-wolski-start",
+    "heardAt": {
+      "lat": 52.2246,
+      "lon": 20.93018,
+      "heading": 197
+    },
+    "cues": []
+  },
+  "modes": [
+    "tram"
+  ]
+}

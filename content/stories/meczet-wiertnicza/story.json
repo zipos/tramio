@@ -1,0 +1,64 @@
+{
+  "id": "meczet-wiertnicza",
+  "group": "meczet-wiertnicza",
+  "name": {
+    "pl": "Meczet na Wiertniczej",
+    "en": "The Wiertnicza mosque"
+  },
+  "place": {
+    "lat": 52.17426,
+    "lon": 21.07793
+  },
+  "pointsAt": true,
+  "reachM": 80,
+  "priority": 55,
+  "tone": "standard",
+  "text": {
+    "pl": "Zwykła willa, a w niej meczet. Urządzono go w {1993|tysiąc dziewięćset dziewięćdziesiątym trzecim} roku i nie ma minaretu. Przed wojną plany były śmielsze: konkurs z {1936|tysiąc dziewięćset trzydziestego szóstego} roku wygrał projekt z cebulastą kopułą i czterema minaretami. Zabiegali o niego polscy Tatarzy.",
+    "en": "This ordinary villa happens to be a mosque. It was converted in {1993|nineteen ninety-three} and has no minaret. The plan before the war was bolder: the design that won a competition in {1936|nineteen thirty-six} had an onion dome and four of them. The people behind it were Polish Tatars, a Muslim community whose ancestors began settling in the Grand Duchy of Lithuania six centuries ago."
+  },
+  "claims": [
+    {
+      "id": "meczet-1993",
+      "text": "The Wilanów mosque at Wiertnicza 103 is a villa adapted in 1993, without a minaret.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Meczet_w_Warszawie_(Wilan%C3%B3w)",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "meczet-1936",
+      "text": "The winning 1936 design by Kolenda and Miazek had an onion dome and four 20-metre minarets; Polish Tatars initiated it.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Meczet_w_Warszawie_(Wilan%C3%B3w)",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "tatarzy",
+      "text": "Tatars settled in the Grand Duchy of Lithuania from the end of the fourteenth century.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Tatarzy_w_Polsce",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-meczet-wiertnicza",
+    "heardAt": {
+      "lat": 52.17373,
+      "lon": 21.07933,
+      "heading": 328
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.17426,
+        "lon": 21.07793,
+        "what": "villa at Wiertnicza 103 used as a mosque"
+      }
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "palac-saski",
+  "group": "palac-saski",
+  "name": {
+    "pl": "Pałac Saski",
+    "en": "The Saxon Palace"
+  },
+  "place": {
+    "lat": 52.2409,
+    "lon": 21.01139
+  },
+  "pointsAt": true,
+  "reachM": 180,
+  "priority": 90,
+  "tone": "standard",
+  "text": {
+    "pl": "Trzy arkady przy Ogrodzie Saskim osłaniają Grób Nieznanego Żołnierza. Tyle zostało z Pałacu Saskiego, który Niemcy wysadzili w grudniu {1944|tysiąc dziewięćset czterdziestego czwartego} roku. To w nim w {1932|trzydziestym drugim} polscy matematycy złamali szyfr Enigmy. Sejm uchwalił odbudowę do {2030|dwa tysiące trzydziestego} roku. Mury albo płot przy arkadach powiedzą państwu, jak idzie.",
+    "en": "The three arches at the edge of the Saxon Garden shelter the Tomb of the Unknown Soldier. They are all that is left of the Saxon Palace, blown up by the Germans in December {1944|nineteen forty-four}. In {1932|nineteen thirty-two} Polish mathematicians broke the Enigma cipher there. Parliament has voted to rebuild the palace by {2030|twenty thirty}. Walls or a fence beside the arches will tell you how that is going."
+  },
+  "claims": [
+    {
+      "id": "saski-blown-up",
+      "text": "The palace was blown up on 27–29 December 1944; only a fragment of the arcade with the Tomb of the Unknown Soldier survived.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pa%C5%82ac_Saski_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "saski-enigma",
+      "text": "In December 1932 Rejewski, Różycki and Zygalski first broke the Enigma cipher in the palace.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pa%C5%82ac_Saski_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "saski-act",
+      "text": "The Sejm passed the act on rebuilding the palace on 11 August 2021.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pa%C5%82ac_Saski_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "saski-2030",
+      "text": "The rebuilding was planned to finish in 2030.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pa%C5%82ac_Saski_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "saski-state",
+      "text": "As of July 2026 the design contract was unsigned and construction had not begun.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://forsal.pl/nieruchomosci/aktualnosci/artykuly/11273279,nie-bedzie-odbudowy-palacu-saskiego-nikt-nie-chce-podjac-decyzji.html",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "saski-garden",
+      "text": "The Saxon Garden adjoined the palace and has been open to the public since 27 May 1727.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ogr%C3%B3d_Saski_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-175-centre",
+    "lines": [
+      "175"
+    ],
+    "mode": "bus",
+    "poi": "poi-palac-saski",
+    "heardAt": {
+      "lat": 52.23998,
+      "lon": 21.01258,
+      "heading": 57
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2409023,
+        "lon": 21.0113863,
+        "what": "Tomb of the Unknown Soldier"
+      }
+    ]
+  }
+}

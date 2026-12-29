@@ -1,0 +1,79 @@
+{
+  "id": "most-slasko-dabrowski",
+  "group": "most-slasko-dabrowski",
+  "name": {
+    "pl": "Most Śląsko-Dąbrowski",
+    "en": "Śląsko-Dąbrowski Bridge"
+  },
+  "place": {
+    "lat": 52.2493,
+    "lon": 21.022
+  },
+  "pointsAt": false,
+  "reachM": 60,
+  "along": [
+    [
+      52.24795,
+      21.0189
+    ],
+    [
+      52.2493,
+      21.022
+    ],
+    [
+      52.2506,
+      21.025
+    ]
+  ],
+  "priority": 85,
+  "tone": "standard",
+  "text": {
+    "pl": "Pod nami Wisła. Most jest z {1949|tysiąc dziewięćset czterdziestego dziewiątego} roku, ale filary ma starsze o osiemdziesiąt pięć lat, po moście Kierbedzia. Tamten planowano jako kolejowy, między dworcami po obu stronach rzeki. Pociągi nigdy po nim nie pojechały. Podróżnych zaczęły wozić wagony ciągnięte po szynach przez konie. To była pierwsza linia tramwajowa w Warszawie. Prowadziła tędy.",
+    "en": "The Vistula is below us. The bridge dates from {1949|nineteen forty-nine}, but its piers are eighty-five years older. They belonged to the Kierbedź Bridge, first meant to carry a railway between stations on opposite banks. The trains never came. Passengers changing stations were given rail cars pulled by horses instead. That was Warsaw's first tram line, and it crossed the river right here."
+  },
+  "claims": [
+    {
+      "id": "most-slasko-dabrowski-1",
+      "text": "The Śląsko-Dąbrowski Bridge was built in 1947-1949 on the piers of the Kierbedź Bridge, destroyed in 1944.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Most_%C5%9Al%C4%85sko-D%C4%85browski",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "most-slasko-dabrowski-2",
+      "text": "The Kierbedź Bridge, opened in 1864, was first conceived as a railway bridge linking the Petersburg and Vienna stations; the railway was abandoned and horse tram rails were laid instead.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Most_Kierbedzia",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "most-slasko-dabrowski-3",
+      "text": "The horse tram line across the bridge opened in December 1866 to help passengers change between Warsaw's stations.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Most_Kierbedzia",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "most-slasko-dabrowski-4",
+      "text": "The line of December 1866 was Warsaw's first tram.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://dzieje.pl/rozmaitosci/stoleczne-tramwaje-maja-poltora-wieku",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-13-east",
+    "lines": [
+      "13"
+    ],
+    "mode": "tram",
+    "poi": "poi-most-slasko-dabrowski",
+    "heardAt": {
+      "lat": 52.24881,
+      "lon": 21.02086,
+      "heading": 55
+    },
+    "cues": []
+  },
+  "here": true
+}

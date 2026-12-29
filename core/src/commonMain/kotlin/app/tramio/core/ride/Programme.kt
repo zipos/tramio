@@ -1,0 +1,184 @@
+package app.tramio.core.ride
+
+import app.tramio.core.geo.LatLon
+import app.tramio.core.geo.Point
+import app.tramio.core.geo.toPoint
+import app.tramio.core.geo.turn
+import app.tramio.core.network.Pattern
+import app.tramio.core.story.Language
+import app.tramio.core.story.Story
+import app.tramio.core.story.StoryLibrary
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.ceil
+import kotlin.math.sin
+
+enum class Side { LEFT, RIGHT }
+
+/** A story as this ride meets it. Times are seconds of a normal run from the first stop. */
+data class Cue(
+    val story: Story,
+    /** Metres along the route at which the vehicle is level with the place. */
+    val along: Double,
+    /** Where to look, or null if it is all around or the road turns on the way. */
+    val side: Side?,
+    val earliest: Double,
+    val ideal: Double,
+    val latest: Double,
+    /** Spoken length including "On your right." */
+    val seconds: Double,
+)
+
+/** A cue with the moment the voice should start. */
+data class Slot(val cue: Cue, val start: Double) {
+    val end get() = start + cue.seconds
+    val story get() = cue.story
+}
+
+/**
+ * Decides what can be told on a route, and when.
+ *
+ * There are no trigger circles. The route turns the city into one line, the timetable turns that
+ * line into time, and choosing stories becomes a small scheduling problem: each has a span in which
+ * it makes sense, a length and a worth, only one can be told at a time, and there must be silence in
+ * between. The best selection is found exactly, and found again whenever the ride drifts from plan.
+ */
+class Programme(
+    private val pattern: Pattern,
+    private val library: StoryLibrary,
+    private val language: Language,
+    private val heard: Set<String> = emptySet(),
+) {
+    /** Everything this route passes, in the order it passes it. One story per subject. */
+    val cues: List<Cue> = library.stories
+        .mapNotNull(::cueFor)
+        .groupBy { it.story.group }
+        .map { (_, same) -> same.maxWith(compareBy({ it.story.id !in heard }, { it.story.priority }, { it.story.id })) }
+        .sortedBy { it.ideal }
+
+    private fun cueFor(story: Story): Cue? {
+        if (story.modes != null && pattern.mode !in story.modes) return null
+        val place = LatLon(story.place.lat, story.place.lon).toPoint()
+        val pass = pattern.path.passes(place, story.reachM)
+            .filter { pass -> story.heading?.let { abs(turn(it.deg, pattern.path.headingAt(pass.along))) <= it.tolerance } ?: true }
+            .minByOrNull { it.distance } ?: return null
+        if (story.along != null && !runsAlong(story.along)) return null
+
+        val level = pattern.timeAt(pass.along)
+        val side = if (story.pointsAt) sideOf(pass.along, level, place) else null
+        val seconds = story.seconds[language] + if (side != null) library.sideSeconds[language] else 0.0
+        val (before, ideal, after) = when { story.here -> HERE; story.pointsAt -> POINTED; else -> AROUND }
+        // Something seen from afar stays in view longer than a house front.
+        val slack = if (story.pointsAt) (story.reachM / 150).coerceIn(1.0, 3.0) else 1.0
+        // The first and last stretch: a story may start at once, and must fit before the terminus.
+        val last = (pattern.seconds - LAST_WORD).coerceAtLeast(0.0)
+        return Cue(
+            story, pass.along, side,
+            earliest = (level - before * slack).coerceIn(0.0, last),
+            ideal = (level - ideal).coerceIn(0.0, last),
+            latest = (level + after * slack).coerceIn(0.0, last),
+            seconds = seconds,
+        )
+    }
+
+    /** True if the route follows the given street, in either direction, rather than crossing it. */
+    private fun runsAlong(street: List<List<Double>>): Boolean {
+        val points = street.map { (lat, lon) -> LatLon(lat, lon).toPoint() }
+        val hits = points.map { p -> pattern.path.passes(p, STREET_WIDTH).minByOrNull { it.distance } ?: return false }
+        val onRoute = abs(hits.last().along - hits.first().along)
+        val onStreet = points.zipWithNext { a, b -> a.distanceTo(b) }.sum()
+        return onStreet < 1 || onRoute in onStreet * 0.7..onStreet * 1.5
+    }
+
+    private fun sideOf(along: Double, level: Double, place: Point): Side? {
+        val heading = pattern.path.headingAt(along)
+        val lateral = lateral(along, heading, place)
+        if (abs(lateral) < ON_THE_ROAD) return null
+        // Said a little earlier than level: if the road bends in between, left may still be right.
+        val said = pattern.alongAt((level - POINTED.second).coerceAtLeast(0.0))
+        if (abs(turn(pattern.path.headingAt(said), heading)) > BEND) {
+            val then = turn(pattern.path.headingAt(said), pattern.path.at(said).headingTo(place))
+            if (then * lateral < 0) return null
+        }
+        return if (lateral > 0) Side.RIGHT else Side.LEFT
+    }
+
+    private fun lateral(along: Double, heading: Double, place: Point): Double {
+        val from = pattern.path.at(along)
+        val away = turn(heading, from.headingTo(place)) * PI / 180
+        return sin(away) * from.distanceTo(place)
+    }
+
+    private var table: Array<DoubleArray>? = null
+    private var tableFor: Set<String>? = null
+    private var open: List<Cue> = emptyList()
+
+    /**
+     * The best line-up from [now] on, in seconds of a normal run. [done] are stories already told or
+     * let go, by group.
+     */
+    fun plan(now: Double = 0.0, done: Set<String> = emptySet()): List<Slot> {
+        val worthFrom = table.takeIf { tableFor == done } ?: solve(done)
+        val end = worthFrom[0].size - 1
+        val slots = mutableListOf<Slot>()
+        var t = ceil(now).toInt()
+        for ((i, cue) in open.withIndex()) {
+            if (t >= end) break
+            if (worthFrom[i][t] <= worthFrom[i + 1][t]) continue
+            // Its moment is the last second to which waiting costs nothing.
+            var start = t
+            while (start < end && worthFrom[i][start + 1] == worthFrom[i][t]) start++
+            slots += Slot(cue, start.toDouble())
+            t = (start + cue.steps).coerceAtMost(end)
+        }
+        return slots
+    }
+
+    /**
+     * Works backwards from the terminus: `table[i][t]` is the most worth that can still be told from
+     * second t on with the cues from i on. One table answers the question for every moment of the
+     * ride, so it is only built again when a story has been told.
+     */
+    private fun solve(done: Set<String>): Array<DoubleArray> {
+        open = cues.filter { it.story.group !in done }
+        val end = (open.maxOfOrNull { it.latest.toInt() + it.steps } ?: 0) + 1
+        val out = Array(open.size + 1) { DoubleArray(end + 1) }
+        for (i in open.indices.reversed()) {
+            val cue = open[i]
+            val from = ceil(cue.earliest).toInt()
+            val until = cue.latest.toInt()
+            for (t in end - 1 downTo 0) {
+                var best = maxOf(out[i][t + 1], out[i + 1][t])
+                if (t in from..until) best = maxOf(best, worth(cue, t.toDouble()) + out[i + 1][(t + cue.steps).coerceAtMost(end)])
+                out[i][t] = best
+            }
+        }
+        table = out
+        tableFor = done.toSet()
+        return out
+    }
+
+    private val Cue.steps get() = ceil(seconds + SILENCE).toInt()
+
+    private fun worth(cue: Cue, start: Double): Double {
+        val span = if (start < cue.ideal) cue.ideal - cue.earliest else cue.latest - cue.ideal
+        val off = if (span > 0) abs(start - cue.ideal) / span else 0.0
+        val fresh = if (cue.story.id in heard) HEARD_BEFORE else 1.0
+        return (10 + cue.story.priority) * fresh * (1 - 0.4 * off * off)
+    }
+
+    companion object {
+        /** Seconds before being level: at most, ideally; and after it at most. */
+        private val POINTED = Triple(26.0, 11.0, 3.0)
+        private val AROUND = Triple(30.0, 6.0, 45.0)
+        private val HERE = Triple(9.0, 4.0, 9.0)
+        /** Silence after a story: time to look out of the window. */
+        const val SILENCE = 7.0
+        /** No story starts in the last seconds before the terminus. */
+        private const val LAST_WORD = 12.0
+        private const val HEARD_BEFORE = 0.3
+        private const val STREET_WIDTH = 45.0
+        private const val ON_THE_ROAD = 9.0
+        private const val BEND = 35.0
+    }
+}

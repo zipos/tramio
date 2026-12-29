@@ -1,0 +1,64 @@
+{
+  "id": "polonia",
+  "group": "polonia",
+  "name": {
+    "pl": "Hotel Polonia",
+    "en": "The Polonia"
+  },
+  "place": {
+    "lat": 52.22938,
+    "lon": 21.01063
+  },
+  "pointsAt": true,
+  "reachM": 80,
+  "priority": 65,
+  "tone": "standard",
+  "text": {
+    "pl": "Hotel Polonia otwarto w {1913|tysiąc dziewięćset trzynastym} roku. W {1945|czterdziestym piątym} był jednym z niewielu budynków w okolicy, które przetrwały w dobrym stanie, więc wprowadziły się do niego ambasady. Przez kilka lat Amerykanie, Belgowie, Egipcjanie i dyplomaci kilkunastu innych krajów urzędowali w pokojach przy wspólnych korytarzach. Do Francuzów pukało się pod {22|dwudziesty drugi}.",
+    "en": "The Polonia, a hotel opened in {1913|nineteen thirteen}, was one of the few buildings around here to come through the war in good condition. In {1945|nineteen forty-five} Warsaw was a capital again, with almost nowhere to put an ambassador. So the embassies moved into the hotel. For a few years the Americans, the Belgians, the Egyptians and more than a dozen others shared its corridors. The French were in room {22|twenty-two}."
+  },
+  "claims": [
+    {
+      "id": "polonia-1913",
+      "text": "The hotel opened on 14 July 1913 and was one of the few buildings in this part of the city to survive the war in very good condition.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Hotel_Polonia_Palace",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "polonia-missions",
+      "text": "In 1945–1951 it housed some twenty diplomatic missions, among them those of the United States (1946–48), Belgium (1945–51) and Egypt (1946–51).",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Hotel_Polonia_Palace",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "polonia-rooms",
+      "text": "Nineteen hotel rooms became makeshift embassies; the French embassy was in room 22.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://3seaseurope.com/the-warsaw-hotel-that-became-embassy-district/",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-175-centre",
+    "lines": [
+      "175"
+    ],
+    "mode": "bus",
+    "poi": "poi-polonia",
+    "heardAt": {
+      "lat": 52.22922,
+      "lon": 21.00926,
+      "heading": 71
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.2293757,
+        "lon": 21.0106328,
+        "what": "Hotel Polonia Palace"
+      }
+    ]
+  }
+}

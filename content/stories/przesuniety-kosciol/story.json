@@ -1,0 +1,64 @@
+{
+  "id": "przesuniety-kosciol",
+  "group": "przesuniety-kosciol",
+  "name": {
+    "pl": "Przesunięty kościół",
+    "en": "The church that was moved"
+  },
+  "place": {
+    "lat": 52.24274,
+    "lon": 20.99539
+  },
+  "pointsAt": true,
+  "reachM": 70,
+  "priority": 90,
+  "tone": "standard",
+  "text": {
+    "pl": "Ten kościół stał kiedyś dwadzieścia jeden metrów bliżej ulicy i przeszkadzał w jej poszerzeniu. W {1962|tysiąc dziewięćset sześćdziesiątym drugim} roku odcięto mury od fundamentów, podłożono szyny i rolki i w jedną listopadową noc przesunięto całość do tyłu. Ręcznymi kołowrotami, po czterech ludzi przy każdym. Stare miejsce zaznacza granitowa kostka w chodniku i jezdni.",
+    "en": "This church used to stand twenty-one metres closer to the road, in the way of a wider street. In {1962|nineteen sixty-two} its walls were cut from the foundations, rails and rollers went underneath, and in one November night the whole building was moved back. It was done with hand-cranked winches, four workers to each. Granite setts in the pavement and the roadway mark where it stood."
+  },
+  "claims": [
+    {
+      "id": "przesuniety-kosciol-1",
+      "text": "On the night of 30 November to 1 December 1962 the church was moved 21 metres back so that the street could be widened.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_Narodzenia_Naj%C5%9Bwi%C4%99tszej_Maryi_Panny_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "przesuniety-kosciol-2",
+      "text": "The walls were cut from the foundations and the church was moved on rails and rollers with hand-turned winches, each worked by four men.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_Narodzenia_Naj%C5%9Bwi%C4%99tszej_Maryi_Panny_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "przesuniety-kosciol-3",
+      "text": "The former position is marked in granite setts on the pavement and the roadway.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_Narodzenia_Naj%C5%9Bwi%C4%99tszej_Maryi_Panny_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-13-east",
+    "lines": [
+      "13"
+    ],
+    "mode": "tram",
+    "poi": "poi-przesuniety-kosciol",
+    "heardAt": {
+      "lat": 52.24242,
+      "lon": 20.99522,
+      "heading": 62
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2427426,
+        "lon": 20.9953928,
+        "what": "the church of the Nativity of the Blessed Virgin Mary"
+      }
+    ]
+  }
+}

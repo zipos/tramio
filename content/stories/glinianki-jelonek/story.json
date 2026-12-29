@@ -1,0 +1,72 @@
+{
+  "id": "glinianki-jelonek",
+  "group": "glinianki-jelonek",
+  "name": {
+    "pl": "Glinianki Jelonek",
+    "en": "Jelonek clay pits"
+  },
+  "place": {
+    "lat": 52.21986,
+    "lon": 20.91326
+  },
+  "pointsAt": true,
+  "reachM": 100,
+  "priority": 70,
+  "tone": "standard",
+  "text": {
+    "pl": "Za drzewami kryją się Glinianki Jelonek, czyli zalane doły po glinie. Kopano tu dla Bogumiła {Schneidera|Sznajdera}, który przyjechał z Westfalii jako {Gotlieb|Gotlib} i zmienił imię na polskie. Jego cegły trafiły między innymi do rosyjskich fortów. Jeden z nich, Chrzanów, stanął niecałe dwa kilometry stąd, żeby pilnować tej szosy. Dostawa była więc krótka.",
+    "en": "Behind the trees are ponds, or rather flooded clay pits. The digging was for Bogumił Schneider, who came from Westphalia as Gotlieb and swapped the name for a Polish one. His bricks went into the Russian forts around Warsaw, among other things. One of them was built less than two kilometres from here, to guard this very road. It must have been an easy delivery."
+  },
+  "claims": [
+    {
+      "id": "jelonek-glinianki",
+      "text": "The Jelonek ponds are flooded pits left after clay extraction for the Schneider brickworks.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pisg.wgsr.uw.edu.pl/wp-content/uploads/2023/11/PiSG_68.2-01.pdf",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "schneider-imie",
+      "text": "Gotlieb Schneider came to Poland from Westphalia and changed his first name to Bogumił.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://tustolica.pl/zycie-przed-wielka-plyta-czyli-skad-sie-wziely-jelonki_74363",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "schneider-forty",
+      "text": "Bricks from the works were used for nearby forts built for the Russian army, including Fort Chrzanów, Fort Blizne and Fort Wawrzyszew.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Glinianki_Sznajdra",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "fort-chrzanow-szosa",
+      "text": "Fort IV Chrzanów was built in 1883-1890 to defend the road towards Poznań and the railway line.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Fort_IV_Twierdzy_Warszawa",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-713-716-west",
+    "lines": [
+      "713",
+      "716"
+    ],
+    "mode": "bus",
+    "poi": "poi-glinianki-jelonek",
+    "heardAt": {
+      "lat": 52.21988,
+      "lon": 20.91507,
+      "heading": 249
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.21986,
+        "lon": 20.91326,
+        "what": "the nearer of the Jelonek clay-pit ponds, behind a belt of trees"
+      }
+    ]
+  }
+}

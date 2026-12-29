@@ -1,0 +1,52 @@
+{
+  "id": "pkp-powazki",
+  "group": "pkp-powazki",
+  "name": {
+    "pl": "PKP Powązki",
+    "en": "PKP Powązki"
+  },
+  "place": {
+    "lat": 52.25504,
+    "lon": 20.97196
+  },
+  "pointsAt": false,
+  "reachM": 150,
+  "priority": 95,
+  "tone": "standard",
+  "retired": true,
+  "retiredBecause": "It was the closing line of the 180 ride (boarding by the palace, getting off behind the cemetery). Without that ride only \"you can change for the trains here\" is left. pkp-powazki-2 tells the story of this station.",
+  "text": {
+    "pl": "Za wiaduktem {PKP|pe ka pe} Powązki, przesiadka na pociągi. To już skraj Żoliborza. Jakąś godzinę temu wsiedliśmy pod pałacem królewskim, a wysiadamy za cmentarzem. Ten sam bilet, to samo miasto — tylko że po drodze raz je zburzono i trzeba było zbudować je jeszcze raz.",
+    "en": "Beyond the viaduct is {PKP|P K P} Powązki, where you can change for the trains. This is the edge of Żoliborz, another district. About an hour ago we boarded outside a royal palace, and we are getting off behind a cemetery. Same ticket, same city — except that somewhere in between it was destroyed once, and had to be built all over again."
+  },
+  "claims": [
+    {
+      "id": "halt",
+      "text": "Warszawa Powązki is a railway stop entered from the Powązkowska viaduct, on the border of Żoliborz and Wola.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Warszawa_Pow%C4%85zki",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "zoliborz",
+      "text": "The PKP Powązki stop on Powązkowska lies in Żoliborz.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://nominatim.openstreetmap.org/reverse?lat=52.25614&lon=20.96929&format=json&zoom=17",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-pkp-powazki",
+    "heardAt": {
+      "lat": 52.25504,
+      "lon": 20.97196,
+      "heading": 304
+    },
+    "cues": []
+  }
+}

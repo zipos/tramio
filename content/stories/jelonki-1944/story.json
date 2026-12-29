@@ -1,0 +1,65 @@
+{
+  "id": "jelonki-1944",
+  "group": "jelonki-1944",
+  "name": {
+    "pl": "Jelonki, sierpień 1944",
+    "en": "Jelonki, August 1944"
+  },
+  "place": {
+    "lat": 52.21696,
+    "lon": 20.90099
+  },
+  "pointsAt": false,
+  "reachM": 200,
+  "priority": 90,
+  "tone": "memorial",
+  "text": {
+    "pl": "{6|Szóstego} sierpnia {1944|tysiąc dziewięćset czterdziestego czwartego} roku Niemcy pognali przez Jelonki do Pruszkowa kilka tysięcy cywilów, przetrzymywanych wcześniej w warsztatach kolejowych na Woli. Po drodze wyciągali z tłumu młodych mężczyzn i rozstrzeliwali ich na miejscu. Zabijali też tych, którzy nie mieli siły iść albo zatrzymali się, żeby napić się wody.",
+    "en": "This neighbourhood is Jelonki. On the {6th|sixth} of August {1944|nineteen forty-four}, during the Warsaw Uprising, the Germans marched several thousand civilians through it, from railway workshops in Wola to the town of Pruszków. On the way they pulled young men out of the crowd and shot them. They also killed those too weak to go on, and those who stopped to drink water."
+  },
+  "claims": [
+    {
+      "id": "jelonki-marsz",
+      "text": "On 6 August 1944 several thousand Polish civilians held in the railway workshops at Moczydło were driven on foot to Pruszków; the route led through Jelonki.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Rze%C5%BA_Woli",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "jelonki-powstanie",
+      "text": "The Warsaw Uprising lasted from 1 August to 2 October 1944.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Powstanie_warszawskie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "jelonki-zabojstwa",
+      "text": "On the way Germans pulled out young men and shot them on the spot, and killed those too weak to go on or who stopped to drink water.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Rze%C5%BA_Woli",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "jelonki-swiadek",
+      "text": "Eyewitness Hanna Skwiecińska describes being driven on foot on 6 August 1944 from the sheds at Moczydło along Wolska, past the cemetery and the railway, towards Jelonki.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.1944.pl/archiwum-historii-mowionej/hanna-skwiecinska,3590.html",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-713-716-west",
+    "lines": [
+      "713",
+      "716"
+    ],
+    "mode": "bus",
+    "poi": "poi-jelonki-1944",
+    "heardAt": {
+      "lat": 52.21696,
+      "lon": 20.90099,
+      "heading": 261
+    },
+    "cues": []
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "gagarina",
+  "group": "gagarina",
+  "name": {
+    "pl": "Gagarina",
+    "en": "Gagarina"
+  },
+  "place": {
+    "lat": 52.20667,
+    "lon": 21.039
+  },
+  "pointsAt": false,
+  "reachM": 60,
+  "along": [
+    [
+      52.20677,
+      21.0362
+    ],
+    [
+      52.20667,
+      21.039
+    ],
+    [
+      52.20667,
+      21.0424
+    ]
+  ],
+  "priority": 55,
+  "tone": "standard",
+  "text": {
+    "pl": "Ulicę Gagarina otwarto w {1957|tysiąc dziewięćset pięćdziesiątym siódmym} roku razem z tramwajem do Wilanowa, a imię kosmonauty dostała cztery lata później. W {1973|tysiąc dziewięćset siedemdziesiątym trzecim} tory zerwano, bo potrzebna była szersza jezdnia. Po pół wieku położono je z powrotem, a jezdnię zwężono.",
+    "en": "Gagarina Street opened in {1957|nineteen fifty-seven} together with a tram line to Wilanów, and was named after the first man in space four years later. In {1973|nineteen seventy-three} the rails were torn up, because the city wanted a wider road. Half a century on, the rails were put back and the road was made narrower."
+  },
+  "claims": [
+    {
+      "id": "gagarina-1957",
+      "text": "The street opened on 20 July 1957 as Nowoparkowa with a tram line towards Wilanów; renamed after Gagarin on 8 June 1961.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Jurija_Gagarina_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "gagarina-tory",
+      "text": "The tram was removed on 11 November 1973 for road widening; a rebuilt line and a carriageway narrowed to two lanes opened in May 2024.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Jurija_Gagarina_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "gagarin",
+      "text": "Yuri Gagarin was the first human in space (1961).",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Jurij_Gagarin",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-gagarina",
+    "heardAt": {
+      "lat": 52.2071,
+      "lon": 21.04782,
+      "heading": 261
+    },
+    "cues": []
+  }
+}

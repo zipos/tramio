@@ -1,0 +1,50 @@
+{
+  "id": "metro-muranow",
+  "group": "metro-muranow",
+  "name": {
+    "pl": "Stacja, której nie ma",
+    "en": "The missing station"
+  },
+  "place": {
+    "lat": 52.2493,
+    "lon": 20.9987
+  },
+  "pointsAt": false,
+  "reachM": 120,
+  "priority": 58,
+  "tone": "standard",
+  "text": {
+    "pl": "Linia {M1|em jeden} biegnie tu pod ziemią, ale stacji nie ma: Muranów był w planach, skreślono go z oszczędności i od tamtej pory pociągi mijają to miejsce bez zatrzymywania. Plac Konstytucji to ta sama historia. Pozwolenia na budowę obu stacji wydano w {2024|dwa tysiące dwudziestym czwartym} roku.",
+    "en": "Line {M1|M one} runs beneath this junction, but there is no station here. One was planned, then cut to save money, and the trains have passed through the gap ever since. Another, at Constitution Square in the south, went the same way. Building permits for both were finally issued in {2024|twenty twenty-four}."
+  },
+  "claims": [
+    {
+      "id": "muranow-stacja",
+      "text": "The planned M1 station Muranów, near Anielewicza and Andersa, was dropped to save money together with Plac Konstytucji.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Muran%C3%B3w_(stacja_metra)",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "muranow-pozwolenia",
+      "text": "Building permits for both stations were issued on 19 December 2024.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Muran%C3%B3w_(stacja_metra)",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-metro-muranow",
+    "heardAt": {
+      "lat": 52.24939,
+      "lon": 20.99997,
+      "heading": 262
+    },
+    "cues": []
+  }
+}

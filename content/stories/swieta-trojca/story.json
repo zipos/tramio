@@ -1,0 +1,57 @@
+{
+  "id": "swieta-trojca",
+  "group": "swieta-trojca",
+  "name": {
+    "pl": "Kościół Świętej Trójcy",
+    "en": "Holy Trinity Church"
+  },
+  "place": {
+    "lat": 52.23863,
+    "lon": 21.0118
+  },
+  "pointsAt": true,
+  "reachM": 130,
+  "priority": 70,
+  "tone": "standard",
+  "text": {
+    "pl": "Okrągły kościół Świętej Trójcy jest ewangelicki. Ukończony w {1781|tysiąc siedemset osiemdziesiątym pierwszym} roku, górował nad niskim miastem i ludzie wchodzili na górę dla widoku. W {1857|tysiąc osiemset pięćdziesiątym siódmym} fotograf Karol {Beyer|Bajer} zrobił z kopuły dwanaście zdjęć. Dają pełną panoramę miasta, które miało przed sobą dwie wojny światowe.",
+    "en": "The round church of the Holy Trinity is Lutheran. When it was finished, in {1781|seventeen eighty-one}, it rose high above a low city, and people climbed it for the view. In {1857|eighteen fifty-seven} a photographer, Karol {Beyer|Byer}, took twelve pictures from the dome. Together they make a full turn around a city that still had two world wars to come."
+  },
+  "claims": [
+    {
+      "id": "trojca",
+      "text": "The Evangelical-Augsburg church, 58 metres high, was dedicated on 30 December 1781 and dominated the city; viewing the panorama from it was a regular attraction.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Warszawie_(Śródmieście)",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "beyer",
+      "text": "In 1857 Karol Beyer took 12 photographs giving a complete panorama from the dome.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Awi%C4%99tej_Tr%C3%B3jcy_w_Warszawie_(%C5%9Ar%C3%B3dmie%C5%9Bcie)",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-swieta-trojca",
+    "heardAt": {
+      "lat": 52.23926,
+      "lon": 21.01249,
+      "heading": 167
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.23863,
+        "lon": 21.0118,
+        "what": "Holy Trinity Evangelical church"
+      }
+    ]
+  }
+}

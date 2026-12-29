@@ -1,0 +1,79 @@
+{
+  "id": "willa-schneiderow",
+  "group": "willa-schneiderow",
+  "name": {
+    "pl": "Willa Schneiderów",
+    "en": "The brick maker's villa"
+  },
+  "place": {
+    "lat": 52.21764,
+    "lon": 20.90783
+  },
+  "pointsAt": true,
+  "reachM": 80,
+  "priority": 75,
+  "tone": "standard",
+  "text": {
+    "pl": "Drewniana willa w ogrodzie należała do producentów cegły. {Schneiderowie|Sznajderowie} mieli tu największą w okolicy cegielnię, a znak Jelonek odciskano na cegłach wielu warszawskich kamienic. Na letni dom wybrali jednak modrzew. Z cegły są tylko piwnice; przy ich remoncie znaleziono datę: {1902|tysiąc dziewięćset drugi}. Dziś modlą się tu zielonoświątkowcy.",
+    "en": "The wooden villa set back in this garden belonged to brick makers. The Schneiders ran the biggest brick and tile works in the area, and their stamp, Jelonek, is pressed into the bricks of many Warsaw houses. For their own summer place they chose larch. Only the cellars are brick, and when those were being repaired someone found a date: {1902|nineteen oh two}. It is a Pentecostal church now."
+  },
+  "claims": [
+    {
+      "id": "willa-modrzew",
+      "text": "The Schneider family built a larch-wood summer house at Połczyńska 59, dated 1902.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://tustolica.pl/zycie-przed-wielka-plyta-czyli-skad-sie-wziely-jelonki_74363",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "willa-piwnice",
+      "text": "It is registered as a wooden villa with brick cellars; the date 1902 was found during renovation of the cellars.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://polczynska.wordpress.com/wp-content/uploads/2011/10/jelonki-historia_01.pdf",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "willa-cegla-jelonek",
+      "text": "Many Warsaw houses were built of bricks stamped with the mark Jelonek.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://tustolica.pl/zycie-przed-wielka-plyta-czyli-skad-sie-wziely-jelonki_74363",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "willa-najwieksza",
+      "text": "Schneider's tile works was the largest of the brickworks in the area.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Po%C5%82czy%C5%84ska_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "willa-zbor",
+      "text": "The Pentecostal congregation has used the building since 1987.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Zb%C3%B3r_Warszawa-Wola_Ko%C5%9Bcio%C5%82a_Zielono%C5%9Bwi%C4%85tkowego",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-713-716-east",
+    "lines": [
+      "713",
+      "716"
+    ],
+    "mode": "bus",
+    "poi": "poi-willa-schneiderow",
+    "heardAt": {
+      "lat": 52.21783,
+      "lon": 20.90706,
+      "heading": 69
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.21764,
+        "lon": 20.90783,
+        "what": "the larch-wood Schneider villa, Połczyńska 59"
+      }
+    ]
+  }
+}

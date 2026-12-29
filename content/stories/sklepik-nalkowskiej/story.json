@@ -1,0 +1,57 @@
+{
+  "id": "sklepik-nalkowskiej",
+  "group": "sklepik-nalkowskiej",
+  "name": {
+    "pl": "Sklepik Nałkowskiej",
+    "en": "Nałkowska's shop"
+  },
+  "place": {
+    "lat": 52.20675,
+    "lon": 21.03337
+  },
+  "pointsAt": true,
+  "reachM": 70,
+  "priority": 66,
+  "tone": "standard",
+  "text": {
+    "pl": "Pod numerem trzydziestym trzecim mieszkała Zofia Nałkowska, jedna z najważniejszych polskich pisarek. W czasie okupacji prowadziła tu z siostrą sklepik z papierosami. Po wojnie zasiadała w komisji badającej niemieckie zbrodnie. Z tej pracy powstały „Medaliony”: osiem krótkich opowiadań, prawie bez komentarza.",
+    "en": "Number thirty-three was the home of Zofia Nałkowska, one of the great Polish novelists. During the occupation she and her sister kept a small tobacco shop here. After the war she sat on the commission that investigated German crimes. Out of that work came \"Medallions\", a thin book of eight stories told with almost no comment."
+  },
+  "claims": [
+    {
+      "id": "nalkowska-sklepik",
+      "text": "From 1935 Nałkowska lived at Podchorążych 101, today Gagarina 33; during the occupation she and her sister Hanna ran a tobacco shop there.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Zofia_Na%C5%82kowska",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "medaliony",
+      "text": "\"Medaliony\" is a cycle of eight restrained, documentary stories; she gathered the material while working on the Main Commission for the Investigation of German Crimes in Poland.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Medaliony",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-sklepik-nalkowskiej",
+    "heardAt": {
+      "lat": 52.20692,
+      "lon": 21.03249,
+      "heading": 85
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.2067517,
+        "lon": 21.0333709,
+        "what": "Gagarina 33, formerly Podchorążych 101"
+      }
+    ]
+  }
+}

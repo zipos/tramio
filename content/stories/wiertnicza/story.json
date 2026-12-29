@@ -1,0 +1,75 @@
+{
+  "id": "wiertnicza",
+  "group": "wiertnicza",
+  "name": {
+    "pl": "Wiertnicza bez jedynki",
+    "en": "Wiertnicza has no number one"
+  },
+  "place": {
+    "lat": 52.17644,
+    "lon": 21.07591
+  },
+  "pointsAt": false,
+  "reachM": 60,
+  "along": [
+    [
+      52.1785,
+      21.07305
+    ],
+    [
+      52.176,
+      21.0767
+    ],
+    [
+      52.17399,
+      21.07894
+    ],
+    [
+      52.1715,
+      21.0815
+    ]
+  ],
+  "priority": 56,
+  "tone": "standard",
+  "text": {
+    "pl": "Wiertnicza zaczyna się od numeru dwudziestego szóstego. Niższe odpadły w {1997|tysiąc dziewięćset dziewięćdziesiątym siódmym}, kiedy jej końcówkę nazwano imieniem Stanisława Kostki Potockiego, który otworzył pałac w Wilanowie dla zwiedzających. A do {1954|tysiąc dziewięćset pięćdziesiątego czwartego} cała była ulicą Pierwszego Maja, jedną z czterech w mieście.",
+    "en": "The addresses on this street, Wiertnicza, begin at number twenty-six. The lower ones went in {1997|nineteen ninety-seven}, when its last stretch was renamed after Stanisław Kostka Potocki, the man who opened the palace at Wilanów to visitors. The name had been a problem before. Until {1954|nineteen fifty-four} this was First of May Street, after the workers' holiday. Warsaw had four of those."
+  },
+  "claims": [
+    {
+      "id": "wiertnicza-26",
+      "text": "Since the southern end was renamed after Stanisław Kostka Potocki on 10 March 1997, numbering on Wiertnicza has started at 26.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Wiertnicza_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "pierwszego-maja",
+      "text": "Until 12 April 1954 it was called ulica 1 Maja, a name that occurred four times within the enlarged city.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Wiertnicza_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "potocki-muzeum",
+      "text": "In 1805 Stanisław Kostka Potocki opened a public museum in part of the palace.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pa%C5%82ac_w_Wilanowie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-wiertnicza",
+    "heardAt": {
+      "lat": 52.17644,
+      "lon": 21.07591,
+      "heading": 138
+    },
+    "cues": []
+  }
+}

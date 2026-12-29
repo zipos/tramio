@@ -1,0 +1,57 @@
+{
+  "id": "garbarnia-temlera",
+  "group": "garbarnia-temlera",
+  "name": {
+    "pl": "Garbarnia Temlera",
+    "en": "The Temler tannery"
+  },
+  "place": {
+    "lat": 52.25131,
+    "lon": 20.98143
+  },
+  "pointsAt": true,
+  "reachM": 100,
+  "priority": 76,
+  "tone": "memorial",
+  "text": {
+    "pl": "Dawna garbarnia Temlera i Szwedego była jedną z największych w Królestwie Polskim. W listopadzie {1940|tysiąc dziewięćset czterdziestego} roku Niemcy zamknęli getto i ogrodzenie fabryki stało się jego murem. Kawałek tego muru, od strony Stawek, stoi do dziś.",
+    "en": "The Temler and Szwede tannery was once among the largest in the Russian-ruled Kingdom of Poland. When the Germans sealed the ghetto in November {1940|nineteen forty}, the factory's wall became the ghetto wall. A piece of it, on the Stawki Street side, is still standing."
+  },
+  "claims": [
+    {
+      "id": "garbarnia",
+      "text": "The Temler and Szwede tannery at Okopowa 78 was one of the largest in the Kingdom of Poland; its main building, engine house and boiler house are listed.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Fabryka_Garbarska_Temler_i_Szwede_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "garbarnia-mur",
+      "text": "A fragment of the wall of the Temler and Szwede factory at Okopowa 78, on the Stawki side, was the ghetto wall for the whole period of the closed district.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Fragments_of_the_ghetto_walls_in_Warsaw",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-garbarnia-temlera",
+    "heardAt": {
+      "lat": 52.2529,
+      "lon": 20.98094,
+      "heading": 196
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.25112,
+        "lon": 20.98073,
+        "what": "former Temler and Szwede tannery, Okopowa 78"
+      }
+    ]
+  }
+}

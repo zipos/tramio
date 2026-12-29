@@ -1,0 +1,50 @@
+{
+  "id": "wilanow-2",
+  "group": "wilanow",
+  "name": {
+    "pl": "Wilanów",
+    "en": "Wilanów"
+  },
+  "place": {
+    "lat": 52.1674,
+    "lon": 21.0845
+  },
+  "pointsAt": false,
+  "reachM": 250,
+  "priority": 70,
+  "tone": "standard",
+  "text": {
+    "pl": "Pałac w Wilanowie, kilka minut pieszo stąd, był domem Jana Trzeciego Sobieskiego. Król umarł w nim w {1696|tysiąc sześćset dziewięćdziesiątym szóstym} roku. Jego serce jest w kościele kapucynów na Miodowej, w środku miasta. Dom został tutaj, z ogrodem.",
+    "en": "The palace at Wilanów, a few minutes' walk from here, was the home of King Jan Sobieski, and he died in it in {1696|sixteen ninety-six}. His heart is in a church on Miodowa Street, in the middle of the city. The house stayed here, with its garden."
+  },
+  "claims": [
+    {
+      "id": "wilanow-sobieski",
+      "text": "Jan III Sobieski died at Wilanów on 17 June 1696; his heart is in the Capuchin church in Warsaw.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Jan_III_Sobieski",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "wilanow-palac",
+      "text": "The palace was built for Jan III Sobieski in 1681-1696 and stands in a palace garden.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pa%C5%82ac_w_Wilanowie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-wilanow",
+    "heardAt": {
+      "lat": 52.16978,
+      "lon": 21.08313,
+      "heading": 148
+    },
+    "cues": []
+  }
+}

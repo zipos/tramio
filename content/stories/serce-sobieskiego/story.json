@@ -1,0 +1,57 @@
+{
+  "id": "serce-sobieskiego",
+  "group": "serce-sobieskiego",
+  "name": {
+    "pl": "Serce Sobieskiego",
+    "en": "Sobieski's heart"
+  },
+  "place": {
+    "lat": 52.24704,
+    "lon": 21.00975
+  },
+  "pointsAt": true,
+  "reachM": 50,
+  "priority": 82,
+  "tone": "standard",
+  "text": {
+    "pl": "Kościół kapucynów ma skromną fasadę z herbem Sobieskich. Ufundował go król Jan Trzeci Sobieski i w jednej z kaplic jest jego serce. Ciało pochowano w Krakowie, na Wawelu. A umarł jeszcze gdzie indziej: w pałacu w Wilanowie.",
+    "en": "The Capuchin church has a plain front and the Sobieski coat of arms. King Jan Sobieski, who broke the Turkish siege of Vienna, paid for it, and his heart is kept in one of the chapels. The rest of him is in Kraków, with the other kings. He died somewhere else again: in the palace at Wilanów."
+  },
+  "claims": [
+    {
+      "id": "kapucyni",
+      "text": "The Capuchin church was founded by Jan III Sobieski as a votive offering for his victories at Chocim and Vienna; its modest façade carries his arms, and his heart lies in the royal chapel.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_Przemienienia_Pa%C5%84skiego_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "sobieski-smierc",
+      "text": "He died at Wilanów on 17 June 1696 and is buried at Wawel in Kraków.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Jan_III_Sobieski",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-serce-sobieskiego",
+    "heardAt": {
+      "lat": 52.24739,
+      "lon": 21.00922,
+      "heading": 121
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.24704,
+        "lon": 21.00975,
+        "what": "Capuchin church on Miodowa"
+      }
+    ]
+  }
+}

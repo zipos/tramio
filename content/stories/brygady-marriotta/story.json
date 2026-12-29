@@ -1,0 +1,64 @@
+{
+  "id": "brygady-marriotta",
+  "group": "brygady-marriotta",
+  "name": {
+    "pl": "Brygady Marriotta",
+    "en": "The Marriott brigades"
+  },
+  "place": {
+    "lat": 52.22758,
+    "lon": 21.00427
+  },
+  "pointsAt": true,
+  "reachM": 170,
+  "priority": 75,
+  "tone": "standard",
+  "text": {
+    "pl": "Wieżowiec dawnego Marriotta budowano dwanaście lat. Miał być miejskim dworcem lotniczym {LOT-u|Lotu}, z hotelem na górze. Budowa stawała na całe miesiące, aż dołączył Marriott. Hotel otwarto w październiku {1989|tysiąc dziewięćset osiemdziesiątego dziewiątego} roku, w sam raz dla zagranicznych doradców od kapitalizmu. Nazwano ich brygadami Marriotta. W {2024|dwa tysiące dwudziestym czwartym} hotel stracił nazwę, przezwisko zostało.",
+    "en": "The former Marriott tower took twelve years to build. It was meant to be a city air terminal for {LOT|Lot}, the national airline, with a hotel on top. Work stopped for months at a time, until Marriott joined in. The hotel opened in October {1989|nineteen eighty-nine}, just in time for the foreign advisers on capitalism. People called them the Marriott brigades. In {2024|twenty twenty-four} the hotel lost the name. The nickname stayed."
+  },
+  "claims": [
+    {
+      "id": "construction",
+      "text": "Building began in 1977 as a LOT city air terminal with a hotel and offices, dragged on with breaks of many months, the British partner withdrew in 1982, and LOT, ILBAU and Marriott finished it in 1989.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Centrum_LIM",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "brigades",
+      "text": "The hotel opened on 2 October 1989; during the transition it was regarded as the favourite place of foreign advisers, ironically called the “Marriott brigades”.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Centrum_LIM",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "name-lost",
+      "text": "In August 2024 Marriott withdrew the right to use its brand and the hotel was renamed.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Centrum_LIM",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-11-south",
+    "lines": [
+      "11"
+    ],
+    "mode": "tram",
+    "poi": "poi-brygady-marriotta",
+    "heardAt": {
+      "lat": 52.22729,
+      "lon": 21.00221,
+      "heading": 159
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2270668,
+        "lon": 21.0033844,
+        "what": "the LIM Center tower, the former Marriott hotel"
+      }
+    ]
+  }
+}

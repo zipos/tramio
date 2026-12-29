@@ -1,0 +1,364 @@
+package app.tramio.model
+
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import app.tramio.core.Fix
+import app.tramio.core.geo.LatLon
+import app.tramio.core.geo.toPoint
+import app.tramio.core.live.Vehicle
+import app.tramio.core.live.Zbiorkom
+import app.tramio.core.network.Network
+import app.tramio.core.network.NetworkFile
+import app.tramio.core.network.Pattern
+import app.tramio.core.recognise.Guess
+import app.tramio.core.recognise.Option
+import app.tramio.core.recognise.Certainty
+import app.tramio.core.recognise.Recogniser
+import app.tramio.core.ride.Cue
+import app.tramio.core.ride.Programme
+import app.tramio.core.ride.Ride
+import app.tramio.core.ride.RideState
+import app.tramio.core.ride.Side
+import app.tramio.core.ride.Slot
+import app.tramio.core.story.Language
+import app.tramio.core.story.StoryLibrary
+import app.tramio.platform.Card
+import app.tramio.platform.Clip
+import app.tramio.platform.LocationAccess
+import app.tramio.platform.Phone
+import app.tramio.platform.Watch
+import app.tramio.ui.strings
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.Json
+import okio.Buffer
+
+/** A route the rider could be on, with everything the card about it shows. */
+data class Offer(
+    val option: Option,
+    /** Lines that run the same way from here: 713 and 716 until their roads part. */
+    val lines: List<String>,
+    val stories: List<Slot>,
+    /** True if the city's own data shows this vehicle. */
+    val live: Boolean,
+) {
+    val pattern get() = option.pattern
+}
+
+enum class Stage { LOADING, WELCOME, LOOKING, RIDING, ENDED }
+
+/**
+ * The app without its screen. Everything happens on the main thread, in small steps: a position, a
+ * second gone by, a finished recording. One of these lives as long as the process, so a ride goes on
+ * whether or not anybody is looking.
+ */
+@Stable
+class AppModel(val phone: Phone, private val scope: CoroutineScope) {
+    var stage by mutableStateOf(Stage.LOADING); private set
+    var language by mutableStateOf(phone.read("language")?.let { code -> Language.entries.find { it.name == code } } ?: phone.language); private set
+    var here by mutableStateOf<Fix?>(null); private set
+
+    /** Trams and buses around, from the city's live data. Empty without a network. */
+    var vehicles by mutableStateOf<List<Vehicle>>(emptyList()); private set
+    var online by mutableStateOf(false); private set
+    var offers by mutableStateOf<List<Offer>>(emptyList()); private set
+    var certainty by mutableStateOf(Certainty.LOOKING); private set
+    var moving by mutableStateOf(false); private set
+
+    var ride by mutableStateOf<RideState?>(null); private set
+    var held by mutableStateOf(false); private set
+    var isDemo by mutableStateOf(false); private set
+    /** The vehicle being ridden, if known. */
+    var vehicle by mutableStateOf<Vehicle?>(null); private set
+
+    lateinit var network: Network; private set
+    lateinit var library: StoryLibrary; private set
+    private lateinit var recogniser: Recogniser
+    private var active: Ride? = null
+    private var demo: Demo? = null
+    private var onScreen = false
+    private var lastPoll = 0L
+    private val heard = phone.read("heard").orEmpty().split('\n').filter { it.isNotEmpty() }
+        .associateTo(mutableMapOf()) { it.substringBeforeLast(' ') to it.substringAfterLast(' ').toLong() }
+
+    fun start() {
+        scope.launch {
+            load()
+            launch { phone.access.collect { if (it == LocationAccess.ALLOWED && stage == Stage.WELCOME) stage = Stage.LOOKING; watch() } }
+            launch { phone.fixes.collect(::onFix) }
+            while (isActive) { tick(); delay(1000) }
+        }
+    }
+
+    internal suspend fun load() {
+        withContext(Dispatchers.Default) {
+            network = NetworkFile.read(Buffer().write(phone.content("network.bin")))
+            library = Json { ignoreUnknownKeys = true }.decodeFromString(phone.content("library.json").decodeToString())
+            recogniser = Recogniser(network)
+        }
+        phone.voice.onEnd = ::spoken
+        phone.voice.onHeld = ::onHeld
+        phone.voice.onStopRide = ::stopRide
+        stage = if (phone.access.value == LocationAccess.NOT_ALLOWED) Stage.WELCOME else Stage.LOOKING
+        watch()
+    }
+
+    /** The screen came to the front or went away. */
+    fun onScreen(on: Boolean) {
+        onScreen = on
+        if (stage != Stage.LOADING) watch()
+    }
+
+    private fun watch() = phone.watch(
+        when {
+            stage == Stage.RIDING -> Watch.RIDING
+            stage == Stage.LOOKING && onScreen && phone.access.value == LocationAccess.ALLOWED -> Watch.LOOKING
+            else -> Watch.OFF
+        },
+    )
+
+    fun choose(language: Language) {
+        this.language = language
+        phone.write("language", language.name)
+        refreshOffers()
+    }
+
+    internal fun onFix(fix: Fix) {
+        if (demo != null) return
+        here = fix
+        when (stage) {
+            Stage.LOOKING -> recogniser.onFix(fix)
+            Stage.RIDING -> active?.let { step(it.onFix(fix, phone.now()), it) }
+            else -> {}
+        }
+    }
+
+    internal fun tick() {
+        val now = phone.now()
+        when (stage) {
+            Stage.LOOKING -> {
+                if (onScreen && now - lastPoll > POLL) poll(now)
+                refreshOffers()
+            }
+            Stage.RIDING -> active?.let { r ->
+                val d = demo
+                if (d != null) {
+                    val fix = d.fix(now)
+                    here = fix
+                    step(r.onFix(fix, now), r)
+                } else step(r.onTick(now), r)
+            }
+            else -> {}
+        }
+    }
+
+    private fun poll(now: Long) {
+        val at = here ?: return
+        lastPoll = now
+        scope.launch {
+            try {
+                val found = withContext(Dispatchers.Default) { Zbiorkom.parse(phone.fetch(Zbiorkom.url(at.at))) }
+                recogniser.onVehicles(found, phone.now())
+                vehicles = found
+                online = true
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Throwable) {
+                // No signal, or the service is away. The road and the timetable still work.
+                if (phone.now() - lastPoll > 3 * POLL || !online) { online = false; vehicles = emptyList() }
+            }
+        }
+    }
+
+    private fun refreshOffers() {
+        if (stage != Stage.LOOKING || !::recogniser.isInitialized) return
+        val guess = recogniser.guess(phone.now())
+        certainty = guess.certainty
+        moving = guess.moving
+        offers = offersFrom(guess)
+    }
+
+    /** Merges lines that share the road from here on: they are one ride until the rider says more. */
+    private fun offersFrom(guess: Guess): List<Offer> {
+        val out = mutableListOf<Offer>()
+        for (o in guess.options) {
+            val twin = out.indexOfFirst { it.option.vehicle == null && o.vehicle == null && it.pattern.line != o.pattern.line && sameRoad(it.option, o) }
+            if (twin >= 0) {
+                out[twin] = out[twin].let { t -> t.copy(lines = (t.lines + o.pattern.line).distinct()) }
+                continue
+            }
+            if (out.any { it.pattern.line == o.pattern.line && it.pattern.headsign == o.pattern.headsign && it.option.vehicle?.id == o.vehicle?.id }) continue
+            out += offer(o)
+        }
+        return out
+    }
+
+    private fun sameRoad(a: Option, b: Option): Boolean = (1..6).all { i ->
+        val p = a.pattern.path.at(a.along + i * 400.0)
+        b.pattern.path.project(p, b.along - 200, b.along + i * 400.0 + 600).distance < 40
+    }
+
+    private fun offer(o: Option) = Offer(o, listOf(o.pattern.line), stories(o.pattern, o.along), o.vehicle != null)
+
+    private var programmes = LinkedHashMap<Triple<Int, Language, Int>, Programme>()
+
+    /** What a route has to tell from a point on. */
+    fun stories(pattern: Pattern, along: Double = 0.0): List<Slot> {
+        val key = Triple(pattern.id, language, heard.size)
+        val p = programmes.getOrPut(key) { Programme(pattern, library, language, heardLately()) }
+        while (programmes.size > 24) programmes.remove(programmes.keys.first())
+        return p.plan(pattern.timeAt(along))
+    }
+
+    /** Lines that pass at least a few places with a story: a quick look, not a plan. */
+    val linesWithStories: Set<String> by lazy {
+        library.stories.flatMap { s -> network.near(LatLon(s.place.lat, s.place.lon).toPoint()).map { it.line }.distinct() }
+            .groupingBy { it }.eachCount().filterValues { it >= 3 }.keys
+    }
+
+    private fun heardLately(): Set<String> {
+        val since = phone.now() / DAY - 45
+        return heard.filterValues { it >= since }.keys.toSet()
+    }
+
+    fun begin(offer: Offer) = begin(offer.pattern, offer.option.vehicle, null)
+
+    /** Rides [pattern] from [along] without a vehicle, to see and hear what it is like. */
+    fun rehearse(pattern: Pattern, along: Double = 0.0, pace: Double = 1.0) = begin(pattern, null, Demo(pattern, along, phone.now(), pace))
+
+    /** Rides a vehicle picked from those nearby. */
+    fun ride(v: Vehicle) { recogniser.patternFor(v)?.let { begin(it, v, null) } }
+
+    /** Rides [pattern] for real, picked by hand. */
+    fun begin(pattern: Pattern) = begin(pattern, null, null)
+
+    private fun begin(pattern: Pattern, vehicle: Vehicle?, demo: Demo?) {
+        this.demo = demo
+        isDemo = demo != null
+        this.vehicle = vehicle
+        held = false
+        val r = Ride(pattern, library, language, heardLately())
+        active = r
+        ride = r.state
+        stage = Stage.RIDING
+        phone.log("ride", "${pattern.id} ${pattern.line} ${pattern.headsign}" + if (isDemo) " trial" else "")
+        watch()
+        showCard()
+        if (demo == null) here?.let { step(r.onFix(it, phone.now()), r) }
+    }
+
+    private fun step(cue: Cue?, r: Ride) {
+        if (cue != null) speak(cue)
+        ride = r.state
+        if (r.state.ended != null) finish()
+    }
+
+    private fun speak(cue: Cue) {
+        val l = language.name.lowercase()
+        val side = when (cue.side) { Side.LEFT -> "left"; Side.RIGHT -> "right"; null -> null }
+        phone.log("tell", "${cue.story.id} $l ${side ?: "around"}")
+        showCard(cue)
+        phone.voice.play(listOfNotNull(side?.let { Clip("voice/$it-$l.m4a", library.sideSeconds[language]) }) + Clip("stories/${cue.story.id}/$l.m4a", cue.story.seconds[language]))
+        remember(cue.story.id)
+    }
+
+    private fun spoken() {
+        val r = active ?: return
+        phone.log("told", r.state.speaking?.story?.id.orEmpty())
+        r.onSpoken(phone.now())
+        ride = r.state
+        showCard()
+    }
+
+    private fun onHeld(on: Boolean) {
+        held = on
+        val r = active ?: return
+        r.pause(on)
+        phone.log(if (on) "held" else "goes-on")
+        val p = phone.voice.playback.value
+        if (!on && p.busy && p.length - p.seconds > 8 && r.outlived()) {
+            phone.log("dropped", r.state.speaking?.story?.id.orEmpty())
+            skip()
+        }
+    }
+
+    fun toggle() = if (held) phone.voice.resume() else phone.voice.pause()
+
+    fun skip() {
+        phone.voice.stop()
+        spoken()
+    }
+
+    fun back() = phone.voice.seek((phone.voice.playback.value.seconds - 10).coerceAtLeast(0.0))
+
+    fun tell(storyId: String) {
+        val r = active ?: return
+        phone.voice.stop()
+        held = false
+        r.pause(false)
+        r.tell(storyId, phone.now())?.let(::speak)
+        ride = r.state
+    }
+
+    fun stopRide() {
+        active?.let { it.stop(phone.now()); ride = it.state; finish() }
+    }
+
+    private fun finish() {
+        phone.log("end", ride?.ended?.name.orEmpty())
+        phone.voice.stop()
+        phone.voice.show(null)
+        active = null
+        demo = null
+        held = false
+        stage = Stage.ENDED
+        watch()
+    }
+
+    /** From the summary back to looking for a vehicle. */
+    fun again() {
+        recogniser.reset()
+        offers = emptyList()
+        certainty = Certainty.LOOKING
+        vehicle = null
+        ride = null
+        isDemo = false
+        stage = if (phone.access.value == LocationAccess.NOT_ALLOWED) Stage.WELCOME else Stage.LOOKING
+        lastPoll = 0
+        watch()
+    }
+
+    private fun remember(id: String) {
+        heard[id] = phone.now() / DAY
+        phone.write("heard", heard.entries.joinToString("\n") { "${it.key} ${it.value}" })
+    }
+
+    val heardCount get() = heard.size
+
+    fun forgetHeard() {
+        heard.clear()
+        phone.write("heard", null)
+    }
+
+    private fun showCard(cue: Cue? = null) {
+        val p = active?.pattern ?: return
+        val t = strings(language)
+        val towards = "${p.line} → ${p.headsign}"
+        phone.voice.show(
+            if (cue != null) Card(cue.story.name[language], towards, cue.story.photo?.let { "stories/${it.file}" }, t.endRide)
+            else Card(towards, t.silence, null, t.endRide),
+        )
+    }
+
+    private companion object {
+        const val POLL = 8_000L
+        const val DAY = 86_400_000L
+    }
+}

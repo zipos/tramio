@@ -1,0 +1,50 @@
+{
+  "id": "barykada-z-lawek",
+  "group": "barykada-z-lawek",
+  "name": {
+    "pl": "Barykada z ławek",
+    "en": "The barricade of benches"
+  },
+  "place": {
+    "lat": 52.2239,
+    "lon": 21.02405
+  },
+  "pointsAt": false,
+  "reachM": 60,
+  "priority": 74,
+  "tone": "standard",
+  "text": {
+    "pl": "Barykada z ławek stanęła tu, na rogu Pięknej i Alei Ujazdowskich, jedenastego grudnia {1922|tysiąc dziewięćset dwudziestego drugiego} roku. Zbudowali ją przeciwnicy Gabriela Narutowicza, żeby pierwszy prezydent Polski nie dojechał do Sejmu na zaprzysiężenie. Przysięgę złożył. Pięć dni później zastrzelono go w Zachęcie, galerii sztuki.",
+    "en": "On this corner, where Piękna meets Aleje Ujazdowskie, opponents of Gabriel Narutowicz piled up park benches on the eleventh of December {1922|nineteen twenty-two}, to stop the first president of Poland from reaching parliament to be sworn in. He got there, and took the oath. Five days later he was shot dead in an art gallery, the Zachęta."
+  },
+  "claims": [
+    {
+      "id": "barykada",
+      "text": "On 11 December 1922 opponents of Narutowicz built a barricade of benches at the corner of Aleje Ujazdowskie and Piękna to stop him reaching the Sejm to take the oath.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Aleje_Ujazdowskie_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "narutowicz-smierc",
+      "text": "He was sworn in on 11 December 1922 and shot at the Zachęta on 16 December.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Zamach_na_Gabriela_Narutowicza",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-barykada-z-lawek",
+    "heardAt": {
+      "lat": 52.22437,
+      "lon": 21.02396,
+      "heading": 171
+    },
+    "cues": []
+  }
+}

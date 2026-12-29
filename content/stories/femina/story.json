@@ -1,0 +1,78 @@
+{
+  "id": "femina",
+  "group": "femina",
+  "name": {
+    "pl": "Femina",
+    "en": "Femina"
+  },
+  "place": {
+    "lat": 52.24193,
+    "lon": 20.99457
+  },
+  "pointsAt": true,
+  "reachM": 70,
+  "priority": 75,
+  "tone": "memorial",
+  "text": {
+    "pl": "Femina to przedwojenne kino. Od czerwca {1941|tysiąc dziewięćset czterdziestego pierwszego} roku był tu teatr w getcie, na ponad dziewięćset miejsc. Dał czternaście premier, zanim dwudziestego drugiego lipca następnego roku zaczęły się masowe deportacje. Po wojnie wróciło kino. Teraz jest tu supermarket. Nad wejściem został neon, a na przystanku nazwa.",
+    "en": "This is Femina, a pre-war cinema. From June {1941|nineteen forty-one} it was a theatre inside the ghetto, with over nine hundred seats. It staged fourteen premieres before the mass deportations began on the twenty-second of July the following year. After the war it was a cinema again. It is now a supermarket. The neon sign still hangs above the entrance, and the tram stop has kept the name."
+  },
+  "claims": [
+    {
+      "id": "femina-1",
+      "text": "The Femina cinema opened in 1938 at Leszno 35, now al. Solidarności 115.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Kino_Femina",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "femina-2",
+      "text": "The Femina theatre opened in the ghetto on 20 June 1941 with over 900 seats and gave 14 premieres before the great deportation began on 22 July 1942.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Kino_Femina",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "femina-3",
+      "text": "The post-war cinema ran from 1958 until 21 September 2014; a supermarket opened there on 22 December 2016.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Kino_Femina",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "femina-4",
+      "text": "The tram stop is still called Kino Femina.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Trasa_W-Z_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "femina-5",
+      "text": "The building houses a Biedronka supermarket, and the old neon sign still hangs above the main entrance.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://warszawa.eska.pl/bylo-kino-jest-biedronka-historia-slynnej-warszawskiej-feminy-aa-ymTY-w6iM-j2Wx.html",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-13-east",
+    "lines": [
+      "13"
+    ],
+    "mode": "tram",
+    "poi": "poi-femina",
+    "heardAt": {
+      "lat": 52.2417,
+      "lon": 20.99302,
+      "heading": 62
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.24193,
+        "lon": 20.99457,
+        "what": "the former Femina cinema, al. Solidarności 115"
+      }
+    ]
+  }
+}

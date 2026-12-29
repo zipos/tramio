@@ -1,0 +1,7 @@
+<resources>
+    <color name="land">#17191E</color>
+    <style name="Tramio" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/land</item>
+        <item name="android:windowSplashScreenBackground">@color/land</item>
+    </style>
+</resources>

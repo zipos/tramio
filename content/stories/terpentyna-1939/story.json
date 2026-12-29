@@ -1,0 +1,65 @@
+{
+  "id": "terpentyna-1939",
+  "group": "terpentyna-1939",
+  "name": {
+    "pl": "Barykada na Wolskiej",
+    "en": "The Wolska barricade"
+  },
+  "place": {
+    "lat": 52.22625,
+    "lon": 20.9427
+  },
+  "pointsAt": false,
+  "reachM": 80,
+  "priority": 80,
+  "tone": "standard",
+  "text": {
+    "pl": "{9|Dziewiątego} września {1939|tysiąc dziewięćset trzydziestego dziewiątego} roku na Wolską wjechały niemieckie czołgi. Tu, przy Redutowej, czekała barykada, a przed nią około stu beczek terpentyny z fabryki pasty do butów. Porucznik Zdzisław Pacak-Kuźmirski kazał je podpalić, gdy czołgi były blisko. Płonęło prawie sto metrów ulicy, a wieczorem Niemcy wycofali się z Woli.",
+    "en": "On the {9th|ninth} of September {1939|nineteen thirty-nine} German tanks came up Wolska Street. Here, at the corner of Redutowa, stood a barricade, and in front of it about a hundred barrels of turpentine from a shoe polish factory. Lieutenant Zdzisław Pacak-Kuźmirski had them set alight as the tanks came close. Nearly a hundred metres of street burned, and by evening the Germans had left Wola."
+  },
+  "claims": [
+    {
+      "id": "barykada-miejsce",
+      "text": "The barricade stood on Wolska at Redutowa and Gizów and was defended by the 8th company of the 40th infantry regiment under Lt Zdzisław Pacak-Kuźmirski.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Obrona_Ochoty_i_Woli_(8%E2%80%939_wrze%C5%9Bnia_1939)",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "barykada-terpentyna",
+      "text": "The day before, he found about 100 barrels of turpentine in the Dobrolin factory; they were placed in front of the barricade and set alight as the tanks approached, and nearly 100 metres of Wolska burned.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Obrona_Ochoty_i_Woli_(8%E2%80%939_wrze%C5%9Bnia_1939)",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "barykada-dobrolin",
+      "text": "The speciality of the Dobrolin chemical factory at Wolska 157/159 was shoe polish.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Fabryka_Przetwor%C3%B3w_Chemicznych_%E2%80%9EDobrolin%E2%80%9D",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "barykada-odwrot",
+      "text": "On the evening of 9 September 1939 the Germans withdrew from Wola.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Wolska_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-713-716-east",
+    "lines": [
+      "713",
+      "716"
+    ],
+    "mode": "bus",
+    "poi": "poi-terpentyna-1939",
+    "heardAt": {
+      "lat": 52.2226,
+      "lon": 20.92719,
+      "heading": 69
+    },
+    "cues": []
+  }
+}

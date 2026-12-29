@@ -1,0 +1,63 @@
+{
+  "id": "swiatynia-egipska",
+  "group": "swiatynia-egipska",
+  "name": {
+    "pl": "Świątynia Egipska",
+    "en": "The Egyptian Temple"
+  },
+  "place": {
+    "lat": 52.21119,
+    "lon": 21.02907
+  },
+  "pointsAt": true,
+  "reachM": 150,
+  "priority": 66,
+  "tone": "standard",
+  "text": {
+    "pl": "Naprzeciwko ambasady Rosji, w głębi parku, jest Egipt. Świątynia Egipska z około {1822|tysiąc osiemset dwudziestego drugiego} roku ma kolumny w kształcie lotosu, obelisk na dachu i lwy, którym z pysków leje się woda. W jej tylnej części była szklarnia z figowcami. Całość postawiono na resztkach wału, który kiedyś opasywał Warszawę.",
+    "en": "Across the road from the Russian embassy, deep in the park, is Egypt. The Egyptian Temple dates from about {1822|eighteen twenty-two}. It has lotus columns, an obelisk on the roof and lions that pour water from their mouths. Behind the façade there used to be a hothouse for fig trees. The whole thing sits on what was left of the earthwork that once ringed Warsaw."
+  },
+  "claims": [
+    {
+      "id": "swiatynia-egipska",
+      "text": "The pavilion, built probably about 1822 on the remains of the Lubomirski ramparts, has four lotus columns, lions spouting water, a reconstructed obelisk, and once had a fig house in its southern part.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/%C5%9Awi%C4%85tynia_Egipska_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "ambasada",
+      "text": "The Russian embassy stands at Belwederska 49.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Belwederska_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-swiatynia-egipska",
+    "heardAt": {
+      "lat": 52.21101,
+      "lon": 21.02735,
+      "heading": 152
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.21082,
+        "lon": 21.02723,
+        "what": "Russian embassy"
+      },
+      {
+        "side": "left",
+        "lat": 52.21115,
+        "lon": 21.02894,
+        "what": "Egyptian Temple"
+      }
+    ]
+  }
+}

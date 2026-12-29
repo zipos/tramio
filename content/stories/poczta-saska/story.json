@@ -1,0 +1,64 @@
+{
+  "id": "poczta-saska",
+  "group": "poczta-saska",
+  "name": {
+    "pl": "Bagaż Chopina",
+    "en": "Chopin's luggage"
+  },
+  "place": {
+    "lat": 52.24356,
+    "lon": 21.01359
+  },
+  "pointsAt": true,
+  "reachM": 120,
+  "priority": 72,
+  "tone": "standard",
+  "text": {
+    "pl": "Dawna Poczta Saska stoi na rogu Trębackiej i Krakowskiego Przedmieścia. {2|Drugiego} listopada {1830|tysiąc osiemset trzydziestego} roku Chopin nadał tu bagaż i wyjechał na zawsze. Jako dziecko mieszkał niedaleko, w Pałacu Saskim, gdzie jego ojciec uczył francuskiego. Lotnisko z jego nazwiskiem jest gdzie indziej. Okienko bagażowe było tutaj.",
+    "en": "The building where Trębacka Street meets Krakowskie Przedmieście was once the Saxon Post Office. On the second of November {1830|eighteen thirty} Chopin handed in his luggage here and left the city for good. As a small boy he had lived nearby, in the vanished Saxon Palace, where his father taught French. The airport with his name on it is somewhere else. His baggage desk was here."
+  },
+  "claims": [
+    {
+      "id": "finale-lived",
+      "text": "The Chopin family lived in the Saxon Palace until 1817; Mikołaj Chopin taught French at the Warsaw Lyceum housed there.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pa%C5%82ac_Saski_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "finale-luggage",
+      "text": "On 2 November 1830 Chopin handed in his baggage at the Saxon Post Office, on the corner of Trębacka and Krakowskie Przedmieście, before leaving Warsaw for good.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://greatcomposers.nifc.pl/en/chopin/catalogs/places/200",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "finale-building",
+      "text": "The Saxon Post Office was in the Wessel Palace, Krakowskie Przedmieście 25.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pa%C5%82ac_Wessl%C3%B3w_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-175-centre",
+    "lines": [
+      "175"
+    ],
+    "mode": "bus",
+    "poi": "poi-poczta-saska",
+    "heardAt": {
+      "lat": 52.24184,
+      "lon": 21.01343,
+      "heading": 346
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.24356,
+        "lon": 21.0135911,
+        "what": "former Saxon Post Office (Wessel Palace)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "varso",
+  "group": "varso",
+  "name": {
+    "pl": "Varso",
+    "en": "Varso"
+  },
+  "place": {
+    "lat": 52.22883,
+    "lon": 21.00006
+  },
+  "pointsAt": true,
+  "reachM": 380,
+  "priority": 80,
+  "tone": "standard",
+  "text": {
+    "pl": "Wieża z iglicą to Varso, trzysta dziesięć metrów. W {2021|dwa tysiące dwudziestym pierwszym} roku została najwyższym budynkiem Unii Europejskiej, ale trzeba doliczyć iglicę. Ma osiemdziesiąt metrów i bez niej wygrywałby wieżowiec {Commerzbanku|Komercbanku} we Frankfurcie. Z iglicą Varso jest nawet o niecałe pół metra wyższe od londyńskiego {Sharda|Szarda}. To akurat bez znaczenia, bo Londyn zdążył wyjść z Unii.",
+    "en": "The tower with the spire is Varso, three hundred and ten metres tall. In {2021|twenty twenty-one} it became the tallest building in the European Union, provided you count the spire. That is eighty metres of it, and without it the title would have stayed with the Commerzbank Tower in Frankfurt. With it, Varso even beats the Shard in London, by less than half a metre. By then, though, London had left the Union."
+  },
+  "claims": [
+    {
+      "id": "tallest-eu",
+      "text": "In February 2021 Varso Tower reached 310 m and became the tallest building in the EU, ahead of Frankfurt’s Commerzbank Tower (259 m). It is fractionally higher than the Shard in London (309.6 m).",
+      "verdict": "confirmed",
+      "sourceUrl": "https://notesfrompoland.com/2021/02/22/warsaw-skyscraper-becomes-eus-tallest-building/",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "brexit",
+      "text": "The United Kingdom left the European Union on 31 January 2020.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Brexit",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "spire",
+      "text": "The main tower is 230 m tall, 310 m with the spire; the spire is 80 m.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Varso",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-11-south",
+    "lines": [
+      "11"
+    ],
+    "mode": "tram",
+    "poi": "poi-varso",
+    "heardAt": {
+      "lat": 52.22988,
+      "lon": 21.00052,
+      "heading": 157
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.2289061,
+        "lon": 21.0005813,
+        "what": "Varso Tower"
+      }
+    ]
+  }
+}

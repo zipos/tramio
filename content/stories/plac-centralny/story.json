@@ -1,0 +1,64 @@
+{
+  "id": "plac-centralny",
+  "group": "plac-centralny",
+  "name": {
+    "pl": "Muzeum i plac Centralny",
+    "en": "The museum and the lost streets"
+  },
+  "place": {
+    "lat": 52.23272,
+    "lon": 21.00954
+  },
+  "pointsAt": true,
+  "reachM": 100,
+  "priority": 70,
+  "tone": "standard",
+  "text": {
+    "pl": "Ten biały budynek to Muzeum Sztuki Nowoczesnej, otwarte w {2024|dwa tysiące dwudziestym czwartym} roku. Między nim a Pałacem Kultury leży plac Centralny. W jego posadzce zaznaczono przedwojenne ulice i obrysy kamienic, które przy nich stały. Idąc tędy do metra, można przejść przez czyjąś ścianę i wyjść na ulicę Wielką, której w tym miejscu już nie ma.",
+    "en": "The white concrete building is the Museum of Modern Art, opened in {2024|twenty twenty-four}. Between it and the Palace of Culture lies Plac Centralny, Central Square. Before the war there were streets here, lined with tenement houses. Their outlines have been set into the paving. People crossing the square on the way to work walk down streets, and through walls, that no longer exist."
+  },
+  "claims": [
+    {
+      "id": "msn-2024",
+      "text": "The museum's building on plac Defilad opened on 25 October 2024 and has a white architectural concrete facade.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Muzeum_Sztuki_Nowoczesnej_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "centralny-traces",
+      "text": "The layout of Plac Centralny follows the traces of pre-war streets and buildings destroyed in the Second World War.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.polskieradio.pl/395/7789/artykul/3533795,warsaw-unveils-its-own-version-of-central-park",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "centralny-outlines",
+      "text": "Outlines of pre-war tenements and of streets such as Zielna, Wielka and Złota are set into its paths.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://warsawinsider.pl/warsaw-opens-central-square-a-greener-smarter-city-center-emerges/",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-175-centre",
+    "lines": [
+      "175"
+    ],
+    "mode": "bus",
+    "poi": "poi-plac-centralny",
+    "heardAt": {
+      "lat": 52.23235,
+      "lon": 21.01036,
+      "heading": 340
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2327166,
+        "lon": 21.0095415,
+        "what": "Museum of Modern Art"
+      }
+    ]
+  }
+}

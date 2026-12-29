@@ -1,0 +1,162 @@
+package app.tramio.core.ride
+
+import app.tramio.core.Fix
+import app.tramio.core.network.Pattern
+import app.tramio.core.story.Language
+import app.tramio.core.story.StoryLibrary
+
+enum class RideEnd { TERMINUS, LEFT_VEHICLE, STOPPED }
+
+data class StopAhead(val index: Int, val name: String, val metres: Double, val seconds: Double)
+
+/** Everything the screen, the lock screen and the notification need to know. */
+data class RideState(
+    val pattern: Pattern,
+    /** Metres along the route, null until the first position. */
+    val along: Double? = null,
+    val guessing: Boolean = false,
+    val offRoute: Boolean = false,
+    val next: StopAhead? = null,
+    /** Seconds to the terminus on a normal run. */
+    val secondsLeft: Double = 0.0,
+    val speaking: Cue? = null,
+    /** What comes after, in order. */
+    val upcoming: List<Slot> = emptyList(),
+    val told: List<Cue> = emptyList(),
+    val ended: RideEnd? = null,
+)
+
+/**
+ * One ride from boarding to getting off. It has no clock, no sound and no screen of its own:
+ * positions and time go in, "tell this story now" comes out. That makes a ride of an hour a test of
+ * a few milliseconds.
+ */
+class Ride(
+    val pattern: Pattern,
+    library: StoryLibrary,
+    language: Language,
+    heard: Set<String> = emptySet(),
+) {
+    private val programme = Programme(pattern, library, language, heard)
+    private val tracker = Tracker(pattern)
+    private val done = mutableSetOf<String>()
+    private val told = mutableListOf<Cue>()
+    private var speaking: Cue? = null
+    private var quietUntil = 0L
+    private var paused = false
+    private var ended: RideEnd? = null
+    private var terminusSince: Long? = null
+
+    var state = RideState(pattern, secondsLeft = pattern.seconds, upcoming = programme.plan())
+        private set
+
+    /** Returns the story to start now, if there is one. */
+    fun onFix(fix: Fix, now: Long = fix.time): Cue? {
+        if (ended != null) return null
+        tracker.onFix(fix)
+        return step(now)
+    }
+
+    fun onTick(now: Long): Cue? {
+        if (ended != null) return null
+        tracker.onTick(now)
+        return step(now)
+    }
+
+    /** The voice has finished, or the rider skipped the story. */
+    fun onSpoken(now: Long) {
+        speaking?.let { told += it }
+        speaking = null
+        quietUntil = now + (Programme.SILENCE * 1000).toLong()
+        refresh(now)
+    }
+
+    /** The rider picked a story from the list: tell it whatever the plan says. */
+    fun tell(storyId: String, now: Long): Cue? {
+        val cue = programme.cues.find { it.story.id == storyId } ?: return null
+        speaking?.let { told += it }
+        begin(cue, now)
+        return cue
+    }
+
+    /** No new story starts while paused; the ride itself goes on. */
+    fun pause(on: Boolean) { paused = on }
+
+    /** True if the story being told was put on hold for so long that its place is out of sight. */
+    fun outlived(): Boolean {
+        val cue = speaking ?: return false
+        val along = tracker.along ?: return false
+        return pattern.timeAt(along) > cue.latest + if (cue.side != null) 20 else 60
+    }
+
+    fun stop(now: Long) = end(RideEnd.STOPPED, now)
+
+    private fun step(now: Long): Cue? {
+        val along = tracker.along
+        checkEnd(now, along)
+        if (ended == null && along != null && tracker.awaySince == null && speaking == null && !paused && now >= quietUntil) {
+            val time = pattern.timeAt(along)
+            val first = programme.plan(time, done).firstOrNull()
+            if (first != null && first.start <= time + START_EARLY) {
+                begin(first.cue, now)
+                return first.cue
+            }
+        }
+        refresh(now)
+        return null
+    }
+
+    private fun begin(cue: Cue, now: Long) {
+        speaking = cue
+        done += cue.story.group
+        refresh(now)
+    }
+
+    private fun checkEnd(now: Long, along: Double?) {
+        val away = tracker.awaySince
+        if (away != null && now - away > GOT_OFF) return end(RideEnd.LEFT_VEHICLE, now)
+        if (along != null && along >= pattern.length - AT_TERMINUS) {
+            val since = terminusSince ?: now.also { terminusSince = it }
+            if (speaking == null && now - since > LAST_MINUTE) end(RideEnd.TERMINUS, now)
+        } else terminusSince = null
+    }
+
+    private fun end(why: RideEnd, now: Long) {
+        ended = why
+        speaking?.let { told += it }
+        speaking = null
+        refresh(now)
+    }
+
+    private fun refresh(now: Long) {
+        val along = tracker.along
+        val time = along?.let(pattern::timeAt) ?: 0.0
+        val busy = speaking?.let { time + it.seconds + Programme.SILENCE } ?: time
+        state = RideState(
+            pattern = pattern,
+            along = along,
+            guessing = tracker.isGuessing(now),
+            offRoute = tracker.awaySince != null,
+            next = along?.let { nextStop(it, time) },
+            secondsLeft = pattern.seconds - time,
+            speaking = speaking,
+            upcoming = if (ended == null) programme.plan(busy, done) else emptyList(),
+            told = told.toList(),
+            ended = ended,
+        )
+    }
+
+    private fun nextStop(along: Double, time: Double): StopAhead? {
+        val i = pattern.stopAlong.indexOfFirst { it > along + 15 }
+        if (i < 0) return null
+        return StopAhead(i, pattern.stops[i].name, pattern.stopAlong[i] - along, pattern.stopSeconds[i] - time)
+    }
+
+    private companion object {
+        /** Seconds: a story whose moment is this close may as well start. */
+        const val START_EARLY = 0.6
+        const val GOT_OFF = 90_000L
+        const val AT_TERMINUS = 45.0
+        const val LAST_MINUTE = 25_000L
+    }
+}

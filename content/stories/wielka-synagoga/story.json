@@ -1,0 +1,71 @@
+{
+  "id": "wielka-synagoga",
+  "group": "wielka-synagoga",
+  "name": {
+    "pl": "Wielka Synagoga",
+    "en": "The Great Synagogue"
+  },
+  "place": {
+    "lat": 52.24402,
+    "lon": 21.00244
+  },
+  "pointsAt": true,
+  "reachM": 130,
+  "priority": 90,
+  "tone": "memorial",
+  "text": {
+    "pl": "To Błękitny Wieżowiec. Tam, gdzie jest jego niska część, stała Wielka Synagoga. Szesnastego maja {1943|tysiąc dziewięćset czterdziestego trzeciego} roku, po stłumieniu powstania w getcie, wysadził ją niemiecki dowódca, {Jürgen Stroop|Jirgen Sztrop}, na znak likwidacji dzielnicy żydowskiej. Pożar objął bibliotekę obok, dzisiejszy Żydowski Instytut Historyczny. Ślady ognia są tam na posadzce do dziś.",
+    "en": "This is the Blue Tower. Where its low section stands was the Great Synagogue. On the sixteenth of May, {1943|nineteen forty-three}, after the ghetto uprising had been crushed, the German commander {Jürgen Stroop|Yurgen Shtrope} blew it up to mark the end of the Jewish district. The fire spread to the library next door, now the Jewish Historical Institute. The burn marks are still on its floor."
+  },
+  "claims": [
+    {
+      "id": "wielka-synagoga-1",
+      "text": "The Great Synagogue stood on Tłomackie, by today's Bankowy Square.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Wielka_Synagoga_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "wielka-synagoga-2",
+      "text": "Jürgen Stroop blew it up on 16 May 1943, after the suppression of the ghetto uprising, as a symbol of the final liquidation of the Jewish district.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Wielka_Synagoga_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "wielka-synagoga-3",
+      "text": "The low podium of the tower occupies the site of the synagogue; the tower itself is shifted slightly.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Wielka_Synagoga_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "wielka-synagoga-4",
+      "text": "The fire spread to the neighbouring library, now the Jewish Historical Institute, and its marks remain visible on the floor of the main hall.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Wielka_Synagoga_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-13-east",
+    "lines": [
+      "13"
+    ],
+    "mode": "tram",
+    "poi": "poi-wielka-synagoga",
+    "heardAt": {
+      "lat": 52.24414,
+      "lon": 21.00047,
+      "heading": 63
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.2443922,
+        "lon": 21.0021348,
+        "what": "the Blue Tower on Bankowy Square"
+      }
+    ]
+  }
+}

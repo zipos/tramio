@@ -1,0 +1,50 @@
+{
+  "id": "niska",
+  "group": "niska",
+  "name": {
+    "pl": "Umschlagplatz",
+    "en": "Umschlagplatz"
+  },
+  "place": {
+    "lat": 52.25227,
+    "lon": 20.98909
+  },
+  "pointsAt": true,
+  "reachM": 80,
+  "priority": 78,
+  "tone": "memorial",
+  "text": {
+    "pl": "Pomnik przy Stawkach stoi tam, gdzie był {Umschlagplatz|Umszlagplac}: rampa kolejowa, z której Niemcy wywozili ludzi z getta do obozu zagłady w Treblince. Od lipca do września {1942|tysiąc dziewięćset czterdziestego drugiego} roku wywieźli, według własnych rachunków, ponad dwieście pięćdziesiąt tysięcy osób. Rampy już nie ma.",
+    "en": "The memorial on Stawki Street stands where the {Umschlagplatz|Oomshlagplatz} was, the railway ramp from which the Germans sent people out of the ghetto to the death camp at Treblinka. It began on the twenty-second of July {1942|nineteen forty-two}. By September, on the Germans' own count, it was more than two hundred and fifty thousand people. The ramp is gone."
+  },
+  "claims": [
+    {
+      "id": "umschlagplatz",
+      "text": "The Umschlagplatz was a railway ramp at Stawki 4/6, used from 22 July 1942 for deportations to Treblinka; a monument was unveiled there in 1988.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Umschlagplatz_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "umschlagplatz-liczba",
+      "text": "German sources give 253,742 people deported to Treblinka by 21 September 1942; Jewish sources about 300,000.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Umschlagplatz_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-niska",
+    "heardAt": {
+      "lat": 52.24811,
+      "lon": 20.97915,
+      "heading": 23
+    },
+    "cues": []
+  }
+}

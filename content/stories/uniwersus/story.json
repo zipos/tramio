@@ -1,0 +1,85 @@
+{
+  "id": "uniwersus",
+  "group": "uniwersus",
+  "name": {
+    "pl": "Uniwersus",
+    "en": "Uniwersus"
+  },
+  "place": {
+    "lat": 52.20671,
+    "lon": 21.03195
+  },
+  "pointsAt": true,
+  "reachM": 90,
+  "priority": 75,
+  "tone": "standard",
+  "text": {
+    "pl": "Szary, obłożony kamieniem blok z cofniętym parterem to Uniwersus. Miał pokazywać osiągnięcia radzieckiej techniki, ale otwarto go jako księgarnię, jedną z najnowocześniejszych w Polsce. W latach dziewięćdziesiątych książki ustąpiły biurom, a potem właściciel chciał go zburzyć i postawić wieżowiec. Skończyło się inaczej. Od {2025|dwa tysiące dwudziestego piątego} roku Uniwersus jest zabytkiem.",
+    "en": "The grey block, clad in stone, with a recessed ground floor, is Uniwersus. It was planned as a showroom for the achievements of Soviet technology, but it opened as a bookshop, one of the most modern in Poland. In the {1990s|nineteen nineties} the books gave way to offices, and later the owner wanted to knock it down for a tower. It ended differently. Since {2025|twenty twenty-five} it has been a listed monument."
+  },
+  "claims": [
+    {
+      "id": "purpose",
+      "text": "The building was meant as a pavilion for showing the achievements of Soviet technology but opened as a bookshop, one of the most modern in Poland; after the transformation of the 1990s it became an office building.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Uniwersus",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "demolition",
+      "text": "The then owner applied for permission to demolish it and replace it with a 55-metre tower; the plans were not carried out.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Uniwersus",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "listed",
+      "text": "On 1 July 2025 the building was entered in the register of monuments.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Uniwersus",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "granite",
+      "text": "The building has a steel frame, a facade clad in grey stone and a set-back ground floor. This article calls the stone granite; WhiteMad calls it syenite.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Uniwersus",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "purpose-second",
+      "text": "It was first planned as a Soviet exhibition pavilion, opened as one of the most modern bookshops in Poland and became an office building after the bookshop closed; a 2015 application to replace it with a 55-metre tower came to nothing.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.whitemad.pl/en/a-building-inspired-by-japanese-brutalism-this-is-warsaws-uniwersus/",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "listed-second",
+      "text": "July 2025: the Mazovian conservator entered the building in the register of monuments.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.whitemad.pl/en/uniwersus-in-warsaw-has-been-entered-in-the-register-of-monuments/",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-11-south",
+    "lines": [
+      "11"
+    ],
+    "mode": "tram",
+    "poi": "poi-uniwersus",
+    "heardAt": {
+      "lat": 52.20689,
+      "lon": 21.03101,
+      "heading": 81
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.2067061,
+        "lon": 21.0319506,
+        "what": "the Uniwersus building at Belwederska 20/22"
+      }
+    ]
+  }
+}

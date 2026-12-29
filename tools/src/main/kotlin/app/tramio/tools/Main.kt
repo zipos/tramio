@@ -1,0 +1,49 @@
+package app.tramio.tools
+
+import app.tramio.core.network.Network
+import app.tramio.core.network.NetworkFile
+import app.tramio.core.ride.Programme
+import app.tramio.core.story.Language
+import okio.buffer
+import okio.sink
+import okio.source
+import java.io.File
+
+fun loadNetwork(): Network = File("content/network.bin").source().buffer().use(NetworkFile::read)
+
+fun main(args: Array<String>) {
+    when (args.firstOrNull()) {
+        "network" -> network(File(args[1]))
+        "simulate" -> {
+            val network = loadNetwork()
+            val n = args.getOrNull(1)?.toInt() ?: 300
+            Simulate.report("live", Simulate.recognise(network, n, live = true))
+            Simulate.report("no network", Simulate.recognise(network, n, live = false))
+        }
+        "content" -> Content.assemble(File("content"), File(args[1]))
+        "ride" -> plan(args[1], args.getOrElse(2) { "" })
+        else -> println("usage: network <warsaw-gtfs.zip> | content <folder> | simulate [rides] | ride <line> [headsign]")
+    }
+}
+
+/** Writes content/network.bin from the feed at https://mkuran.pl/gtfs/warsaw.zip */
+private fun network(feed: File) {
+    val network = Gtfs.read(feed)
+    val out = File("content/network.bin")
+    out.sink().buffer().use { NetworkFile.write(network, it) }
+    println("${network.patterns.map { it.line }.distinct().size} lines, ${network.patterns.size} patterns, ${network.stops.size} stops, version ${network.version}, ${out.length() / 1024} KB")
+}
+
+/** Prints what would be told on a line. */
+private fun plan(line: String, headsign: String) {
+    val library = Library.read(File("content/stories"))
+    for (p in loadNetwork().line(line).filter { headsign.isEmpty() || it.headsign.contains(headsign, true) }.distinctBy { it.headsign }) {
+        val programme = Programme(p, library, Language.PL)
+        val slots = programme.plan()
+        println("\n$p ${(p.length / 1000).toInt()} km, ${(p.seconds / 60).toInt()} min: ${slots.size} of ${programme.cues.size} stories, speaking ${(slots.sumOf { it.cue.seconds } * 100 / p.seconds).toInt()}%")
+        for (c in programme.cues) {
+            val s = slots.find { it.cue === c }
+            println("  %5.0f m %5.0f s  %-6s %-28s %s".format(c.along, p.timeAt(c.along), c.side ?: "", c.story.id, s?.let { "from %.0f to %.0f".format(it.start, it.end) } ?: "left out"))
+        }
+    }
+}

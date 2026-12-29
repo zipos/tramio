@@ -1,0 +1,78 @@
+{
+  "id": "pasta",
+  "group": "pasta",
+  "name": {
+    "pl": "PAST-a",
+    "en": "The PAST tower"
+  },
+  "place": {
+    "lat": 52.23624,
+    "lon": 21.00649
+  },
+  "pointsAt": true,
+  "reachM": 160,
+  "priority": 75,
+  "tone": "standard",
+  "text": {
+    "pl": "Stara wieża z kotwicą na dachu to {PAST-a|Pasta}, centrala telefoniczna zbudowana przez szwedzką spółkę. Przez mniej więcej rok uchodziła za najwyższy wysokościowiec w Europie. W powstaniu niemiecka załoga broniła się w niej do {20|dwudziestego} sierpnia. Rozstrzygnęła strażacka pompa: powstańcy wlali do środka tysiące litrów ropy z benzyną i ją podpalili.",
+    "en": "The old tower with an anchor on its roof was a telephone exchange, built by a Swedish company, and for about a year it counted as the tallest high-rise in Europe. The anchor is a P and a W joined together, for Fighting Poland, the wartime underground. In the Uprising a German garrison held the tower for almost three weeks, until insurgents pumped in thousands of litres of fuel and lit it."
+  },
+  "claims": [
+    {
+      "id": "pasta-swedish",
+      "text": "The buildings at Zielna 37 and 39 were put up in 1904–1910 by the Swedish Cedergren telephone company as a telephone exchange.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/PASTA",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "pasta-tallest",
+      "text": "For about a year after completion the tower was the tallest high-rise in Europe, until the Royal Liver Building opened in Liverpool in 1911. Another account only calls it the tallest building in the Russian Empire, hence “counted as”.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/PASTA",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "pasta-captured",
+      "text": "After attacks from 1 August 1944, insurgents took it on 20 August, having pumped in thousands of litres of oil and petrol with a motor fire pump and lit it.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/PASTA",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "pasta-anchor",
+      "text": "The Fighting Poland sign (anchor) was placed on the roof in 2003.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/PASTA",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "pasta-kotwica-letters",
+      "text": "The anchor combines the letters P and W, for Polska Walcząca, Fighting Poland.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Kotwica",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-175-centre",
+    "lines": [
+      "175"
+    ],
+    "mode": "bus",
+    "poi": "poi-pasta",
+    "heardAt": {
+      "lat": 52.2359,
+      "lon": 21.00824,
+      "heading": 340
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2362441,
+        "lon": 21.0064866,
+        "what": "the PAST-a tower, Zielna 39"
+      }
+    ]
+  }
+}

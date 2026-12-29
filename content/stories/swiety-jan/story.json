@@ -1,0 +1,63 @@
+{
+  "id": "swiety-jan",
+  "group": "swiety-jan",
+  "name": {
+    "pl": "Święty Jan",
+    "en": "Saint John"
+  },
+  "place": {
+    "lat": 52.17936,
+    "lon": 21.07266
+  },
+  "pointsAt": true,
+  "reachM": 90,
+  "priority": 58,
+  "tone": "standard",
+  "text": {
+    "pl": "Przy wejściu do biurowca telewizji {TVN|te fał en} stoi figura świętego Jana Nepomucena. Jest w tej okolicy od dziewiętnastego wieku i długo nie miała wokół siebie niczego poza polami. Przystanek kolejki nazywał się tu po prostu Święty Jan. Potem przyszła szeroka szosa, potem telewizja. Święty był parę razy przestawiany, ale został.",
+    "en": "The office block of {TVN|T V N}, a television network, has a nineteenth-century figure of Saint John of Nepomuk by its entrance. For a long time there was nothing around the saint but fields, and the narrow-gauge railway simply called its stop here Saint John. Then came the wide road, then television. The saint was moved a few times, but he is still here."
+  },
+  "claims": [
+    {
+      "id": "figura",
+      "text": "A nineteenth-century St John of Nepomuk, moved several times, stands by the entrance of the TVN building at Wiertnicza 166; it first stood in an empty landscape.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Wiertnicza_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "przystanek",
+      "text": "The narrow-gauge railway stop here was called \"Święty Jan\" after the figure.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Wiertnicza_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-swiety-jan",
+    "heardAt": {
+      "lat": 52.17859,
+      "lon": 21.07308,
+      "heading": 318
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.17936,
+        "lon": 21.07266,
+        "what": "figure of St John of Nepomuk by the entrance"
+      },
+      {
+        "side": "right",
+        "lat": 52.17914,
+        "lon": 21.07268,
+        "what": "TVN office building, Wiertnicza 166"
+      }
+    ]
+  }
+}

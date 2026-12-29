@@ -1,0 +1,64 @@
+{
+  "id": "prudential",
+  "group": "prudential",
+  "name": {
+    "pl": "Prudential",
+    "en": "The Prudential"
+  },
+  "place": {
+    "lat": 52.23564,
+    "lon": 21.01232
+  },
+  "pointsAt": true,
+  "reachM": 200,
+  "priority": 76,
+  "tone": "standard",
+  "text": {
+    "pl": "Wieża przy placu Powstańców Warszawy to dawny {Prudential|Prudencjal}, przed wojną najwyższy budynek w mieście. W sierpniu {1944|tysiąc dziewięćset czterdziestego czwartego} roku trafił go dwutonowy pocisk. Wieża się przechyliła, ale stalowy szkielet wytrzymał. Taki sam pocisk znaleziono pod placem w {2012|dwa tysiące dwunastym}, przy budowie metra.",
+    "en": "The tower on Warsaw Insurgents Square is the former Prudential, before the war the tallest building in the city. On the twenty-eighth of August {1944|nineteen forty-four} it took a direct hit from a two-ton shell. It was knocked out of true, but the steel frame held. Another shell of the same kind was found under the square in {2012|twenty twelve}, when the metro was being built."
+  },
+  "claims": [
+    {
+      "id": "prudential-pocisk",
+      "text": "On 28 August 1944 a 2-ton 600 mm shell from a Karl-Gerät mortar hit the building and tilted it, but the steel structure survived.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Hotel_Warszawa_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "prudential-najwyzszy",
+      "text": "It was the tallest building in Warsaw.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Plac_Powsta%C5%84c%C3%B3w_Warszawy_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "pocisk-2012",
+      "text": "In 2012 an identical 600 mm shell was found during metro works in the square.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Plac_Powsta%C5%84c%C3%B3w_Warszawy_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-prudential",
+    "heardAt": {
+      "lat": 52.23632,
+      "lon": 21.01429,
+      "heading": 253
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.23587,
+        "lon": 21.01263,
+        "what": "the former Prudential, now Hotel Warszawa"
+      }
+    ]
+  }
+}

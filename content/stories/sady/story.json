@@ -1,0 +1,64 @@
+{
+  "id": "sady",
+  "group": "sady",
+  "name": {
+    "pl": "Sądy na Lesznie",
+    "en": "The law courts"
+  },
+  "place": {
+    "lat": 52.24106,
+    "lon": 20.99177
+  },
+  "pointsAt": true,
+  "reachM": 70,
+  "priority": 80,
+  "tone": "standard",
+  "text": {
+    "pl": "To gmach sądów. Kiedy w listopadzie {1940|tysiąc dziewięćset czterdziestego} roku zamknięto getto, sądu do niego nie włączono. Od frontu wchodzili ludzie z getta, od tyłu reszta miasta. W środku mogli się spotkać. Nad głównym wejściem było już wtedy zdanie: sprawiedliwość jest ostoją mocy i trwałości Rzeczypospolitej.",
+    "en": "These are the law courts. When the ghetto was sealed in November {1940|nineteen forty}, the building was left outside it. People from the ghetto could enter from the front, everyone else from the back, so inside the two could still meet. The line above the main door was already there: justice is the mainstay of the power and permanence of the Republic."
+  },
+  "claims": [
+    {
+      "id": "sady-1",
+      "text": "The court building on Leszno (now al. Solidarności 127), designed by Bohdan Pniewski, was completed in spring 1939.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/S%C4%85d_Okr%C4%99gowy_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "sady-2",
+      "text": "The courts were not included in the ghetto in November 1940; ghetto residents had access from Leszno Street and others from Biała Street, and it became a meeting place for people from both sides of the wall.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/S%C4%85d_Okr%C4%99gowy_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "sady-3",
+      "text": "Above the main entrance is the maxim 'Sprawiedliwość jest ostoją mocy i trwałości Rzeczypospolitej', part of the original decoration.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/S%C4%85d_Okr%C4%99gowy_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-13-east",
+    "lines": [
+      "13"
+    ],
+    "mode": "tram",
+    "poi": "poi-sady",
+    "heardAt": {
+      "lat": 52.24078,
+      "lon": 20.99024,
+      "heading": 62
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.24106,
+        "lon": 20.99177,
+        "what": "the law courts, al. Solidarności 127"
+      }
+    ]
+  }
+}

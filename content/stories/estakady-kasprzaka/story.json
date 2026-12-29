@@ -1,0 +1,78 @@
+{
+  "id": "estakady-kasprzaka",
+  "group": "estakady-kasprzaka",
+  "name": {
+    "pl": "Estakady i zakopane tory",
+    "en": "The flyovers and the buried rails"
+  },
+  "place": {
+    "lat": 52.228,
+    "lon": 20.95665
+  },
+  "pointsAt": false,
+  "reachM": 100,
+  "along": [
+    [
+      52.22767,
+      20.95306
+    ],
+    [
+      52.22791,
+      20.95645
+    ],
+    [
+      52.22807,
+      20.95882
+    ]
+  ],
+  "priority": 65,
+  "tone": "standard",
+  "text": {
+    "pl": "Przez te estakady tramwaj zniknął stąd na prawie trzydzieści cztery lata. W czerwcu {1990|tysiąc dziewięćset dziewięćdziesiątego} roku zatrzymano go, żeby mogły powstać. Budowa trwała dziesięć lat, a po niej tramwaj po prostu nie wrócił. W {2007|dwa tysiące siódmym} roku tory przysypano ziemią i zrobiono z nich trawnik. W {2022|dwa tysiące dwudziestym drugim} trzeba było je odkopać, żeby położyć nowe.",
+    "en": "These flyovers are the reason this stretch had no trams for almost thirty-four years. The line was cut in June {1990|nineteen ninety} so that they could be built. That took ten years, and the trams simply did not come back. In {2007|two thousand and seven} the idle rails were buried and turned into a lawn. In {2022|twenty twenty-two} they had to be dug up again, to make room for new ones."
+  },
+  "claims": [
+    {
+      "id": "closed-1990",
+      "text": "The tram line between Skierniewicka and al. Rewolucji Październikowej was closed on 30 June 1990 because of the construction of flyovers along that avenue.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Marcina_Kasprzaka_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "finished-2000",
+      "text": "The rebuilt avenue was opened in 2000; in 2007 the idle tracks were covered with soil and turned into a lawn.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://nbi.com.pl/content/uploads/assets/NBI-pdf/2023/2_107_2023/pdf/15-Tramwaj-na-Kasprzaka.pdf",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "dug-up",
+      "text": "Construction of the new line began in March 2022; the old track, buried in 2007, was dug up and removed. Trams returned on 5 March 2024.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Marcina_Kasprzaka_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-11-south",
+    "lines": [
+      "11"
+    ],
+    "mode": "tram",
+    "poi": "poi-estakady-kasprzaka",
+    "heardAt": {
+      "lat": 52.22791,
+      "lon": 20.95641,
+      "heading": 84
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2281742,
+        "lon": 20.9564513,
+        "what": "a pillar of the Prymasa Tysiąclecia flyover"
+      }
+    ]
+  }
+}

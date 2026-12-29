@@ -1,0 +1,64 @@
+{
+  "id": "grob-nieznanego-zolnierza",
+  "group": "palac-saski",
+  "name": {
+    "pl": "Grób Nieznanego Żołnierza",
+    "en": "Tomb of the Unknown Soldier"
+  },
+  "place": {
+    "lat": 52.24095,
+    "lon": 21.0113
+  },
+  "pointsAt": true,
+  "reachM": 200,
+  "priority": 86,
+  "tone": "standard",
+  "text": {
+    "pl": "Trzy arkady stoją na skraju Ogrodu Saskiego. Tyle zostało z Pałacu Saskiego, który Niemcy wysadzili w grudniu {1944|tysiąc dziewięćset czterdziestego czwartego} roku. Pod nimi jest Grób Nieznanego Żołnierza. Pole bitwy, z którego go sprowadzono, wybrał los: podoficer artylerii wyciągnął jedną z piętnastu kartek. Wypadł Lwów.",
+    "en": "Three arches stand alone at the edge of the Saxon Garden, on one side of a very large square. They are what remains of the Saxon Palace, which the Germans blew up in December {1944|nineteen forty-four}. Under them is the Tomb of the Unknown Soldier. The battlefield he came from was chosen by lot: a sergeant of artillery drew one slip out of fifteen. It said Lwów, today's Lviv in Ukraine."
+  },
+  "claims": [
+    {
+      "id": "grob-1925",
+      "text": "The tomb was unveiled on 2 November 1925 in the arcades of the Saxon Palace, with the remains of an unidentified soldier from the cemetery of the Defenders of Lwów.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Gr%C3%B3b_Nieznanego_%C5%BBo%C5%82nierza_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "losowanie",
+      "text": "On 4 April 1925 Józef Buczkowski, a sergeant of artillery, drew one of fifteen listed battlefields by lot; the choice fell on Lwów.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Grób_Nieznanego_Żołnierza_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "palac-saski",
+      "text": "The palace was blown up by the Germans in December 1944; the tomb is the surviving three-arch fragment.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pa%C5%82ac_Saski_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-grob-nieznanego-zolnierza",
+    "heardAt": {
+      "lat": 52.24031,
+      "lon": 21.01341,
+      "heading": 58
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.24102,
+        "lon": 21.01134,
+        "what": "Tomb of the Unknown Soldier"
+      }
+    ]
+  }
+}

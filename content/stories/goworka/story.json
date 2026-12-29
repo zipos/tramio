@@ -1,0 +1,89 @@
+{
+  "id": "goworka",
+  "group": "goworka",
+  "name": {
+    "pl": "Ulica Goworka",
+    "en": "Goworka Street"
+  },
+  "place": {
+    "lat": 52.21111,
+    "lon": 21.02217
+  },
+  "pointsAt": false,
+  "reachM": 80,
+  "along": [
+    [
+      52.2109,
+      21.02126
+    ],
+    [
+      52.21111,
+      21.02217
+    ],
+    [
+      52.21128,
+      21.0229
+    ],
+    [
+      52.21135,
+      21.02359
+    ]
+  ],
+  "priority": 75,
+  "tone": "standard",
+  "text": {
+    "pl": "Ulica Goworka powstała dla tramwaju. Stała tu zajezdnia. W latach pięćdziesiątych ją zburzono i przez jej teren położono tory do Wilanowa. Dopiero potem ulica dostała nazwę. Tramwaj wytrzymał na niej szesnaście lat, do {1973|tysiąc dziewięćset siedemdziesiątego trzeciego} roku. Ulica została i czekała, aż wróci. Wrócił w maju {2024|dwa tysiące dwudziestego czwartego}.",
+    "en": "Goworka Street exists because of trams. A depot stood here. In the {1950s|nineteen fifties} it was demolished, and tracks towards Wilanów, in the south of the city, were laid across the site. Only later did the street get a name. The trams lasted sixteen years, until {1973|nineteen seventy-three}. The street stayed and waited for them. They came back in May {2024|twenty twenty-four}."
+  },
+  "claims": [
+    {
+      "id": "depot",
+      "text": "The Mokotów tram depot at Puławska 13/15 was closed on 10 September 1955 and demolished during the laying of tracks for a new link between Puławska and Spacerowa.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Spacerowa_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "name-1961",
+      "text": "The link was named ulica Goworka on 24 November 1961.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Spacerowa_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "dates",
+      "text": "The tram line opened on 20 July 1957 and was closed on 11 November 1973; the rebuilt line opened on 14 May 2024.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Spacerowa_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "reopened",
+      "text": "The section from Puławska along Goworka, Spacerowa and Gagarina to Sielce opened on 14 May 2024.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Tramwaje_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-11-south",
+    "lines": [
+      "11"
+    ],
+    "mode": "tram",
+    "poi": "poi-goworka",
+    "heardAt": {
+      "lat": 52.21105,
+      "lon": 21.02064,
+      "heading": 144
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.2109658,
+        "lon": 21.022449,
+        "what": "the office building on the site of the Mokotów tram depot, Puławska 13/15"
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "pawiak",
+  "group": "pawiak",
+  "name": {
+    "pl": "Pawiak",
+    "en": "Pawiak"
+  },
+  "place": {
+    "lat": 52.24646,
+    "lon": 20.9908
+  },
+  "pointsAt": true,
+  "reachM": 120,
+  "priority": 88,
+  "tone": "memorial",
+  "text": {
+    "pl": "Muzeum stoi na miejscu więzienia Pawiak. W czasie okupacji przeszło przez nie około stu tysięcy ludzi. Około trzydziestu siedmiu tysięcy zamordowano. Niemcy wysadzili budynki. Ocalał słup bramy i wiąz, na którym rodziny wieszały tabliczki z nazwiskami. Drzewo uschło. Stoi tam jego odlew z brązu.",
+    "en": "The museum here stands on the site of Pawiak prison. During the German occupation about a hundred thousand people passed through it. About thirty-seven thousand were murdered. The Germans blew up the buildings. One gatepost survived, and an elm tree, on which families hung plates with the names of the dead. The tree has since died. A bronze cast stands in its place."
+  },
+  "claims": [
+    {
+      "id": "pawiak-liczby",
+      "text": "Between October 1939 and August 1944 about 100,000 people passed through Pawiak; about 37,000 were murdered.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pawiak",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "pawiak-drzewo",
+      "text": "The right gatepost and an elm survived the demolition of 21 August 1944; families fixed name plates to the tree, which died in 1984 and was replaced by a bronze cast in 2005.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pawiak",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-pawiak",
+    "heardAt": {
+      "lat": 52.2474,
+      "lon": 20.98889,
+      "heading": 63
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.247,
+        "lon": 20.99099,
+        "what": "Pawiak Prison museum"
+      }
+    ]
+  }
+}

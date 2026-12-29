@@ -1,0 +1,64 @@
+{
+  "id": "varso-2",
+  "group": "varso",
+  "name": {
+    "pl": "Varso i głaz",
+    "en": "Varso and the boulder"
+  },
+  "place": {
+    "lat": 52.22883,
+    "lon": 21.00006
+  },
+  "pointsAt": true,
+  "reachM": 380,
+  "priority": 70,
+  "tone": "standard",
+  "text": {
+    "pl": "Wieża z iglicą to Varso, {310|trzysta dziesięć} metrów, najwyższy budynek Unii Europejskiej. Ostatnie osiemdziesiąt metrów to sama iglica. Jesienią {2017|dwa tysiące siedemnastego} roku z wykopu pod budowę wyciągnięto głaz ważący około sześćdziesięciu ton. Wstępnie oceniono go na półtora miliarda lat. Przywlókł go tu zapewne lądolód ze Skandynawii. Żeby go stąd wywieźć, zamknięto kawałek Chmielnej.",
+    "en": "The tower with the spire is Varso: {310|three hundred and ten} metres, the tallest building in the European Union. The last eighty of those are the spire. In {2017|twenty seventeen}, while the foundations were being dug, the builders came upon a boulder of about sixty tonnes. Early estimates made it one and a half billion years old, probably carried from Scandinavia by the ice. Part of a street was closed to drive it away."
+  },
+  "claims": [
+    {
+      "id": "varso-height",
+      "text": "Varso Tower, 310 m with an 80 m spire, is the tallest building in Poland and the European Union.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Varso",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "varso-boulder",
+      "text": "In October 2017 a glacial boulder of about 60 tonnes was lifted from the Varso site; part of ul. Chmielna was closed to remove it.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://inzynierbudownictwa.pl/?p=11099",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "varso-boulder-age",
+      "text": "Preliminary analysis put the rock at up to 1.5–1.7 billion years and suggested it came from Scandinavia.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://inzynierbudownictwa.pl/?p=11099",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-175-centre",
+    "lines": [
+      "175"
+    ],
+    "mode": "bus",
+    "poi": "poi-varso",
+    "heardAt": {
+      "lat": 52.22676,
+      "lon": 20.9978,
+      "heading": 71
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.228583,
+        "lon": 20.9998469,
+        "what": "Varso Tower"
+      }
+    ]
+  }
+}

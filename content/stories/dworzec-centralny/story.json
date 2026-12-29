@@ -1,0 +1,64 @@
+{
+  "id": "dworzec-centralny",
+  "group": "dworzec-centralny",
+  "name": {
+    "pl": "Dworzec Centralny",
+    "en": "Central Station"
+  },
+  "place": {
+    "lat": 52.22865,
+    "lon": 21.0043
+  },
+  "pointsAt": true,
+  "reachM": 200,
+  "priority": 80,
+  "tone": "standard",
+  "text": {
+    "pl": "Dworzec Centralny. Arseniusz Romanowicz kreślił jego kolejne wersje przez ćwierć wieku, a potem zbudowano go w trzy lata, w pośpiechu, bo do Warszawy wybierał się Leonid Breżniew. Na budowie pracowało wojsko, a projekt zmieniano w trakcie. Wcześniej był tu dworzec tymczasowy. Mieścił się w drewnianych pawilonach po kasach wyścigów konnych.",
+    "en": "This is Warszawa Centralna, the central station. Its architect, Arseniusz Romanowicz, drew one version after another for twenty-five years. Then it was built in three, in a hurry, because the Soviet leader Leonid Brezhnev was expected in Warsaw. Soldiers worked on the site, and the design kept changing as they built. The temporary station before it made do with wooden betting booths from the racecourse."
+  },
+  "claims": [
+    {
+      "id": "centralny-romanowicz",
+      "text": "For a quarter of a century after 1946 all the concepts for the station were by Arseniusz Romanowicz.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Dworzec_Centralny_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "centralny-brezhnev",
+      "text": "Decided on in 1972 and finished on 5 December 1975, it was rushed because of a planned visit by Leonid Brezhnev; soldiers worked on it and the design was changed repeatedly.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Dworzec_Centralny_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "centralny-booths",
+      "text": "The temporary station of 1952–1954 was served by wooden pavilions adapted from former horse-racing betting offices.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Dworzec_Centralny_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-175-centre",
+    "lines": [
+      "175"
+    ],
+    "mode": "bus",
+    "poi": "poi-dworzec-centralny",
+    "heardAt": {
+      "lat": 52.22747,
+      "lon": 21.00203,
+      "heading": 82
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2286488,
+        "lon": 21.004298,
+        "what": "main hall of Warszawa Centralna"
+      }
+    ]
+  }
+}

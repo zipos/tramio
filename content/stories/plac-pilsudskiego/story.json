@@ -1,0 +1,57 @@
+{
+  "id": "plac-pilsudskiego",
+  "group": "palac-saski",
+  "name": {
+    "pl": "Plac Piłsudskiego",
+    "en": "Piłsudski Square"
+  },
+  "place": {
+    "lat": 52.24102,
+    "lon": 21.01134
+  },
+  "pointsAt": false,
+  "reachM": 160,
+  "priority": 86,
+  "tone": "standard",
+  "text": {
+    "pl": "Najważniejszych budynków na tym placu nie widać. Na środku stał sobór Aleksandra Newskiego, postawiony przez Rosjan i ukończony w {1912|tysiąc dziewięćset dwunastym} roku. W latach dwudziestych Polacy go rozebrali; potrzeba było prawie piętnastu tysięcy kontrolowanych wybuchów. Pałac Saski wysadzili potem Niemcy. Zostały trzy arkady.",
+    "en": "The most important buildings on this square cannot be seen. In the middle stood a Russian Orthodox cathedral, finished in {1912|nineteen twelve} as a reminder of who was in charge. In the twenties, independent Poland took it down, using nearly fifteen thousand controlled explosions. Later the Germans blew up the Saxon Palace. Three of its arches are left, over the Tomb of the Unknown Soldier."
+  },
+  "claims": [
+    {
+      "id": "sobor",
+      "text": "The Alexander Nevsky cathedral (1894-1912) stood on the square as a symbol of Russian rule; it was demolished in the 1920s with almost 15,000 controlled explosions.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Sobór_św._Aleksandra_Newskiego_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "palac-saski",
+      "text": "The Germans blew up the Saxon Palace in December 1944; a three-arch fragment with the Tomb of the Unknown Soldier survives.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pa%C5%82ac_Saski_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-plac-pilsudskiego",
+    "heardAt": {
+      "lat": 52.24191,
+      "lon": 21.01207,
+      "heading": 95
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.24102,
+        "lon": 21.01134,
+        "what": "Tomb of the Unknown Soldier, the surviving arches"
+      }
+    ]
+  }
+}

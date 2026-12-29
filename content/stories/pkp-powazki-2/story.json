@@ -1,0 +1,50 @@
+{
+  "id": "pkp-powazki-2",
+  "group": "pkp-powazki",
+  "name": {
+    "pl": "PKP Powązki",
+    "en": "PKP Powązki"
+  },
+  "place": {
+    "lat": 52.25608,
+    "lon": 20.97238
+  },
+  "pointsAt": false,
+  "reachM": 200,
+  "priority": 58,
+  "tone": "standard",
+  "text": {
+    "pl": "Przystanek kolejowy Warszawa Powązki leży między cmentarzami. Otwarto go pierwszego listopada {2019|dwa tysiące dziewiętnastego} roku. W dzień, w którym Warszawa jedzie na groby.",
+    "en": "The railway stop here, Warszawa Powązki, stands among cemeteries. It opened on the first of November {2019|twenty nineteen}. That is All Saints' Day, when half of Poland, it seems, is on its way to a cemetery."
+  },
+  "claims": [
+    {
+      "id": "halt-2019",
+      "text": "Warszawa Powązki railway stop was opened on 1 November 2019.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Warszawa_Pow%C4%85zki",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "powazki-kwesta",
+      "text": "1 November is the day of the annual collection among visitors to Old Powązki.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Jerzy_Waldorff",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-pkp-powazki",
+    "heardAt": {
+      "lat": 52.25572,
+      "lon": 20.96996,
+      "heading": 121
+    },
+    "cues": []
+  }
+}

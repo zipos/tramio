@@ -1,0 +1,57 @@
+{
+  "id": "jamnik",
+  "group": "jamnik",
+  "name": {
+    "pl": "Jamnik",
+    "en": "The Dachshund"
+  },
+  "place": {
+    "lat": 52.25331,
+    "lon": 21.04897
+  },
+  "pointsAt": true,
+  "reachM": 120,
+  "priority": 82,
+  "tone": "standard",
+  "text": {
+    "pl": "Ten blok nazywa się Jamnik i ma pięćset osiem metrów długości. Stanął na początku lat siedemdziesiątych naprzeciwko Dworca Wschodniego, żeby podróżni, wychodząc na plac, nie oglądali starej zabudowy Szmulowizny. Jest więc parawanem, w którym mieszkają ludzie.",
+    "en": "This block is called Jamnik, the Dachshund: one building, five hundred and eight metres long. It went up in the early seventies opposite the eastern railway station, so that arriving travellers would not have to look at the old neighbourhood behind. In other words, it is a folding screen with people living in it."
+  },
+  "claims": [
+    {
+      "id": "jamnik-1",
+      "text": "Jamnik ('the Dachshund') at Kijowska 11 is 508 metres long and was built in 1971-1973 to a design by Jan Kalinowski.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Jamnik_(budynek)",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "jamnik-2",
+      "text": "It was meant to screen the unattractive buildings of Szmulowizna from travellers arriving on the square in front of Warszawa Wschodnia station.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Jamnik_(budynek)",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-13-east",
+    "lines": [
+      "13"
+    ],
+    "mode": "tram",
+    "poi": "poi-jamnik",
+    "heardAt": {
+      "lat": 52.25126,
+      "lon": 21.04601,
+      "heading": 49
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.25232,
+        "lon": 21.04562,
+        "what": "the near end of the Jamnik block, Kijowska 11"
+      }
+    ]
+  }
+}

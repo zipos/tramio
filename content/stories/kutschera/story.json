@@ -1,0 +1,64 @@
+{
+  "id": "kutschera",
+  "group": "kutschera",
+  "name": {
+    "pl": "Akcja „Kutschera”",
+    "en": "The Kutschera operation"
+  },
+  "place": {
+    "lat": 52.22337,
+    "lon": 21.02404
+  },
+  "pointsAt": true,
+  "reachM": 55,
+  "priority": 78,
+  "tone": "memorial",
+  "text": {
+    "pl": "Przy samej jezdni stoi kamień. Pierwszego lutego {1944|tysiąc dziewięćset czterdziestego czwartego} roku oddział Armii Krajowej „Pegaz” zastrzelił tu Franza {Kutscherę|Kuczerę}, dowódcę {SS|es es} i policji w Warszawie. Następnego dnia Niemcy rozstrzelali w pobliżu stu mężczyzn, a w ruinach getta dwustu Polaków.",
+    "en": "A stone stands right by the roadway. On the first of February {1944|nineteen forty-four} a unit of the Home Army, the Polish underground, shot Franz {Kutschera|Kutchera} here. He was the {SS|S S} and police commander in Warsaw. The next day the Germans shot a hundred men close by, and two hundred more people in the ruins of the ghetto."
+  },
+  "claims": [
+    {
+      "id": "kutschera-akcja",
+      "text": "On 1 February 1944 the unit \"Pegaz\" of the Home Army killed Franz Kutschera, SS and Police Leader in Warsaw.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Akcja_„Kutschera”",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "kutschera-odwet",
+      "text": "On 2 February 1944 the Germans shot 100 men near the site, at the corner of Chopina, and 200 Poles in the ghetto ruins.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Akcja_%E2%80%9EKutschera%E2%80%9D",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "kutschera-kamien",
+      "text": "The stone by the roadway was unveiled on 31 July 1956.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Akcja_%E2%80%9EKutschera%E2%80%9D",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-kutschera",
+    "heardAt": {
+      "lat": 52.2225,
+      "lon": 21.02443,
+      "heading": 351
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.22337,
+        "lon": 21.02408,
+        "what": "memorial stone to the Kutschera operation"
+      }
+    ]
+  }
+}

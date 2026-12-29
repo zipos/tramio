@@ -1,0 +1,64 @@
+{
+  "id": "cmentarz-radziecki",
+  "group": "cmentarz-radziecki",
+  "name": {
+    "pl": "Cmentarz żołnierzy radzieckich",
+    "en": "Soviet military cemetery"
+  },
+  "place": {
+    "lat": 52.20275,
+    "lon": 20.98654
+  },
+  "pointsAt": true,
+  "reachM": 130,
+  "priority": 80,
+  "tone": "memorial",
+  "text": {
+    "pl": "Cmentarz żołnierzy radzieckich. Leży ich tu ponad dwadzieścia jeden tysięcy. Zginęli w walkach o Warszawę w {1944|tysiąc dziewięćset czterdziestym czwartym} i {1945|czterdziestym piątym} roku. Przeniesiono ich tu z grobów tymczasowych. Pierwotny napis na obelisku głosił wieczną chwałę niezwyciężonej armii. W {2015|dwa tysiące piętnastym} roku go zmieniono. Teraz zaczyna się od słów: pamięci żołnierzy.",
+    "en": "This is the Soviet military cemetery. More than twenty-one thousand soldiers are buried here, killed in the fighting for Warsaw in {1944|nineteen forty-four} and {1945|forty-five}. They were moved here from temporary graves. The obelisk was first inscribed to the eternal glory of the invincible Soviet Army. In {2015|twenty fifteen} the text was changed. It now begins: in memory of the soldiers."
+  },
+  "claims": [
+    {
+      "id": "soviet-number",
+      "text": "The cemetery holds the remains of Soviet soldiers killed in the fighting for Warsaw in 1944–1945, exhumed from local and temporary cemeteries. This article gives 21,468 of them and notes another count of 21,668, so the narration says more than twenty-one thousand.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Cmentarz_Mauzoleum_%C5%BBo%C5%82nierzy_Radzieckich",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "soviet-inscription",
+      "text": "The obelisk inscription \"eternal glory… invincible Soviet Army\" was replaced around 2015 with \"In memory of the soldiers of the Soviet Army…\".",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Cmentarz_Mauzoleum_%C5%BBo%C5%82nierzy_Radzieckich",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "soviet-inscription-2015",
+      "text": "In 2015 the inscription was changed to “In memory of the soldiers of the Soviet Army who fell for the liberation of Poland from German occupation”; the article counts 21,668 burials.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mausoleum_Cemetery_of_the_Soviet_Soldiers",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-175-centre",
+    "lines": [
+      "175"
+    ],
+    "mode": "bus",
+    "poi": "poi-cmentarz-radziecki",
+    "heardAt": {
+      "lat": 52.20196,
+      "lon": 20.98527,
+      "heading": 12
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.2027525,
+        "lon": 20.9865396,
+        "what": "entrance to the Soviet military cemetery"
+      }
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "chopin-karczma",
+  "group": "chopin-karczma",
+  "name": {
+    "pl": "Pożegnanie Chopina",
+    "en": "Chopin's farewell"
+  },
+  "place": {
+    "lat": 52.2182,
+    "lon": 20.9063
+  },
+  "pointsAt": true,
+  "reachM": 90,
+  "priority": 80,
+  "tone": "standard",
+  "text": {
+    "pl": "To szkoła muzyczna. Napis obok niej głosi, że {2|drugiego} listopada {1830|tysiąc osiemset trzydziestego} roku Chopin pożegnał tu przyjaciół i na zawsze wyjechał z Polski. Miała tu stać Żółta Karczma. Badacz Chopina Piotr Mysłakowski uważa jednak, że to za daleko od rogatki, gdzie czekał dyliżans. Data się więc zgadza, a adres raczej nie.",
+    "en": "This is a music school. An inscription next to it says that here, on the {2nd|second} of November {1830|eighteen thirty}, Chopin said goodbye to his friends and left Poland for good. Tradition puts a yellow tavern here. The Chopin scholar Piotr Mysłakowski thinks that was too far from the toll gate where he caught the mail coach, and prefers an inn closer to town. So the date is right. The address probably is not."
+  },
+  "claims": [
+    {
+      "id": "chopin-napis",
+      "text": "The inscription says that on this spot on 2 November 1830 Fryderyk Chopin said goodbye to his friends, leaving his home and Poland for ever.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.openstreetmap.org/node/2221720956",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "chopin-karczma",
+      "text": "Local tradition places the farewell at the Żółta Karczma (yellow tavern) on Połczyńska, marked by a plaque.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://tustolica.pl/zycie-przed-wielka-plyta-czyli-skad-sie-wziely-jelonki_74363",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "chopin-myslakowski",
+      "text": "Piotr Mysłakowski argues that the tavern on Połczyńska was too far from the Wola tollhouse and that the group waited at the Pod Wolą inn, now the corner of Wolska and Młynarska.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://greatcomposers.nifc.pl/en/chopin/catalogs/places/201",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "chopin-wyjazd",
+      "text": "Chopin boarded the mail coach at the Wola tollhouse on the evening of 2 November 1830 and never returned to Poland.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://greatcomposers.nifc.pl/en/chopin/catalogs/places/201",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "szkola-polczynska",
+      "text": "The Chopin music school complex has had a second site at Połczyńska 56 since November 2014.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.gov.pl/web/zpsmwarszawa/historia-szkoly",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "chopin-tradycja-2",
+      "text": "A local history of Jelonki also places the yellow tavern and the commemorative plaque on Połczyńska.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://polczynska.wordpress.com/wp-content/uploads/2011/10/jelonki-historia_01.pdf",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "szkola-dzis",
+      "text": "The music school at Połczyńska 56 is in use: a school concert was held there on 27 May 2026.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.gov.pl/web/zpsmwarszawa/27052026-koncert-scena-jazzowa-bednarskiej",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-713-716-west",
+    "lines": [
+      "713",
+      "716"
+    ],
+    "mode": "bus",
+    "poi": "poi-chopin-karczma",
+    "heardAt": {
+      "lat": 52.21796,
+      "lon": 20.907,
+      "heading": 249
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.2182,
+        "lon": 20.9063,
+        "what": "the music school at Połczyńska 56, with the Chopin inscription behind it"
+      }
+    ]
+  }
+}

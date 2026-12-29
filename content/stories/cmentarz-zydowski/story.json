@@ -1,0 +1,64 @@
+{
+  "id": "cmentarz-zydowski",
+  "group": "cmentarz-zydowski",
+  "name": {
+    "pl": "Cmentarz Żydowski",
+    "en": "The Jewish Cemetery"
+  },
+  "place": {
+    "lat": 52.247,
+    "lon": 20.9768
+  },
+  "pointsAt": true,
+  "reachM": 120,
+  "priority": 90,
+  "tone": "memorial",
+  "text": {
+    "pl": "Cmentarz żydowski przy Okopowej założono w {1806|tysiąc osiemset szóstym} roku. Jest na nim około dwustu tysięcy nagrobków. Są też mogiły zbiorowe z getta. Leży w nich od kilkunastu do kilkudziesięciu tysięcy ludzi, bez nazwisk. Dokładne granice tych mogił ustalono dopiero w {2021|dwa tysiące dwudziestym pierwszym} roku.",
+    "en": "The Jewish cemetery on Okopowa was founded in {1806|eighteen oh six} and has about two hundred thousand gravestones. It also holds mass graves from the ghetto. The estimates run from over ten thousand to several tens of thousands of people, without names. The exact outline of those graves was only established in {2021|twenty twenty-one}."
+  },
+  "claims": [
+    {
+      "id": "cmentarz-okopowa",
+      "text": "The cemetery has about 200,000 gravestones.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Cmentarz_żydowski_w_Warszawie_(Wola)",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "cmentarz-1806",
+      "text": "The cemetery was founded in 1806.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Cmentarz_%C5%BCydowski_w_Warszawie_(Wola)",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "mogily",
+      "text": "The mass graves hold from a dozen or so to several dozen thousand people; their exact boundaries were established in 2021.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://dzieje.pl/dziedzictwo-kulturowe/monument-upamietniajacy-masowe-groby-na-cmentarzu-zydowskim-w-warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-cmentarz-zydowski",
+    "heardAt": {
+      "lat": 52.24454,
+      "lon": 20.97753,
+      "heading": 347
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.247,
+        "lon": 20.9755,
+        "what": "Jewish cemetery on Okopowa"
+      }
+    ]
+  }
+}

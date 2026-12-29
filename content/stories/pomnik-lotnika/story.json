@@ -1,0 +1,78 @@
+{
+  "id": "pomnik-lotnika",
+  "group": "pomnik-lotnika",
+  "name": {
+    "pl": "Pomnik Lotnika",
+    "en": "The Airman"
+  },
+  "place": {
+    "lat": 52.21634,
+    "lon": 20.98833
+  },
+  "pointsAt": true,
+  "reachM": 130,
+  "priority": 75,
+  "tone": "standard",
+  "text": {
+    "pl": "Na rondzie stoi brązowy lotnik ze śmigłem. To rekonstrukcja. Pierwszy pomnik odsłonięto w {1932|tysiąc dziewięćset trzydziestym drugim} roku na placu Unii Lubelskiej. W czasie okupacji Jan Bytnar, „Rudy” z „Kamieni na szaniec”, wymalował na cokole kotwicę, znak Polski Walczącej. W {1944|czterdziestym czwartym} pomnik zniszczyli Niemcy. Ten patrzy w głąb alei Żwirki i Wigury.",
+    "en": "On the roundabout stands a bronze airman holding a propeller. He is a reconstruction. The first one was unveiled in another square in {1932|nineteen thirty-two}. During the occupation Jan Bytnar, a young Scout, painted the sign of the Polish underground, an anchor, on its plinth. In {1944|nineteen forty-four} the Germans destroyed the statue. The new one looks down the avenue called Żwirki i Wigury, towards whoever is arriving."
+  },
+  "claims": [
+    {
+      "id": "lotnik-first",
+      "text": "The original by Edward Wittig was unveiled on plac Unii Lubelskiej on 11 November 1932 and destroyed by the Germans in 1944.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pomnik_Lotnika_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "lotnik-anchor",
+      "text": "In 1942 the Fighting Poland anchor was painted on the plinth by Jan Bytnar “Rudy”; this article also credits Jan Gut.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pomnik_Lotnika_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "lotnik-new",
+      "text": "The reconstruction was unveiled on 9 September 1967 and faces ul. Żwirki i Wigury.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pomnik_Lotnika_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "lotnik-sign",
+      "text": "The kotwica (anchor) was the emblem of the Polish Underground State and the Home Army.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Kotwica",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "lotnik-anchor-pap",
+      "text": "On the eve of 3 May 1942 Jan Bytnar, a Scout of the Szare Szeregi, drew a large anchor, the Fighting Poland sign, on the plinth of the Airman monument.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://dzieje.pl/node/12547",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-175-centre",
+    "lines": [
+      "175"
+    ],
+    "mode": "bus",
+    "poi": "poi-pomnik-lotnika",
+    "heardAt": {
+      "lat": 52.21502,
+      "lon": 20.98891,
+      "heading": 20
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2163357,
+        "lon": 20.9883315,
+        "what": "the Airman monument on the roundabout"
+      }
+    ]
+  }
+}

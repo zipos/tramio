@@ -1,0 +1,71 @@
+{
+  "id": "brzeska",
+  "group": "brzeska",
+  "name": {
+    "pl": "Skwer Jolanty Brzeskiej",
+    "en": "Jolanta Brzeska Square"
+  },
+  "place": {
+    "lat": 52.2059,
+    "lon": 21.04226
+  },
+  "pointsAt": false,
+  "reachM": 120,
+  "priority": 66,
+  "tone": "memorial",
+  "text": {
+    "pl": "Skwer Jolanty Brzeskiej jest tuż obok, za blokami. Mieszkała niedaleko, w kamienicy oddanej spadkobiercom dawnych właścicieli. Broniła lokatorów przed eksmisją. Pierwszego marca {2011|dwa tysiące jedenastego} roku wyszła z domu. Jej spalone ciało znaleziono w Lesie Kabackim. Śledztwo umorzono dwa razy. Nie ustalono, jak zginęła.",
+    "en": "A small square behind the blocks here is named after Jolanta Brzeska. She lived nearby, in a building returned to the heirs of its former owners, and she helped tenants resist eviction. On the first of March {2011|twenty eleven} she left her flat. Her burned body was found in the Kabaty Forest. The investigation has been closed twice. How she died has not been established."
+  },
+  "claims": [
+    {
+      "id": "brzeska-zycie",
+      "text": "Brzeska lived at Nabielaka 9, in a building returned to the heirs of its former owners, and co-founded a tenants' association.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Jolanta_Brzeska",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "brzeska-smierc",
+      "text": "She left home on 1 March 2011 and her burned body was found in the Kabaty Forest.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Jolanta_Brzeska",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "brzeska-skwer",
+      "text": "The square at Zakrzewska and Iwicka was opened on 1 March 2017.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Jolanta_Brzeska",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "brzeska-umorzenie",
+      "text": "The investigation was discontinued on 8 April 2013 (killer not found) and again on 28 October 2024, when the Gdańsk regional prosecutor concluded that neither murder, suicide nor an accident could be confirmed or ruled out.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.gov.pl/web/pr-gdansk/sledztwo-w-sprawie-smierci-jolanty-brzeskiej--umorzone",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-brzeska",
+    "heardAt": {
+      "lat": 52.20678,
+      "lon": 21.04346,
+      "heading": 269
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2059,
+        "lon": 21.04226,
+        "what": "Jolanta Brzeska square, Zakrzewska and Iwicka"
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "palacyk-michla",
+  "group": "palacyk-michla",
+  "name": {
+    "pl": "Pałacyk Michla",
+    "en": "Michler’s \"palace\""
+  },
+  "place": {
+    "lat": 52.23454,
+    "lon": 20.97047
+  },
+  "pointsAt": true,
+  "reachM": 60,
+  "priority": 80,
+  "tone": "standard",
+  "text": {
+    "pl": "Ten kamień stoi w miejscu Pałacyku Michla, tego z powstańczej piosenki. Pałacu nigdy tu nie było. Kupiec Karol Michler miał na tej działce młyn parowy, makaroniarnię i piekarnię, a od ulicy postawił kamienicę z ambicjami. Piątego sierpnia {1944|tysiąc dziewięćset czterdziestego czwartego} roku żołnierze batalionu Parasol odparli stąd kilka ataków wspieranych przez czołgi. Budynek zburzono. Piosenka została.",
+    "en": "This stone marks Michler's Palace, known to Poles from a song of the {1944|nineteen forty-four} Uprising. It was never a palace. Karol Michler had a steam mill, a pasta factory and a bakery here, and hid them behind an apartment house with ambitions. On the fifth of August insurgents of the Parasol battalion beat back several attacks from it, tanks included. The house was destroyed. The song was not."
+  },
+  "claims": [
+    {
+      "id": "palacyk-michla-1",
+      "text": "At Wolska 40 the merchant Karol Michler had a steam mill, a pasta factory, a starch works and a bakery, with an eclectic tenement resembling a small palace on the street side.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pa%C5%82acyk_Michlera_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "palacyk-michla-2",
+      "text": "On 5 August 1944 soldiers of the Parasol battalion repelled several German attacks supported by tanks from the building; it was later destroyed.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pa%C5%82acyk_Michlera_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "palacyk-michla-3",
+      "text": "Józef Szczepański 'Ziutek' commemorated the defence in the song 'Pałacyk Michla'; a memorial to the defenders was unveiled on the site in 2007.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pa%C5%82acyk_Michlera_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-13-east",
+    "lines": [
+      "13"
+    ],
+    "mode": "tram",
+    "poi": "poi-palacyk-michla",
+    "heardAt": {
+      "lat": 52.2341,
+      "lon": 20.96939,
+      "heading": 72
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2345406,
+        "lon": 20.9704712,
+        "what": "the memorial stone on the site of Michler's palace, Wolska 40"
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "swietojerska",
+  "group": "swietojerska",
+  "name": {
+    "pl": "Ambasada Chin",
+    "en": "The Chinese embassy"
+  },
+  "place": {
+    "lat": 52.2503,
+    "lon": 21.0027
+  },
+  "pointsAt": true,
+  "reachM": 120,
+  "priority": 65,
+  "tone": "standard",
+  "text": {
+    "pl": "Ambasada Chin, z lat pięćdziesiątych. Stara Warszawa styka się tu z czymś zupełnie innym: z Muranowem, dzielnicą, której w {1945|tysiąc dziewięćset czterdziestym piątym} roku po prostu nie było.",
+    "en": "The Chinese embassy, from the fifties. Here old Warsaw meets something entirely different: Muranów, a district that, in {1945|nineteen forty-five}, simply did not exist."
+  },
+  "claims": [
+    {
+      "id": "ambasada-chin",
+      "text": "The Chinese embassy along Świętojerska was built 1956-1959 to a design by Romuald Gutt.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_%C5%9Awi%C4%99tojerska_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "muranow-zrownany",
+      "text": "Muranów was completely levelled during the war.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Muran%C3%B3w",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-swietojerska",
+    "heardAt": {
+      "lat": 52.24981,
+      "lon": 21.00302,
+      "heading": 238
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.25021,
+        "lon": 21.00351,
+        "what": "Chinese embassy"
+      }
+    ]
+  }
+}

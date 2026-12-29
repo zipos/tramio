@@ -1,0 +1,64 @@
+{
+  "id": "zacheta-2",
+  "group": "zacheta",
+  "name": {
+    "pl": "Zachęta",
+    "en": "Zachęta"
+  },
+  "place": {
+    "lat": 52.23929,
+    "lon": 21.01146
+  },
+  "pointsAt": true,
+  "reachM": 100,
+  "priority": 80,
+  "tone": "standard",
+  "text": {
+    "pl": "Zachęta to galeria sztuki. Szesnastego grudnia {1922|tysiąc dziewięćset dwudziestego drugiego} roku zwiedzał tu wystawę Gabriel Narutowicz, pierwszy prezydent Polski. Malarz Eligiusz Niewiadomski strzelił do niego trzy razy. Od zaprzysiężenia minęło pięć dni. Galeria działa dalej w tym samym budynku, a jedna z jej sal nosi imię prezydenta.",
+    "en": "The Zachęta is an art gallery. On the sixteenth of December {1922|nineteen twenty-two} Gabriel Narutowicz, the first president of Poland, was looking round an exhibition here when a painter, Eligiusz Niewiadomski, shot him three times. He had been sworn in five days earlier. The gallery is still in the same building, and one of its rooms carries his name."
+  },
+  "claims": [
+    {
+      "id": "narutowicz",
+      "text": "Gabriel Narutowicz, the first president, was shot three times by Eligiusz Niewiadomski at the opening of the annual salon at the Zachęta on 16 December 1922.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Zamach_na_Gabriela_Narutowicza",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "zaprzysiezenie",
+      "text": "He was sworn in on 11 December 1922.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Zamach_na_Gabriela_Narutowicza",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "sala",
+      "text": "A plaque over the entrance to the Narutowicz room was unveiled in 2000.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Zach%C4%99ta_Narodowa_Galeria_Sztuki",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-zacheta",
+    "heardAt": {
+      "lat": 52.23816,
+      "lon": 21.01289,
+      "heading": 357
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.23919,
+        "lon": 21.01188,
+        "what": "Zachęta National Gallery of Art"
+      }
+    ]
+  }
+}

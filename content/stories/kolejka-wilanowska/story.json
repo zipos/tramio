@@ -1,0 +1,64 @@
+{
+  "id": "kolejka-wilanowska",
+  "group": "kolejka-wilanowska",
+  "name": {
+    "pl": "Kolejka wilanowska",
+    "en": "The Wilanów railway"
+  },
+  "place": {
+    "lat": 52.18473,
+    "lon": 21.06685
+  },
+  "pointsAt": true,
+  "reachM": 80,
+  "priority": 62,
+  "tone": "standard",
+  "text": {
+    "pl": "Lokomotywa, trochę w głębi, to pomnik kolejki wilanowskiej, która w {1891|tysiąc osiemset dziewięćdziesiątym pierwszym} roku zaczynała jako konna, dla ludzi jadących za miasto na letnisko. Kiedy Powsińską przebito przez sąsiedni fort, pociągi dalej grzecznie go objeżdżały, ulicą Okrężną. Przestały w {1957|tysiąc dziewięćset pięćdziesiątym siódmym}.",
+    "en": "The locomotive set back from the road commemorates the Wilanów railway, which began in {1891|eighteen ninety-one} with horses, taking people out of town to their summer lodgings. When Powsińska Street was cut through the fort next door, the trains politely went on driving round it, along Okrężna, a name that means roughly Roundabout Street. They stopped in {1957|nineteen fifty-seven}."
+  },
+  "claims": [
+    {
+      "id": "pomnik-lokomotywy",
+      "text": "A locomotive monument by Jarosław Urbański on Okrężna commemorates the railway.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Kolej_wilanowska",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "konna-1891",
+      "text": "The line opened on 16 May 1891 as a horse railway, linked to the fashion for suburban summer resorts.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Kolej_wilanowska",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "okrezna",
+      "text": "Even after the street was cut through the fort, trains went round it along Okrężna until 19 July 1957.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Powsi%C5%84ska_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-kolejka-wilanowska",
+    "heardAt": {
+      "lat": 52.18385,
+      "lon": 21.06717,
+      "heading": 327
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.18473,
+        "lon": 21.06685,
+        "what": "locomotive monument on Okrężna"
+      }
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "fort-chrzanow",
+  "group": "fort-chrzanow",
+  "name": {
+    "pl": "Fort Chrzanów",
+    "en": "Fort Chrzanów"
+  },
+  "place": {
+    "lat": 52.2185,
+    "lon": 20.89184
+  },
+  "pointsAt": false,
+  "reachM": 260,
+  "along": [
+    [
+      52.21645,
+      20.8955
+    ],
+    [
+      52.21647,
+      20.8918
+    ],
+    [
+      52.21647,
+      20.888
+    ]
+  ],
+  "priority": 70,
+  "tone": "standard",
+  "text": {
+    "pl": "W głębi, za blokami, ukrywa się Fort Chrzanów. Rosjanie zbudowali go w latach osiemdziesiątych {XIX|dziewiętnastego} wieku, żeby bronił tej szosy i linii kolejowej. Szosa ma się dobrze. Fort po wojnie był przetwórnią mięsa i magazynem, potem opustoszał, a na jego tyłach wyrosło osiedle. Nazywa się oczywiście Fort Chrzanów.",
+    "en": "Well back from the road, hidden behind the flats, is Fort Chrzanów. The Russian army built it in the {1880s|eighteen eighties} to defend this road and the railway. The road is doing well. The fort became a meat-processing plant after the war, then a warehouse, and now stands empty. A housing estate has gone up at its back door. It is called, naturally, Fort Chrzanów."
+  },
+  "claims": [
+    {
+      "id": "chrzanow-cel",
+      "text": "Fort IV Chrzanów was built in 1883-1890 to defend the road towards Poznań and the railway line.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Fort_IV_Twierdzy_Warszawa",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "chrzanow-po-wojnie",
+      "text": "After the war it housed a meat-processing plant and a technical store; today the fort is abandoned.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Fort_IV_Twierdzy_Warszawa",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "chrzanow-osiedle",
+      "text": "A housing estate named Fort Chrzanów was built in the gorge (rear) of the fort on Kopalniana.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Fort_IV_Twierdzy_Warszawa",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-713-716-east",
+    "lines": [
+      "713",
+      "716"
+    ],
+    "mode": "bus",
+    "poi": "poi-fort-chrzanow",
+    "heardAt": {
+      "lat": 52.21636,
+      "lon": 20.89286,
+      "heading": 95
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2185,
+        "lon": 20.89184,
+        "what": "the near edge of Fort Chrzanów, behind the housing"
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "filtry",
+  "group": "filtry",
+  "name": {
+    "pl": "Filtry",
+    "en": "The Filters"
+  },
+  "place": {
+    "lat": 52.22,
+    "lon": 20.993
+  },
+  "pointsAt": true,
+  "reachM": 270,
+  "priority": 75,
+  "tone": "standard",
+  "text": {
+    "pl": "Za ogrodzeniem są warszawskie Filtry. Najciekawsza część jest przykryta ziemią: ceglane sklepienia na granitowych filarach, a pod nimi piasek. Woda przesącza się przez niego w tempie około dziesięciu centymetrów na godzinę. Pierwsza popłynęła do miasta w lipcu {1886|tysiąc osiemset osiemdziesiątego szóstego} roku. Po upadku powstania Niemcy urządzili na tych złożach stajnie.",
+    "en": "Behind the fence are the Filters, Warsaw's waterworks, designed by the British engineer William Lindley and his son. The best part is under earth: brick vaults on granite pillars, and beneath them, beds of sand. Water sinks through at about ten centimetres an hour. The first of it reached the city in {1886|eighteen eighty-six}. After the Uprising of {1944|nineteen forty-four}, the Germans stabled horses on the filter beds."
+  },
+  "claims": [
+    {
+      "id": "filtry-vaults",
+      "text": "The slow filters lie under earth mounds; granite pillars carry their brick vaults.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Filtry_Lindleya",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "filtry-rate",
+      "text": "Slow filtration runs at about 10 cm of water column an hour, and slow filters are still part of the process.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Filtry_Lindleya",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "filtry-1886",
+      "text": "The first filtered water reached Warsaw homes on 3 July 1886; the works were designed by William Lindley and his son William Heerlein Lindley.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Filtry_Lindleya",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "filtry-horses",
+      "text": "After the Uprising fell, the Germans set up horse stables on the beds of the slow filters.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Filtry_Lindleya",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "filtry-lindley",
+      "text": "William Lindley was a British engineer born in London.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/William_Lindley",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-175-centre",
+    "lines": [
+      "175"
+    ],
+    "mode": "bus",
+    "poi": "poi-filtry",
+    "heardAt": {
+      "lat": 52.21835,
+      "lon": 20.99009,
+      "heading": 2
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.2195449,
+        "lon": 20.9902305,
+        "what": "ozonation building of the Filters waterworks"
+      }
+    ]
+  }
+}

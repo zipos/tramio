@@ -1,0 +1,79 @@
+{
+  "id": "mis",
+  "group": "mis",
+  "name": {
+    "pl": "Glinianki Sznajdra i Miś",
+    "en": "The pond from Teddy Bear"
+  },
+  "place": {
+    "lat": 52.21872,
+    "lon": 20.91179
+  },
+  "pointsAt": true,
+  "reachM": 80,
+  "priority": 85,
+  "tone": "standard",
+  "text": {
+    "pl": "Glinianki Sznajdra to zalany dół po cegielni. W ostatniej scenie „Misia” Barei wpada do nich słomiany olbrzym, który urwał się ze śmigłowca. W {2011|dwa tysiące jedenastym} roku na wodzie stanęła jego replika. Nie minął rok i ktoś ją spalił. Następną, przy Górczewskiej, też. Teraz pilnuje tu miś mały, metalowy i z cegłą w łapie.",
+    "en": "This is a flooded pit from an old brickworks. Poles know it from the last scene of Miś, or Teddy Bear, a cult comedy about life under communism: a giant straw bear breaks loose from a helicopter and drops into this pond. In {2011|twenty eleven} a replica was put on the water. Somebody burned it within a year, and its successor went the same way. The bear here now is small, made of metal, and holds a brick."
+  },
+  "claims": [
+    {
+      "id": "mis-scena",
+      "text": "The final scene of Miś was filmed at Glinianki Sznajdra; the straw bear breaks away from a helicopter and falls into the pond.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Glinianki_Sznajdra",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "mis-film",
+      "text": "Miś is a 1981 comedy by Stanisław Bareja satirising everyday life in communist Poland, now a cult film.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Mi%C5%9B_(film)",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "mis-replika",
+      "text": "A replica stood on the pond from September 2011 and was burned on the night of 10 to 11 July 2012.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://tustolica.pl/krotka-historia-misia-na-bemowie_62459",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "mis-druga",
+      "text": "The rebuilt bear, placed on Górczewska, was burned again in January 2013.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://tvnwarszawa.tvn24.pl/informacje,news,mis-z-misia-znowu-splonal,72647.html",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "mis-sznajdus",
+      "text": "A small metal bear figure called Sznajduś, holding a brick, stands at Glinianki Sznajdra and commemorates the Schneider brickworks.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://bemowo.um.warszawa.pl/-/bemowo-wita-nowe-bemisie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-713-716-west",
+    "lines": [
+      "713",
+      "716"
+    ],
+    "mode": "bus",
+    "poi": "poi-mis",
+    "heardAt": {
+      "lat": 52.21921,
+      "lon": 20.91226,
+      "heading": 249
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.21872,
+        "lon": 20.91179,
+        "what": "the near edge of the Glinianki Sznajdra pond"
+      }
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "kaweczynska",
+  "group": "kaweczynska",
+  "name": {
+    "pl": "Zajezdnia i przystanek wiedeński",
+    "en": "The depot and the Viennese stop"
+  },
+  "place": {
+    "lat": 52.2561,
+    "lon": 21.0541
+  },
+  "pointsAt": true,
+  "reachM": 110,
+  "priority": 68,
+  "tone": "standard",
+  "text": {
+    "pl": "Zajezdnia Praga stoi na Szmulowiźnie, nazwanej od Szmula Zbytkowera, żydowskiego kupca i bankiera z czasów ostatniego króla. W czasie wojny Niemcy wysadzili część zajezdni, ale domy przy Kawęczyńskiej przetrwały. Na przystanku Wojnicka jezdnia się podnosi, żeby z ulicy łatwiej było wsiąść do tramwaju. To przystanek wiedeński, jeden z pierwszych w Warszawie, z {2013|dwa tysiące trzynastego} roku.",
+    "en": "The Praga tram depot stands in Szmulowizna, a neighbourhood named after Szmul Zbytkower, a Jewish merchant and banker favoured by the last king of Poland. The Germans blew up part of the depot in the war, but the houses on Kawęczyńska Street survived. At the Wojnicka stop the road surface rises, so that boarding from the street is easier. This is a Viennese stop, among the first in Warsaw, built in {2013|twenty thirteen}."
+  },
+  "claims": [
+    {
+      "id": "kaweczynska-1",
+      "text": "Szmulowizna takes its name from its owner Szmul (Samuel) Zbytkower, a Jewish merchant and banker, protégé of King Stanisław August Poniatowski.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Szmulowizna",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "kaweczynska-2",
+      "text": "In the Second World War the buildings of Kawęczyńska Street survived, but the Germans blew up part of the tram depot.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Kaw%C4%99czy%C5%84ska_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "kaweczynska-3",
+      "text": "The Viennese stops built on Kawęczyńska Street in 2013 were the first in Warsaw; the roadway is raised at the stop, which makes boarding easier.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Kaw%C4%99czy%C5%84ska_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "kaweczynska-4",
+      "text": "One of them is Wojnicka 02, the stop towards the basilica.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.rynek-kolejowy.pl/wiadomosci/pierwsze-przystanki-wiedenskie-w-warszawie-152424.html",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-13-east",
+    "lines": [
+      "13"
+    ],
+    "mode": "tram",
+    "poi": "poi-kaweczynska",
+    "heardAt": {
+      "lat": 52.25517,
+      "lon": 21.05346,
+      "heading": 334
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.2559776,
+        "lon": 21.053505,
+        "what": "the Praga tram depot"
+      }
+    ]
+  }
+}

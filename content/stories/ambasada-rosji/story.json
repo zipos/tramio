@@ -1,0 +1,64 @@
+{
+  "id": "ambasada-rosji",
+  "group": "ambasada-rosji",
+  "name": {
+    "pl": "Ambasada na wzgórzu",
+    "en": "The embassy on the hill"
+  },
+  "place": {
+    "lat": 52.21043,
+    "lon": 21.02631
+  },
+  "pointsAt": true,
+  "reachM": 160,
+  "priority": 70,
+  "tone": "standard",
+  "text": {
+    "pl": "Za ogrodzeniem jest ambasada Rosji. Stoi w parku, na sztucznym wzgórzu. Budowano ją w połowie lat pięćdziesiątych z materiałów przywiezionych ze Związku Radzieckiego, a robotników przysłano z budowy Pałacu Kultury. Pałac był darem dla narodu polskiego. Tutaj ta sama ekipa pracowała już na swoim.",
+    "en": "Behind the fence is the Russian embassy. It stands in a park, on an artificial hill. It was built in the mid-{1950s|nineteen fifties}, out of materials brought in from the Soviet Union, by workers sent over from another building site, the Palace of Culture. The palace was a gift to the Polish nation. Here the same crew was working for itself."
+  },
+  "claims": [
+    {
+      "id": "construction",
+      "text": "The embassy at Belwederska 49 was built in 1954–1955; materials were brought from the USSR, as were 500 Russian workers seconded from the construction of the Palace of Culture and Science.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ambasada_Rosji_w_Polsce",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "hill",
+      "text": "The building stands on top of an artificial hill in a 4-hectare park.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ambasada_Rosji_w_Polsce",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "gift",
+      "text": "The Palace of Culture was “a gift of the Soviet nation to the Polish nation”.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pa%C5%82ac_Kultury_i_Nauki",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-11-south",
+    "lines": [
+      "11"
+    ],
+    "mode": "tram",
+    "poi": "poi-ambasada-rosji",
+    "heardAt": {
+      "lat": 52.20923,
+      "lon": 21.02593,
+      "heading": 148
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.209041,
+        "lon": 21.0266424,
+        "what": "the grounds of the Russian embassy, seen from Spacerowa"
+      }
+    ]
+  }
+}

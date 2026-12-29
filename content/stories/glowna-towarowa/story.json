@@ -1,0 +1,79 @@
+{
+  "id": "glowna-towarowa",
+  "group": "glowna-towarowa",
+  "name": {
+    "pl": "Warszawa Główna Towarowa",
+    "en": "The goods station"
+  },
+  "place": {
+    "lat": 52.2222,
+    "lon": 20.9248
+  },
+  "pointsAt": false,
+  "reachM": 60,
+  "priority": 65,
+  "tone": "standard",
+  "text": {
+    "pl": "Tory pod wiaduktem prowadzą do stacji Warszawa Główna Towarowa, swego czasu największej w mieście. Mało kto na niej był, bo pociągi pasażerskie trafiają tam tylko wyjątkowo. Wagony wpychano na górkę rozrządową i puszczano w dół, a one własnym ciężarem zjeżdżały na właściwy tor i ustawiały się w nowy pociąg.",
+    "en": "The tracks under this viaduct lead to Warszawa Główna Towarowa, the main goods station, once the largest railway station in Warsaw. Few people have ever seen it, since passenger trains go there only on rare occasions. Wagons were pushed up a small artificial hill and let go, and rolled down under their own weight onto the correct track to make up a new train."
+  },
+  "claims": [
+    {
+      "id": "towarowa-linia-509",
+      "text": "Railway line 509 runs from Warszawa Główna Towarowa to Warszawa Gdańska and passes under Połczyńska here.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Linia_kolejowa_nr_509",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "towarowa-najwieksza",
+      "text": "Warszawa Główna Towarowa was a marshalling yard with a hump and was the largest railway station in Warsaw.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Warszawa_G%C5%82%C3%B3wna_Towarowa",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "towarowa-pasazerowie",
+      "text": "The station handles mainly goods traffic; passenger trains run there only exceptionally.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Warszawa_G%C5%82%C3%B3wna_Towarowa",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "towarowa-gorka",
+      "text": "A hump yard sorts wagons by gravity: they roll down from a raised track onto the sorting tracks to form trains.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/G%C3%B3rka_rozrz%C4%85dowa",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "towarowa-gorka-2013",
+      "text": "The yard was once the largest marshalling station in Warsaw; its hump was switched off at the end of 2013.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://iwaw.pl/obiekt.php?p=8010731775",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-713-716-east",
+    "lines": [
+      "713",
+      "716"
+    ],
+    "mode": "bus",
+    "poi": "poi-glowna-towarowa",
+    "heardAt": {
+      "lat": 52.22195,
+      "lon": 20.92445,
+      "heading": 69
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.22032,
+        "lon": 20.92442,
+        "what": "the tracks running from the viaduct to the goods station"
+      }
+    ]
+  }
+}

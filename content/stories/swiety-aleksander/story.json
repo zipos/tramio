@@ -1,0 +1,57 @@
+{
+  "id": "swiety-aleksander",
+  "group": "swiety-aleksander",
+  "name": {
+    "pl": "Kościół św. Aleksandra",
+    "en": "St Alexander's church"
+  },
+  "place": {
+    "lat": 52.2291,
+    "lon": 21.02238
+  },
+  "pointsAt": true,
+  "reachM": 100,
+  "priority": 74,
+  "tone": "standard",
+  "text": {
+    "pl": "Na środku placu stoi kościół świętego Aleksandra. Imię ma po carze. Gdy Aleksander Pierwszy przyjechał w {1815|tysiąc osiemset piętnastym} roku, miasto zbierało na bramę triumfalną, a on kazał za te pieniądze zbudować kościół. Po ostatniej wojnie odbudowano go w pierwotnej, mniejszej wersji. Jedna z nowszych wież przetrwała bomby. Rozebrano ją.",
+    "en": "In the middle of the square is Saint Alexander's church. The name is really a tsar's. When Alexander the First came in {1815|eighteen fifteen}, the city wanted to give him a triumphal arch; he told them to spend the money on a church. After the last war it was rebuilt in its first, smaller form. One of the later towers had survived the bombs. It was pulled down."
+  },
+  "claims": [
+    {
+      "id": "car-aleksander",
+      "text": "The dedication commemorates Tsar Alexander I, who came in November 1815 and ordered money collected for a triumphal gate and monument to be spent on a church.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Aleksandra_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "aleksander-odbudowa",
+      "text": "Bombed in September 1944, it was rebuilt in 1949-1952 as it had looked before the nineteenth-century enlargement; the surviving left tower was demolished in 1951.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Aleksandra_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-swiety-aleksander",
+    "heardAt": {
+      "lat": 52.22917,
+      "lon": 21.02202,
+      "heading": 180
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.22913,
+        "lon": 21.02253,
+        "what": "St Alexander's church"
+      }
+    ]
+  }
+}

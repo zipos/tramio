@@ -1,0 +1,86 @@
+{
+  "id": "fort-wola",
+  "group": "fort-wola",
+  "name": {
+    "pl": "Fort Wola",
+    "en": "Fort Wola"
+  },
+  "place": {
+    "lat": 52.22387,
+    "lon": 20.92644
+  },
+  "pointsAt": true,
+  "reachM": 180,
+  "priority": 70,
+  "tone": "standard",
+  "text": {
+    "pl": "To centrum handlowe nazywa się Fort Wola, a stoi akurat tam, gdzie fort nie chciał mieć niczego. To jego esplanada: pole przed wałami, puste po to, żeby obrońcy widzieli, do kogo strzelają. Sam fort, część rosyjskiej twierdzy, leżał kawałek dalej. Rozebrano go, a cegły przydały się między innymi na mur Cmentarza Wolskiego.",
+    "en": "This shopping centre is called Fort Wola, and it stands exactly where the fort wanted nothing at all. This was the esplanade, ground kept bare so that the defenders could see whom they were shooting at. The fort itself, part of the Russian fortress around Warsaw, lay a little farther off. It was pulled down, and some of its bricks went into the wall of the Wolski cemetery nearby."
+  },
+  "claims": [
+    {
+      "id": "fort-esplanada",
+      "text": "The Fort Wola shopping centre stands on the esplanade of the fort, not on the site of the fort, which lay between Człuchowska and the north-west edge of the Wolski cemetery.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Fort_W_Twierdzy_Warszawa",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "fort-twierdza",
+      "text": "The fort belonged to the inner ring of the Warsaw Fortress.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Fort_W_Twierdzy_Warszawa",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "fort-cegla",
+      "text": "Bricks from the demolished fort were used, among other things, for the wall of the Wolski cemetery.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Fort_W_Twierdzy_Warszawa",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "esplanada-znaczenie",
+      "text": "An esplanade was originally the undeveloped ground in front of fortifications, giving a clear view and field of fire.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Esplanada",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "twierdza-rosyjska",
+      "text": "The forts of the Warsaw Fortress were built for the army of the Russian Empire.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Twierdza_Warszawa",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "fort-centrum-dzis",
+      "text": "The rebuilt Fort Wola centre at Połczyńska 4 reopened on 16 February 2023 and still trades under that name.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://eurobuildcee.com/news/54439-fort-wola-powrocil",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-713-716-west",
+    "lines": [
+      "713",
+      "716"
+    ],
+    "mode": "bus",
+    "poi": "poi-fort-wola",
+    "heardAt": {
+      "lat": 52.22263,
+      "lon": 20.92672,
+      "heading": 249
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.22387,
+        "lon": 20.92644,
+        "what": "the Fort Wola shopping centre"
+      }
+    ]
+  }
+}

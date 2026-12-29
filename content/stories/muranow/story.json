@@ -1,0 +1,50 @@
+{
+  "id": "muranow",
+  "group": "muranow",
+  "name": {
+    "pl": "Muranów",
+    "en": "Muranów"
+  },
+  "place": {
+    "lat": 52.2482,
+    "lon": 20.9965
+  },
+  "pointsAt": false,
+  "reachM": 200,
+  "priority": 88,
+  "tone": "memorial",
+  "text": {
+    "pl": "Muranów. Osiedle, które nas teraz otacza, zbudowano na gruzach getta warszawskiego — dosłownie na nich. Gruzu było ponad trzy miliony metrów sześciennych, więc część domów postawiono na nim, wyżej niż ulica. Architekt Bohdan Lachert nie chciał tynkować ścian, żeby było widać, że są z gruzu. Potem je otynkowano.",
+    "en": "Muranów. The housing estate around us was built on the rubble of the Warsaw Ghetto — literally on it. There were more than three million cubic metres, so some of the blocks were set on top, higher than the street. Many of the walls are made of crushed rubble. The architect, Bohdan Lachert, wanted them left bare, so that people could see it. They were later plastered over."
+  },
+  "claims": [
+    {
+      "id": "gruz",
+      "text": "About 3-4 million cubic metres of rubble lay on some 200 hectares; part of the buildings stand on it, so the ground is raised.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Muran%C3%B3w",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "lachert",
+      "text": "Lachert used rubble-concrete blocks and wanted the first buildings left unplastered as a memorial; they were later plastered.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Muran%C3%B3w",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-muranow",
+    "heardAt": {
+      "lat": 52.24915,
+      "lon": 20.99721,
+      "heading": 262
+    },
+    "cues": []
+  }
+}

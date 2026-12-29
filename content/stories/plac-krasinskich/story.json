@@ -1,0 +1,84 @@
+{
+  "id": "plac-krasinskich",
+  "group": "plac-krasinskich",
+  "name": {
+    "pl": "Plac Krasińskich",
+    "en": "Plac Krasińskich"
+  },
+  "place": {
+    "lat": 52.2495,
+    "lon": 21.0048
+  },
+  "pointsAt": false,
+  "reachM": 100,
+  "along": [
+    [
+      52.24911,
+      21.00532
+    ],
+    [
+      52.24939,
+      21.0049
+    ],
+    [
+      52.25006,
+      21.00415
+    ]
+  ],
+  "priority": 82,
+  "tone": "standard",
+  "text": {
+    "pl": "Plac Krasińskich dzielą między siebie pomnik Powstania Warszawskiego, pałac Krasińskich i Sąd Najwyższy. Na kolumnach sądu wypisano maksymy prawnicze, po łacinie i po polsku. Ulica przechodzi pod samym gmachem, więc przez chwilę każdy autobus jedzie tu pod wymiarem sprawiedliwości.",
+    "en": "Plac Krasińskich is shared by the Warsaw Uprising monument, the Krasiński Palace and the Supreme Court. The columns of the court are inscribed with legal maxims, in Latin and in Polish. The street runs underneath the building itself, so for a few seconds every bus here passes below the highest court in the land."
+  },
+  "claims": [
+    {
+      "id": "sad-filary",
+      "text": "The Supreme Court building (1996-1999) stands on pillars inscribed with 86 legal maxims in Polish and Latin, and has a covered passage for the street.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Kompleks_Urbanistyczny_Wymiaru_Sprawiedliwo%C5%9Bci",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "pomnik-powstania",
+      "text": "The Warsaw Uprising Monument was unveiled on 1 August 1989.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pomnik_Powstania_Warszawskiego",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "palac-krasinskich",
+      "text": "The Krasiński Palace stands on the square.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Plac_Krasi%C5%84skich_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-plac-krasinskich",
+    "heardAt": {
+      "lat": 52.24911,
+      "lon": 21.00531,
+      "heading": 315
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.24932,
+        "lon": 21.00584,
+        "what": "Warsaw Uprising Monument"
+      },
+      {
+        "side": "left",
+        "lat": 52.24962,
+        "lon": 21.00369,
+        "what": "Krasiński Palace"
+      }
+    ]
+  }
+}

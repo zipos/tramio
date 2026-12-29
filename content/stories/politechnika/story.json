@@ -1,0 +1,64 @@
+{
+  "id": "politechnika",
+  "group": "politechnika",
+  "name": {
+    "pl": "Prezent od cara",
+    "en": "A gift from the tsar"
+  },
+  "place": {
+    "lat": 52.2205,
+    "lon": 21.0107
+  },
+  "pointsAt": true,
+  "reachM": 120,
+  "priority": 75,
+  "tone": "standard",
+  "text": {
+    "pl": "Przy placu stoi gmach główny Politechniki. W {1897|tysiąc osiemset dziewięćdziesiątym siódmym} roku car zgodził się, żeby Warszawa miała uczelnię techniczną. Milion rubli zebrali na nią Polacy, a działkę dało miasto. Rok później otwarto szkołę imienia Mikołaja Drugiego, z wykładami po rosyjsku. Był to więc prezent, za który obdarowani zapłacili sami.",
+    "en": "By the square stands the main building of the Warsaw University of Technology. In {1897|eighteen ninety-seven} the tsar agreed that Warsaw could have a technical college. Poles raised a million roubles for it, and the city gave the land. It opened the next year, named after Nicholas the Second, with all its lectures in Russian. As imperial gifts go, this one was paid for by the people who received it."
+  },
+  "claims": [
+    {
+      "id": "consent",
+      "text": "In 1897, during his stay in Warsaw, Nicholas II agreed to the creation of a technical college; Polish society raised a million roubles and the city gave a plot of about 7 hectares.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Politechnika_Warszawska",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "opened",
+      "text": "In September 1898 the Warsaw Polytechnic Institute of Emperor Nicholas II opened with Russian as the language of instruction.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Politechnika_Warszawska",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "main-building",
+      "text": "The main building at plac Politechniki 1 was built from July 1899 to 1901 to a design by Stefan Szyller.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Gmach_G%C5%82%C3%B3wny_Politechniki_Warszawskiej",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-11-south",
+    "lines": [
+      "11"
+    ],
+    "mode": "tram",
+    "poi": "poi-politechnika",
+    "heardAt": {
+      "lat": 52.22004,
+      "lon": 21.01155,
+      "heading": 92
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2205,
+        "lon": 21.0107,
+        "what": "the main building of the Warsaw University of Technology"
+      }
+    ]
+  }
+}

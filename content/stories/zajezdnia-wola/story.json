@@ -1,0 +1,64 @@
+{
+  "id": "zajezdnia-wola",
+  "group": "zajezdnia-wola",
+  "name": {
+    "pl": "Ostatni tramwaj konny",
+    "en": "The last horse tram"
+  },
+  "place": {
+    "lat": 52.2343,
+    "lon": 20.97278
+  },
+  "pointsAt": true,
+  "reachM": 90,
+  "priority": 70,
+  "tone": "standard",
+  "text": {
+    "pl": "To zajezdnia Wola. Pierwszy tramwaj elektryczny wyjechał w Warszawie w marcu {1908|tysiąc dziewięćset ósmego} roku. Do końca sierpnia konie zniknęły ze wszystkich linii oprócz jednej: stąd do cmentarza prawosławnego na Woli. Ile jeszcze wytrzymały, nie wiadomo. Jedne źródła podają {1914|tysiąc dziewięćset czternasty} rok, inne {1921|dwudziesty pierwszy}.",
+    "en": "This is the Wola tram depot. Warsaw's first electric tram ran in March {1908|nineteen oh eight}, and by the end of that August horses had vanished from every line but one: from here, on Młynarska Street, out to the Orthodox cemetery in Wola. How long they lasted is unclear. Some sources say {1914|nineteen fourteen}, others {1921|nineteen twenty-one}."
+  },
+  "claims": [
+    {
+      "id": "zajezdnia-wola-1",
+      "text": "Warsaw's first electric tram ran on 26 March 1908.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://dzieje.pl/rozmaitosci/stoleczne-tramwaje-maja-poltora-wieku",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "zajezdnia-wola-2",
+      "text": "By the end of August 1908 only one horse tram line was left, linking the depot on Młynarska Street with the Orthodox cemetery in Wola; sources differ on whether it ran until 1914, 1916 or 1921.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://dzieje.pl/rozmaitosci/stoleczne-tramwaje-maja-poltora-wieku",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "zajezdnia-wola-3",
+      "text": "The Orthodox cemetery lies on Wolska Street, around the church of St John Climacus at Wolska 140.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Cerkiew_%C5%9Bw._Jana_Klimaka_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-13-east",
+    "lines": [
+      "13"
+    ],
+    "mode": "tram",
+    "poi": "poi-zajezdnia-wola",
+    "heardAt": {
+      "lat": 52.23479,
+      "lon": 20.97226,
+      "heading": 68
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.2343016,
+        "lon": 20.9727829,
+        "what": "the Wola tram depot"
+      }
+    ]
+  }
+}

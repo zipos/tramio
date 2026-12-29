@@ -1,0 +1,57 @@
+{
+  "id": "okecie",
+  "group": "okecie",
+  "name": {
+    "pl": "Lotnisko na Okęciu",
+    "en": "The airport"
+  },
+  "place": {
+    "lat": 52.17077,
+    "lon": 20.97208
+  },
+  "pointsAt": false,
+  "reachM": 250,
+  "priority": 85,
+  "tone": "standard",
+  "text": {
+    "pl": "Okęcie miało być rozwiązaniem tymczasowym. W {1934|tysiąc dziewięćset trzydziestym czwartym} roku samoloty pasażerskie przeniesiono tu tylko do czasu, aż powstanie nowe lotnisko na Gocławiu, po drugiej stronie Wisły. Tymczasowość trwa do dziś.",
+    "en": "This airport was meant to be temporary. In {1934|nineteen thirty-four} passenger flights were moved here, to a settlement called Okęcie, only until a new airport could be built on the other side of the river. The arrangement still holds."
+  },
+  "claims": [
+    {
+      "id": "okecie-temporary",
+      "text": "Okęcie was meant as a temporary site for civil flights until a new airport at Gocław was built.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Lotnisko_Chopina_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "okecie-1934",
+      "text": "The passenger terminal at Okęcie opened on 29 April 1934 and took over traffic from the Mokotów airfield.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Lotnisko_Chopina_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "okecie-settlement",
+      "text": "The land for the airport was bought in 1924 in the settlement of Okęcie.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://dzieje.pl/node/157065",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-175-centre",
+    "lines": [
+      "175"
+    ],
+    "mode": "bus",
+    "poi": "poi-okecie",
+    "heardAt": {
+      "lat": 52.1701,
+      "lon": 20.97818,
+      "heading": 344
+    },
+    "cues": []
+  }
+}

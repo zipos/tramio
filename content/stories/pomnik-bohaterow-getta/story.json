@@ -1,0 +1,63 @@
+{
+  "id": "pomnik-bohaterow-getta",
+  "group": "polin",
+  "name": {
+    "pl": "Pomnik Bohaterów Getta",
+    "en": "The Ghetto Heroes Monument"
+  },
+  "place": {
+    "lat": 52.24974,
+    "lon": 20.99422
+  },
+  "pointsAt": true,
+  "reachM": 130,
+  "priority": 92,
+  "tone": "memorial",
+  "text": {
+    "pl": "Pomnik Bohaterów Getta stoi obok muzeum {POLIN|Polin}. Siódmego grudnia {1970|tysiąc dziewięćset siedemdziesiątego} roku kanclerz Niemiec Zachodnich {Willy Brandt|Wili Brant} złożył tu wieniec i niespodziewanie ukląkł na stopniach. Muzeum opowiada, jak polscy Żydzi żyli, a nie tylko jak umierali. Otwarto je w {2013|dwa tysiące trzynastym} roku.",
+    "en": "The Ghetto Heroes Monument stands next to the {POLIN|Poleen} museum. On the seventh of December {1970|nineteen seventy} the West German chancellor, Willy Brandt, laid a wreath here and then, without warning, knelt down on the steps. The museum tells how Polish Jews lived, and not only how they died. It opened in {2013|twenty thirteen}."
+  },
+  "claims": [
+    {
+      "id": "brandt",
+      "text": "On 7 December 1970 Willy Brandt unexpectedly knelt on the steps of the monument after laying a wreath.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pomnik_Bohater%C3%B3w_Getta_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "polin-2013",
+      "text": "The POLIN building was opened in April 2013; its core exhibition covers 1000 years of the history of Polish Jews.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Muzeum_Historii_%C5%BByd%C3%B3w_Polskich_Polin",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-pomnik-bohaterow-getta",
+    "heardAt": {
+      "lat": 52.24841,
+      "lon": 20.99263,
+      "heading": 71
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.24896,
+        "lon": 20.99299,
+        "what": "POLIN Museum"
+      },
+      {
+        "side": "left",
+        "lat": 52.24959,
+        "lon": 20.99423,
+        "what": "Ghetto Heroes Monument"
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "kapitulna",
+  "group": "kapitulna",
+  "name": {
+    "pl": "Mury Starego Miasta",
+    "en": "The Old Town walls"
+  },
+  "place": {
+    "lat": 52.2482,
+    "lon": 21.011
+  },
+  "pointsAt": true,
+  "reachM": 170,
+  "priority": 65,
+  "tone": "standard",
+  "text": {
+    "pl": "Mury obronne Starego Miasta stoją na końcu krótkich przecznic Miodowej. Przed wojną ginęły między kamienicami. Kiedy kamienice przepadły, postanowiono ich nie odbudowywać i odsłonić to, co stało za nimi.",
+    "en": "The defensive walls of the Old Town stand at the end of the short side streets off Miodowa. Before the war they were lost among tenement houses. When the houses were destroyed, the planners chose not to rebuild them, and left the walls showing."
+  },
+  "claims": [
+    {
+      "id": "mury",
+      "text": "After the war the Capital Reconstruction Office decided not to rebuild the tenements around the medieval walls, to expose the walls and to rebuild the Barbican (1952-1954).",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Barbakan_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "kapitulna",
+      "text": "Kapitulna runs between Miodowa and Podwale, the street along the walls.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Kapitulna_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-kapitulna",
+    "heardAt": {
+      "lat": 52.24764,
+      "lon": 21.00864,
+      "heading": 304
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.2505875,
+        "lon": 21.010017,
+        "what": "the Barbican and the Old Town walls"
+      }
+    ]
+  }
+}

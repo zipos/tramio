@@ -1,0 +1,86 @@
+{
+  "id": "mariawici",
+  "group": "mariawici",
+  "name": {
+    "pl": "Kościoły mariawitów",
+    "en": "Mariavite churches"
+  },
+  "place": {
+    "lat": 52.22401,
+    "lon": 20.93017
+  },
+  "pointsAt": true,
+  "reachM": 100,
+  "priority": 75,
+  "tone": "standard",
+  "text": {
+    "pl": "Kościoły mariawitów są tu dwa, nowy i stary, a między nimi cmentarz. Stary zniszczyła wojna, potem go odbudowano, a pokonał go dopiero tramwaj: gdy na początku lat dziewięćdziesiątych ruszyła linia na Jelonki, mury zaczęły pękać. Nowy stoi na betonowych palach, bo przed wojną kopano tu glinę.",
+    "en": "These two churches belong to the Mariavites, a Polish Catholic movement excommunicated by Rome in {1906|nineteen oh six}. The old one, across the graveyard from the new, was wrecked in the war, rebuilt, and then beaten by a tram: a line opened alongside in the early nineteen nineties and the walls began to crack. The new one stands on concrete piles, because clay was dug here before the war."
+  },
+  "claims": [
+    {
+      "id": "mariawici-pekanie",
+      "text": "In the early 1990s the walls of the old church began to crack because of traffic on the newly opened tram line nearby, so a larger church was built.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://warszawa.mariawita.pl/htmls/parafia/index.html",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "mariawici-odbudowa",
+      "text": "The old church was destroyed during the war and consecrated again after rebuilding on 23 October 1960.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://warszawa.mariawita.pl/htmls/parafia/index.html",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "mariawici-pale",
+      "text": "The new church had to be founded on concrete piles because clay had been dug on the site before the war.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Parafia_Matki_Boskiej_Nieustaj%C4%85cej_Pomocy_w_Warszawie_(starokatolicka_mariawit%C3%B3w)",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "mariawici-linia-1992",
+      "text": "The tram line past the church opened in 1992.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Parafia_Matki_Boskiej_Nieustaj%C4%85cej_Pomocy_w_Warszawie_(starokatolicka_mariawit%C3%B3w)",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "mariawici-1906",
+      "text": "Papal bulls of 1906 led to the mass excommunication of the Mariavite clergy and followers.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mariavite_Church",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "mariawici-polozenie",
+      "text": "The new church stands by the road; the old one stands farther back, with the Mariavite cemetery between them.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Cmentarz_mariawicki_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-713-716-west",
+    "lines": [
+      "713",
+      "716"
+    ],
+    "mode": "bus",
+    "poi": "poi-mariawici",
+    "heardAt": {
+      "lat": 52.2233,
+      "lon": 20.92944,
+      "heading": 246
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.22401,
+        "lon": 20.93017,
+        "what": "the new Mariavite church, with the old one behind it"
+      }
+    ]
+  }
+}

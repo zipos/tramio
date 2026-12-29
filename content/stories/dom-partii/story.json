@@ -1,0 +1,64 @@
+{
+  "id": "dom-partii",
+  "group": "dom-partii",
+  "name": {
+    "pl": "Dom Partii",
+    "en": "The Party building"
+  },
+  "place": {
+    "lat": 52.2312,
+    "lon": 21.0223
+  },
+  "pointsAt": true,
+  "reachM": 120,
+  "priority": 74,
+  "tone": "standard",
+  "text": {
+    "pl": "Wielki gmach na rogu Nowego Światu i Alei Jerozolimskich to dawna siedziba Komitetu Centralnego partii komunistycznej, z {1951|tysiąc dziewięćset pięćdziesiątego pierwszego} roku. Do budowy użyto między innymi granitu z mauzoleum Hindenburga. Czterdzieści lat później odbyła się tu pierwsza po wojnie sesja giełdy. Pieniądze z wynajmu poszły na nową bibliotekę uniwersytetu.",
+    "en": "The huge building on the corner of Nowy Świat and Jerusalem Avenue was the headquarters of the Communist Party's Central Committee, opened in {1951|nineteen fifty-one}. Some of its granite came from the wrecked mausoleum of a German president, Hindenburg. Forty years later, in the same building, Warsaw's stock exchange held its first session since the war. The rent was used to build the university a library."
+  },
+  "claims": [
+    {
+      "id": "dom-partii",
+      "text": "The building opened on 1 May 1951 as the seat of the Central Committee; granite from the destroyed Hindenburg mausoleum was among the materials.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Gmach_dawnego_Domu_Partii_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "gielda",
+      "text": "The Warsaw Stock Exchange was based there from 1991, with its first session on 16 April 1991; income from renting went towards the new University Library.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Gmach_dawnego_Domu_Partii_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "gielda-po-wojnie",
+      "text": "The session of 16 April 1991, held in the former Central Committee building, was the first in Warsaw since the war.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://dzieje.pl/node/2228",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-dom-partii",
+    "heardAt": {
+      "lat": 52.23089,
+      "lon": 21.02127,
+      "heading": 151
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.2310388,
+        "lon": 21.0228086,
+        "what": "former Party headquarters, Nowy Świat 6/12"
+      }
+    ]
+  }
+}

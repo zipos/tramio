@@ -1,0 +1,64 @@
+{
+  "id": "lazienki",
+  "group": "lazienki",
+  "name": {
+    "pl": "Łazienki Królewskie",
+    "en": "Łazienki Królewskie"
+  },
+  "place": {
+    "lat": 52.2147,
+    "lon": 21.02806
+  },
+  "pointsAt": true,
+  "reachM": 150,
+  "priority": 80,
+  "tone": "standard",
+  "text": {
+    "pl": "Łazienki Królewskie — siedemdziesiąt sześć hektarów parku z pałacem na wodzie. Bliżej ulicy, pod wierzbą z brązu, siedzi Chopin. W {1940|tysiąc dziewięćset czterdziestym} roku Niemcy wysadzili go, pocięli palnikami i oddali na złom. Dzisiejszego odlano po wojnie według kopii, którą znaleziono w gruzach domu rzeźbiarza.",
+    "en": "Łazienki, the Royal Baths — seventy-six hectares of park with a palace built on the water. Closer to the street, under a bronze willow, sits Chopin. In {1940|nineteen forty} the Germans blew him up, cut him into pieces and sent him for scrap. The one you see was cast after the war, from a copy found in the rubble of the sculptor's house."
+  },
+  "claims": [
+    {
+      "id": "lazienki-76",
+      "text": "Łazienki Królewskie covers about 76 hectares; the king lived in the palace on the island.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/%C5%81azienki_Kr%C3%B3lewskie_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "chopin-1940",
+      "text": "On 31 May 1940 the Germans blew up the Chopin monument, cut it up with torches and sent it for scrap.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pomnik_Fryderyka_Chopina_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "chopin-kopia",
+      "text": "The monument was recast from a copy found while clearing the ruins of Szymanowski's house in Mokotów and unveiled again on 11 May 1958.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Pomnik_Fryderyka_Chopina_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-lazienki",
+    "heardAt": {
+      "lat": 52.21459,
+      "lon": 21.02645,
+      "heading": 351
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.2147,
+        "lon": 21.02806,
+        "what": "Chopin monument in Łazienki"
+      }
+    ]
+  }
+}

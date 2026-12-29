@@ -1,0 +1,57 @@
+{
+  "id": "cele-bezpieki",
+  "group": "cele-bezpieki",
+  "name": {
+    "pl": "Cele Bezpieki",
+    "en": "The security ministry cells"
+  },
+  "place": {
+    "lat": 52.2207,
+    "lon": 21.0239
+  },
+  "pointsAt": true,
+  "reachM": 90,
+  "priority": 80,
+  "tone": "memorial",
+  "text": {
+    "pl": "W gmachu Ministerstwa Sprawiedliwości było po wojnie Ministerstwo Bezpieczeństwa Publicznego, a w piwnicach, do {1954|tysiąc dziewięćset pięćdziesiątego czwartego} roku, areszt. Przesłuchiwano na wyższych piętrach. Więziono tu generała Augusta Fieldorfa i Władysława Bartoszewskiego. W sześciu celach zachowały się ślady po więźniach.",
+    "en": "The Ministry of Justice has its offices here. After the war this was the Ministry of Public Security, the communist political police. Until {1954|nineteen fifty-four} there was a jail in the cellars, and prisoners were taken upstairs to be questioned. Among them was General August Fieldorf, of the wartime underground. In six of the cells, marks left by the prisoners survive."
+  },
+  "claims": [
+    {
+      "id": "fieldorf",
+      "text": "August Emil Fieldorf commanded the Kedyw of the Home Army; arrested on 9 November 1950, he was held in the remand jail in Koszykowa Street.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/August_Emil_Fieldorf",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "cele",
+      "text": "From 1945 to 1954 a jail operated in the cellars of the Ministry of Public Security, today the Ministry of Justice; prisoners included August Emil Fieldorf and Władysław Bartoszewski, and traces they left were secured in six cells.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Cele_Bezpieki_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-cele-bezpieki",
+    "heardAt": {
+      "lat": 52.22135,
+      "lon": 21.02473,
+      "heading": 171
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.22067,
+        "lon": 21.02414,
+        "what": "Ministry of Justice, Al. Ujazdowskie 11"
+      }
+    ]
+  }
+}

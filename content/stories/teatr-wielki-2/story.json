@@ -1,0 +1,64 @@
+{
+  "id": "teatr-wielki-2",
+  "group": "teatr-wielki",
+  "name": {
+    "pl": "Teatr Wielki",
+    "en": "Teatr Wielki"
+  },
+  "place": {
+    "lat": 52.24363,
+    "lon": 21.01035
+  },
+  "pointsAt": true,
+  "reachM": 110,
+  "priority": 80,
+  "tone": "memorial",
+  "text": {
+    "pl": "Teatr Wielki. Na początku sierpnia {1944|tysiąc dziewięćset czterdziestego czwartego} roku w jego ruinach Niemcy zamordowali około trzystu pięćdziesięciu cywilów. Tablica jest na ścianie od strony Wierzbowej. Odbudowa teatru trwała do {1965|tysiąc dziewięćset sześćdziesiątego piątego} roku.",
+    "en": "The Teatr Wielki is the opera house. Early in August {1944|nineteen forty-four}, in its ruins, the Germans murdered about three hundred and fifty civilians. The plaque is on the side wall, along Wierzbowa Street. Rebuilding the theatre lasted until {1965|nineteen sixty-five}."
+  },
+  "claims": [
+    {
+      "id": "teatr-zbrodnia",
+      "text": "In early August 1944 about 350 Polish civilians were murdered in the ruins of the theatre.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Teatr_Wielki_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "teatr-tablica",
+      "text": "A plaque on the Wierzbowa side commemorates the executions; the building was rebuilt between 1947 and 1965.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Teatr_Wielki_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "teatr-zbrodnia-data",
+      "text": "Sources differ on the day: 6-8 August (Polish Wikipedia), 8 August (1944.pl), 8-9 August (the plaque). All give about 350 victims.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.1944.pl/en/article/the-grand-theatre-massacre-warsaw-1944-the-sur,5775.html",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-south",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-teatr-wielki",
+    "heardAt": {
+      "lat": 52.24429,
+      "lon": 21.00962,
+      "heading": 236
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.24363,
+        "lon": 21.01035,
+        "what": "Teatr Wielki"
+      }
+    ]
+  }
+}

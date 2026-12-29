@@ -1,0 +1,78 @@
+{
+  "id": "zwirko-wigura",
+  "group": "zwirko-wigura",
+  "name": {
+    "pl": "Żwirko i Wigura",
+    "en": "Żwirko and Wigura"
+  },
+  "place": {
+    "lat": 52.18541,
+    "lon": 20.97961
+  },
+  "pointsAt": false,
+  "reachM": 80,
+  "along": [
+    [
+      52.1846,
+      20.97916
+    ],
+    [
+      52.18541,
+      20.97942
+    ],
+    [
+      52.187,
+      20.97995
+    ]
+  ],
+  "priority": 85,
+  "tone": "standard",
+  "text": {
+    "pl": "Aleja Żwirki i Wigury ma dwóch patronów. Franciszek Żwirko był pilotem, Stanisław Wigura inżynierem i jednym z konstruktorów ich samolotu. W sierpniu {1932|tysiąc dziewięćset trzydziestego drugiego} roku wygrali międzynarodowe zawody {Challenge|Czelendż}, choć faworytami byli Niemcy. Dwa tygodnie później lecieli do Pragi. Podczas burzy odpadło skrzydło i obaj zginęli. Ich imieniem nazwano nową drogę na lotnisko.",
+    "en": "The avenue is called Żwirki i Wigury, and that is two people. Franciszek Żwirko was the pilot. Stanisław Wigura was the engineer who helped design their plane. In August {1932|nineteen thirty-two} they won Challenge, an international contest for touring aircraft that the Germans were expected to win. Two weeks later they were flying to Prague when a wing broke off in a storm, and both were killed. The new airport road was given their names."
+  },
+  "claims": [
+    {
+      "id": "zw-challenge",
+      "text": "Żwirko and Wigura won Challenge 1932 in an RWD-6 in August 1932, beating the German crews regarded as favourites.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Franciszek_%C5%BBwirko",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "zw-designer",
+      "text": "Stanisław Wigura was one of the designers of the RWD-6.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/RWD-6",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "zw-crash",
+      "text": "On 11 September 1932, on their way to Prague, both died near Cierlicko when a wing broke off in a storm.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Franciszek_%C5%BBwirko",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "zw-street",
+      "text": "The avenue was opened on 26 August 1934 and named after Żwirko and Wigura.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_%C5%BBwirki_i_Wigury_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-175-centre",
+    "lines": [
+      "175"
+    ],
+    "mode": "bus",
+    "poi": "poi-zwirko-wigura",
+    "heardAt": {
+      "lat": 52.18541,
+      "lon": 20.97961,
+      "heading": 12
+    },
+    "cues": []
+  }
+}

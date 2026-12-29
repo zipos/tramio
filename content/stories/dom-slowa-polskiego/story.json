@@ -1,0 +1,64 @@
+{
+  "id": "dom-slowa-polskiego",
+  "group": "dom-slowa-polskiego",
+  "name": {
+    "pl": "Tunel dla gazet",
+    "en": "The newspaper tunnel"
+  },
+  "place": {
+    "lat": 52.2297,
+    "lon": 20.9872
+  },
+  "pointsAt": false,
+  "reachM": 180,
+  "priority": 75,
+  "tone": "standard",
+  "text": {
+    "pl": "Stał tu Dom Słowa Polskiego, największa drukarnia Polski Ludowej. W połowie lat siedemdziesiątych dawała pół miliarda gazet rocznie. Do ekspedycji jechały wózkiem przez tunel pod ulicą Prostą i jej torami. Drukarnię rozebrano, a tunel zalano w grudniu {2022|dwa tysiące dwudziestego drugiego} roku. Bano się, że zapadnie się razem z tramwajem.",
+    "en": "This was the site of the largest printing works in communist Poland, the House of the Polish Word. In the mid-{1970s|nineteen seventies} it turned out half a billion newspapers a year. They went to the dispatch hall by trolley, through a tunnel under Prosta Street and its tram tracks. The works are gone. The tunnel was filled in {2022|twenty twenty-two}, before the tramway could fall into it."
+  },
+  "claims": [
+    {
+      "id": "largest-printer",
+      "text": "Dom Słowa Polskiego was the largest printing works in the Polish People’s Republic; in the mid-1970s it printed about 510 million newspaper copies a year. It stood between Towarowa, Pańska, Miedziana and Srebrna and was demolished in 2022–2023.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Dom_S%C5%82owa_Polskiego",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "tunnel",
+      "text": "A tunnel of about 200 m under Prosta linked the works with the RSW Prasa press dispatch centre at the corner of Prosta and Wronia; it was closed in 2022 because the roadway or the tram tracks might have collapsed.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Prosta_w_Warszawie",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "filled",
+      "text": "The tunnel had a track for a trolley; the operation of filling it with 900 cubic metres of mix ended in the night of 17–18 December 2022.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.auto-swiat.pl/wiadomosci/aktualnosci/zapomniany-tunel-prawie-w-centrum-warszawy-drogowcy-wcielili-sie-w-role-eksploratorow/c3nv3xv",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-tram-11-south",
+    "lines": [
+      "11"
+    ],
+    "mode": "tram",
+    "poi": "poi-dom-slowa-polskiego",
+    "heardAt": {
+      "lat": 52.23005,
+      "lon": 20.983,
+      "heading": 74
+    },
+    "cues": [
+      {
+        "side": "right",
+        "lat": 52.229,
+        "lon": 20.988,
+        "what": "the site of the Dom Słowa Polskiego printing works, between Towarowa and Miedziana, behind the towers"
+      }
+    ]
+  }
+}

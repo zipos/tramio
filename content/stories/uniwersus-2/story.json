@@ -1,0 +1,64 @@
+{
+  "id": "uniwersus-2",
+  "group": "uniwersus",
+  "name": {
+    "pl": "Uniwersus",
+    "en": "Uniwersus"
+  },
+  "place": {
+    "lat": 52.2065,
+    "lon": 21.03206
+  },
+  "pointsAt": true,
+  "reachM": 100,
+  "priority": 66,
+  "tone": "standard",
+  "text": {
+    "pl": "Szara granitowa bryła na cofniętym parterze to Uniwersus. Miał pokazywać osiągnięcia radzieckiej techniki, a otwarto go jako księgarnię. Został Misterem Warszawy za rok {1980|tysiąc dziewięćset osiemdziesiąty}, jako ostatni budynek. Potem właściciel chciał go zburzyć i postawić wieżowiec. Dziś budynek jest zabytkiem.",
+    "en": "The grey granite block standing on a recessed ground floor is the Uniwersus. It was meant to exhibit the achievements of Soviet technology and opened as a bookshop instead. It was named Mister Warsaw, best new building, for {1980|nineteen eighty}, the last one to win the title. Later its owner wanted to replace it with a tower. It became a listed monument instead."
+  },
+  "claims": [
+    {
+      "id": "uniwersus-radziecki",
+      "text": "Originally planned as a pavilion for Soviet technical achievements, it opened as a bookshop.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Uniwersus",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "uniwersus-mister",
+      "text": "It was the last building to win the title Mister Warszawy, for 1980.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Uniwersus",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "uniwersus-zabytek",
+      "text": "Its owner sought permission to demolish it for a 55-metre tower; it was entered in the register of monuments on 1 July 2025.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Uniwersus",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "origin": {
+    "ride": "warsaw-bus-180-north",
+    "lines": [
+      "180"
+    ],
+    "mode": "bus",
+    "poi": "poi-uniwersus",
+    "heardAt": {
+      "lat": 52.20704,
+      "lon": 21.03349,
+      "heading": 276
+    },
+    "cues": [
+      {
+        "side": "left",
+        "lat": 52.20671,
+        "lon": 21.03195,
+        "what": "Uniwersus building, Belwederska 20/22"
+      }
+    ]
+  }
+}
