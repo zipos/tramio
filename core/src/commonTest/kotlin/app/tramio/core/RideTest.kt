@@ -123,6 +123,34 @@ class RideTest {
         assertTrue(r.began.any { it.first.story.id == "b" })
     }
 
+    @Test fun badPositionsAtBothEndsOfATunnelAreNotTheEnd() {
+        val r = rider()
+        while (r.t < 200) r.second()
+        fun bad() = r.second(fix = r.pattern.path.at(r.pattern.alongAt(r.t)).let { Point(it.x, it.y + 120) }, accuracy = 40.0, speed = 0.0, heading = null)
+        bad()
+        while (r.t < 320) r.second(fix = null)
+        bad()
+        assertNull(r.ride.state.ended)
+        while (r.t < 420) r.second()
+        assertNull(r.ride.state.ended)
+        assertFalse(r.ride.state.offRoute)
+    }
+
+    @Test fun waitingWhereTheRouteTurnsBackIsStillTheRide() {
+        // Down a side street to a stop and back, 12 m apart, with the direction the phone reports while braking.
+        val spur = Sample.pattern(9, "9", "Spur", Point(0.0, 0.0), Point(2000.0, 0.0), Point(2000.0, 600.0), Point(2012.0, 600.0), Point(2012.0, 0.0), Point(5000.0, 0.0))
+        for (short in 0..60 step 5) {
+            val r = rider(spur)
+            val tip = 2600.0 - short
+            while (spur.alongAt(r.t) < tip) r.second()
+            // Braking, the position slides over to the leg that runs back.
+            r.second(fix = Point(2011.0, tip - 2000), speed = 3.0, heading = 0.0)
+            repeat(150) { i -> r.second(fix = Point(2006.0 + i % 3 * 4, tip - 2000 + i % 5), speed = 0.0, heading = null) }
+            assertNull(r.ride.state.ended, "$short m before the end of the street")
+            assertFalse(r.ride.state.offRoute, "$short m before the end of the street")
+        }
+    }
+
     @Test fun begunAtHomeItWaitsForTheVehicle() {
         val r = rider()
         repeat(200) { i -> r.second(fix = Point(0.0, 420.0 - 2 * i), speed = 1.4, heading = null) }

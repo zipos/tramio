@@ -60,6 +60,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.yield
 import org.jetbrains.skia.EncodedImageFormat
+import org.jetbrains.skiko.MainUIDispatcher
 import org.maplibre.compose.camera.CameraPosition
 import org.maplibre.compose.map.MapRuntime
 import org.maplibre.compose.map.createMapRuntime
@@ -70,7 +71,7 @@ private const val HEIGHT = 915
 private const val DENSITY = 2f
 
 /** One picture: how to get the app into a state, then what to press. */
-private class Shot(val name: String, val dark: Boolean = false, val language: Language = Language.PL, val small: Boolean = false, val press: suspend Stage3.() -> Unit = {}, val setUp: suspend Stage3.() -> Unit)
+private class Shot(val name: String, val dark: Boolean = false, val language: Language = Language.PL, val small: Boolean = false, val font: Float = if (small) 1.6f else 1f, val press: suspend Stage3.() -> Unit = {}, val setUp: suspend Stage3.() -> Unit)
 
 /** The app on the bench: a model, a phone wound by hand and a scene to draw. */
 private class Stage3(val phone: LaptopPhone, val model: AppModel) {
@@ -149,9 +150,12 @@ private val shots = listOf(
     Shot("small-welcome", small = true) { phone.access.value = LocationAccess.NOT_ALLOWED; model.load() },
     Shot("small-found", small = true) { model.load(); drive(route("13", "Kawęczyńska"), 900.0, 90, live = true) },
     Shot("small-riding", small = true) { ride("180", "Wilanów", 700) },
+    Shot("huge-riding", small = true, font = 2.6f, press = { drag(500f, 200f); drag(500f, 200f) }) { ride("180", "Wilanów", 700) },
+    Shot("riding-long-name", press = { drag(720f, 160f) }) { ride("197", "Gwiaździsta", 130) },
     Shot("riding-quiet") { ride("716", "Piastów", 150, quiet = true) },
     Shot("riding-en", language = Language.EN) { ride("180", "Wilanów", 700) },
     Shot("ended") { ride("716", "Piastów", 600); model.stopRide() },
+    Shot("ended-back", small = true, press = { drag(500f, 60f); drag(600f, 200f); drag(600f, 200f); tap(180f, 26f) }) { ride("180", "Wilanów", 2400); model.stopRide() },
     Shot("lines", press = { tap(206f, 880f) }) { model.load(); model.onScreen(true); model.tick() },
     Shot("directions", press = { tap(206f, 880f); tap(140f, 300f) }) { model.load(); model.onScreen(true); model.tick() },
     Shot("settings", press = { tap(376f, 40f) }) { model.load(); model.onScreen(true); model.tick() },
@@ -165,7 +169,8 @@ private suspend fun Stage3.ride(line: String, headsign: String, seconds: Int, qu
     while (i < seconds || (model.ride?.speaking == null) != quiet || !quiet && phone.voice.playback.value.seconds < 7) { second(); if (++i > 3000) break }
 }
 
-fun main(args: Array<String>): Unit = runBlocking {
+// Compose tidies up after itself on the thread of Swing: drawing on any other one collides with it.
+fun main(args: Array<String>): Unit = runBlocking(MainUIDispatcher) {
     val out = File(args.getOrElse(0) { "build/preview" }).also { it.mkdirs() }
     val filter = args.getOrNull(1)?.let(::Regex)
     val content = File("build/content")
@@ -175,7 +180,7 @@ fun main(args: Array<String>): Unit = runBlocking {
         val bench = Stage3(phone, AppModel(phone, this))
         shot.setUp(bench)
         val still = Still(phone, maps)
-        bench.scene = ImageComposeScene(((if (shot.small) 360 else WIDTH) * DENSITY).roundToInt(), ((if (shot.small) 640 else HEIGHT) * DENSITY).roundToInt(), Density(DENSITY, if (shot.small) 1.6f else 1f), coroutineContext) {
+        bench.scene = ImageComposeScene(((if (shot.small) 360 else WIDTH) * DENSITY).roundToInt(), ((if (shot.small) 640 else HEIGHT) * DENSITY).roundToInt(), Density(DENSITY, shot.font), coroutineContext) {
             CompositionLocalProvider(LocalMapStandIn provides still) { Root(bench.model, shot.dark) }
         }
         bench.settle()

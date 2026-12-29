@@ -56,9 +56,24 @@ class RecogniserTest {
             r.onFix(Fix(Point(300.0, 0.0), NOON, 8.0, 0.0, null))
             repeat(2) { r.onVehicles(listOf(seen(Sample.east, "silent", 300.0, NOON - age * 1000L)), NOON) }
             assertTrue(r.guess(NOON).certainty != Certainty.SURE)
+            r.onFix(Fix(Point(300.0, 0.0), NOON + 241_000, 8.0, 0.0, null))
             r.onVehicles(listOf(seen(Sample.east, "silent", 300.0, NOON - age * 1000L)), NOON + 241_000)
             assertTrue(r.guess(NOON + 241_000).options.none { it.vehicle != null }, "seen $age s ago")
         }
+    }
+
+    @Test fun whatThePhoneWasInHoursAgoIsNotAnAnswer() {
+        val r = Recogniser(Sample.network)
+        for (i in 0..120) {
+            val now = NOON + i * 1000L
+            r.onFix(Fix(Point(300 + i * 10.0, 0.0), now, 8.0, 10.0, 90.0))
+            if (i % 8 == 0) r.onVehicles(listOf(seen(Sample.east, "bus", 300 + i * 10.0, now)), now)
+        }
+        val left = NOON + 120_000
+        assertEquals("1", r.guess(left).options.first().pattern.line)
+        assertEquals("1", r.guess(left + 60_000).options.first().pattern.line, "a tunnel")
+        assertTrue(r.guess(left + 4 * 3_600_000).options.isEmpty())
+        assertEquals(Certainty.LOOKING, r.guess(left + 4 * 3_600_000).certainty)
     }
 
     @Test fun walkingAlongTheStreetIsNotRiding() {

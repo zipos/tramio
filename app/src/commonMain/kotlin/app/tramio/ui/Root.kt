@@ -118,7 +118,8 @@ private fun Screen(model: AppModel) = BoxWithConstraints(Modifier.fillMaxSize().
     if (model.stage != Stage.LOADING) Sheet(
         sheet,
         mini = if (riding) 82.dp + bottom else null,
-        fit = fitHeight,
+        // With the largest text on a small phone even the short sheet fills the screen, and scrolls.
+        fit = minOf(fitHeight, screen - top - 12.dp),
         tall = if (lists) screen - top - 12.dp else null,
         screen,
         Modifier.align(Alignment.BottomCenter).widthIn(max = 560.dp),
@@ -132,7 +133,7 @@ private fun Screen(model: AppModel) = BoxWithConstraints(Modifier.fillMaxSize().
                 Stage.WELCOME -> Welcome(model, card.then(measured).padding(bottom = bottom)) { page = Page.LINES }
                 Stage.LOOKING -> Looking(model, card.then(measured).padding(bottom = bottom)) { page = Page.LINES }
                 Stage.RIDING -> model.ride?.let { Riding(model, it, sheet, measured, screen, bottom) { d -> scope.launch { sheet.to(d) } } }
-                Stage.ENDED -> model.ride?.let { Ended(model, it, measured, bottom) }
+                Stage.ENDED -> model.ride?.let { Ended(model, it, sheet, measured, bottom) }
                 Stage.LOADING -> {}
             }
         }

@@ -81,7 +81,8 @@ class Recogniser(private val network: Network) {
     }
 
     fun guess(now: Long): Guess {
-        val here = track.lastOrNull() ?: return NOTHING
+        // Where the phone was long ago says nothing about what it is in now.
+        val here = track.lastOrNull()?.takeIf { now - it.time < RECENT } ?: return NOTHING
         val steps = thinned()
         val moving = steps.size >= 2 && steps.last().time - steps.first().time > 0 &&
             here.time - steps[steps.size - 2].time < 60_000
@@ -244,23 +245,25 @@ class Recogniser(private val network: Network) {
 
     private fun square(x: Double) = x * x
 
-    private companion object {
-        val NOTHING = Guess(emptyList(), Certainty.LOOKING, false)
-        const val MEMORY = 240_000L
-        const val STALE = 150_000L
-        const val FRESH = 60_000L
+    companion object {
+        /** Milliseconds for which a position still says where the phone is: a tunnel, but not a change of vehicle. */
+        const val RECENT = 90_000L
+        private val NOTHING = Guess(emptyList(), Certainty.LOOKING, false)
+        private const val MEMORY = 240_000L
+        private const val STALE = 150_000L
+        private const val FRESH = 60_000L
         /** Metres: phone and vehicle GPS together. */
-        const val SIGHT = 24.0
+        private const val SIGHT = 24.0
         /** Seconds by which the published time of a sighting may be wrong. */
-        const val LAG = 3.0
+        private const val LAG = 3.0
         /** Density of "some vehicle nearby": spread over a circle of 250 m. */
-        const val ELSEWHERE = 1 / (PI * 250 * 250)
-        const val NONE_OF_THESE = 3.0
-        const val STEP = 40.0
+        private const val ELSEWHERE = 1 / (PI * 250 * 250)
+        private const val NONE_OF_THESE = 3.0
+        private const val STEP = 40.0
         /** Metres a second that nobody walks. */
-        const val DRIVEN = 4.0
+        private const val DRIVEN = 4.0
         /** Metres: how far a phone strays from the middle of the road it is on. */
-        const val ROAD = 14.0
-        const val BESIDE = 60.0
+        private const val ROAD = 14.0
+        private const val BESIDE = 60.0
     }
 }

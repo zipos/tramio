@@ -148,8 +148,12 @@ fun Sheet(
                 return Offset.Zero
             }
             override suspend fun onPreFling(available: Velocity): Velocity {
-                val top = state.stops.values.maxOrNull() ?: return Velocity.Zero
-                if (state.height.value >= top - 0.5f) return Velocity.Zero
+                val (rest, top) = state.stops.maxByOrNull { it.value } ?: return Velocity.Zero
+                if (state.height.value >= top - 0.5f) {
+                    // Pulled up by its list, and the finger went on into the list.
+                    if (state.detent != rest) state.to(rest)
+                    return Velocity.Zero
+                }
                 state.release(-available.y)
                 return available
             }

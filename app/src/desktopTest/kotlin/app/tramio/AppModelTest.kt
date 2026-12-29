@@ -166,6 +166,31 @@ class AppModelTest {
         assertNotNull(model.offers.first().option.vehicle)
     }
 
+    @Test fun aSlowNetworkIsNotAWrongClock() = bench {
+        val p = route("716", "Piast")
+        var written = 0L
+        // The answer is written at once and takes 12 seconds to arrive.
+        phone.network = { written = phone.clock; feed(p, 300.0, written - 2000, written).also { phone.clock += 12_000 } }
+        model.onScreen(true)
+        model.onFix(Fix(p.path.at(300.0), phone.clock, 7.0, 0.0, null))
+        second()
+        delay(50)
+        assertEquals(written - 2000, model.vehicles.single().time)
+    }
+
+    @Test fun theLineOfThisMorningIsNotOfferedInTheEvening() = bench {
+        val p = route("716", "Piast")
+        model.onScreen(true)
+        drive(p, 60.0, 90)
+        val old = assertNotNull(model.offers.firstOrNull())
+        phone.clock += 4 * 3_600_000
+        model.tick()
+        assertEquals(emptyList(), model.offers)
+        model.begin(old)
+        repeat(3) { second() }
+        assertEquals(emptyList(), phone.voice.played, "no story for where the phone was hours ago")
+    }
+
     @Test fun asksAgainWhenLocationIsTakenAway() = runBlocking(Dispatchers.Default.limitedParallelism(1)) {
         val phone = LaptopPhone(File(System.getProperty("content"))).apply { clock = 1_798_540_200_000 }
         val life = CoroutineScope(coroutineContext + Job())

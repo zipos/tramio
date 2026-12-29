@@ -143,14 +143,19 @@ class AndroidVoice(private val context: Context) : Voice {
 
     private fun clear() {
         clips = emptyList()
+        // What the story waited for is no longer its business, and the rider has not paused the ride.
+        val lift = waiting
         waiting = false
         player.stop()
         player.clearMediaItems()
         giveFocus()
+        if (lift) held = false
         publish()
+        if (lift) onHeld(false)
     }
 
-    override fun pause() = hold(true)
+    /** Paused on the screen, a story gives the rider their music back meanwhile. */
+    override fun pause() { hold(true); giveFocus() }
     override fun resume() = hold(false)
     override fun stop() { if (busy) clear() }
 

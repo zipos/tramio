@@ -45,6 +45,7 @@ class MainActivity : ComponentActivity() {
     @Deprecated("Enough for two plain questions")
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        app.phone.answered(requestCode)
+        // Empty: a second tap while the dialog was still on its way. The first one is answered later.
+        if (permissions.isNotEmpty()) app.phone.answered(requestCode)
     }
 }

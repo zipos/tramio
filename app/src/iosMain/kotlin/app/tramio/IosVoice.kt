@@ -15,6 +15,8 @@ import platform.AVFAudio.AVAudioSessionCategoryOptionDuckOthers
 import platform.AVFAudio.AVAudioSessionCategoryOptionInterruptSpokenAudioAndMixWithOthers
 import platform.AVFAudio.AVAudioSessionCategoryPlayback
 import platform.AVFAudio.AVAudioSessionInterruptionNotification
+import platform.AVFAudio.AVAudioSessionInterruptionReasonKey
+import platform.AVFAudio.AVAudioSessionInterruptionReasonRouteDisconnected
 import platform.AVFAudio.AVAudioSessionInterruptionTypeBegan
 import platform.AVFAudio.AVAudioSessionInterruptionTypeKey
 import platform.AVFAudio.AVAudioSessionModeSpokenAudio
@@ -79,11 +81,16 @@ class IosVoice(private val root: String) : Voice {
         val centre = NSNotificationCenter.defaultCenter
         centre.addObserverForName(AVAudioSessionInterruptionNotification, null, NSOperationQueue.mainQueue) { note ->
             val began = (note?.userInfo?.get(AVAudioSessionInterruptionTypeKey) as? NSNumber)?.unsignedIntegerValue == AVAudioSessionInterruptionTypeBegan
+            // Headphones that go away count as an interruption too.
+            val unplugged = (note?.userInfo?.get(AVAudioSessionInterruptionReasonKey) as? NSNumber)?.unsignedIntegerValue == AVAudioSessionInterruptionReasonRouteDisconnected
             if (began) {
                 // Music that the rider puts on between two stories: from now on speak over it.
-                if (riding && !busy && !calling) { yielded = !overMusic; mix() }
+                if (riding && !busy && !calling && !unplugged) { yielded = !overMusic; mix() }
                 // What the rider has paused stays paused when this is over.
-                else hold(true, if (waiting != Wait.NO || !held) Wait.FOR_THE_END else Wait.NO)
+                else {
+                    yielded = false
+                    hold(true, if (!unplugged && (waiting != Wait.NO || !held)) Wait.FOR_THE_END else Wait.NO)
+                }
             } else if (riding) {
                 // The one moment when iOS gives the sound back to an app in a pocket.
                 if (yielded) { yielded = false; own() } else if (!overMusic) session.setActive(true, null)
@@ -110,7 +117,7 @@ class IosVoice(private val root: String) : Voice {
         if (on) {
             yielded = false
             if (session.otherAudioPlaying) mix() else own()
-        } else session.setActive(false, AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation, null)
+        } else release()
     }
 
     /** The sound belongs to the ride, and the lock screen shows it. */
@@ -129,6 +136,8 @@ class IosVoice(private val root: String) : Voice {
 
     /** Starts or goes on. In a pocket iOS may refuse the sound for the app alone, but not together with others. */
     private fun sound(): Boolean {
+        // Together with others iOS would let a story talk into a phone call.
+        if (calling) return false
         var active = session.setActive(true, null)
         if (!active && !overMusic) { mix(); active = session.setActive(true, null) }
         return active && player?.play() == true
@@ -176,15 +185,29 @@ class IosVoice(private val root: String) : Voice {
         player = null
         clips = emptyList()
         // Music that was lowered comes back up between stories.
-        if (overMusic) session.setActive(false, AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation, null)
+        if (overMusic) release()
         publish()
+        // The story waited for the sound, not the rider: the ride goes on without it.
+        if (waiting == Wait.FOR_SOUND) {
+            waiting = Wait.NO
+            held = false
+            onHeld(false)
+        }
         show()
     }
+
+    private fun release() = session.setActive(false, AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation, null)
 
     /** Stops or lets go on, whoever asked for it. [wait]: go on by itself, and when. */
     private fun hold(on: Boolean, wait: Wait = Wait.NO) {
         if (!riding) return
-        if (on) player?.pause() else if (busy && !sound()) return hold(true, Wait.FOR_SOUND)
+        if (on) {
+            player?.pause()
+            // Paused over music, a story gives the music back meanwhile. Only an active session hears of a call's end.
+            if (busy && overMusic && wait != Wait.FOR_THE_END) release()
+        } else if (busy) {
+            if (!sound()) return hold(true, Wait.FOR_SOUND)
+        } else if (!overMusic) session.setActive(true, null)
         waiting = wait
         val changed = held != on
         held = on

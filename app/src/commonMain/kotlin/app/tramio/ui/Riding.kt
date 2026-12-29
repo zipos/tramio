@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
@@ -59,10 +60,9 @@ fun Riding(model: AppModel, ride: RideState, sheet: SheetState, measured: Modifi
     val open = sheet.progress(Detent.MINI, Detent.FIT)
     val pictured = cue?.story?.photo != null
     val hero = if (pictured) minOf((maxWidth - Edge * 2) * 0.62f, screen * 0.35f) else 0.dp
-    val list = rememberLazyListState()
-    LaunchedEffect(sheet.detent) { if (sheet.detent != Detent.TALL) list.animateScrollToItem(0) }
+    val list = listFor(sheet)
 
-    LazyColumn(Modifier.fillMaxSize().alpha(((open - 0.35f) / 0.65f).coerceIn(0f, 1f)), list, userScrollEnabled = sheet.detent == Detent.TALL, contentPadding = PaddingValues(bottom = bottom + 90.dp)) {
+    LazyColumn(Modifier.fillMaxSize().alpha(((open - 0.35f) / 0.65f).coerceIn(0f, 1f)), list, userScrollEnabled = sheet.detent == Detent.TALL || Detent.TALL !in sheet.stops, contentPadding = PaddingValues(bottom = bottom + 90.dp)) {
         item(key = "now") {
             Column(measured.fillMaxWidth().padding(top = if (pictured) 24.dp + hero else 8.dp, bottom = bottom + 14.dp)) {
                 Now(model, ride, cue, playback, tint, pictured)
@@ -137,7 +137,7 @@ private fun Now(model: AppModel, ride: RideState, cue: Cue?, playback: Playback,
                 )
                 Text(
                     shown?.story?.name?.get(model.language) ?: if (ride.told.isNotEmpty()) t.lastStory else t.noStoriesBody,
-                    if (shown != null) Tramio.type.title else Tramio.type.body, if (shown != null) c.ink else c.soft, Modifier.padding(top = 3.dp), lines = if (shown != null) 1 else 3,
+                    if (shown != null) Tramio.type.title else Tramio.type.body, if (shown != null) c.ink else c.soft, Modifier.padding(top = 3.dp), lines = if (shown != null) 2 else 3,
                 )
             }
         }
@@ -214,8 +214,16 @@ private fun OldPhoto(p: Photo, tint: Color, model: AppModel) = Column(Modifier.p
     PhotoCredit(p, model)
 }
 
+/** The list in the sheet. A sheet that is not pulled up shows the top of it. */
 @Composable
-fun Ended(model: AppModel, ride: RideState, measured: Modifier, bottom: Dp) = LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = bottom + 90.dp)) {
+private fun listFor(sheet: SheetState): LazyListState {
+    val list = rememberLazyListState()
+    LaunchedEffect(sheet.detent) { if (sheet.detent != Detent.TALL) list.animateScrollToItem(0) }
+    return list
+}
+
+@Composable
+fun Ended(model: AppModel, ride: RideState, sheet: SheetState, measured: Modifier, bottom: Dp) = LazyColumn(Modifier.fillMaxSize(), listFor(sheet), contentPadding = PaddingValues(bottom = bottom + 90.dp)) {
     item {
         Column(measured.fillMaxWidth().padding(start = 22.dp, end = 22.dp, top = 30.dp, bottom = bottom + 16.dp)) {
             val t = Tramio.text

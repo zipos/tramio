@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import app.tramio.core.live.Vehicle
 import app.tramio.core.recognise.Certainty
@@ -134,7 +135,7 @@ private fun Found(model: AppModel, offer: Offer, onLines: () -> Unit) = Column(M
         Modifier.padding(start = Side, end = Side, top = 20.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
     ) {
         // Only real photos: a row of empty tiles promises nothing.
-        val photos = offer.stories.filter { it.story.photo != null }.take(4)
+        val photos = offer.stories.filter { it.story.photo != null }.take(if (LocalDensity.current.fontScale > 1.3f) 2 else 4)
         if (photos.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy((-14).dp)) {
             photos.forEachIndexed { i, s ->
                 Box(Modifier.rotate(if (i % 2 == 0) -3f else 3f).shadow(6.dp, Smooth(15.dp)).then(Modifier.clip(Smooth(15.dp)))) {

@@ -38,7 +38,6 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
-import kotlin.math.abs
 import okio.Buffer
 
 /** A route the rider could be on, with everything the card about it shows. */
@@ -172,9 +171,12 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         scope.launch {
             try {
                 val found = withContext(Dispatchers.Default) {
+                    val asked = phone.now()
                     val answer = phone.fetch(Zbiorkom.url(at.at))
-                    // Who is where at which second only means something by one and the same clock.
-                    val fast = answer.time?.let { phone.now() - it }?.takeIf { abs(it) > 3000 } ?: 0
+                    val got = phone.now()
+                    // Who is where at which second only means something by one and the same clock. The
+                    // answer was written while the phone waited: a slow network is not a wrong clock.
+                    val fast = answer.time?.let { if (it > got + 3000) got - it else if (it < asked - 3000) asked - it else 0L } ?: 0L
                     Zbiorkom.parse(answer.text).map { if (fast == 0L) it else it.copy(time = it.time + fast) }
                 }
                 recogniser.onVehicles(found, phone.now())
@@ -256,7 +258,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         phone.log("ride", "${pattern.id} ${pattern.line} ${pattern.headsign}" + if (isDemo) " trial" else "")
         watch()
         showCard()
-        if (demo == null) here?.let { step(r.onFix(it, phone.now()), r) }
+        if (demo == null) here?.takeIf { phone.now() - it.time < Recogniser.RECENT }?.let { step(r.onFix(it, phone.now()), r) }
     }
 
     private fun step(cue: Cue?, r: Ride) {
