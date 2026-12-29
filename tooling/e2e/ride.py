@@ -409,6 +409,9 @@ def ride_back(pois: list[str], vehicle: Vehicle) -> None:
     say("a call begins before the first story")
     screen_off()
     check(holds_wake_lock(), "the way back holds a wake lock")
+    for _ in range(12):  # the bus stands at its first stop
+        vehicle.report(0, 0)
+        time.sleep(1)
     hung_up = []
 
     def names(kind: str) -> list[str]:
