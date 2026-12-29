@@ -385,10 +385,10 @@ class MaterialLook(private val colours: @Composable (dark: Boolean) -> ColorSche
         Slider(at.toFloat(), { v -> v.roundToInt().let { if (it != at) onChange(it) } }, Modifier.fillMaxWidth().semantics { contentDescription = what; stateDescription = name }, valueRange = 0f..last.toFloat(), steps = last - 1)
 
     @Composable
-    override fun OutLink(text: String, modifier: Modifier, onClick: () -> Unit) = FilledTonalButton(onClick, ButtonDefaults.shapes(), modifier.heightIn(min = 44.dp)) {
+    override fun OutLink(text: String, icon: ImageVector, onClick: () -> Unit) = FilledTonalButton(onClick, ButtonDefaults.shapes(), Modifier.heightIn(min = 44.dp)) {
         Text(text, Tramio.type.label, LocalContentColor.current, lines = 1)
         Spacer(Modifier.width(8.dp))
-        Icon(icons.out, LocalContentColor.current, 18.dp)
+        Icon(icon, LocalContentColor.current, 18.dp)
     }
 
     @Composable
@@ -402,7 +402,7 @@ class MaterialLook(private val colours: @Composable (dark: Boolean) -> ColorSche
     }
 
     @Composable
-    override fun StoryRow(photo: Photo?, name: String, detail: String?, end: RowEnd, says: String?, service: Service, place: Place, onClick: (() -> Unit)?) {
+    override fun StoryRow(photo: Photo?, name: String, detail: String?, end: RowEnd, says: String?, also: Also?, service: Service, place: Place, onClick: (() -> Unit)?) {
         val inside: @Composable () -> Unit = {
             Row(Modifier.fillMaxWidth().padding(10.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
                 Thumb(photo, Tramio.colors.of(service).ink)
@@ -410,6 +410,7 @@ class MaterialLook(private val colours: @Composable (dark: Boolean) -> ColorSche
                     Text(name, Tramio.type.strong, lines = if (detail == null) 2 else 1)
                     if (detail != null) Text(detail, Tramio.type.label, Tramio.colors.soft, lines = 1)
                 }
+                if (also != null) IconButton(also.onClick, Modifier.semantics { contentDescription = also.says }) { Icon(also.icon, Tramio.colors.soft, 24.dp) }
                 val icon = when (end) { RowEnd.PLAY -> icons.play; RowEnd.READ -> icons.out; RowEnd.DONE -> icons.check }
                 Icon(icon, if (end == RowEnd.DONE) MaterialTheme.colorScheme.primary else Tramio.colors.soft, 24.dp, Modifier.padding(end = 6.dp), says)
             }

@@ -5,6 +5,7 @@ import app.tramio.core.story.Seconds
 import app.tramio.core.story.Story
 import app.tramio.core.story.StoryLibrary
 import app.tramio.core.story.Topic
+import app.tramio.core.story.Video
 import app.tramio.core.story.Wiki
 import app.tramio.core.story.Words
 import app.tramio.core.story.Heading
@@ -45,6 +46,7 @@ object Library {
             topics = s["topics"]?.jsonArray?.map { json.decodeFromJsonElement<Topic>(it) }.orEmpty(),
             strand = s["strand"]?.jsonPrimitive?.contentOrNull,
             wiki = s["wiki"]?.let { json.decodeFromJsonElement<Wiki>(it) },
+            video = s["video"]?.let { json.decodeFromJsonElement<Video>(it) },
             text = Words(shown(text.pl), shown(text.en)),
             seconds = Seconds(length("pl"), length("en")),
             along = s["along"]?.takeIf { it !is JsonNull }?.let { json.decodeFromJsonElement(it) },

@@ -1,14 +1,19 @@
 package app.tramio.tools
 
+import app.tramio.core.Fix
 import app.tramio.core.geo.toLatLon
 import app.tramio.core.network.Network
 import app.tramio.core.network.NetworkFile
+import app.tramio.core.recognise.Recogniser
 import app.tramio.core.ride.Programme
 import app.tramio.core.story.Language
 import okio.buffer
 import okio.sink
 import okio.source
 import java.io.File
+import java.time.LocalDate
+import java.time.ZoneId
+import kotlin.math.abs
 
 fun loadNetwork(file: File = File("content/network.bin")): Network = file.source().buffer().use(NetworkFile::read)
 
@@ -23,6 +28,7 @@ fun main(args: Array<String>) {
         }
         "content" -> Content.assemble(File("content"), File("docs/licences"), File(args[1]))
         "waypoints" -> waypoints(args[1], args[2])
+        "due" -> due(args[1], args[2])
         "ride" -> plan(args[1], args.getOrElse(2) { "" })
         "timing" -> timing(args.getOrNull(1)?.let(::File))
         else -> println("usage: network <warsaw-gtfs.zip> | content <folder> | simulate [rides] | ride <line> [headsign] | timing [positions.jsonl]")
@@ -62,8 +68,36 @@ private fun timing(positions: File?) {
     Timing.soonest(hits)
 }
 
+private fun Network.usual(line: String, headsign: String) = line(line).filter { it.headsign.contains(headsign, true) }.maxBy { p -> p.starts.values.maxOf { it.size } }
+
+/**
+ * Prints a moment, in seconds since 1970, at which a run of the line leaves and the timetable alone can
+ * tell it from all others on the same road. An emulator whose clock says that will find the right line.
+ */
+private fun due(line: String, headsign: String) {
+    val network = loadNetwork()
+    val p = network.usual(line, headsign)
+    val today = LocalDate.now(ZoneId.of("Europe/Warsaw")).toEpochDay().toInt()
+    val runs = { day: Int -> network.days[day]?.asList().orEmpty().flatMap { p.starts[it]?.asList().orEmpty() } }
+    val day = network.days.keys.filter { runs(it).isNotEmpty() }.minBy { abs(it - today) }
+    val midnight = LocalDate.ofEpochDay(day.toLong()).atStartOfDay(ZoneId.of("Europe/Warsaw"))
+    val best = runs(day).map { minute ->
+        val leaves = midnight.plusMinutes(minute.toLong()).toEpochSecond()
+        val recogniser = Recogniser(network)
+        // How sure it is of the line after 30, 60 and 90 seconds on the way: the least of the three.
+        leaves to (0..90).minOf { s ->
+            val along = 11.0 * s
+            val now = (leaves + 60 + s) * 1000
+            recogniser.onFix(Fix(p.path.at(along), now, 6.0, 11.0, p.path.headingAt(along)))
+            if (s in listOf(30, 60, 90)) recogniser.guess(now).options.filter { it.pattern.line == line }.sumOf { it.probability } else 1.0
+        }
+    }.maxBy { it.second }
+    System.err.println("$line leaves at ${midnight.zone.let { java.time.Instant.ofEpochSecond(best.first).atZone(it) }}, sure of it by ${(best.second * 100).toInt()}%")
+    println(best.first)
+}
+
 /** A line as "lat,lon" rows, for a simulator or an emulator that moves along it. */
 private fun waypoints(line: String, headsign: String) {
-    val p = loadNetwork().line(line).filter { it.headsign.contains(headsign, true) }.maxBy { p -> p.starts.values.maxOf { it.size } }
+    val p = loadNetwork().usual(line, headsign)
     for (i in 0 until p.path.size) p.path.point(i).toLatLon().let { println("${it.lat},${it.lon}") }
 }

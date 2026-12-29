@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -75,7 +76,7 @@ fun Riding(model: AppModel, ride: RideState, sheet: SheetState, measured: Modifi
             item(key = "text") {
                 Text(s.story.text[model.language], Tramio.type.reading, modifier = Modifier.padding(start = Edge + 2.dp, end = Edge + 2.dp, top = 8.dp))
                 s.story.photo?.let { PhotoCredit(it, model) }
-                Wikipedia(s.story, model)
+                Further(s.story, model)
             }
             s.story.then?.let { old -> item(key = "then") { OldPhoto(old, tint, model) } }
         }
@@ -85,7 +86,7 @@ fun Riding(model: AppModel, ride: RideState, sheet: SheetState, measured: Modifi
             item(key = "coming") { Section(Tramio.text.comingUp) }
             itemsIndexed(coming, key = { _, it -> "u" + it.story.id }) { i, slot ->
                 val detail = listOfNotNull(Tramio.text.inMinutes(minutesTo(ride, slot)), Tramio.text.side(slot.cue.side)?.lowercase()).joinToString("  ·  ")
-                Tramio.look.StoryRow(slot.story.photo, slot.story.name[model.language], detail, RowEnd.PLAY, null, service, Place(i, coming.size)) { model.tell(slot.story.id) }
+                Tramio.look.StoryRow(slot.story.photo, slot.story.name[model.language], detail, RowEnd.PLAY, null, null, service, Place(i, coming.size)) { model.tell(slot.story.id) }
             }
         }
         if (ride.told.isNotEmpty()) {
@@ -192,7 +193,8 @@ internal fun Section(title: String) = Text(title, Tramio.type.heading, modifier 
 @Composable
 internal fun ToldRow(cue: Cue, model: AppModel, service: Service, place: Place) {
     val article = cue.story.wiki?.link(model.language)
-    Tramio.look.StoryRow(cue.story.photo, cue.story.name[model.language], null, if (article != null) RowEnd.READ else RowEnd.DONE, article?.let { toArticle(it, model) }, service, place, article?.let { { model.phone.open(it.url) } })
+    val watch = cue.story.video?.let { Also(Tramio.icons.video, Tramio.text.video(it.by)) { model.phone.open(it.url) } }
+    Tramio.look.StoryRow(cue.story.photo, cue.story.name[model.language], null, if (article != null) RowEnd.READ else RowEnd.DONE, article?.let { toArticle(it, model) }, watch, service, place, article?.let { { model.phone.open(it.url) } })
 }
 
 @Composable
@@ -200,9 +202,12 @@ private fun toArticle(article: Article, model: AppModel) = if (article.language 
 
 /** For whoever wants to know more than fits between two stops. */
 @Composable
-private fun Wikipedia(story: Story, model: AppModel) {
-    val article = story.wiki?.link(model.language) ?: return
-    Tramio.look.OutLink(toArticle(article, model), Modifier.padding(start = Edge, top = 14.dp)) { model.phone.open(article.url) }
+private fun Further(story: Story, model: AppModel) {
+    val article = story.wiki?.link(model.language)
+    if (article != null || story.video != null) FlowRow(Modifier.padding(start = Edge, end = Edge, top = 14.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) {
+        story.video?.let { Tramio.look.OutLink(Tramio.text.video(it.by), Tramio.icons.video) { model.phone.open(it.url) } }
+        if (article != null) Tramio.look.OutLink(toArticle(article, model), Tramio.icons.out) { model.phone.open(article.url) }
+    }
 }
 
 @Composable

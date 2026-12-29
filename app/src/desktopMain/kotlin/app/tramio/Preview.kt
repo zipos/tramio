@@ -169,6 +169,8 @@ private val shots = listOf(
     Shot("small-riding", small = true) { ride("180", "Wilanów", 700) },
     Shot("huge-riding", small = true, font = 2.6f, press = { drag(500f, 200f); drag(500f, 200f) }) { ride("180", "Wilanów", 700) },
     Shot("riding-long-name", press = { drag(720f, 160f) }) { ride("197", "Gwiaździsta", 130) },
+    Shot("riding-video", press = { drag(720f, 160f) }) { ride("175", "Lotnisko", 0, story = "okecie") },
+    Shot("ended-video", press = { drag(700f, 160f); repeat(3) { drag(800f, 100f) } }) { ride("175", "Lotnisko", 0, story = "okecie"); model.stopRide() },
     Shot("riding-quiet") { ride("716", "Piastów", 150, quiet = true) },
     Shot("riding-en", language = Language.EN) { ride("180", "Wilanów", 700) },
     Shot("ended") { ride("716", "Piastów", 600); model.stopRide() },
@@ -210,12 +212,13 @@ private val looks = mapOf(
     "android-old" to MaterialLook { dark -> if (dark) darkColorScheme() else expressiveLightColorScheme() },
 )
 
-private suspend fun Stage3.ride(line: String, headsign: String, seconds: Int, quiet: Boolean = false) {
+/** Rides for so many [seconds], and on until something is told, or nothing if [quiet], or that very [story]. */
+private suspend fun Stage3.ride(line: String, headsign: String, seconds: Int, quiet: Boolean = false, story: String? = null) {
     model.load()
     val p = route(line, headsign)
     model.rehearse(p)
     var i = 0
-    while (i < seconds || (model.ride?.speaking == null) != quiet || !quiet && phone.voice.playback.value.seconds < 7) { second(); if (++i > 3000) break }
+    while (i < seconds || (model.ride?.speaking == null) != quiet || !quiet && phone.voice.playback.value.seconds < 7 || story != null && model.ride?.speaking?.story?.id != story) { second(); if (++i > 3000) break }
 }
 
 // Compose tidies up after itself on the thread of Swing: drawing on any other one collides with it.

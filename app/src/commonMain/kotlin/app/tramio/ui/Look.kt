@@ -26,6 +26,9 @@ enum class Purpose {
 /** What a row leads to when pressed: the story at once, an article about it, or nothing more. */
 enum class RowEnd { PLAY, READ, DONE }
 
+/** A second thing a row leads to, behind a pictogram of its own. [says] is for those who cannot see it. */
+class Also(val icon: ImageVector, val says: String, val onClick: () -> Unit)
+
 /** Where a row stands among those that belong together. */
 data class Place(val index: Int, val count: Int) {
     val first get() = index == 0
@@ -93,9 +96,9 @@ interface Look {
     @Composable fun Toggle(icon: ImageVector, name: String, count: Int, on: Boolean, onChange: (Boolean) -> Unit)
     /** A slider for [what] that rests only at whole steps, from 0 to [last]. [name] says where it stands. */
     @Composable fun Steps(what: String, at: Int, last: Int, name: String, onChange: (Int) -> Unit)
-    /** Goes on somewhere outside the app. */
-    @Composable fun OutLink(text: String, modifier: Modifier, onClick: () -> Unit)
+    /** Goes on somewhere outside the app, to read or to watch. */
+    @Composable fun OutLink(text: String, icon: ImageVector, onClick: () -> Unit)
     @Composable fun <T> Switch(options: List<Pair<T, String>>, chosen: T, onChoose: (T) -> Unit)
     /** A place in a list, told or still to come. [says]: what a press does, for those who cannot see [end]. */
-    @Composable fun StoryRow(photo: Photo?, name: String, detail: String?, end: RowEnd, says: String?, service: Service, place: Place, onClick: (() -> Unit)?)
+    @Composable fun StoryRow(photo: Photo?, name: String, detail: String?, end: RowEnd, says: String?, also: Also?, service: Service, place: Place, onClick: (() -> Unit)?)
 }

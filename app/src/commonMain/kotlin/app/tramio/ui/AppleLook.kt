@@ -338,9 +338,9 @@ object AppleLook : Look {
     }
 
     @Composable
-    override fun OutLink(text: String, modifier: Modifier, onClick: () -> Unit) = Pill(modifier.press(onClick = onClick), padding = PaddingValues(horizontal = 15.dp, vertical = 11.dp)) {
+    override fun OutLink(text: String, icon: ImageVector, onClick: () -> Unit) = Pill(Modifier.press(onClick = onClick), padding = PaddingValues(horizontal = 15.dp, vertical = 11.dp)) {
         Text(text, Tramio.type.label, lines = 1)
-        Icon(icons.out, Tramio.colors.soft, 13.dp)
+        Icon(icon, Tramio.colors.soft, if (icon === icons.out) 13.dp else 17.dp)
     }
 
     @Composable
@@ -352,7 +352,7 @@ object AppleLook : Look {
     }
 
     @Composable
-    override fun StoryRow(photo: Photo?, name: String, detail: String?, end: RowEnd, says: String?, service: Service, place: Place, onClick: (() -> Unit)?) = Row(
+    override fun StoryRow(photo: Photo?, name: String, detail: String?, end: RowEnd, says: String?, also: Also?, service: Service, place: Place, onClick: (() -> Unit)?) = Row(
         Modifier.fillMaxWidth().then(if (onClick != null) Modifier.press(onClick = onClick) else Modifier).padding(horizontal = 20.dp, vertical = 7.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
     ) {
         Thumb(photo, Tramio.colors.of(service).ink)
@@ -360,6 +360,7 @@ object AppleLook : Look {
             Text(name, Tramio.type.strong, lines = if (detail == null) 2 else 1)
             if (detail != null) Text(detail, Tramio.type.label, Tramio.colors.soft, lines = 1)
         }
+        if (also != null) Box(Modifier.press(also.says, also.onClick).size(44.dp), Alignment.Center) { Icon(also.icon, Tramio.colors.soft, 20.dp) }
         when (end) {
             RowEnd.PLAY -> Icon(icons.play, Tramio.colors.faint, 16.dp)
             RowEnd.READ -> Icon(icons.out, Tramio.colors.faint, 16.dp, says = says)

@@ -68,7 +68,9 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '25' }
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew -q :tools:run --args="waypoints 716 Piast" > way.txt && wc -l way.txt
+      - run: |
+          ./gradlew -q :tools:run --args="waypoints 716 Piast" > way.txt && wc -l way.txt
+          ./gradlew -q :tools:run --args="due 716 Piast" > due.txt && cat due.txt
       - uses: actions/download-artifact@v4
         with: { name: apk-x86_64, path: apk }
       - name: Allow hardware acceleration
@@ -88,7 +90,7 @@ jobs:
           cores: 4
           disable-animations: false
           emulator-options: -no-window -gpu ${{ matrix.gpu }} -noaudio -no-boot-anim -camera-back none
-          script: python3 tooling/ride_android.py apk/*.apk ride way.txt
+          script: python3 tooling/ride_android.py apk/*.apk ride way.txt $(cat due.txt)
       - uses: actions/upload-artifact@v4
         if: always()
         with:

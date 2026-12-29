@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Ride a bus on an Android emulator, with the phone locked in a pocket.
 
-    python3 tooling/ride_android.py app.apk out/
+    python3 tooling/ride_android.py app.apk out/ way.txt [due]
 
 Installs the APK, goes through the real permission dialogs and starts moving along
 bus 716 with the network switched off. The app has to find out by itself what it is
-on. Then the screen goes dark, a phone call comes in the middle of a story, and later
-the rider presses pause on the headphones. The app reports what it does in the log
-under the tag "tramio". Fails unless stories are told near their places, one at a time,
-none during the call or the pause, and the ride ends by itself at the terminus.
+on. Without a network only the timetable can tell the lines on one road apart, so the
+phone's clock is set to a moment when a 716 leaves: [due], in seconds since 1970. Then
+the screen goes dark, a phone call comes in the middle of a story, and later the rider
+presses pause on the headphones. The app reports what it does in the log under the tag
+"tramio". Fails unless stories are told near their places, one at a time, none during
+the call or the pause, and the ride ends by itself at the terminus.
 """
 
 import json
@@ -31,6 +33,7 @@ RIDE_NOW = "I'm on it now"
 
 apk, out = Path(sys.argv[1]), Path(sys.argv[2])
 way = [tuple(map(float, row.split(","))) for row in Path(sys.argv[3]).read_text().split()]
+due = int(sys.argv[4]) if len(sys.argv) > 4 else None
 out.mkdir(parents=True, exist_ok=True)
 started = time.time()
 events: list[dict] = []
@@ -59,6 +62,7 @@ def check(ok: bool, message: str) -> bool:
     say(("ok    " if ok else "FAIL  ") + message)
     if not ok:
         failures.append(message)
+        screenshot(f"fail-{len(failures)}")
     return ok
 
 
@@ -85,8 +89,17 @@ def wait_for(name: str, since: int = 0, timeout: float = 60) -> dict | None:
 
 
 def screenshot(name: str) -> None:
-    png = subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=30)
-    (out / f"{name}.png").write_bytes(png.stdout)
+    try:
+        png = subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=30)
+        (out / f"{name}.png").write_bytes(png.stdout)
+    except subprocess.TimeoutExpired:
+        say(f"no picture of {name}")
+
+
+def set_clock(at: int) -> None:
+    adb("shell", "date", f"@{at}")
+    now = adb("shell", "date", "+%s").strip()
+    check(now.isdigit() and abs(int(now) - at) < 20, f"the phone's clock is set ({now} for {at})")
 
 
 def nodes(tries: int = 3) -> list[dict]:
@@ -233,6 +246,8 @@ def begin(vehicle: Vehicle) -> None:
     check(find("Finding your line|You seem to be on|You are on", 40) is not None, "it looks for the line")
     time.sleep(6)
     screenshot("2-looking")
+    if due:
+        set_clock(due + 45)  # buses leave a little late
     vehicle.go = True
     mark = len(events)
     if check(find("Start", 200) is not None, "the app finds a line by itself, without a network"):
@@ -260,7 +275,10 @@ def begin(vehicle: Vehicle) -> None:
             say(f"It says {best}, and offers 716 as another one")
             press(next(n for n in offered if n["text"] == "716"))
         else:
+            # On a slow emulator this takes minutes. The bus waits, or half the stories are behind it.
+            vehicle.held = True
             choose()
+            vehicle.held = False
     tap_until_gone("com.android.permissioncontroller:id/permission_allow_button", 15, optional=True)
     check(wait_for("ride", mark, 20) is not None, "the ride begins")
     check(wait_for("service", mark, 20) is not None, "the ride service runs")
@@ -273,12 +291,16 @@ def choose() -> None:
     for _ in range(5):
         if tap("Choose a line", 10, optional=True) and find("Line number", 12):
             break
-    tap("Line number")
-    adb("shell", "input", "text", "716")
-    # An emulator without a graphics card may take ten seconds to get through three keys.
+    # An emulator without a graphics card may take ten seconds to get through three keys, or lose one.
     typed = lambda n: n.get("text") == "716" and n.get("class") == "android.widget.EditText"
     tile = lambda n: n.get("text") == "716" and n.get("class") != "android.widget.EditText"
-    if not check(until(typed) is not None, "716 is typed"):
+    for _ in range(3):
+        tap("Line number", 20)
+        adb("shell", "input", "text", "716")
+        if until(typed):
+            break
+        adb("shell", "input", "keyevent", "KEYCODE_MOVE_END", *["KEYCODE_DEL"] * 6)
+    if not check(until(typed, 5) is not None, "716 is typed"):
         finish()
     adb("shell", "input", "keyevent", "KEYCODE_BACK")  # the keyboard
     # Typed in, 716 leaves its own tile and no other.
@@ -477,6 +499,12 @@ def main() -> None:
     # An emulator's own launcher may hang and cover the app. Our crashes are read from the log.
     adb("shell", "settings", "put", "global", "hide_error_dialogs", "1")
     check(offline(), "the network is off")
+    if due:
+        adb("root")
+        adb("wait-for-device")
+        adb("shell", "settings", "put", "global", "auto_time", "0")
+        # Well before, so that the clock only ever goes forwards while the app runs.
+        set_clock(due - 1200)
     threading.Thread(target=follow_log, daemon=True).start()
     vehicle = Vehicle()
     time.sleep(1)

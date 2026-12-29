@@ -20,6 +20,13 @@
     "pl": "Pomnik Bohaterów Getta w Warszawie",
     "en": "Monument to the Ghetto Heroes"
   },
+  "video": {
+    "id": "V8QmqHfy-EI",
+    "by": "DW Documentary",
+    "title": "The Warsaw Ghetto",
+    "views": 2540000,
+    "checkedAt": "2026-12-29"
+  },
   "tone": "memorial",
   "text": {
     "pl": "Pomnik Bohaterów Getta stoi obok muzeum {POLIN|Polin}. Siódmego grudnia {1970|tysiąc dziewięćset siedemdziesiątego} roku kanclerz Niemiec Zachodnich {Willy Brandt|Wili Brant} złożył tu wieniec i niespodziewanie ukląkł na stopniach. Muzeum opowiada, jak polscy Żydzi żyli, a nie tylko jak umierali. Otwarto je w {2013|dwa tysiące trzynastym} roku.",

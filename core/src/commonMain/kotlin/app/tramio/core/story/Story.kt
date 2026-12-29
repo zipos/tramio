@@ -69,6 +69,12 @@ private fun escaped(title: String) = buildString {
     }
 }
 
+/** A film about it on YouTube: in English, on a channel that very many people watch. */
+@Serializable
+data class Video(val id: String, val by: String, val title: String) {
+    val url get() = "https://www.youtube.com/watch?v=$id"
+}
+
 /** Something worth hearing at a place, on whatever line you happen to pass it. */
 @Serializable
 data class Story(
@@ -91,6 +97,7 @@ data class Story(
     /** The strand of the city's past it belongs to, if any: no ride should tell only one of them. */
     val strand: String? = null,
     val wiki: Wiki? = null,
+    val video: Video? = null,
     val text: Words,
     val seconds: Seconds,
     /** Points on a street the vehicle has to run along, `[lat, lon]`. */

@@ -5,6 +5,7 @@ import app.tramio.core.story.Topic
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.long
 import java.io.File
 import java.security.MessageDigest
 import kotlin.test.Test
@@ -46,6 +47,17 @@ class ContentTest {
             assertTrue(free.matches(p.licence), "${p.file}: ${p.licence}")
             assertTrue(p.author.isNotBlank() && p.source.startsWith("https://"), p.file)
             assertTrue(p.focus.size == 2 && p.focus.all { it in 0.0..1.0 }, p.file)
+        }
+    }
+
+    /** Worth leaving the app for: about half a million people have watched it. */
+    @Test fun everyFilmIsWidelyKnown() {
+        for (s in library.stories) {
+            val film = s.video ?: continue
+            val noted = json(s.id, "story.json").getValue("video").jsonObject
+            assertTrue(Regex("[A-Za-z0-9_-]{11}").matches(film.id) && film.by.length in 2..24 && film.title.isNotBlank(), "${s.id}: $film")
+            assertTrue(noted.getValue("views").jsonPrimitive.long >= 450_000, "${s.id}: too few have seen it")
+            assertTrue(Regex("""20\d\d-\d\d-\d\d""").matches(noted.getValue("checkedAt").jsonPrimitive.content), s.id)
         }
     }
 
