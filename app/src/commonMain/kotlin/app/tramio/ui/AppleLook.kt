@@ -10,12 +10,11 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.horizontalDrag
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -49,14 +48,16 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
@@ -68,6 +69,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -150,7 +152,7 @@ object AppleLook : Look {
             Arrangement.spacedBy(9.dp, Alignment.CenterHorizontally), Alignment.CenterVertically,
         ) {
             if (icon != null) Icon(icon, onColor, 18.dp)
-            Text(text, Tramio.type.strong, onColor, lines = 1)
+            Text(text, Tramio.type.strong.copy(textAlign = TextAlign.Center), onColor, lines = 2)
         }
     }
 
@@ -307,24 +309,24 @@ object AppleLook : Look {
     }
 
     @Composable
-    override fun Steps(at: Int, last: Int, name: String, onChange: (Int) -> Unit) {
+    override fun Steps(what: String, at: Int, last: Int, name: String, onChange: (Int) -> Unit) {
         val c = Tramio.colors
         val where by animateFloatAsState(at.toFloat() / last, spring())
         val now by rememberUpdatedState(onChange)
+        val old by rememberUpdatedState(at)
+        fun PointerInputScope.set(x: Float) {
+            val inset = 14.dp.toPx()
+            val step = ((x - inset) / (size.width - 2 * inset) * last).roundToInt().coerceIn(0, last)
+            if (step != old) now(step)
+        }
         BoxWithConstraints(
             Modifier.fillMaxWidth().height(44.dp).semantics {
+                contentDescription = what
                 stateDescription = name
                 progressBarRangeInfo = ProgressBarRangeInfo(at.toFloat(), 0f..last.toFloat(), last - 1)
                 setProgress { now(it.roundToInt().coerceIn(0, last)); true }
-            }.pointerInput(last) {
-                val inset = 14.dp.toPx()
-                fun step(x: Float) = ((x - inset) / (size.width - 2 * inset) * last).roundToInt().coerceIn(0, last)
-                awaitEachGesture {
-                    val down = awaitFirstDown()
-                    now(step(down.position.x))
-                    horizontalDrag(down.id) { it.consume(); now(step(it.position.x)) }
-                }
-            },
+            // Only a tap or a sideways pull: a finger that scrolls the page may begin here too.
+            }.pointerInput(last) { detectTapGestures { set(it.x) } }.pointerInput(last) { detectHorizontalDragGestures { change, _ -> set(change.position.x) } },
             Alignment.CenterStart,
         ) {
             val room = maxWidth - 28.dp
@@ -345,12 +347,12 @@ object AppleLook : Look {
     override fun <T> Switch(options: List<Pair<T, String>>, chosen: T, onChoose: (T) -> Unit) = Row(Modifier.background(Tramio.colors.sheet, Smooth(13.dp)).padding(3.dp)) {
         for ((option, name) in options) {
             val on = option == chosen
-            Text(name, Tramio.type.label, if (on) Tramio.colors.sheet else Tramio.colors.ink, Modifier.press { onChoose(option) }.background(if (on) Tramio.colors.ink else Color.Transparent, Smooth(10.dp)).padding(horizontal = 14.dp, vertical = 9.dp))
+            Text(name, Tramio.type.label, if (on) Tramio.colors.sheet else Tramio.colors.ink, Modifier.semantics { selected = on; role = Role.RadioButton }.press { onChoose(option) }.background(if (on) Tramio.colors.ink else Color.Transparent, Smooth(10.dp)).padding(horizontal = 14.dp, vertical = 9.dp))
         }
     }
 
     @Composable
-    override fun StoryRow(photo: Photo?, name: String, detail: String?, end: RowEnd, service: Service, place: Place, onClick: (() -> Unit)?) = Row(
+    override fun StoryRow(photo: Photo?, name: String, detail: String?, end: RowEnd, says: String?, service: Service, place: Place, onClick: (() -> Unit)?) = Row(
         Modifier.fillMaxWidth().then(if (onClick != null) Modifier.press(onClick = onClick) else Modifier).padding(horizontal = 20.dp, vertical = 7.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
     ) {
         Thumb(photo, Tramio.colors.of(service).ink)
@@ -360,7 +362,7 @@ object AppleLook : Look {
         }
         when (end) {
             RowEnd.PLAY -> Icon(icons.play, Tramio.colors.faint, 16.dp)
-            RowEnd.READ -> Icon(icons.out, Tramio.colors.faint, 16.dp)
+            RowEnd.READ -> Icon(icons.out, Tramio.colors.faint, 16.dp, says = says)
             RowEnd.DONE -> Icon(icons.check, Tramio.colors.of(service).ink, 16.dp)
         }
     }

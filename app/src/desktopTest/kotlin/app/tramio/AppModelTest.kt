@@ -150,6 +150,11 @@ class AppModelTest {
         seconds(30, p.path.at(90.0))
         assertEquals(emptyList(), model.vehicles)
         assertFalse(model.online)
+        // What the card still says about a delay came from them, so their name has to stay beside it.
+        assertTrue(model.offers.any { it.live }, "${model.offers}")
+        assertTrue(model.showsLiveData)
+        repeat(300) { second(); model.onFix(Fix(p.path.at(90.0), phone.clock, 7.0, 0.0, null)) }
+        assertFalse(model.showsLiveData)
     }
 
     @Test fun aPhoneWithAWrongClockStillSeesWhoMovesWithIt() = bench {
@@ -263,6 +268,27 @@ class AppModelTest {
         assertTrue(model.stories(p).size < all / 2)
         // The next time the app is opened it still knows.
         assertEquals(Taste(amount = Amount.FEW), AppModel(phone, CoroutineScope(Dispatchers.Default)).taste)
+    }
+
+    @Test fun tellsNothingAboutTheTopicsSwitchedOff() = bench {
+        val p = route("180", "Wilanów")
+        model.choose(Taste(setOf(Topic.ARCHITECTURE), Amount.ALL))
+        assertTrue("180" in model.linesWithStories())
+        model.rehearse(p, 0.0)
+        repeat(2400) { second() }
+        val told = phone.voice.played.map { it.last().split('/')[1] }
+        assertTrue(told.size >= 4, "$told")
+        val topics = model.library.stories.associate { it.id to it.topics }
+        assertTrue(told.all { Topic.ARCHITECTURE in topics.getValue(it) }, "$told")
+    }
+
+    @Test fun saysWhetherThereIsNothingOrOnlyNothingChosen() = bench {
+        val p = route("180", "Wilanów")
+        assertFalse(model.hiddenByTaste(p))
+        val about = model.library.stories.flatMap { it.topics }.toSet()
+        val without = Topic.entries.filter { topic -> model.choose(Taste(setOf(topic), Amount.ALL)); model.stories(p, p.length * 0.9).isEmpty() }
+        assertTrue(about.size == Topic.entries.size)
+        for (topic in without) { model.choose(Taste(setOf(topic), Amount.ALL)); assertEquals(model.stories(p, p.length * 0.9, Taste()).isNotEmpty(), model.hiddenByTaste(p, p.length * 0.9)) }
     }
 
     @Test fun speaksTheChosenLanguage() = bench {

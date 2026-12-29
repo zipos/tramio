@@ -20,6 +20,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -51,7 +52,7 @@ fun Lines(model: AppModel, top: Dp, bottom: Dp, onClose: () -> Unit) {
     else {
         var query by remember { mutableStateOf("") }
         val all = remember(model) { model.network.patterns.map { it.line to it.service }.distinct() }
-        val told = remember(model) { model.linesWithStories }
+        val told = remember(model, model.taste.topics) { model.linesWithStories() }
         val shown = remember(query) { all.filter { it.first.startsWith(query.trim(), ignoreCase = true) } }
         Tramio.look.Page(Tramio.text.chooseLine, top, null, onClose) {
             Box(Modifier.padding(horizontal = Edge)) { Tramio.look.SearchField(Tramio.text.searchLine, query) { query = it } }
@@ -94,7 +95,7 @@ private fun Way(model: AppModel, p: Pattern, onClose: () -> Unit) {
     Tramio.look.Card(Place(0, 1)) {
         Text(t.towards, Tramio.type.label, c.soft)
         Text(p.headsign, Tramio.type.heading, lines = 1)
-        Text("${p.stops.first().name}  ·  ${t.minutes((p.seconds / 60).roundToInt())}  ·  ${if (stories.isEmpty()) t.noStories.lowercase() else t.stories(stories.size)}", Tramio.type.label, c.soft, Modifier.padding(top = 3.dp), lines = 1)
+        Text("${p.stops.first().name}  ·  ${t.minutes((p.seconds / 60).roundToInt())}  ·  ${if (stories.isNotEmpty()) t.stories(stories.size) else if (model.hiddenByTaste(p)) t.noneOfYoursShort else t.noStories.lowercase()}", Tramio.type.label, c.soft, Modifier.padding(top = 3.dp), lines = 2)
         if (stories.isNotEmpty()) Row(Modifier.padding(top = 14.dp), Arrangement.spacedBy(8.dp)) {
             stories.filter { it.story.photo != null }.take(5).forEach { Thumb(it.story.photo, c.of(p.service).ink, 50.dp) }
         }
@@ -111,16 +112,18 @@ private fun Way(model: AppModel, p: Pattern, onClose: () -> Unit) {
     }
 }
 
-private enum class Inside { STORIES, SOURCES }
+private enum class Inside { STORIES, SOURCES, LICENCES }
 
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 fun Settings(model: AppModel, top: Dp, bottom: Dp, onClose: () -> Unit) {
     var inside by remember { mutableStateOf<Inside?>(null) }
-    BackHandler(inside != null) { inside = null }
+    val back = { inside = if (inside == Inside.LICENCES) Inside.SOURCES else null }
+    BackHandler(inside != null, back)
     when (inside) {
-        Inside.STORIES -> Stories(model, top, bottom, { inside = null }, onClose)
-        Inside.SOURCES -> Sources(model, top, bottom, { inside = null }, onClose)
+        Inside.STORIES -> Stories(model, top, bottom, back, onClose)
+        Inside.SOURCES -> Sources(model, top, bottom, back, { inside = Inside.LICENCES }, onClose)
+        Inside.LICENCES -> Licences(model, top, bottom, back, onClose)
         null -> Menu(model, top, bottom, { inside = it }, onClose)
     }
 }
@@ -140,7 +143,7 @@ private fun Menu(model: AppModel, top: Dp, bottom: Dp, open: (Inside) -> Unit, o
                 val some = model.taste.topics.size
                 val detail = listOfNotNull(
                     if (some < Topic.entries.size) t.someTopics(some, Topic.entries.size) else null,
-                    if (model.taste.amount != Amount.ALL) t.amount(model.taste.amount).lowercase() else null,
+                    if (model.taste.amount != Amount.ALL) t.amount(model.taste.amount).let { if (some < Topic.entries.size) it.lowercase() else it } else null,
                 ).joinToString("  ·  ").ifEmpty { t.everything }
                 Tramio.look.Door(t.whatToTell, detail, Place(0, 5)) { open(Inside.STORIES) }
             }
@@ -175,7 +178,7 @@ private fun Stories(model: AppModel, top: Dp, bottom: Dp, back: () -> Unit, onCl
                 Tramio.look.Card(Place(0, 2)) {
                     Text(t.howMuch, Tramio.type.label, Tramio.colors.soft)
                     Text(t.amount(taste.amount), Tramio.type.heading, modifier = Modifier.padding(top = 2.dp, bottom = 8.dp))
-                    Tramio.look.Steps(taste.amount.ordinal, Amount.entries.lastIndex, t.amount(taste.amount)) { model.choose(taste.copy(amount = Amount.entries[it])) }
+                    Tramio.look.Steps(t.howMuch, taste.amount.ordinal, Amount.entries.lastIndex, t.amount(taste.amount)) { model.choose(taste.copy(amount = Amount.entries[it])) }
                     Text(t.silenceAfter(taste.amount), Tramio.type.label, Tramio.colors.soft, Modifier.padding(top = 6.dp))
                 }
             }
@@ -197,20 +200,36 @@ private fun Stories(model: AppModel, top: Dp, bottom: Dp, back: () -> Unit, onCl
 }
 
 @Composable
-private fun Sources(model: AppModel, top: Dp, bottom: Dp, back: () -> Unit, onClose: () -> Unit) {
+private fun Sources(model: AppModel, top: Dp, bottom: Dp, back: () -> Unit, licences: () -> Unit, onClose: () -> Unit) {
     val photos = remember(model) { model.library.stories.flatMap { listOfNotNull(it.photo, it.then) }.distinctBy { it.source }.sortedBy { it.author } }
     Tramio.look.Page(Tramio.text.sources, top, back, onClose) {
         Cards(bottom) {
             item {
-                Tramio.look.Card(Place(0, 1)) {
+                Tramio.look.Card(Place(0, 2)) {
                     Source(Tramio.text.dataFrom, Zbiorkom.HOME, model)
                     Source("© OpenStreetMap (ODbL), Protomaps", "https://www.openstreetmap.org/copyright", model)
                     Source("Zarząd Transportu Miejskiego w Warszawie, ${model.network.version.take(10)}", "https://www.wtp.waw.pl", model)
                     Source("GTFS: Mikołaj Kuranowski", "https://mkuran.pl/gtfs/", model)
-                    Source("Tramio ${model.phone.version}, AGPL-3.0", "https://github.com/zipos/tramio", model)
+                    Source("Tramio ${model.phone.version}, AGPL-3.0", "https://github.com/zipos/tramio/tree/kotlin", model)
                 }
             }
+            item { Tramio.look.Door(Tramio.text.licences, Tramio.text.licencesOf, Place(1, 2), licences) }
             items(photos) { p -> PhotoLine(p, model, Modifier.padding(top = 14.dp - Tramio.look.cardGap)) }
+        }
+    }
+}
+
+/** What the makers of the letters, icons and libraries ask to be passed on with them. */
+@Composable
+private fun Licences(model: AppModel, top: Dp, bottom: Dp, back: () -> Unit, onClose: () -> Unit) {
+    var all by remember { mutableStateOf<List<List<String>>>(emptyList()) }
+    LaunchedEffect(model) { all = model.phone.content("licences.txt").decodeToString().split('\u000c').map { it.lines() } }
+    Tramio.look.Page(Tramio.text.licences, top, back, onClose) {
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = Edge + 2.dp, end = Edge, top = 4.dp, bottom = bottom + 30.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            for (one in all) {
+                item { Text(one.first(), Tramio.type.strong, modifier = Modifier.padding(top = 14.dp)) }
+                items(one.drop(1)) { Text(it, Tramio.type.small, Tramio.colors.soft) }
+            }
         }
     }
 }

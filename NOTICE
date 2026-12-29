@@ -20,24 +20,27 @@ Live positions of vehicles are read from https://zbiorkom.live while the app is 
 under the terms at https://api.zbiorkom.live/api6-open/license. None are stored here.
 
 Photographs in content/stories: author, licence and source are named in the photo.json
-file next to each picture, under each picture in the app and in its settings under "Sources and licences". They were
-scaled down and converted to WebP. Pictures under CC BY-SA stay under that licence.
+file next to each picture, under each picture in the app and in its settings under "Sources
+and licences". They were scaled down and converted to WebP. Pictures under CC BY-SA stay
+under that licence.
 
 Recordings in content/stories and content/voice are synthetic speech made with the model
 named in each voice.json file. Supertonic 3 is released by Supertone Inc. under an
 OpenRAIL-M licence.
 
 Inter (app/src/commonMain/composeResources/font, content/map/fonts): (c) The Inter
-Project Authors, SIL Open Font License 1.1, see content/map/fonts/OFL.txt.
+Project Authors, SIL Open Font License 1.1, see docs/licences/inter-OFL.txt.
 
 Google Sans Flex (app/src/commonMain/composeResources/font/flex_*.ttf): Copyright 2015 The
 Google Sans Flex Authors, SIL Open Font License 1.1, see docs/licences/google-sans-flex-OFL.txt.
 Fixed cuts with the characters the app needs, made from the variable font. Google Sans is a
 trademark of Google. This project has nothing to do with Google.
 
-Icons: Phosphor Icons 2.1, (c) Phosphor Icons, MIT licence
-(https://github.com/phosphor-icons/core/blob/main/LICENSE); Material Symbols, (c) Google,
-Apache License 2.0 (https://github.com/google/material-design-icons/blob/master/LICENSE).
+Icons: Phosphor Icons 2.1, (c) Phosphor Icons, MIT licence; Material Symbols, (c) Google,
+Apache License 2.0.
+
+The full texts of these licences, and of those of the libraries the app is built with, are in
+docs/licences. The app carries them too: settings, "Sources and licences", "Licences".
 
 The "Tramio" name and branding are not licensed for use as a trademark
 without separate permission.

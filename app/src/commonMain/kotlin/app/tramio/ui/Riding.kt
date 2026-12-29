@@ -43,6 +43,7 @@ import app.tramio.core.ride.Cue
 import app.tramio.core.ride.RideState
 import app.tramio.core.ride.Side
 import app.tramio.core.ride.Slot
+import app.tramio.core.story.Article
 import app.tramio.core.story.Photo
 import app.tramio.core.story.Story
 import app.tramio.core.story.link
@@ -84,7 +85,7 @@ fun Riding(model: AppModel, ride: RideState, sheet: SheetState, measured: Modifi
             item(key = "coming") { Section(Tramio.text.comingUp) }
             itemsIndexed(coming, key = { _, it -> "u" + it.story.id }) { i, slot ->
                 val detail = listOfNotNull(Tramio.text.inMinutes(minutesTo(ride, slot)), Tramio.text.side(slot.cue.side)?.lowercase()).joinToString("  ·  ")
-                Tramio.look.StoryRow(slot.story.photo, slot.story.name[model.language], detail, RowEnd.PLAY, service, Place(i, coming.size)) { model.tell(slot.story.id) }
+                Tramio.look.StoryRow(slot.story.photo, slot.story.name[model.language], detail, RowEnd.PLAY, null, service, Place(i, coming.size)) { model.tell(slot.story.id) }
             }
         }
         if (ride.told.isNotEmpty()) {
@@ -143,15 +144,16 @@ private fun Now(model: AppModel, ride: RideState, cue: Cue?, playback: Playback,
     val service = ride.pattern.service
     val tint = c.of(service).ink
     val speaking = ride.speaking != null
+    val hidden = cue == null && ride.told.isEmpty() && model.hiddenByTaste(ride.pattern, ride.along ?: 0.0)
     Column(Modifier.padding(start = Edge + 2.dp, end = Edge + 2.dp, top = 16.dp)) {
         AnimatedContent(cue, transitionSpec = { fadeIn(tween(400)) togetherWith fadeOut(tween(200)) }, contentKey = { it?.story?.id to speaking }) { shown ->
             Column(Modifier.fillMaxWidth()) {
                 Text(
-                    when { speaking -> listOfNotNull(t.storyOf(ride.told.size + 1, ride.told.size + 1 + ride.upcoming.size), shown?.story?.topics?.firstOrNull()?.let(t.topic)).joinToString("  ·  "); shown != null -> t.nextStory; ride.told.isNotEmpty() -> t.silence; else -> t.noStories },
+                    when { speaking -> listOfNotNull(t.storyOf(ride.told.size + 1, ride.told.size + 1 + ride.upcoming.size), shown?.story?.topics?.firstOrNull()?.let(t.topic)).joinToString("  ·  "); shown != null -> t.nextStory; ride.told.isNotEmpty() || hidden -> t.silence; else -> t.noStories },
                     Tramio.type.label, if (speaking) tint else c.soft, lines = 1,
                 )
                 Text(
-                    shown?.story?.name?.get(model.language) ?: if (ride.told.isNotEmpty()) t.lastStory else t.noStoriesBody,
+                    shown?.story?.name?.get(model.language) ?: if (ride.told.isNotEmpty()) t.lastStory else if (hidden) t.noneOfYours else t.noStoriesBody,
                     if (shown != null) Tramio.type.title else Tramio.type.body, if (shown != null) c.ink else c.soft, Modifier.padding(top = 3.dp), lines = if (shown != null) 2 else 3,
                 )
             }
@@ -193,14 +195,17 @@ internal fun Section(title: String) = Text(title, Tramio.type.heading, modifier 
 @Composable
 internal fun ToldRow(cue: Cue, model: AppModel, service: Service, place: Place) {
     val article = cue.story.wiki?.link(model.language)
-    Tramio.look.StoryRow(cue.story.photo, cue.story.name[model.language], null, if (article != null) RowEnd.READ else RowEnd.DONE, service, place, article?.let { { model.phone.open(it.url) } })
+    Tramio.look.StoryRow(cue.story.photo, cue.story.name[model.language], null, if (article != null) RowEnd.READ else RowEnd.DONE, article?.let { toArticle(it, model) }, service, place, article?.let { { model.phone.open(it.url) } })
 }
+
+@Composable
+private fun toArticle(article: Article, model: AppModel) = if (article.language == model.language) Tramio.text.wikipedia else Tramio.text.wikipediaOther
 
 /** For whoever wants to know more than fits between two stops. */
 @Composable
 private fun Wikipedia(story: Story, model: AppModel) {
     val article = story.wiki?.link(model.language) ?: return
-    Tramio.look.OutLink(if (article.language == model.language) Tramio.text.wikipedia else Tramio.text.wikipediaOther, Modifier.padding(start = Edge, top = 14.dp)) { model.phone.open(article.url) }
+    Tramio.look.OutLink(toArticle(article, model), Modifier.padding(start = Edge, top = 14.dp)) { model.phone.open(article.url) }
 }
 
 @Composable

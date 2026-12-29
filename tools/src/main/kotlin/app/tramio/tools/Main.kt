@@ -21,7 +21,7 @@ fun main(args: Array<String>) {
             Simulate.report("live", Simulate.recognise(network, n, live = true))
             Simulate.report("no network", Simulate.recognise(network, n, live = false))
         }
-        "content" -> Content.assemble(File("content"), File(args[1]))
+        "content" -> Content.assemble(File("content"), File("docs/licences"), File(args[1]))
         "waypoints" -> waypoints(args[1], args[2])
         "ride" -> plan(args[1], args.getOrElse(2) { "" })
         else -> println("usage: network <warsaw-gtfs.zip> | content <folder> | simulate [rides] | ride <line> [headsign]")

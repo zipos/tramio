@@ -109,7 +109,8 @@ private fun Screen(model: AppModel) = BoxWithConstraints(Modifier.fillMaxSize().
         Modifier.align(Alignment.BottomStart).padding(start = 14.dp, bottom = 8.dp).offset { IntOffset(0, -minOf(sheet.pixels, sheet.stop(Detent.FIT)).roundToInt()) },
         Arrangement.spacedBy(6.dp), Arrangement.spacedBy(4.dp),
     ) {
-        if (model.vehicles.isNotEmpty() && model.stage == Stage.LOOKING || model.vehicle != null && model.stage == Stage.RIDING) Credit(Tramio.text.dataFrom) { model.phone.open(Zbiorkom.HOME) }
+        // The card goes on naming the delay for a while after the vehicles have left the map.
+        if (model.showsLiveData && model.stage == Stage.LOOKING || model.vehicle != null && model.stage == Stage.RIDING) Credit(Tramio.text.dataFrom) { model.phone.open(Zbiorkom.HOME) }
         Credit("© OpenStreetMap") { model.phone.open("https://www.openstreetmap.org/copyright") }
     }
 

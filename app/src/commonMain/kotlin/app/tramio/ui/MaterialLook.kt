@@ -12,8 +12,10 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -80,6 +82,8 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -158,6 +162,9 @@ class MaterialLook(private val colours: @Composable (dark: Boolean) -> ColorSche
     override fun pressed(modifier: Modifier, onClick: () -> Unit) =
         modifier.clickable(remember { MutableInteractionSource() }, ripple(), role = Role.Button, onClick = onClick)
 
+    /** Google's clickable surfaces do not say to a screen reader what they are. */
+    private fun Modifier.button() = semantics { role = Role.Button }
+
     /** Rounder at rest and squarer under the finger, or the other way round: how every button answers here. */
     @Composable
     private fun morph(source: InteractionSource, rest: Dp, down: Dp): RoundedCornerShape {
@@ -188,12 +195,13 @@ class MaterialLook(private val colours: @Composable (dark: Boolean) -> ColorSche
     @Composable
     override fun Choices(ride: String, onRide: () -> Unit, rehearse: String?, onRehearse: () -> Unit, service: Service, modifier: Modifier) {
         val sources = remember { List(2) { MutableInteractionSource() } }
+        val words = Tramio.type.strong.copy(textAlign = TextAlign.Center)
         ButtonGroup({}, modifier.fillMaxWidth()) {
             customItem({
-                Button(onRide, Modifier.weight(1f).animateWidth(sources[0]).heightIn(min = 56.dp), shape = morph(sources[0], 28.dp, 14.dp), interactionSource = sources[0]) { Text(ride, Tramio.type.strong, LocalContentColor.current, lines = 1) }
+                Button(onRide, Modifier.weight(1f).animateWidth(sources[0]).heightIn(min = 56.dp), shape = morph(sources[0], 28.dp, 14.dp), contentPadding = PaddingValues(8.dp), interactionSource = sources[0]) { Text(ride, words, LocalContentColor.current, lines = 2) }
             }, {})
             if (rehearse != null) customItem({
-                FilledTonalButton(onRehearse, Modifier.weight(1f).animateWidth(sources[1]).heightIn(min = 56.dp), shape = morph(sources[1], 28.dp, 14.dp), interactionSource = sources[1]) { Text(rehearse, Tramio.type.strong, LocalContentColor.current, lines = 1) }
+                FilledTonalButton(onRehearse, Modifier.weight(1f).animateWidth(sources[1]).heightIn(min = 56.dp), shape = morph(sources[1], 28.dp, 14.dp), contentPadding = PaddingValues(8.dp), interactionSource = sources[1]) { Text(rehearse, words, LocalContentColor.current, lines = 2) }
             }, {})
         }
     }
@@ -204,7 +212,7 @@ class MaterialLook(private val colours: @Composable (dark: Boolean) -> ColorSche
         val source = remember { MutableInteractionSource() }
         val shape = morph(source, 24.dp, 14.dp)
         Surface(
-            onClick, Modifier.semantics { contentDescription = label }, shape = shape, color = if (accent) s.primaryContainer else s.surfaceContainerHigh,
+            onClick, Modifier.semantics { contentDescription = label; role = Role.Button }, shape = shape, color = if (accent) s.primaryContainer else s.surfaceContainerHigh,
             contentColor = if (accent) s.onPrimaryContainer else s.onSurfaceVariant, shadowElevation = 3.dp, interactionSource = source,
         ) { Box(Modifier.size(48.dp), Alignment.Center) { Icon(icon, LocalContentColor.current, 24.dp) } }
     }
@@ -259,7 +267,7 @@ class MaterialLook(private val colours: @Composable (dark: Boolean) -> ColorSche
     private fun Chip(onClick: () -> Unit, height: Dp, start: Dp, end: Dp, content: @Composable () -> Unit) {
         val source = remember { MutableInteractionSource() }
         val s = MaterialTheme.colorScheme
-        Surface(onClick, shape = morph(source, height / 2, 10.dp), color = s.secondaryContainer, contentColor = s.onSecondaryContainer, interactionSource = source) {
+        Surface(onClick, Modifier.button(), shape = morph(source, height / 2, 10.dp), color = s.secondaryContainer, contentColor = s.onSecondaryContainer, interactionSource = source) {
             Row(Modifier.heightIn(min = height).padding(start = start, end = end), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { content() }
         }
     }
@@ -274,11 +282,15 @@ class MaterialLook(private val colours: @Composable (dark: Boolean) -> ColorSche
     override fun TextChip(text: String, onClick: () -> Unit) = Chip(onClick, 38.dp, 14.dp, 14.dp) { Text(text, Tramio.type.label, LocalContentColor.current, lines = 1) }
 
     @Composable
-    override fun Photos(photos: List<Photo?>, service: Service, size: Dp) = Row(horizontalArrangement = Arrangement.spacedBy((-9).dp)) {
+    override fun Photos(photos: List<Photo?>, service: Service, size: Dp) = BoxWithConstraints {
         val shapes = listOf(MaterialShapes.Cookie9Sided, MaterialShapes.Clover4Leaf, MaterialShapes.Sunny, MaterialShapes.Cookie4Sided, MaterialShapes.Cookie12Sided)
-        photos.forEachIndexed { i, photo ->
-            val shape = shapes[i % shapes.size].toShape()
-            Box(Modifier.background(Tramio.colors.sheet, shape).padding(2.5.dp)) { Picture(photo, Tramio.colors.of(service).ink, Modifier.size(size + 4.dp).clip(shape)) }
+        // On a narrow phone the words beside them need the room of the fourth.
+        val some = if (maxWidth < 350.dp * LocalDensity.current.fontScale) photos.take(3) else photos
+        Row(horizontalArrangement = Arrangement.spacedBy((-9).dp)) {
+            some.forEachIndexed { i, photo ->
+                val shape = shapes[i % shapes.size].toShape()
+                Box(Modifier.background(Tramio.colors.sheet, shape).padding(2.5.dp)) { Picture(photo, Tramio.colors.of(service).ink, Modifier.size(size + 4.dp).clip(shape)) }
+            }
         }
     }
 
@@ -297,7 +309,7 @@ class MaterialLook(private val colours: @Composable (dark: Boolean) -> ColorSche
         val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
         Column(Modifier.fillMaxSize().background(page).nestedScroll(scroll.nestedScrollConnection)) {
             LargeFlexibleTopAppBar(
-                { androidx.compose.material3.Text(title, Modifier.padding(start = 4.dp), maxLines = 1) },
+                { androidx.compose.material3.Text(title, Modifier.padding(start = 4.dp), maxLines = 2, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = {
                     val label = Tramio.text.goBack
                     val source = remember { MutableInteractionSource() }
@@ -333,8 +345,8 @@ class MaterialLook(private val colours: @Composable (dark: Boolean) -> ColorSche
         val c = Tramio.colors
         val source = remember { MutableInteractionSource() }
         Surface(
-            onClick, Modifier.fillMaxWidth(), shape = morph(source, if (stories) 26.dp else 14.dp, if (stories) 12.dp else 26.dp),
-            color = if (stories) c.of(service).ink.copy(alpha = if (c.dark) 0.26f else 0.16f).compositeOver(c.card) else c.card, contentColor = c.of(service).ink, interactionSource = source,
+            onClick, Modifier.fillMaxWidth().button(), shape = morph(source, if (stories) 26.dp else 14.dp, if (stories) 12.dp else 26.dp),
+            color = if (!stories) c.card else if (c.dark) c.of(service).ink.copy(alpha = 0.2f).compositeOver(c.page) else c.of(service).ink.copy(alpha = 0.16f).compositeOver(c.card), contentColor = c.of(service).ink, interactionSource = source,
         ) { Box(Modifier.heightIn(min = 52.dp), Alignment.Center) { Text(line, Tramio.type.strong, LocalContentColor.current, lines = 1) } }
     }
 
@@ -350,7 +362,7 @@ class MaterialLook(private val colours: @Composable (dark: Boolean) -> ColorSche
         Column(Modifier.fillMaxWidth().background(Tramio.colors.card, among(place)).padding(horizontal = 18.dp, vertical = 16.dp), content = content)
 
     @Composable
-    override fun Door(title: String, detail: String?, place: Place, onClick: () -> Unit) = Surface(onClick, Modifier.fillMaxWidth(), shape = among(place), color = Tramio.colors.card) {
+    override fun Door(title: String, detail: String?, place: Place, onClick: () -> Unit) = Surface(onClick, Modifier.fillMaxWidth().button(), shape = among(place), color = Tramio.colors.card) {
         Row(Modifier.heightIn(min = 64.dp).padding(start = 18.dp, end = 14.dp, top = 12.dp, bottom = 12.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(title, Tramio.type.strong)
@@ -369,8 +381,8 @@ class MaterialLook(private val colours: @Composable (dark: Boolean) -> ColorSche
     }
 
     @Composable
-    override fun Steps(at: Int, last: Int, name: String, onChange: (Int) -> Unit) =
-        Slider(at.toFloat(), { v -> v.roundToInt().let { if (it != at) onChange(it) } }, Modifier.fillMaxWidth().semantics { stateDescription = name }, valueRange = 0f..last.toFloat(), steps = last - 1)
+    override fun Steps(what: String, at: Int, last: Int, name: String, onChange: (Int) -> Unit) =
+        Slider(at.toFloat(), { v -> v.roundToInt().let { if (it != at) onChange(it) } }, Modifier.fillMaxWidth().semantics { contentDescription = what; stateDescription = name }, valueRange = 0f..last.toFloat(), steps = last - 1)
 
     @Composable
     override fun OutLink(text: String, modifier: Modifier, onClick: () -> Unit) = FilledTonalButton(onClick, ButtonDefaults.shapes(), modifier.heightIn(min = 44.dp)) {
@@ -390,7 +402,7 @@ class MaterialLook(private val colours: @Composable (dark: Boolean) -> ColorSche
     }
 
     @Composable
-    override fun StoryRow(photo: Photo?, name: String, detail: String?, end: RowEnd, service: Service, place: Place, onClick: (() -> Unit)?) {
+    override fun StoryRow(photo: Photo?, name: String, detail: String?, end: RowEnd, says: String?, service: Service, place: Place, onClick: (() -> Unit)?) {
         val inside: @Composable () -> Unit = {
             Row(Modifier.fillMaxWidth().padding(10.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
                 Thumb(photo, Tramio.colors.of(service).ink)
@@ -399,11 +411,11 @@ class MaterialLook(private val colours: @Composable (dark: Boolean) -> ColorSche
                     if (detail != null) Text(detail, Tramio.type.label, Tramio.colors.soft, lines = 1)
                 }
                 val icon = when (end) { RowEnd.PLAY -> icons.play; RowEnd.READ -> icons.out; RowEnd.DONE -> icons.check }
-                Icon(icon, if (end == RowEnd.DONE) MaterialTheme.colorScheme.primary else Tramio.colors.soft, 24.dp, Modifier.padding(end = 6.dp))
+                Icon(icon, if (end == RowEnd.DONE) MaterialTheme.colorScheme.primary else Tramio.colors.soft, 24.dp, Modifier.padding(end = 6.dp), says)
             }
         }
         val outside = Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, bottom = 2.dp)
         val color = MaterialTheme.colorScheme.surfaceContainerHigh
-        if (onClick != null) Surface(onClick, outside, shape = among(place), color = color) { inside() } else Surface(outside, among(place), color) { inside() }
+        if (onClick != null) Surface(onClick, outside.button(), shape = among(place), color = color) { inside() } else Surface(outside, among(place), color) { inside() }
     }
 }

@@ -40,10 +40,18 @@ final class RideTest: XCTestCase {
         tap("Wybierz linię")
         tap("Numer linii")
         app.typeText(line + "\n")
-        tap(line)
-        let way = find(headsign, 10)
-        let buttons = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Jadę teraz")).allElementsBoundByIndex
-        guard let button = buttons.filter({ $0.frame.minY > way.frame.minY }).min(by: { $0.frame.minY < $1.frame.minY }) else { return XCTFail("no way to \(headsign)") }
+        // The number is also in the field above, and maybe on the map behind it: only the tile is a button.
+        let tile = app.buttons.matching(NSPredicate(format: "label == %@", line)).firstMatch
+        XCTAssertTrue(tile.waitForExistence(timeout: 10), "no line \(line) in the list:\n\(app.debugDescription.prefix(6000))")
+        sleep(1)
+        tile.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        _ = find("Jadę teraz", 10)
+        sleep(1)
+        // The headsign may be on the map card too: take the pair that stands closest together.
+        let all = { (label: String) in self.app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).allElementsBoundByIndex }
+        let buttons = all("Jadę teraz")
+        let pairs = all(headsign).flatMap { way in buttons.map { (button: $0, below: $0.frame.minY - way.frame.minY) } }
+        guard let button = pairs.filter({ $0.below > 0 }).min(by: { $0.below < $1.below })?.button else { return XCTFail("no way to \(headsign)") }
         button.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
     }
 

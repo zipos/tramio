@@ -84,7 +84,7 @@ private const val HEIGHT = 915
 private const val DENSITY = 2f
 
 /** One picture: how to get the app into a state, then what to press. */
-private class Shot(val name: String, val dark: Boolean = false, val language: Language = Language.PL, val small: Boolean = false, val font: Float = if (small) 1.6f else 1f, val press: suspend Stage3.() -> Unit = {}, val setUp: suspend Stage3.() -> Unit)
+private class Shot(val name: String, val dark: Boolean = false, val language: Language = Language.PL, val small: Boolean = false, val wide: Int = if (small) 360 else WIDTH, val font: Float = if (small) 1.6f else 1f, val press: suspend Stage3.() -> Unit = {}, val setUp: suspend Stage3.() -> Unit)
 
 /** The app on the bench: a model, a phone wound by hand and a scene to draw. */
 private class Stage3(val phone: LaptopPhone, val model: AppModel) {
@@ -179,6 +179,10 @@ private val shots = listOf(
     Shot("settings", press = { tap(376f, 40f) }) { model.load(); model.onScreen(true); model.tick() },
     Shot("topics", press = { tap(376f, 40f); tap(200f, 140f) }) { model.load(); model.onScreen(true); model.tick(); model.choose(Taste(Topic.entries.toSet() - Topic.HISTORY - Topic.PEOPLE, Amount.MANY)) },
     Shot("sources", press = { tap(376f, 40f); tap(200f, 466f) }) { model.load(); model.onScreen(true); model.tick() },
+    Shot("licences", press = { tap(376f, 40f); tap(200f, 466f); tap(200f, 372f); settle() }) { model.load(); model.onScreen(true); model.tick() },
+    Shot("narrow", language = Language.EN, wide = 360) { model.load(); drive(route("13", "Kawęczyńska"), 900.0, 90, live = true) },
+    Shot("narrow-lines", language = Language.EN, wide = 360, dark = true, press = { tap(180f, 880f); tap(140f, 300f) }) { model.load(); model.choose(Taste(setOf(Topic.NATURE), Amount.ALL)); model.onScreen(true); model.tick() },
+    Shot("hidden") { model.load(); model.choose(Taste(setOf(Topic.NATURE), Amount.ALL)); drive(route("523", ""), 900.0, 90, live = true) },
 )
 
 /** Android's schemes for a few wallpapers, made the way the phone makes them. */
@@ -226,7 +230,7 @@ fun main(args: Array<String>): Unit = runBlocking(MainUIDispatcher) {
         val bench = Stage3(phone, AppModel(phone, this))
         shot.setUp(bench)
         val still = Still(phone, maps)
-        bench.scene = ImageComposeScene(((if (shot.small) 360 else WIDTH) * DENSITY).roundToInt(), ((if (shot.small) 640 else HEIGHT) * DENSITY).roundToInt(), Density(DENSITY, shot.font), coroutineContext) {
+        bench.scene = ImageComposeScene((shot.wide * DENSITY).roundToInt(), ((if (shot.small) 640 else HEIGHT) * DENSITY).roundToInt(), Density(DENSITY, shot.font), coroutineContext) {
             CompositionLocalProvider(LocalMapStandIn provides still) { Root(bench.model, look, shot.dark) }
         }
         bench.settle()

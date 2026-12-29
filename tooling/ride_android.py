@@ -207,6 +207,22 @@ def place(story: str):
     return p["lat"], p["lon"]
 
 
+def text_of(story: str) -> str:
+    """As it stands on the screen: "{1924|nineteen twenty-four}" is written one way and spoken the other."""
+    text = json.loads((ROOT / "content/stories" / story / "story.json").read_text())["text"]["en"]
+    return re.sub(r"\{([^|}]*)\|[^}]*\}", r"\1", text)
+
+
+def shows(text: str) -> bool:
+    """The first words are enough: the rest may be further down."""
+    words = " ".join(text.split()[:5])
+    for _ in range(4):
+        if any(words in " ".join(n["text"].split()) for n in nodes()):
+            return True
+        time.sleep(1)
+    return False
+
+
 def begin(vehicle: Vehicle) -> None:
     say("Boarding")
     check(find("Allow location", 90) is not None, "the app opens and asks for location")
@@ -220,20 +236,28 @@ def begin(vehicle: Vehicle) -> None:
     vehicle.go = True
     mark = len(events)
     if check(find("Start", 200) is not None, "the app finds a line by itself, without a network"):
-        time.sleep(1)
+        # The screen moves while the card comes in, so it is read until the heading of the card is there.
+        offered: list[dict] = []
+        for _ in range(15):
+            time.sleep(2)
+            screen = [n for n in nodes() if n["text"]]
+            heading = next((top(n) for n in screen if re.fullmatch("You seem to be on|You are on", n["text"])), None)
+            if heading is not None:
+                # What is offered, without the numbers of the vehicles on the map above it.
+                offered = [n for n in screen if top(n) >= heading]
+                break
         screenshot("3-found")
-        # What is offered, without the numbers of the vehicles on the map above it.
-        screen = [n for n in nodes() if n["text"]]
-        sheet = min((top(n) for n in screen if re.fullmatch("You seem to be on|You are on", n["text"])), default=0)
-        offered = [n for n in screen if top(n) >= sheet]
+        check(bool(offered), "the card says what it has found")
         texts = [n["text"] for n in offered]
         say(f"it offers {texts[:14]}")
         # Several lines share this road, and without live data only the timetable can say which one
         # came. This bus is not in it, so another line may look likelier.
         best = next((t for t in texts if re.fullmatch(r"[0-9NLE·-]{1,9}", t)), "")
         if best == "716":
+            say("It is right at once")
             tap("Start")
         elif "716" in texts:
+            say(f"It says {best}, and offers 716 as another one")
             press(next(n for n in offered if n["text"] == "716"))
         else:
             choose()
@@ -299,11 +323,18 @@ def ride(vehicle: Vehicle) -> None:
         if not told_on_screen and where:
             time.sleep(5)
             screenshot("4-story")
+            # On hold for a moment: otherwise the story may be over before the slow emulator has pulled
+            # the sheet up and read the screen.
+            story = next(e["detail"].split()[0] for e in reversed(events) if e["event"] == "tell")
+            vehicle.held = True
+            adb("shell", "cmd", "media_session", "dispatch", "pause")
             adb("shell", "input", "swipe", "540", "1760", "540", "500", "300")
             time.sleep(2)
-            # The handle now offers to put it away. What comes next is further down, under the photo.
-            check(find("Show less", 5) is not None, "the sheet pulls up to the text")
+            check(find("Show less", 5) is not None, "the sheet pulls up")
+            check(shows(text_of(story)), f"it shows the text of {story}")
             screenshot("5-text")
+            adb("shell", "cmd", "media_session", "dispatch", "play")
+            vehicle.held = False
             adb("shell", "input", "swipe", "540", "400", "540", "2200", "250")
             time.sleep(2)
             screenshot("6-map")

@@ -26,6 +26,7 @@ tasks.register<JavaExec>("assembleContent") {
     workingDir = rootDir
     args("content", out.path)
     inputs.dir(rootDir.resolve("content")).withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir(rootDir.resolve("docs/licences")).withPathSensitivity(PathSensitivity.RELATIVE)
     outputs.dir(out)
 }
 

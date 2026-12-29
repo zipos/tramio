@@ -91,11 +91,11 @@ interface Look {
     @Composable fun Door(title: String, detail: String?, place: Place, onClick: () -> Unit)
     /** Something to have or not to have. */
     @Composable fun Toggle(icon: ImageVector, name: String, count: Int, on: Boolean, onChange: (Boolean) -> Unit)
-    /** A slider that rests only at whole steps, from 0 to [last]. [name] says where it stands. */
-    @Composable fun Steps(at: Int, last: Int, name: String, onChange: (Int) -> Unit)
+    /** A slider for [what] that rests only at whole steps, from 0 to [last]. [name] says where it stands. */
+    @Composable fun Steps(what: String, at: Int, last: Int, name: String, onChange: (Int) -> Unit)
     /** Goes on somewhere outside the app. */
     @Composable fun OutLink(text: String, modifier: Modifier, onClick: () -> Unit)
     @Composable fun <T> Switch(options: List<Pair<T, String>>, chosen: T, onChoose: (T) -> Unit)
-    /** A place in a list, told or still to come. */
-    @Composable fun StoryRow(photo: Photo?, name: String, detail: String?, end: RowEnd, service: Service, place: Place, onClick: (() -> Unit)?)
+    /** A place in a list, told or still to come. [says]: what a press does, for those who cannot see [end]. */
+    @Composable fun StoryRow(photo: Photo?, name: String, detail: String?, end: RowEnd, says: String?, service: Service, place: Place, onClick: (() -> Unit)?)
 }

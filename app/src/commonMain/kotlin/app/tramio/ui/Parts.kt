@@ -46,8 +46,8 @@ import org.jetbrains.compose.resources.decodeToImageBitmap
 fun CoroutineScope.launchNow(block: suspend () -> Unit) { launch(start = CoroutineStart.UNDISPATCHED) { block() } }
 
 @Composable
-fun Icon(icon: ImageVector, color: Color, size: Dp = 22.dp, modifier: Modifier = Modifier) =
-    Image(icon, null, modifier.size(size), colorFilter = ColorFilter.tint(color))
+fun Icon(icon: ImageVector, color: Color, size: Dp = 22.dp, modifier: Modifier = Modifier, says: String? = null) =
+    Image(icon, says, modifier.size(size), colorFilter = ColorFilter.tint(color))
 
 /** Something to press that is not a button: [label] is for screen readers, where the words on it do not say enough. */
 @Composable

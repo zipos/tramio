@@ -233,17 +233,26 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     private var programmes = LinkedHashMap<List<Any>, Programme>()
 
     /** What a route has to tell from a point on. */
-    fun stories(pattern: Pattern, along: Double = 0.0): List<Slot> {
+    fun stories(pattern: Pattern, along: Double = 0.0, taste: Taste = this.taste): List<Slot> {
         val key = listOf(pattern.id, language, heard.size, taste)
         val p = programmes.getOrPut(key) { Programme(pattern, library, language, heardLately(), taste) }
         while (programmes.size > 24) programmes.remove(programmes.keys.first())
         return p.plan(pattern.timeAt(along))
     }
 
-    /** Lines that pass at least a few places with a story: a quick look, not a plan. */
-    val linesWithStories: Set<String> by lazy {
-        library.stories.flatMap { s -> network.near(LatLon(s.place.lat, s.place.lon).toPoint()).map { it.line }.distinct() }
-            .groupingBy { it }.eachCount().filterValues { it >= 3 }.keys
+    /** True while anything on the screen that looks for the line comes from the city's live data. */
+    val showsLiveData get() = vehicles.isNotEmpty() || offers.any { it.live }
+
+    /** True if there would be something to tell from here on, only not about the topics that are switched on. */
+    fun hiddenByTaste(pattern: Pattern, along: Double = 0.0) =
+        taste.topics.size < Topic.entries.size && stories(pattern, along).isEmpty() && stories(pattern, along, taste.copy(topics = Topic.entries.toSet())).isNotEmpty()
+
+    /** Lines that pass a place with a story this rider wants to hear: a quick look, not a plan. */
+    fun linesWithStories(): Set<String> = buildSet {
+        for (s in library.stories.filter(taste::wants)) {
+            val at = LatLon(s.place.lat, s.place.lon).toPoint()
+            for (p in network.near(at)) if (p.line !in this && (s.modes == null || p.mode in s.modes!!) && p.path.passes(at, s.reachM).isNotEmpty()) add(p.line)
+        }
     }
 
     private fun heardLately(): Set<String> {
@@ -306,7 +315,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     private fun onHeld(on: Boolean) {
         held = on
         val r = active ?: return
-        r.pause(on)
+        r.pause(on, phone.now())
         phone.log(if (on) "held" else "goes-on")
         val p = phone.voice.playback.value
         if (!on && p.busy && p.length - p.seconds > 8 && r.outlived()) {
@@ -322,14 +331,19 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         spoken()
     }
 
-    fun back() = phone.voice.seek((phone.voice.playback.value.seconds - 10).coerceAtLeast(0.0))
+    fun back() {
+        val p = phone.voice.playback.value
+        val to = (p.seconds - 10).coerceAtLeast(0.0)
+        phone.voice.seek(to)
+        active?.onSeek(p.length - to, phone.now())
+    }
 
     fun tell(storyId: String) {
         val r = active ?: return
         if (r.state.speaking?.story?.id == storyId) return
         phone.voice.stop()
         held = false
-        r.pause(false)
+        r.pause(false, phone.now())
         r.tell(storyId, phone.now())?.let(::speak)
         ride = r.state
     }

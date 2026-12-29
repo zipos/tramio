@@ -93,7 +93,7 @@ private fun Found(model: AppModel, offer: Offer, onLines: () -> Unit) = Column(M
     Row(Modifier.padding(start = Side, end = Side, top = 10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
         Badge(p.line, p.service, size = BadgeSize.LARGE)
         Column(Modifier.weight(1f)) {
-            Text(p.headsign, Tramio.type.heading, lines = 1)
+            Text(p.headsign, Tramio.type.heading, lines = 2)
             Text(details(offer), Tramio.type.label, c.soft, lines = 1)
         }
     }
@@ -107,7 +107,7 @@ private fun Found(model: AppModel, offer: Offer, onLines: () -> Unit) = Column(M
             Text(t.stories(offer.stories.size), Tramio.type.strong)
             Text(offer.stories.take(3).joinToString(", ") { it.story.name[model.language] }, Tramio.type.label, c.soft, lines = 2)
         }
-    } else Text(if (model.taste.topics.size < Topic.entries.size) t.noneOfYours else t.noStoriesBody, Tramio.type.body, c.soft, Modifier.padding(start = Side, end = Side, top = 16.dp))
+    } else Text(if (model.hiddenByTaste(p, offer.option.along)) "${t.noneOfYours} ${t.changeTopics}" else t.noStoriesBody, Tramio.type.body, c.soft, Modifier.padding(start = Side, end = Side, top = 16.dp))
     Tramio.look.MainButton(t.start, Purpose.GO, p.service, Tramio.icons.play, Modifier.fillMaxWidth().padding(start = Side, end = Side, top = 22.dp)) { model.begin(offer) }
     // All in sight: whoever is on another line must not have to find out that a row scrolls.
     FlowRow(Modifier.fillMaxWidth().padding(start = Side, end = Side, top = 14.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {

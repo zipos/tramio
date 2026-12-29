@@ -1,0 +1,9 @@
+inter-OFL.txt | Inter
+google-sans-flex-OFL.txt | Google Sans Flex
+phosphor-MIT.txt | Phosphor Icons
+maplibre-native-BSD.txt | MapLibre Native
+maplibre-compose-BSD.txt | MapLibre Compose
+protomaps.txt | Protomaps Basemaps
+materialkolor-MIT.txt | MaterialKolor
+skia-BSD.txt | Skia
+apache-2.0.txt | Material Symbols, Kotlin, Compose Multiplatform, AndroidX, Okio
