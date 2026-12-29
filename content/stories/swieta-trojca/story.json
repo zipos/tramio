@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 130,
   "priority": 70,
+  "topics": [
+    "architecture",
+    "culture"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Kościół Świętej Trójcy w Warszawie (Śródmieście)",
+    "en": "Holy Trinity Church, Warsaw"
+  },
   "tone": "standard",
   "text": {
     "pl": "Okrągły kościół Świętej Trójcy jest ewangelicki. Ukończony w {1781|tysiąc siedemset osiemdziesiątym pierwszym} roku, górował nad niskim miastem i ludzie wchodzili na górę dla widoku. W {1857|tysiąc osiemset pięćdziesiątym siódmym} fotograf Karol {Beyer|Bajer} zrobił z kopuły dwanaście zdjęć. Dają pełną panoramę miasta, które miało przed sobą dwie wojny światowe.",

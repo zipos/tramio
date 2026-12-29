@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 90,
   "priority": 85,
+  "topics": [
+    "transport"
+  ],
+  "strand": "after-1989",
+  "wiki": {
+    "pl": "Karolin (stacja metra)",
+    "en": "Karolin metro station"
+  },
   "tone": "standard",
   "text": {
     "pl": "To stacja metra Karolin. Budowę skończono jesienią {2026|dwa tysiące dwudziestego szóstego} roku, a otwarcie zapowiedziano na początek następnego. W wykopach trafiono na śmietnik z późnego średniowiecza: zdobioną ceramikę, kości zwierząt i osełkę. Stacja powstała na terenie dawnego folwarku. Śmietnik zachował się lepiej.",

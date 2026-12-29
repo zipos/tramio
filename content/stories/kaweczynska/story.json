@@ -12,6 +12,13 @@
   "pointsAt": true,
   "reachM": 110,
   "priority": 68,
+  "topics": [
+    "transport"
+  ],
+  "strand": "after-1989",
+  "wiki": {
+    "pl": "Ulica Kawęczyńska w Warszawie"
+  },
   "tone": "standard",
   "text": {
     "pl": "Zajezdnia Praga stoi na Szmulowiźnie, nazwanej od Szmula Zbytkowera, żydowskiego kupca i bankiera z czasów ostatniego króla. W czasie wojny Niemcy wysadzili część zajezdni, ale domy przy Kawęczyńskiej przetrwały. Na przystanku Wojnicka jezdnia się podnosi, żeby z ulicy łatwiej było wsiąść do tramwaju. To przystanek wiedeński, jeden z pierwszych w Warszawie, z {2013|dwa tysiące trzynastego} roku.",

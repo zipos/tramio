@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 90,
   "priority": 74,
+  "topics": [
+    "history",
+    "architecture"
+  ],
+  "strand": "royal",
+  "wiki": {
+    "pl": "Świątynia Opatrzności Bożej w Warszawie",
+    "en": "Temple of Divine Providence"
+  },
   "tone": "standard",
   "text": {
     "pl": "Ogród Botaniczny oprócz roślin ma ruinę kościoła, którego nie było. Trzeciego maja {1792|tysiąc siedemset dziewięćdziesiątego drugiego} roku król położył tu kamień węgielny Świątyni Opatrzności Bożej, w podzięce za konstytucję. Po sześciu tygodniach prace przerwała wojna z Rosją. Kościół stanął w naszym stuleciu, w Wilanowie.",

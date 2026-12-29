@@ -12,6 +12,13 @@
   "pointsAt": true,
   "reachM": 100,
   "priority": 66,
+  "topics": [
+    "architecture"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Uniwersus"
+  },
   "tone": "standard",
   "text": {
     "pl": "Szara granitowa bryła na cofniętym parterze to Uniwersus. Miał pokazywać osiągnięcia radzieckiej techniki, a otwarto go jako księgarnię. Został Misterem Warszawy za rok {1980|tysiąc dziewięćset osiemdziesiąty}, jako ostatni budynek. Potem właściciel chciał go zburzyć i postawić wieżowiec. Dziś budynek jest zabytkiem.",

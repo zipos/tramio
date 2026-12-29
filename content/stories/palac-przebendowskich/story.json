@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 80,
   "priority": 80,
+  "topics": [
+    "architecture",
+    "transport"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Pałac Przebendowskich w Warszawie",
+    "en": "Przebendowski Palace"
+  },
   "tone": "standard",
   "text": {
     "pl": "Barokowy pałac między jezdniami to pamiątka po sporze. Trasę chciano poprowadzić jedną stroną, ale swojej oficyny nie dało zburzyć Ministerstwo Finansów. Zaproponowano więc zburzenie pałacu. Nie zgodzili się konserwatorzy. Trasa omija go z obu stron, a pałac stracił boczne skrzydła. W ich miejscu leżą tory.",

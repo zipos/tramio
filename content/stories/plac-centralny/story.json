@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 100,
   "priority": 70,
+  "topics": [
+    "architecture",
+    "history"
+  ],
+  "strand": "interwar",
+  "wiki": {
+    "pl": "Muzeum Sztuki Nowoczesnej w Warszawie",
+    "en": "Museum of Modern Art, Warsaw"
+  },
   "tone": "standard",
   "text": {
     "pl": "Ten biały budynek to Muzeum Sztuki Nowoczesnej, otwarte w {2024|dwa tysiące dwudziestym czwartym} roku. Między nim a Pałacem Kultury leży plac Centralny. W jego posadzce zaznaczono przedwojenne ulice i obrysy kamienic, które przy nich stały. Idąc tędy do metra, można przejść przez czyjąś ścianę i wyjść na ulicę Wielką, której w tym miejscu już nie ma.",

@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 100,
   "priority": 90,
+  "topics": [
+    "history"
+  ],
+  "strand": "uprising-1944",
+  "wiki": {
+    "pl": "Cmentarz Powstańców Warszawy",
+    "en": "Warsaw Insurgents Cemetery"
+  },
   "tone": "memorial",
   "text": {
     "pl": "Cmentarz Powstańców Warszawy to największy cmentarz wojenny w Polsce. Według ksiąg leży tu {104 105|sto cztery tysiące sto pięć} osób, większość w bezimiennych mogiłach. Cztery na pięć to cywile. W {1946|tysiąc dziewięćset czterdziestym szóstym} roku przywieziono tu w stu siedemnastu trumnach prochy zamordowanych i spalonych w czasie powstania. Kondukt wyruszył z kościoła Zbawiciela.",

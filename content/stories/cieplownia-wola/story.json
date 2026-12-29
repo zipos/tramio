@@ -12,6 +12,12 @@
   "pointsAt": true,
   "reachM": 350,
   "priority": 65,
+  "topics": [
+    "transport"
+  ],
+  "wiki": {
+    "pl": "Ciepłownia Wola"
+  },
   "tone": "standard",
   "text": {
     "pl": "Ten komin należy do Ciepłowni Wola, która przez większą część roku stoi bezczynnie, i to zgodnie z planem. Na co dzień miasto grzeją dwie duże elektrociepłownie, Siekierki i Żerań. Tę uruchamia się dopiero w porządny mróz, gdy tamte przestają nadążać. Jeżeli więc z komina coś leci, nie trzeba sprawdzać prognozy.",

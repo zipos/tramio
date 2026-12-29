@@ -12,6 +12,15 @@
   "pointsAt": false,
   "reachM": 200,
   "priority": 88,
+  "topics": [
+    "architecture",
+    "history"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Muranów",
+    "en": "Muranów"
+  },
   "tone": "memorial",
   "text": {
     "pl": "Muranów. Osiedle, które nas teraz otacza, zbudowano na gruzach getta warszawskiego — dosłownie na nich. Gruzu było ponad trzy miliony metrów sześciennych, więc część domów postawiono na nim, wyżej niż ulica. Architekt Bohdan Lachert nie chciał tynkować ścian, żeby było widać, że są z gruzu. Potem je otynkowano.",

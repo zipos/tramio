@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 150,
   "priority": 66,
+  "topics": [
+    "architecture"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Świątynia Egipska w Warszawie",
+    "en": "Łazienki Park"
+  },
   "tone": "standard",
   "text": {
     "pl": "Naprzeciwko ambasady Rosji, w głębi parku, jest Egipt. Świątynia Egipska z około {1822|tysiąc osiemset dwudziestego drugiego} roku ma kolumny w kształcie lotosu, obelisk na dachu i lwy, którym z pysków leje się woda. W jej tylnej części była szklarnia z figowcami. Całość postawiono na resztkach wału, który kiedyś opasywał Warszawę.",

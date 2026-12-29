@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 100,
   "priority": 68,
+  "topics": [
+    "architecture"
+  ],
+  "strand": "royal",
+  "wiki": {
+    "pl": "Kościół św. Antoniego z Padwy w Warszawie (Czerniaków)",
+    "en": "St. Anthony of Padua Church (Czerniaków)"
+  },
   "tone": "standard",
   "text": {
     "pl": "Kościół świętego Antoniego jest z końca siedemnastego wieku i nigdy go nie przebudowano. Marszałek Lubomirski zamówił go u Tylmana z Gameren jako rodzinne mauzoleum. W środku jest żelazna krata ze śladami kul z powstania. To druga krata: kowal prawdopodobnie pomylił wymiary, pierwsza wyszła za duża i trafiła do dominikanów.",

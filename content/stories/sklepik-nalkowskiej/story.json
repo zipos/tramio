@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 70,
   "priority": 66,
+  "topics": [
+    "people",
+    "culture"
+  ],
+  "strand": "occupation",
+  "wiki": {
+    "pl": "Zofia Nałkowska",
+    "en": "Zofia Nałkowska"
+  },
   "tone": "standard",
   "text": {
     "pl": "Pod numerem trzydziestym trzecim mieszkała Zofia Nałkowska, jedna z najważniejszych polskich pisarek. W czasie okupacji prowadziła tu z siostrą sklepik z papierosami. Po wojnie zasiadała w komisji badającej niemieckie zbrodnie. Z tej pracy powstały „Medaliony”: osiem krótkich opowiadań, prawie bez komentarza.",

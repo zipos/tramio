@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 60,
   "priority": 66,
+  "topics": [
+    "city",
+    "history"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Ulica Kubusia Puchatka w Warszawie",
+    "en": "Kubusia Puchatka Street, Warsaw"
+  },
   "tone": "standard",
   "text": {
     "pl": "Krótka ulica Kubusia Puchatka powstała w latach pięćdziesiątych na miejscu zburzonych oficyn, a o nazwę zapytano czytelników popołudniówki. Był rok {1954|tysiąc dziewięćset pięćdziesiąty czwarty}. Spory odcinek Alei Ujazdowskich nosił wtedy imię Stalina. Stalin zniknął z planu po dwóch latach. Puchatek został.",

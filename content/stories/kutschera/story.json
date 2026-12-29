@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 55,
   "priority": 78,
+  "topics": [
+    "history"
+  ],
+  "strand": "occupation",
+  "wiki": {
+    "pl": "Akcja „Kutschera”",
+    "en": "Operation Kutschera"
+  },
   "tone": "memorial",
   "text": {
     "pl": "Przy samej jezdni stoi kamień. Pierwszego lutego {1944|tysiąc dziewięćset czterdziestego czwartego} roku oddział Armii Krajowej „Pegaz” zastrzelił tu Franza {Kutscherę|Kuczerę}, dowódcę {SS|es es} i policji w Warszawie. Następnego dnia Niemcy rozstrzelali w pobliżu stu mężczyzn, a w ruinach getta dwustu Polaków.",

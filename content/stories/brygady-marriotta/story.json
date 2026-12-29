@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 170,
   "priority": 75,
+  "topics": [
+    "architecture",
+    "history"
+  ],
+  "strand": "after-1989",
+  "wiki": {
+    "pl": "Centrum LIM",
+    "en": "LIM Center"
+  },
   "tone": "standard",
   "text": {
     "pl": "Wieżowiec dawnego Marriotta budowano dwanaście lat. Miał być miejskim dworcem lotniczym {LOT-u|Lotu}, z hotelem na górze. Budowa stawała na całe miesiące, aż dołączył Marriott. Hotel otwarto w październiku {1989|tysiąc dziewięćset osiemdziesiątego dziewiątego} roku, w sam raz dla zagranicznych doradców od kapitalizmu. Nazwano ich brygadami Marriotta. W {2024|dwa tysiące dwudziestym czwartym} hotel stracił nazwę, przezwisko zostało.",

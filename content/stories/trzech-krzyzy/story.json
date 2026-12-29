@@ -12,6 +12,15 @@
   "pointsAt": false,
   "reachM": 130,
   "priority": 78,
+  "topics": [
+    "city",
+    "culture"
+  ],
+  "strand": "royal",
+  "wiki": {
+    "pl": "Plac Trzech Krzyży w Warszawie",
+    "en": "Three Crosses Square"
+  },
   "tone": "standard",
   "text": {
     "pl": "Plac Trzech Krzyży, z kościołem świętego Aleksandra na środku jak wyspa. Krzyże trzeba policzyć: dwa stoją na kolumnach, a trzeci trzyma w rękach święty Jan Nepomucen przed kościołem. Postawiono go w {1756|tysiąc siedemset pięćdziesiątym szóstym} roku, żeby uczcić brukowanie ulic, które właśnie dotarło aż tutaj.",

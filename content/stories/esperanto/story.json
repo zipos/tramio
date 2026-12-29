@@ -12,6 +12,15 @@
   "pointsAt": false,
   "reachM": 100,
   "priority": 70,
+  "topics": [
+    "culture",
+    "people"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Ludwik Zamenhof",
+    "en": "L. L. Zamenhof"
+  },
   "tone": "standard",
   "text": {
     "pl": "Ulica Esperanto, od języka, który Ludwik Zamenhof ogłosił w Warszawie w {1887|tysiąc osiemset osiemdziesiątym siódmym} roku. Podręcznik podpisał pseudonimem: Doktor Esperanto, czyli ten, który ma nadzieję. Pseudonim okazał się trwalszy niż tytuł. Zamenhof jest pochowany niedaleko, na cmentarzu żydowskim przy Okopowej.",

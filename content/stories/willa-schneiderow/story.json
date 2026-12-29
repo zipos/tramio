@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 80,
   "priority": 75,
+  "topics": [
+    "architecture",
+    "city"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Jelonki (Warszawa)",
+    "en": "Jelonki"
+  },
   "tone": "standard",
   "text": {
     "pl": "Drewniana willa w ogrodzie należała do producentów cegły. {Schneiderowie|Sznajderowie} mieli tu największą w okolicy cegielnię, a znak Jelonek odciskano na cegłach wielu warszawskich kamienic. Na letni dom wybrali jednak modrzew. Z cegły są tylko piwnice; przy ich remoncie znaleziono datę: {1902|tysiąc dziewięćset drugi}. Dziś modlą się tu zielonoświątkowcy.",

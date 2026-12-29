@@ -12,6 +12,13 @@
   "pointsAt": false,
   "reachM": 200,
   "priority": 58,
+  "topics": [
+    "transport"
+  ],
+  "strand": "after-1989",
+  "wiki": {
+    "pl": "Warszawa Powązki"
+  },
   "tone": "standard",
   "text": {
     "pl": "Przystanek kolejowy Warszawa Powązki leży między cmentarzami. Otwarto go pierwszego listopada {2019|dwa tysiące dziewiętnastego} roku. W dzień, w którym Warszawa jedzie na groby.",

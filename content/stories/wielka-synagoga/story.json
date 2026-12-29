@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 130,
   "priority": 90,
+  "topics": [
+    "history"
+  ],
+  "strand": "ghetto",
+  "wiki": {
+    "pl": "Wielka Synagoga w Warszawie",
+    "en": "Great Synagogue (Warsaw)"
+  },
   "tone": "memorial",
   "text": {
     "pl": "To Błękitny Wieżowiec. Tam, gdzie jest jego niska część, stała Wielka Synagoga. Szesnastego maja {1943|tysiąc dziewięćset czterdziestego trzeciego} roku, po stłumieniu powstania w getcie, wysadził ją niemiecki dowódca, {Jürgen Stroop|Jirgen Sztrop}, na znak likwidacji dzielnicy żydowskiej. Pożar objął bibliotekę obok, dzisiejszy Żydowski Instytut Historyczny. Ślady ognia są tam na posadzce do dziś.",

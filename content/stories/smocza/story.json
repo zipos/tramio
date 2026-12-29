@@ -12,6 +12,13 @@
   "pointsAt": false,
   "reachM": 120,
   "priority": 60,
+  "topics": [
+    "city"
+  ],
+  "strand": "royal",
+  "wiki": {
+    "pl": "Ulica Smocza w Warszawie"
+  },
   "tone": "standard",
   "text": {
     "pl": "Smocza — od smoka, choć nikt nie wie którego. Może od domu pod znakiem smoka, a może od tego, że ulica wiła się jak on. Nazwę zapisano urzędowo w {1771|tysiąc siedemset siedemdziesiątym pierwszym} roku. Przetrwała, choć z zabudowy ulicy, która ją nosiła, nie zostało nic.",

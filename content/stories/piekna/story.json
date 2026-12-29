@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 100,
   "priority": 70,
+  "topics": [
+    "history"
+  ],
+  "strand": "after-1989",
+  "wiki": {
+    "pl": "Ambasada Stanów Zjednoczonych w Warszawie",
+    "en": "Embassy of the United States, Warsaw"
+  },
   "tone": "standard",
   "text": {
     "pl": "Ambasada amerykańska. Żeby ją postawić, rozebrano dwie wille. Naprzeciwko, po drugiej stronie Alei Ujazdowskich, Ronald {Reagan|Regan} przemawia, tak jak w {1987|tysiąc dziewięćset osiemdziesiątym siódmym} roku pod Bramą Brandenburską. Pomnik odsłonił Lech Wałęsa.",

@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 120,
   "priority": 80,
+  "topics": [
+    "history"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Belweder w Warszawie",
+    "en": "Belweder"
+  },
   "tone": "standard",
   "text": {
     "pl": "Belweder stoi na skraju skarpy. W listopadową noc {1830|tysiąc osiemset trzydziestego} roku spiskowcy wpadli tu po wielkiego księcia Konstantego, ale zdążył się schować. Powstanie i tak wybuchło. Sto lat później mieszkał tu marszałek Piłsudski, a w jednym ze skrzydeł działało przedszkole. Marszałek stoi dziś przed pałacem na cokole.",

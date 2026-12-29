@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 80,
   "priority": 68,
+  "topics": [
+    "history"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Muzeum Polskiej Techniki Wojskowej",
+    "en": "Museum of Polish Military Technology"
+  },
   "tone": "standard",
   "text": {
     "pl": "Przy forcie stoi stara artyleria, a w niej moździerz oblężniczy wzoru z {1914|tysiąc dziewięćset czternastego} roku, zbudowany do rozbijania takich fortów jak ten. Tutaj by się spóźnił. Rosjanie sami zlikwidowali swoją twierdzę i w {1913|tysiąc dziewięćset trzynastym} wysadzili większość tego fortu, rok przed wojną, w której mógł się przydać.",

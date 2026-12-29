@@ -12,6 +12,14 @@
   "pointsAt": false,
   "reachM": 100,
   "priority": 80,
+  "topics": [
+    "architecture"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Rogatki Mokotowskie",
+    "en": "Mokotów Tollhouses"
+  },
   "tone": "standard",
   "text": {
     "pl": "Dwa małe pawilony z kolumnami, po obu stronach ulicy, to rogatki, czyli dawny wjazd do Warszawy. W jednym siedział poborca i brał opłatę, w drugim dozorca policji. Skończono je w {1818|tysiąc osiemset osiemnastym} roku. Takie pary stały przy głównych drogach, każda inna, a zostały tylko dwie. Tutaj dłuższe ściany są lekko wygięte, żeby pasowały do okrągłego placu.",

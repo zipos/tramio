@@ -12,6 +12,15 @@
   "pointsAt": false,
   "reachM": 100,
   "priority": 84,
+  "topics": [
+    "history",
+    "culture"
+  ],
+  "strand": "ghetto",
+  "wiki": {
+    "pl": "Plac Krasińskich w Warszawie",
+    "en": "Krasiński Square"
+  },
   "tone": "memorial",
   "text": {
     "pl": "Na placu Krasińskich w kwietniu {1943|tysiąc dziewięćset czterdziestego trzeciego} roku, w czasie powstania w getcie, stała pod jego murem karuzela. Marek Edelman, który walczył po drugiej stronie, pamiętał, że się kręciła. Inny świadek zapamiętał ją prawie pustą. Czesław Miłosz napisał o niej wiersz „Campo di Fiori”.",

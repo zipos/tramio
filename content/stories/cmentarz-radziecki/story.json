@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 130,
   "priority": 80,
+  "topics": [
+    "history"
+  ],
+  "strand": "occupation",
+  "wiki": {
+    "pl": "Cmentarz Mauzoleum Żołnierzy Radzieckich",
+    "en": "Mausoleum Cemetery of the Soviet Soldiers"
+  },
   "tone": "memorial",
   "text": {
     "pl": "Cmentarz żołnierzy radzieckich. Leży ich tu ponad dwadzieścia jeden tysięcy. Zginęli w walkach o Warszawę w {1944|tysiąc dziewięćset czterdziestym czwartym} i {1945|czterdziestym piątym} roku. Przeniesiono ich tu z grobów tymczasowych. Pierwotny napis na obelisku głosił wieczną chwałę niezwyciężonej armii. W {2015|dwa tysiące piętnastym} roku go zmieniono. Teraz zaczyna się od słów: pamięci żołnierzy.",

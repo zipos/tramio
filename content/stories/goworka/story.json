@@ -30,6 +30,14 @@
     ]
   ],
   "priority": 75,
+  "topics": [
+    "transport"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Ulica Spacerowa w Warszawie",
+    "en": "Trams in Warsaw"
+  },
   "tone": "standard",
   "text": {
     "pl": "Ulica Goworka powstała dla tramwaju. Stała tu zajezdnia. W latach pięćdziesiątych ją zburzono i przez jej teren położono tory do Wilanowa. Dopiero potem ulica dostała nazwę. Tramwaj wytrzymał na niej szesnaście lat, do {1973|tysiąc dziewięćset siedemdziesiątego trzeciego} roku. Ulica została i czekała, aż wróci. Wrócił w maju {2024|dwa tysiące dwudziestego czwartego}.",

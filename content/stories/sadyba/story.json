@@ -12,6 +12,15 @@
   "pointsAt": false,
   "reachM": 200,
   "priority": 60,
+  "topics": [
+    "city",
+    "nature"
+  ],
+  "strand": "interwar",
+  "wiki": {
+    "pl": "Sadyba (Warszawa)",
+    "en": "Sadyba"
+  },
   "tone": "standard",
   "text": {
     "pl": "Sadyba — osiedle-ogród z lat dwudziestych i trzydziestych, wciśnięte między fort z czasów rosyjskich a dawne koryto Wisły. Rzeka odeszła, zostało po niej jeziorko, największe naturalne w Warszawie, kilkaset metrów za domami. Domy niskie, ulice krzywe: to nie jest miasto w wielkim stylu.",

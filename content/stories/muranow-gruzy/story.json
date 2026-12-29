@@ -12,6 +12,15 @@
   "pointsAt": false,
   "reachM": 200,
   "priority": 88,
+  "topics": [
+    "history",
+    "architecture"
+  ],
+  "strand": "ghetto",
+  "wiki": {
+    "pl": "Muranów",
+    "en": "Muranów"
+  },
   "tone": "memorial",
   "text": {
     "pl": "Osiedle wokół nas stoi na gruzach getta. Części nie wywieziono, tylko wyrównano i postawiono na niej domy, dlatego niektóre podwórka są wyżej niż chodnik. Z czasem część budynków zaczęła osiadać i trzeba je było wzmocnić. Systematycznych ekshumacji nigdy tu nie prowadzono. Na budowach wciąż znajduje się ludzkie kości.",

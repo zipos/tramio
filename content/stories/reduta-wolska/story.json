@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 120,
   "priority": 85,
+  "topics": [
+    "history"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Kościół św. Wawrzyńca w Warszawie",
+    "en": "St. Lawrence's Church, Warsaw"
+  },
   "tone": "standard",
   "text": {
     "pl": "To kościół świętego Wawrzyńca. We wrześniu {1831|tysiąc osiemset trzydziestego pierwszego} roku był w środku reduty, której bronił generał Sowiński. Generał zginął, redutę zdobyto. Rosjanie zamienili kościół w cerkiew, a w ściany wmurowali lufy i kule armatnie, na pamiątkę zwycięstwa. Od ponad stu lat znów jest tu kościół. Kule siedzą w murze do dziś.",

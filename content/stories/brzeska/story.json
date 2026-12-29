@@ -12,6 +12,14 @@
   "pointsAt": false,
   "reachM": 120,
   "priority": 66,
+  "topics": [
+    "people"
+  ],
+  "strand": "after-1989",
+  "wiki": {
+    "pl": "Jolanta Brzeska",
+    "en": "Jolanta Brzeska"
+  },
   "tone": "memorial",
   "text": {
     "pl": "Skwer Jolanty Brzeskiej jest tuż obok, za blokami. Mieszkała niedaleko, w kamienicy oddanej spadkobiercom dawnych właścicieli. Broniła lokatorów przed eksmisją. Pierwszego marca {2011|dwa tysiące jedenastego} roku wyszła z domu. Jej spalone ciało znaleziono w Lesie Kabackim. Śledztwo umorzono dwa razy. Nie ustalono, jak zginęła.",

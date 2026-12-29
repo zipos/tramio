@@ -12,6 +12,15 @@
   "pointsAt": false,
   "reachM": 250,
   "priority": 70,
+  "topics": [
+    "people",
+    "history"
+  ],
+  "strand": "royal",
+  "wiki": {
+    "pl": "Pałac w Wilanowie",
+    "en": "Wilanów Palace"
+  },
   "tone": "standard",
   "text": {
     "pl": "Pałac w Wilanowie, kilka minut pieszo stąd, był domem Jana Trzeciego Sobieskiego. Król umarł w nim w {1696|tysiąc sześćset dziewięćdziesiątym szóstym} roku. Jego serce jest w kościele kapucynów na Miodowej, w środku miasta. Dom został tutaj, z ogrodem.",

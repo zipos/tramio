@@ -12,6 +12,12 @@
   "pointsAt": true,
   "reachM": 80,
   "priority": 68,
+  "topics": [
+    "architecture"
+  ],
+  "wiki": {
+    "pl": "Kamienica pod Gigantami w Warszawie"
+  },
   "tone": "standard",
   "text": {
     "pl": "Numer dwudziesty czwarty to kamienica Pod Gigantami, z początku dwudziestego wieku. Przy wejściu dwaj olbrzymi z piaskowca dźwigają balkon, każdy po swojemu: jeden podpiera go barkiem, drugi trzyma w uniesionych rękach. Od ponad stu lat nie uzgodnili metody.",

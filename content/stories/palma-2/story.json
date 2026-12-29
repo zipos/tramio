@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 80,
   "priority": 82,
+  "topics": [
+    "culture",
+    "history"
+  ],
+  "strand": "jewish-warsaw",
+  "wiki": {
+    "pl": "Pozdrowienia z Alej Jerozolimskich",
+    "en": "Greetings from Jerusalem Avenue"
+  },
   "tone": "standard",
   "text": {
     "pl": "Sztuczna palma Joanny Rajkowskiej stoi na rondzie w Alejach Jerozolimskich i o tę nazwę właśnie chodzi. W latach siedemdziesiątych osiemnastego wieku za miastem założono żydowską osadę, Nową Jerozolimę. Osady dawno nie ma, została droga, która do niej prowadziła. Palm miał być cały szpaler. Skończyło się na jednej.",

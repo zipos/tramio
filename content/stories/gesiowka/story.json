@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 90,
   "priority": 86,
+  "topics": [
+    "history"
+  ],
+  "strand": "ghetto",
+  "wiki": {
+    "pl": "Warschau (KL)",
+    "en": "Warsaw concentration camp"
+  },
   "tone": "memorial",
   "text": {
     "pl": "Na rogu Okopowej i Anielewicza stoi tablica. Od lipca {1943|tysiąc dziewięćset czterdziestego trzeciego} roku był tu obóz koncentracyjny {Warschau|Warszał}, zwany Gęsiówką. Żydzi z wielu krajów Europy musieli rozbierać ruiny getta. Piątego sierpnia następnego roku batalion Armii Krajowej „Zośka” zdobył obóz i uwolnił trzystu czterdziestu ośmiu więźniów.",

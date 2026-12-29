@@ -12,6 +12,13 @@
   "pointsAt": true,
   "reachM": 90,
   "priority": 75,
+  "topics": [
+    "history"
+  ],
+  "strand": "uprising-1944",
+  "wiki": {
+    "pl": "7 Pułk Piechoty Legionów (Armia Krajowa)"
+  },
   "tone": "memorial",
   "text": {
     "pl": "Pomnik upamiętnia pułk Armii Krajowej „Garłuch”. {1|Pierwszego} sierpnia {1944|tysiąc dziewięćset czterdziestego czwartego} roku pułk miał zdobyć lotnisko. Około szesnastej dowódca odwołał natarcie, bo Niemcy byli zbyt silni. Rozkaz nie dotarł do baterii porucznika Romualda Jakubowskiego. Jego żołnierze ruszyli przez otwarte pole. Było ich {180|stu osiemdziesięciu}. Zginęło około {120|stu dwudziestu}.",

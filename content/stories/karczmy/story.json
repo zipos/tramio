@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 60,
   "priority": 75,
+  "topics": [
+    "city"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Ulica Połczyńska w Warszawie",
+    "en": "Połczyńska Street, Warsaw"
+  },
   "tone": "standard",
   "text": {
     "pl": "Ta kapliczka ocalała z dawnej drogi, a droga była wesoła. W drugiej połowie {XIX|dziewiętnastego} wieku na czterech kilometrach było przy niej dwadzieścia siedem lokali z wyszynkiem. Kto chciał dojechać trzeźwy, musiał się postarać. Resztki dawnej zabudowy zniknęły, kiedy budowano linię tramwajową. Oszczędzono tylko kapliczki.",

@@ -12,6 +12,15 @@
   "pointsAt": false,
   "reachM": 200,
   "priority": 80,
+  "topics": [
+    "people",
+    "transport"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Fryderyk Chopin",
+    "en": "Frédéric Chopin"
+  },
   "tone": "standard",
   "text": {
     "pl": "Lotnisko nosi imię Chopina od {2001|dwa tysiące pierwszego} roku, ale w Warszawie dalej lata się z Okęcia. Sam patron wyjechał z miasta dyliżansem, w listopadzie {1830|tysiąc osiemset trzydziestego} roku. Miał dwadzieścia lat i nie wiedział, że nie wróci.",

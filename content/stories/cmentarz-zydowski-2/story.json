@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 80,
   "priority": 90,
+  "topics": [
+    "history"
+  ],
+  "strand": "ghetto",
+  "wiki": {
+    "pl": "Cmentarz żydowski w Warszawie (Wola)",
+    "en": "Jewish Cemetery, Warsaw"
+  },
   "tone": "memorial",
   "text": {
     "pl": "Za murem jest cmentarz żydowski, założony w {1806|tysiąc osiemset szóstym} roku. W listopadzie {1940|tysiąc dziewięćset czterdziestego} znalazł się w granicach getta, rok później go z nich wyłączono. Był jedną z dróg, którymi szmuglowano do getta żywność. Dziś jest tu około dwustu tysięcy nagrobków i kilka tysięcy drzew.",

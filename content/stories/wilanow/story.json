@@ -12,6 +12,14 @@
   "pointsAt": false,
   "reachM": 200,
   "priority": 88,
+  "topics": [
+    "history"
+  ],
+  "strand": "royal",
+  "wiki": {
+    "pl": "Trakt Królewski w Warszawie",
+    "en": "Royal Route, Warsaw"
+  },
   "tone": "standard",
   "text": {
     "pl": "Pałac w Wilanowie zbudowano dla króla Jana Trzeciego Sobieskiego. Do miasta królowie jeździli stąd Drogą Królewską. Biegła bliżej skarpy niż Wiertnicza, a dziś nosi nazwisko gospodarza pałacu: to ulica Sobieskiego. Trakt Królewski wciąż tamtędy prowadzi, a potem Belwederską i Alejami Ujazdowskimi, aż pod Zamek.",

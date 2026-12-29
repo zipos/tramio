@@ -12,6 +12,15 @@
   "pointsAt": false,
   "reachM": 180,
   "priority": 75,
+  "topics": [
+    "transport",
+    "city"
+  ],
+  "strand": "interwar",
+  "wiki": {
+    "pl": "Ulica Połczyńska w Warszawie",
+    "en": "Połczyńska Street, Warsaw"
+  },
   "tone": "standard",
   "text": {
     "pl": "Tutejsza pętla leży między dwoma cmentarzami. Tramwaje dojechały tu w {1924|tysiąc dziewięćset dwudziestym czwartym} roku i przez prawie siedemdziesiąt lat nie jeździły dalej. Pobliska Połczyńska, dawna Szosa Poznańska, należy do Warszawy dopiero od {1951|tysiąc dziewięćset pięćdziesiątego pierwszego} roku. Stało przy niej to, co miasta wolą mieć na uboczu: cmentarze, fort, cegielnie.",

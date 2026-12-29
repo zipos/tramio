@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 200,
   "priority": 76,
+  "topics": [
+    "architecture",
+    "history"
+  ],
+  "strand": "uprising-1944",
+  "wiki": {
+    "pl": "Hotel Warszawa w Warszawie",
+    "en": "Prudential House"
+  },
   "tone": "standard",
   "text": {
     "pl": "Wieża przy placu Powstańców Warszawy to dawny {Prudential|Prudencjal}, przed wojną najwyższy budynek w mieście. W sierpniu {1944|tysiąc dziewięćset czterdziestego czwartego} roku trafił go dwutonowy pocisk. Wieża się przechyliła, ale stalowy szkielet wytrzymał. Taki sam pocisk znaleziono pod placem w {2012|dwa tysiące dwunastym}, przy budowie metra.",

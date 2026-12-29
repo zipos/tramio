@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 80,
   "priority": 55,
+  "topics": [
+    "culture",
+    "architecture"
+  ],
+  "strand": "interwar",
+  "wiki": {
+    "pl": "Meczet w Warszawie (Wilanów)",
+    "en": "Wilanów Mosque"
+  },
   "tone": "standard",
   "text": {
     "pl": "Dawna willa, a w niej meczet. Urządzono go w {1993|tysiąc dziewięćset dziewięćdziesiątym trzecim} roku i nie ma minaretu. Przed wojną plany były śmielsze: konkurs z {1936|tysiąc dziewięćset trzydziestego szóstego} roku wygrał projekt z cebulastą kopułą i czterema minaretami. Zabiegali o niego polscy Tatarzy.",

@@ -30,6 +30,13 @@
     ]
   ],
   "priority": 56,
+  "topics": [
+    "city"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Ulica Wiertnicza w Warszawie"
+  },
   "tone": "standard",
   "text": {
     "pl": "Wiertnicza zaczyna się od numeru dwudziestego szóstego. Niższe odpadły w {1997|tysiąc dziewięćset dziewięćdziesiątym siódmym}, kiedy jej końcówkę nazwano imieniem Stanisława Kostki Potockiego, który otworzył pałac w Wilanowie dla zwiedzających. A do {1954|tysiąc dziewięćset pięćdziesiątego czwartego} cała była ulicą Pierwszego Maja, jedną z czterech w mieście.",

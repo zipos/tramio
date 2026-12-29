@@ -12,6 +12,13 @@
   "pointsAt": false,
   "reachM": 130,
   "priority": 55,
+  "topics": [
+    "nature"
+  ],
+  "strand": "interwar",
+  "wiki": {
+    "pl": "Kanał Czerniakowski"
+  },
   "tone": "standard",
   "text": {
     "pl": "Kanał Czerniakowski biegnie blisko stąd. Rów jest głęboki na dwa metry, ale woda nie sięga w nim zwykle do kolan. Wykopano go w latach trzydziestych, żeby osuszyć podwarszawskie wsie Czerniaków i Siekierki i postawić tam wille. Teraz nad brzegami mieszkają bobry, które w sprawie osuszania mają inne zdanie.",

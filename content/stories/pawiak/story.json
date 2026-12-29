@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 120,
   "priority": 88,
+  "topics": [
+    "history"
+  ],
+  "strand": "occupation",
+  "wiki": {
+    "pl": "Pawiak",
+    "en": "Pawiak"
+  },
   "tone": "memorial",
   "text": {
     "pl": "Muzeum stoi na miejscu więzienia Pawiak. W czasie okupacji przeszło przez nie około stu tysięcy ludzi. Około trzydziestu siedmiu tysięcy zamordowano. Niemcy wysadzili budynki. Ocalał słup bramy i wiąz, na którym rodziny wieszały tabliczki z nazwiskami. Drzewo uschło. Stoi tam jego odlew z brązu.",

@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 90,
   "priority": 58,
+  "topics": [
+    "culture"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Ulica Wiertnicza w Warszawie",
+    "en": "John of Nepomuk"
+  },
   "tone": "standard",
   "text": {
     "pl": "Przy wejściu do biurowca telewizji {TVN|te fał en} stoi figura świętego Jana Nepomucena. Jest w tej okolicy od dziewiętnastego wieku i długo nie miała wokół siebie niczego poza polami. Przystanek kolejki nazywał się tu po prostu Święty Jan. Potem przyszła szeroka szosa, potem telewizja. Święty był parę razy przestawiany, ale został.",

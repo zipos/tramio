@@ -12,6 +12,13 @@
   "pointsAt": true,
   "reachM": 70,
   "priority": 80,
+  "topics": [
+    "city"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Bazar Różyckiego"
+  },
   "tone": "standard",
   "text": {
     "pl": "Bazar Różyckiego kryje się za linią kamienic. Założył go w {1882|tysiąc osiemset osiemdziesiątym drugim} roku aptekarz. Przy bramie postawił kiosk z wodą sodową w kształcie syfonu, wysoki na siedem metrów. Kupcami byli głównie Żydzi. Jesienią {1940|tysiąc dziewięćset czterdziestego} roku musieli odejść do getta. Po wojnie handlowano dalej. W zakątku zwanym Kanadą dawało się odzyskać to, co ukradli kieszonkowcy.",

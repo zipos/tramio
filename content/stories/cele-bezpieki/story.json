@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 90,
   "priority": 80,
+  "topics": [
+    "history"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Cele Bezpieki w Warszawie",
+    "en": "Ministry of Public Security (Poland)"
+  },
   "tone": "memorial",
   "text": {
     "pl": "W gmachu Ministerstwa Sprawiedliwości było po wojnie Ministerstwo Bezpieczeństwa Publicznego, a w piwnicach, do {1954|tysiąc dziewięćset pięćdziesiątego czwartego} roku, areszt. Przesłuchiwano na wyższych piętrach. Więziono tu generała Augusta Fieldorfa i Władysława Bartoszewskiego. W sześciu celach zachowały się ślady po więźniach.",

@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 110,
   "priority": 75,
+  "topics": [
+    "history",
+    "transport"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Kościół św. Wawrzyńca w Warszawie",
+    "en": "St. Lawrence's Church, Warsaw"
+  },
   "tone": "standard",
   "text": {
     "pl": "Kościół świętego Wawrzyńca stoi na reducie, nad wykopem, który zrobiono dla samochodów. Dopiero w {2024|dwa tysiące dwudziestym czwartym} roku auta przeniesiono na górę, a dołem pojechały tramwaje. Po zdobyciu reduty w {1831|tysiąc osiemset trzydziestym pierwszym} roku Rosjanie zamienili kościół na cerkiew i na pamiątkę wmurowali w ściany lufy i kule armatnie. Kule tkwią tam do dziś.",

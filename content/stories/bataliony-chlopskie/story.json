@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 110,
   "priority": 62,
+  "topics": [
+    "history"
+  ],
+  "strand": "occupation",
+  "wiki": {
+    "pl": "Bataliony Chłopskie",
+    "en": "Peasant Battalions"
+  },
   "tone": "standard",
   "text": {
     "pl": "Ogromny kłos zboża, przed którym idą żołnierze i sanitariuszki, to pomnik Batalionów Chłopskich, drugiej co do wielkości podziemnej armii w okupowanej Polsce. Broniły wsi przed rabunkiem i wysiedleniami. Pomnik odsłonięto w {2019|dwa tysiące dziewiętnastym} roku, siedemdziesiąt dziewięć lat po ich powstaniu.",

@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 120,
   "priority": 72,
+  "topics": [
+    "people",
+    "culture"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Pałac Wesslów",
+    "en": "Frédéric Chopin"
+  },
   "tone": "standard",
   "text": {
     "pl": "Dawna Poczta Saska stoi na rogu Trębackiej i Krakowskiego Przedmieścia. {2|Drugiego} listopada {1830|tysiąc osiemset trzydziestego} roku Chopin nadał tu bagaż i wyjechał na zawsze. Jako dziecko mieszkał niedaleko, w Pałacu Saskim, gdzie jego ojciec uczył francuskiego. Lotnisko z jego nazwiskiem jest gdzie indziej. Okienko bagażowe było tutaj.",

@@ -12,6 +12,13 @@
   "pointsAt": true,
   "reachM": 90,
   "priority": 75,
+  "topics": [
+    "architecture"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Uniwersus"
+  },
   "tone": "standard",
   "text": {
     "pl": "Szary, obłożony kamieniem blok z cofniętym parterem to Uniwersus. Miał pokazywać osiągnięcia radzieckiej techniki, ale otwarto go jako księgarnię, jedną z najnowocześniejszych w Polsce. W latach dziewięćdziesiątych książki ustąpiły biurom, a potem właściciel chciał go zburzyć i postawić wieżowiec. Skończyło się inaczej. Od {2025|dwa tysiące dwudziestego piątego} roku Uniwersus jest zabytkiem.",

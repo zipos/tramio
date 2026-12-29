@@ -12,6 +12,13 @@
   "pointsAt": true,
   "reachM": 90,
   "priority": 80,
+  "topics": [
+    "city"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Norblin, Bracia Buch i T. Werner"
+  },
   "tone": "standard",
   "text": {
     "pl": "Między szkłem stoją stare hale fabryki Norblina. Robiono tu platery, czyli sztućce i zastawy powleczone srebrem, tak dobre, że wolno było wybijać na nich carskiego orła. W niepodległej Polsce doszły łuski i pociski, około dwóch milionów miesięcznie. Od strony Prostej brakuje muru i kawałka hali. Rozebrano je w {2014|dwa tysiące czternastym} roku, żeby poszerzyć ulicę.",

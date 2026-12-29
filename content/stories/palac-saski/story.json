@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 180,
   "priority": 90,
+  "topics": [
+    "history",
+    "architecture"
+  ],
+  "strand": "occupation",
+  "wiki": {
+    "pl": "Pałac Saski w Warszawie",
+    "en": "Saxon Palace"
+  },
   "tone": "standard",
   "text": {
     "pl": "Trzy arkady przy Ogrodzie Saskim osłaniają Grób Nieznanego Żołnierza. Tyle zostało z Pałacu Saskiego, który Niemcy wysadzili w grudniu {1944|tysiąc dziewięćset czterdziestego czwartego} roku. To w nim w {1932|trzydziestym drugim} polscy matematycy złamali szyfr Enigmy. Sejm uchwalił odbudowę do {2030|dwa tysiące trzydziestego} roku. Mury albo płot przy arkadach powiedzą państwu, jak idzie.",

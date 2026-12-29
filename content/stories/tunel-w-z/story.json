@@ -26,6 +26,15 @@
     ]
   ],
   "priority": 90,
+  "topics": [
+    "transport",
+    "architecture"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Tunel Trasy W-Z w Warszawie",
+    "en": "East–West Route, Warsaw"
+  },
   "tone": "standard",
   "text": {
     "pl": "Tunel ma niecałe dwieście metrów i biegnie pod Miodową, Senatorską i Krakowskim Przedmieściem. Nikt go nie drążył. W {1948|tysiąc dziewięćset czterdziestym ósmym} roku wykopano otwarty rów, a uszkodzone w czasie wojny kamienice, które stały na drodze, rozebrano. Potem postawiono ich kopie. Dlatego stare domy nad tunelem są od niego młodsze. Ściany wyłożono szkliwionymi kaflami, przy remoncie odtworzonymi według pierwszych.",

@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 200,
   "priority": 86,
+  "topics": [
+    "history"
+  ],
+  "strand": "interwar",
+  "wiki": {
+    "pl": "Grób Nieznanego Żołnierza w Warszawie",
+    "en": "Tomb of the Unknown Soldier, Warsaw"
+  },
   "tone": "standard",
   "text": {
     "pl": "Trzy arkady stoją na skraju Ogrodu Saskiego. Tyle zostało z Pałacu Saskiego, który Niemcy wysadzili w grudniu {1944|tysiąc dziewięćset czterdziestego czwartego} roku. Pod nimi jest Grób Nieznanego Żołnierza. Pole bitwy, z którego go sprowadzono, wybrał los: podoficer artylerii wyciągnął jedną z piętnastu kartek. Wypadł Lwów.",

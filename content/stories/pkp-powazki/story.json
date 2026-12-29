@@ -12,6 +12,12 @@
   "pointsAt": false,
   "reachM": 150,
   "priority": 95,
+  "topics": [
+    "city"
+  ],
+  "wiki": {
+    "pl": "Warszawa Powązki"
+  },
   "tone": "standard",
   "retired": true,
   "retiredBecause": "It was the closing line of the 180 ride (boarding by the palace, getting off behind the cemetery). Without that ride only \"you can change for the trains here\" is left. pkp-powazki-2 tells the story of this station.",

@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 120,
   "priority": 82,
+  "topics": [
+    "architecture"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Jamnik (budynek)",
+    "en": "Dachshund (building)"
+  },
   "tone": "standard",
   "text": {
     "pl": "Ten blok nazywa się Jamnik i ma pięćset osiem metrów długości. Stanął na początku lat siedemdziesiątych naprzeciwko Dworca Wschodniego, żeby podróżni, wychodząc na plac, nie oglądali starej zabudowy Szmulowizny. Jest więc parawanem, w którym mieszkają ludzie.",

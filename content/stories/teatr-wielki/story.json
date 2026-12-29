@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 100,
   "priority": 74,
+  "topics": [
+    "architecture",
+    "culture"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Teatr Wielki w Warszawie",
+    "en": "Grand Theatre, Warsaw"
+  },
   "tone": "standard",
   "text": {
     "pl": "Na dachu Teatru Wielkiego Apollo powozi czwórką koni i wygląda, jakby był tu od początku. Architekt {Antonio Corazzi|Antonio Koraci} rzeczywiście narysował go w {1825|tysiąc osiemset dwudziestym piątym} roku. Tylko że rzeźbę ustawiono dopiero w {2002|dwa tysiące drugim}. Fasada czekała na nią sto siedemdziesiąt siedem lat, z przerwą na zburzenie i odbudowę.",

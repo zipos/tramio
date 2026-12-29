@@ -12,6 +12,12 @@
   "pointsAt": false,
   "reachM": 60,
   "priority": 65,
+  "topics": [
+    "transport"
+  ],
+  "wiki": {
+    "pl": "Warszawa Główna Towarowa"
+  },
   "tone": "standard",
   "text": {
     "pl": "Tory pod wiaduktem prowadzą do stacji Warszawa Główna Towarowa, swego czasu największej w mieście. Mało kto na niej był, bo pociągi pasażerskie trafiają tam tylko wyjątkowo. Wagony wpychano na górkę rozrządową i puszczano w dół, a one własnym ciężarem zjeżdżały na właściwy tor i ustawiały się w nowy pociąg.",

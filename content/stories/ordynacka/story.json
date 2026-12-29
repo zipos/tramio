@@ -12,6 +12,12 @@
   "pointsAt": true,
   "reachM": 80,
   "priority": 62,
+  "topics": [
+    "city"
+  ],
+  "wiki": {
+    "pl": "Pawilony Nowy Świat"
+  },
   "tone": "standard",
   "text": {
     "pl": "Brama przy Nowym Świecie dwadzieścia dwa. Tu Warszawa przychodzi wieczorem — bez pretensji, bez listy gości. Bary mieszczą się na podwórzu, w dawnych pawilonach usługowych. Kiedyś siedzieli tam szewcy i krawcy.",

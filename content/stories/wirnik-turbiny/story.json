@@ -12,6 +12,13 @@
   "pointsAt": true,
   "reachM": 60,
   "priority": 70,
+  "topics": [
+    "transport"
+  ],
+  "wiki": {
+    "pl": "Elektrociepłownia Żerań",
+    "en": "Żerań Power Station"
+  },
   "tone": "standard",
   "text": {
     "pl": "Na chodniku, pod oknami Politechniki, leży na podporach stalowy wał najeżony łopatkami. To wirnik turbiny parowej. Przez czterdzieści lat obracał się w elektrociepłowni Żerań i robił dla Warszawy prąd. W {2005|dwa tysiące piątym} roku go zdemontowano i podarowano Instytutowi Techniki Cieplnej, który mieści się za tą ścianą.",

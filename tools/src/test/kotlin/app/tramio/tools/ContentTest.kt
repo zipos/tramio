@@ -1,6 +1,7 @@
 package app.tramio.tools
 
 import app.tramio.core.story.Language
+import app.tramio.core.story.Topic
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -46,6 +47,17 @@ class ContentTest {
             assertTrue(p.author.isNotBlank() && p.source.startsWith("https://"), p.file)
             assertTrue(p.focus.size == 2 && p.focus.all { it in 0.0..1.0 }, p.file)
         }
+    }
+
+    /** Someone picks these in the settings, so each topic has to hold more than a handful. */
+    @Test fun everyStoryHasItsTopicsAndNoneIsNearlyEmpty() {
+        val strands = setOf("royal", "partitions", "interwar", "occupation", "ghetto", "uprising-1944", "jewish-warsaw", "communist", "after-1989")
+        for (s in library.stories) {
+            assertTrue(s.topics.size in 1..2 && s.topics.toSet().size == s.topics.size, "${s.id}: ${s.topics}")
+            assertTrue(s.strand == null || s.strand in strands, "${s.id}: ${s.strand}")
+            for (title in listOfNotNull(s.wiki?.pl, s.wiki?.en)) assertTrue(title.isNotBlank() && "_" !in title && "://" !in title, "${s.id}: $title")
+        }
+        for (topic in Topic.entries) assertTrue(library.stories.count { topic in it.topics } >= 5, "$topic")
     }
 
     @Test fun mostStoriesAreOnSomeRoute() {

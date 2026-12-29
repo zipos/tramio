@@ -26,6 +26,15 @@
     ]
   ],
   "priority": 60,
+  "topics": [
+    "city",
+    "people"
+  ],
+  "strand": "interwar",
+  "wiki": {
+    "pl": "Puchar Gordona Bennetta (balonowy)",
+    "en": "Gordon Bennett Cup (ballooning)"
+  },
   "tone": "standard",
   "text": {
     "pl": "Ulica {Bennetta|Beneta}. {James Gordon Bennett|Dżejms Gordon Benet} był właścicielem „{New York Heralda|Nju Jork Heralda}” i dał nazwisko zawodom balonowym, w których wygrywa ten, kto doleci najdalej. W latach trzydziestych Polacy zwyciężyli trzy razy z rzędu. Start w {1939|tysiąc dziewięćset trzydziestym dziewiątym} roku wyznaczono we Lwowie, na trzeciego września. Dwa dni wcześniej wybuchła wojna.",

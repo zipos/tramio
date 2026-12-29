@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 380,
   "priority": 80,
+  "topics": [
+    "architecture"
+  ],
+  "strand": "after-1989",
+  "wiki": {
+    "pl": "Varso",
+    "en": "Varso"
+  },
   "tone": "standard",
   "text": {
     "pl": "Wieża z iglicą to Varso, trzysta dziesięć metrów. W {2021|dwa tysiące dwudziestym pierwszym} roku została najwyższym budynkiem Unii Europejskiej, ale trzeba doliczyć iglicę. Ma osiemdziesiąt metrów i bez niej wygrywałby wieżowiec {Commerzbanku|Komercbanku} we Frankfurcie. Z iglicą Varso jest nawet o niecałe pół metra wyższe od londyńskiego {Sharda|Szarda}. To akurat bez znaczenia, bo Londyn zdążył wyjść z Unii.",

@@ -26,6 +26,15 @@
     ]
   ],
   "priority": 86,
+  "topics": [
+    "people",
+    "history"
+  ],
+  "strand": "ghetto",
+  "wiki": {
+    "pl": "Mordechaj Anielewicz",
+    "en": "Mordechai Anielewicz"
+  },
   "tone": "memorial",
   "text": {
     "pl": "Ulica nosi imię Mordechaja Anielewicza, urodzonego w {1919|tysiąc dziewięćset dziewiętnastym} roku. Dowodził powstaniem w getcie. Zginął ósmego maja {1943|tysiąc dziewięćset czterdziestego trzeciego} roku w bunkrze przy pobliskiej Miłej. Schroniło się tam około stu powstańców i kilkuset cywilów.",

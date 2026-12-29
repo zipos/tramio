@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 180,
   "priority": 70,
+  "topics": [
+    "history",
+    "architecture"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Fort W Twierdzy Warszawa",
+    "en": "Warsaw Fortress"
+  },
   "tone": "standard",
   "text": {
     "pl": "To centrum handlowe nazywa się Fort Wola, a stoi akurat tam, gdzie fort nie chciał mieć niczego. To jego esplanada: pole przed wałami, puste po to, żeby obrońcy widzieli, do kogo strzelają. Sam fort, część rosyjskiej twierdzy, leżał kawałek dalej. Rozebrano go, a cegły przydały się między innymi na mur Cmentarza Wolskiego.",

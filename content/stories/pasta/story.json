@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 160,
   "priority": 75,
+  "topics": [
+    "history",
+    "architecture"
+  ],
+  "strand": "uprising-1944",
+  "wiki": {
+    "pl": "PASTA",
+    "en": "PAST (Poland)"
+  },
   "tone": "standard",
   "text": {
     "pl": "Stara wieża z kotwicą na dachu to {PAST-a|Pasta}, centrala telefoniczna zbudowana przez szwedzką spółkę. Przez mniej więcej rok uchodziła za najwyższy wysokościowiec w Europie. W powstaniu niemiecka załoga broniła się w niej do {20|dwudziestego} sierpnia. Rozstrzygnęła strażacka pompa: powstańcy wlali do środka tysiące litrów ropy z benzyną i ją podpalili.",

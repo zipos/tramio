@@ -22,6 +22,13 @@
     ]
   ],
   "priority": 80,
+  "topics": [
+    "transport"
+  ],
+  "wiki": {
+    "pl": "Ulica Połczyńska w Warszawie",
+    "en": "Połczyńska Street, Warsaw"
+  },
   "tone": "standard",
   "text": {
     "pl": "Tą drogą wjeżdżało się do Warszawy od strony Poznania. Maszerowały nią też wojska, więc Rosjanie postawili przy niej dwa forty. Do końca {2013|dwa tysiące trzynastego} roku należała do trasy {E30|E trzydzieści}, z irlandzkiego portu {Cork|Kork} do Omska na Syberii. Dziś urzędowo jest to droga powiatowa.",

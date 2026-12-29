@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 60,
   "priority": 80,
+  "topics": [
+    "history"
+  ],
+  "strand": "uprising-1944",
+  "wiki": {
+    "pl": "Pałacyk Michlera w Warszawie",
+    "en": "Michler's Palace"
+  },
   "tone": "standard",
   "text": {
     "pl": "Ten kamień stoi w miejscu Pałacyku Michla, tego z powstańczej piosenki. Pałacu nigdy tu nie było. Kupiec Karol Michler miał na tej działce młyn parowy, makaroniarnię i piekarnię, a od ulicy postawił kamienicę z ambicjami. Piątego sierpnia {1944|tysiąc dziewięćset czterdziestego czwartego} roku żołnierze batalionu Parasol odparli stąd kilka ataków wspieranych przez czołgi. Budynek zburzono. Piosenka została.",

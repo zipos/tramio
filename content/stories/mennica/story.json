@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 100,
   "priority": 80,
+  "topics": [
+    "city",
+    "history"
+  ],
+  "strand": "after-1989",
+  "wiki": {
+    "pl": "Denominacja złotego w 1995 roku",
+    "en": "Polish złoty"
+  },
   "tone": "standard",
   "text": {
     "pl": "Ten wieżowiec stoi na miejscu Mennicy Państwowej. Pod koniec {1990|tysiąc dziewięćset dziewięćdziesiątego} roku zaczęto tu w tajemnicy bić grosze i złotówki na denominację, której jeszcze nie uchwalono. Weszły do obiegu w {1995|tysiąc dziewięćset dziewięćdziesiątym piątym}. Dlatego w portfelu może się trafić złotówka z datą {1990|tysiąc dziewięćset dziewięćdziesiąt}. Przez cztery lata nie dało się za nią nic kupić.",

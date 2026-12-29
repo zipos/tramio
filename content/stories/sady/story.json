@@ -12,6 +12,13 @@
   "pointsAt": true,
   "reachM": 70,
   "priority": 80,
+  "topics": [
+    "history"
+  ],
+  "strand": "ghetto",
+  "wiki": {
+    "pl": "Sąd Okręgowy w Warszawie"
+  },
   "tone": "standard",
   "text": {
     "pl": "To gmach sądów. Kiedy w listopadzie {1940|tysiąc dziewięćset czterdziestego} roku zamknięto getto, sądu do niego nie włączono. Od frontu wchodzili ludzie z getta, od tyłu reszta miasta. W środku mogli się spotkać. Nad głównym wejściem było już wtedy zdanie: sprawiedliwość jest ostoją mocy i trwałości Rzeczypospolitej.",

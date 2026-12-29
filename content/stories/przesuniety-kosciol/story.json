@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 70,
   "priority": 90,
+  "topics": [
+    "architecture"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Kościół Narodzenia Najświętszej Maryi Panny w Warszawie",
+    "en": "Church of the Nativity of the Blessed Virgin Mary, Warsaw"
+  },
   "tone": "standard",
   "text": {
     "pl": "Ten kościół stał kiedyś dwadzieścia jeden metrów bliżej ulicy i przeszkadzał w jej poszerzeniu. W {1962|tysiąc dziewięćset sześćdziesiątym drugim} roku odcięto mury od fundamentów, podłożono szyny i rolki i w jedną listopadową noc przesunięto całość do tyłu. Ręcznymi kołowrotami, po czterech ludzi przy każdym. Stare miejsce zaznacza granitowa kostka w chodniku i jezdni.",

@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 120,
   "priority": 60,
+  "topics": [
+    "architecture"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Kamienica Lejba Osnosa w Warszawie",
+    "en": "Leib Osnos Tenement"
+  },
   "tone": "standard",
   "text": {
     "pl": "Ta stara kamienica stoi do ronda na skos, bo trzyma się ulicy, której już tu nie ma. Zbudowano ją przy Twardej w {1911|tysiąc dziewięćset jedenastym} roku. W latach pięćdziesiątych Twardą przecięła nowa arteria, dzisiejsza aleja Jana Pawła, i zostały dwa kawałki, które się nie spotykają. Dom nadal ma adres przy Twardej. Ostatnich lokatorów wykwaterowano w {2009|dwa tysiące dziewiątym}.",

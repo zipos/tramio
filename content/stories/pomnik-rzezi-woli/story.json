@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 80,
   "priority": 95,
+  "topics": [
+    "history"
+  ],
+  "strand": "uprising-1944",
+  "wiki": {
+    "pl": "Pomnik Ofiar Rzezi Woli",
+    "en": "Monument to Victims of the Wola Massacre"
+  },
   "tone": "memorial",
   "text": {
     "pl": "To pomnik Ofiar Rzezi Woli. Na jego granitowej ścianie wykuto adresy domów i liczby zabitych. Według szacunków w fabryce Ursus zamordowano co najmniej sześć tysięcy osób, w fabryce Franaszka co najmniej cztery tysiące, w zajezdni tramwajowej około tysiąca. Najgorsze były trzy dni, od piątego do siódmego sierpnia {1944|tysiąc dziewięćset czterdziestego czwartego} roku.",

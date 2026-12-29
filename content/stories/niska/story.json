@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 80,
   "priority": 78,
+  "topics": [
+    "history"
+  ],
+  "strand": "ghetto",
+  "wiki": {
+    "pl": "Umschlagplatz w Warszawie",
+    "en": "Umschlagplatz"
+  },
   "tone": "memorial",
   "text": {
     "pl": "Pomnik przy Stawkach stoi tam, gdzie był {Umschlagplatz|Umszlagplac}: rampa kolejowa, z której Niemcy wywozili ludzi z getta do obozu zagłady w Treblince. Od lipca do września {1942|tysiąc dziewięćset czterdziestego drugiego} roku wywieźli, według własnych rachunków, ponad dwieście pięćdziesiąt tysięcy osób. Rampy już nie ma.",

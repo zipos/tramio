@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 400,
   "priority": 90,
+  "topics": [
+    "architecture"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Pałac Kultury i Nauki",
+    "en": "Palace of Culture and Science"
+  },
   "tone": "standard",
   "text": {
     "pl": "Wysokość Pałacu Kultury ustalano na oko. Architekci stanęli na praskim brzegu Wisły, a nad miejscem budowy krążył samolot ciągnący balon: najpierw na stu metrach, potem na stu dziesięciu i stu dwudziestu. Radzieccy projektanci uznali, że wystarczy. Polacy po każdym przelocie wołali: wyżej. Stanęło na {237|dwustu trzydziestu siedmiu} metrach, z iglicą.",

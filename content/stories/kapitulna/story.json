@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 170,
   "priority": 65,
+  "topics": [
+    "architecture"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Mury obronne w Warszawie",
+    "en": "City walls of Warsaw"
+  },
   "tone": "standard",
   "text": {
     "pl": "Mury obronne Starego Miasta stoją na końcu krótkich przecznic Miodowej. Przed wojną ginęły między kamienicami. Kiedy kamienice przepadły, postanowiono ich nie odbudowywać i odsłonić to, co stało za nimi.",

@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 380,
   "priority": 70,
+  "topics": [
+    "architecture",
+    "nature"
+  ],
+  "strand": "after-1989",
+  "wiki": {
+    "pl": "Varso",
+    "en": "Varso"
+  },
   "tone": "standard",
   "text": {
     "pl": "Wieża z iglicą to Varso, {310|trzysta dziesięć} metrów, najwyższy budynek Unii Europejskiej. Ostatnie osiemdziesiąt metrów to sama iglica. Jesienią {2017|dwa tysiące siedemnastego} roku z wykopu pod budowę wyciągnięto głaz ważący około sześćdziesięciu ton. Wstępnie oceniono go na półtora miliarda lat. Przywlókł go tu zapewne lądolód ze Skandynawii. Żeby go stąd wywieźć, zamknięto kawałek Chmielnej.",

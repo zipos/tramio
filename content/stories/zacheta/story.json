@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 110,
   "priority": 80,
+  "topics": [
+    "history"
+  ],
+  "strand": "interwar",
+  "wiki": {
+    "pl": "Zamach na Gabriela Narutowicza",
+    "en": "Assassination of Gabriel Narutowicz"
+  },
   "tone": "standard",
   "text": {
     "pl": "Ten gmach to Zachęta. {16|Szesnastego} grudnia {1922|tysiąc dziewięćset dwudziestego drugiego} roku na otwarcie wystawy przyszedł tu Gabriel Narutowicz, pierwszy prezydent Polski, od pięciu dni na urzędzie. Brytyjski poseł i jego żona składali mu gratulacje. Odparł, że prędzej wypadałyby kondolencje. Chwilę później malarz Eligiusz Niewiadomski strzelił do niego trzy razy. Prezydent zmarł na miejscu.",

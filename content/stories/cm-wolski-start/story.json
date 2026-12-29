@@ -12,6 +12,15 @@
   "pointsAt": false,
   "reachM": 80,
   "priority": 62,
+  "topics": [
+    "transport",
+    "history"
+  ],
+  "strand": "uprising-1944",
+  "wiki": {
+    "pl": "Trasa W-Z w Warszawie",
+    "en": "East–West Route, Warsaw"
+  },
   "tone": "standard",
   "text": {
     "pl": "Trzynastka jedzie stąd przez Warszawę w poprzek: z Woli, pod Krakowskim Przedmieściem i przez Wisłę, na Pragę. Zaczyna w dzielnicy, w której w sierpniu {1944|tysiąc dziewięćset czterdziestego czwartego} roku zamordowano dziesiątki tysięcy ludzi. Środek to trasa przebita przez centrum tuż po wojnie. Kończy na ulicach, które wojna w większości oszczędziła.",

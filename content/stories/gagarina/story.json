@@ -26,6 +26,14 @@
     ]
   ],
   "priority": 55,
+  "topics": [
+    "transport"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Ulica Jurija Gagarina w Warszawie",
+    "en": "Jurija Gagarina Street, Warsaw"
+  },
   "tone": "standard",
   "text": {
     "pl": "Ulicę Gagarina otwarto w {1957|tysiąc dziewięćset pięćdziesiątym siódmym} roku razem z tramwajem do Wilanowa, a imię kosmonauty dostała cztery lata później. W {1973|tysiąc dziewięćset siedemdziesiątym trzecim} tory zerwano, bo potrzebna była szersza jezdnia. Po pół wieku położono je z powrotem, a jezdnię zwężono.",

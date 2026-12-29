@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 80,
   "priority": 65,
+  "topics": [
+    "history",
+    "city"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Hotel Polonia Palace",
+    "en": "Hotel Polonia Palace"
+  },
   "tone": "standard",
   "text": {
     "pl": "Hotel Polonia otwarto w {1913|tysiąc dziewięćset trzynastym} roku. W {1945|czterdziestym piątym} był jednym z niewielu budynków w okolicy, które przetrwały w dobrym stanie, więc wprowadziły się do niego ambasady. Przez kilka lat Amerykanie, Belgowie, Egipcjanie i dyplomaci kilkunastu innych krajów urzędowali w pokojach przy wspólnych korytarzach. Do Francuzów pukało się pod {22|dwudziesty drugi}.",

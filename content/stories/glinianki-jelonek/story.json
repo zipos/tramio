@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 100,
   "priority": 70,
+  "topics": [
+    "city",
+    "history"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Glinianki Jelonek"
+  },
   "tone": "standard",
   "text": {
     "pl": "Za drzewami kryją się Glinianki Jelonek, czyli zalane doły po glinie. Kopano tu dla Bogumiła {Schneidera|Sznajdera}, który przyjechał z Westfalii jako {Gotlieb|Gotlib} i zmienił imię na polskie. Jego cegły trafiły między innymi do rosyjskich fortów. Jeden z nich, Chrzanów, stanął niecałe dwa kilometry stąd, żeby pilnować tej szosy. Dostawa była więc krótka.",

@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 110,
   "priority": 82,
+  "topics": [
+    "history",
+    "architecture"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Sobór metropolitalny Świętej Równej Apostołom Marii Magdaleny w Warszawie",
+    "en": "Cathedral of St. Mary Magdalene, Warsaw"
+  },
   "tone": "standard",
   "text": {
     "pl": "Te pięć kopuł należy do cerkwi świętej Marii Magdaleny. Od {1869|tysiąc osiemset sześćdziesiątego dziewiątego} roku stoi ona naprzeciw dworca, na który przyjeżdżały pociągi z Petersburga. Tak miało być: przybysz z Rosji najpierw widział cerkiew, potem Warszawę. W wolnej Polsce cerkwie w mieście burzono albo oddawano innym wyznaniom. Zostały dwie: ta i druga, na Woli.",

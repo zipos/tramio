@@ -26,6 +26,13 @@
     ]
   ],
   "priority": 82,
+  "topics": [
+    "architecture"
+  ],
+  "wiki": {
+    "pl": "Kompleks Urbanistyczny Wymiaru Sprawiedliwości",
+    "en": "Krasiński Square"
+  },
   "tone": "standard",
   "text": {
     "pl": "Plac Krasińskich dzielą między siebie pomnik Powstania Warszawskiego, pałac Krasińskich i Sąd Najwyższy. Na kolumnach sądu wypisano maksymy prawnicze, po łacinie i po polsku. Ulica przechodzi pod samym gmachem, więc przez chwilę każdy autobus jedzie tu pod wymiarem sprawiedliwości.",

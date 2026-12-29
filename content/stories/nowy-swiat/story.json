@@ -26,6 +26,14 @@
     ]
   ],
   "priority": 68,
+  "topics": [
+    "architecture"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Ulica Nowy Świat w Warszawie",
+    "en": "New World Street, Warsaw"
+  },
   "tone": "standard",
   "text": {
     "pl": "Nowy Świat wygląda na stary i równy. Równy jest od niedawna. Przed wojną kamienice miały tu różną wysokość. Od {1947|tysiąc dziewięćset czterdziestego siódmego} roku odbudowywano je tylko do dwóch pięter, tak jak ponad sto lat wcześniej, a części fasad dorobiono dziewiętnastowieczny wygląd. To wiek dziewiętnasty, tylko wykonany w dwudziestym.",

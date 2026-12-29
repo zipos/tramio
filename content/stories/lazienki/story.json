@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 150,
   "priority": 80,
+  "topics": [
+    "culture",
+    "history"
+  ],
+  "strand": "occupation",
+  "wiki": {
+    "pl": "Pomnik Fryderyka Chopina w Warszawie",
+    "en": "Statue of Frédéric Chopin (Warsaw)"
+  },
   "tone": "standard",
   "text": {
     "pl": "Łazienki Królewskie — siedemdziesiąt sześć hektarów parku z pałacem na wodzie. Bliżej ulicy, pod wierzbą z brązu, siedzi Chopin. W {1940|tysiąc dziewięćset czterdziestym} roku Niemcy wysadzili go, pocięli palnikami i oddali na złom. Dzisiejszego odlano po wojnie według kopii, którą znaleziono w gruzach domu rzeźbiarza.",

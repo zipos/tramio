@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 150,
   "priority": 92,
+  "topics": [
+    "history",
+    "culture"
+  ],
+  "strand": "ghetto",
+  "wiki": {
+    "pl": "Pomnik Bohaterów Getta w Warszawie",
+    "en": "Monument to the Ghetto Heroes"
+  },
   "tone": "memorial",
   "text": {
     "pl": "Muzeum {POLIN|Polin} opowiada tysiąc lat historii polskich Żydów, nie tylko Zagładę. Pomnik Bohaterów Getta, który stoi przed nim, odsłonięto w {1948|tysiąc dziewięćset czterdziestym ósmym} roku, w piątą rocznicę wybuchu powstania w getcie. Kamień jest ze Szwecji. Podobno wcześniej zamówili go Niemcy, na pomniki zwycięstwa.",

@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 120,
   "priority": 75,
+  "topics": [
+    "history"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Warszawski Instytut Politechniczny Cesarza Mikołaja II",
+    "en": "Warsaw University of Technology"
+  },
   "tone": "standard",
   "text": {
     "pl": "Przy placu stoi gmach główny Politechniki. W {1897|tysiąc osiemset dziewięćdziesiątym siódmym} roku car zgodził się, żeby Warszawa miała uczelnię techniczną. Milion rubli zebrali na nią Polacy, a działkę dało miasto. Rok później otwarto szkołę imienia Mikołaja Drugiego, z wykładami po rosyjsku. Był to więc prezent, za który obdarowani zapłacili sami.",

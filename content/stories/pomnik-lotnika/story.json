@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 130,
   "priority": 75,
+  "topics": [
+    "history",
+    "culture"
+  ],
+  "strand": "occupation",
+  "wiki": {
+    "pl": "Pomnik Lotnika w Warszawie",
+    "en": "Aviator Memorial (Warsaw)"
+  },
   "tone": "standard",
   "text": {
     "pl": "Na rondzie stoi brązowy lotnik ze śmigłem. To rekonstrukcja. Pierwszy pomnik odsłonięto w {1932|tysiąc dziewięćset trzydziestym drugim} roku na placu Unii Lubelskiej. W czasie okupacji Jan Bytnar, „Rudy” z „Kamieni na szaniec”, wymalował na cokole kotwicę, znak Polski Walczącej. W {1944|czterdziestym czwartym} pomnik zniszczyli Niemcy. Ten patrzy w głąb alei Żwirki i Wigury.",

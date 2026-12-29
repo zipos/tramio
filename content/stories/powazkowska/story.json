@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 100,
   "priority": 66,
+  "topics": [
+    "architecture",
+    "history"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Kościół św. Karola Boromeusza w Warszawie (Powązki)"
+  },
   "tone": "standard",
   "text": {
     "pl": "Kościół świętego Karola Boromeusza stoi przy cmentarzu Powązkowskim. Pod koniec dziewiętnastego wieku był za mały, a na nowy władze carskie nie dałyby zgody. Zgłoszono więc rozbudowę: rozebrano stary kościół, zostawiono samą fasadę i postawiono za nią świątynię sześć razy większą.",

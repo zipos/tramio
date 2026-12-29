@@ -12,6 +12,13 @@
   "pointsAt": true,
   "reachM": 80,
   "priority": 62,
+  "topics": [
+    "transport"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Kolej wilanowska"
+  },
   "tone": "standard",
   "text": {
     "pl": "Lokomotywa, trochę w głębi, to pomnik kolejki wilanowskiej, która w {1891|tysiąc osiemset dziewięćdziesiątym pierwszym} roku zaczynała jako konna, dla ludzi jadących za miasto na letnisko. Kiedy Powsińską przebito przez sąsiedni fort, pociągi dalej grzecznie go objeżdżały, ulicą Okrężną. Przestały w {1957|tysiąc dziewięćset pięćdziesiątym siódmym}.",

@@ -26,6 +26,15 @@
     ]
   ],
   "priority": 65,
+  "topics": [
+    "city",
+    "transport"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Ulica Połczyńska w Warszawie",
+    "en": "Połczyńska Street, Warsaw"
+  },
   "tone": "standard",
   "text": {
     "pl": "Warsztaty samochodowe są tu podobno z powodu dziur. Po wojnie nawierzchnia szosy była tak fatalna, że ulica zasłynęła z zakładów, które naprawiały jej ofiary. Tradycja jest zresztą starsza: kiedy jeździły tędy wozy, przy trakcie stały kuźnie. Dziury załatano. Warsztaty zostały na wszelki wypadek.",

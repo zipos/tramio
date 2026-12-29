@@ -12,6 +12,14 @@
   "pointsAt": false,
   "reachM": 250,
   "priority": 85,
+  "topics": [
+    "transport"
+  ],
+  "strand": "interwar",
+  "wiki": {
+    "pl": "Lotnisko Chopina w Warszawie",
+    "en": "Warsaw Chopin Airport"
+  },
   "tone": "standard",
   "text": {
     "pl": "Okęcie miało być rozwiązaniem tymczasowym. W {1934|tysiąc dziewięćset trzydziestym czwartym} roku samoloty pasażerskie przeniesiono tu tylko do czasu, aż powstanie nowe lotnisko na Gocławiu, po drugiej stronie Wisły. Tymczasowość trwa do dziś.",

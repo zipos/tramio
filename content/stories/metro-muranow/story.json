@@ -12,6 +12,14 @@
   "pointsAt": false,
   "reachM": 120,
   "priority": 58,
+  "topics": [
+    "transport"
+  ],
+  "strand": "after-1989",
+  "wiki": {
+    "pl": "Muranów (stacja metra)",
+    "en": "Muranów metro station"
+  },
   "tone": "standard",
   "text": {
     "pl": "Linia {M1|em jeden} biegnie tu pod ziemią, ale stacji nie ma: Muranów był w planach, skreślono go z oszczędności i od tamtej pory pociągi mijają to miejsce bez zatrzymywania. Plac Konstytucji to ta sama historia. Pozwolenia na budowę obu stacji wydano w {2024|dwa tysiące dwudziestym czwartym} roku.",

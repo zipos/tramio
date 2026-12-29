@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 90,
   "priority": 80,
+  "topics": [
+    "culture",
+    "city"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Metalowe rzeźby uliczne na Woli w Warszawie"
+  },
   "tone": "standard",
   "text": {
     "pl": "Wśród metalowych rzeźb stoi żyrafa. W {1968|tysiąc dziewięćset sześćdziesiątym ósmym} roku rzeźbiarzom otwarto warszawskie fabryki i pozwolono brać złom. Żyrafa trafiła potem na Górczewską i zaczęła zarabiać. W latach dziewięćdziesiątych właściciel myjni przemalował ją na żółto w niebieskie łaty i założył jej lampki na rożki, a handlarze wieszali na niej ubrania. Dziś znów jest tylko rzeźbą.",

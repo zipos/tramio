@@ -12,6 +12,15 @@
   "pointsAt": false,
   "reachM": 150,
   "priority": 75,
+  "topics": [
+    "history",
+    "city"
+  ],
+  "strand": "jewish-warsaw",
+  "wiki": {
+    "pl": "Bożydar-Kałęczyn",
+    "en": "Bożydar-Kałęczyn"
+  },
   "tone": "standard",
   "text": {
     "pl": "Aleje Jerozolimskie brzmią biblijnie, a była to po prostu droga do Nowej Jerozolimy, żydowskiego osiedla w okolicy dzisiejszego placu Zawiszy. Żydom nie wolno było wtedy mieszkać ani w Warszawie, ani tuż pod nią, więc magistrat poszedł do sądu i wygrał. W styczniu {1776|tysiąc siedemset siedemdziesiątego szóstego} roku domy zburzono, niedługo po tym, jak stanęły. Nazwa drogi została.",

@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 110,
   "priority": 60,
+  "topics": [
+    "transport",
+    "architecture"
+  ],
+  "strand": "after-1989",
+  "wiki": {
+    "pl": "Kościół Matki Boskiej Nieustającej Pomocy w Warszawie (stary)"
+  },
   "tone": "standard",
   "text": {
     "pl": "Te dwa kościoły należą do mariawitów. Starszy zaczął pękać, gdy obok puszczono tramwaje, więc parafia zbudowała drugi. Miasto też budowało po dwa razy. Na Kasprzaka i na Spacerowej zrezygnowało kiedyś z tramwaju, a po kilkudziesięciu latach ułożyło tory od nowa.",

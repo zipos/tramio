@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 80,
   "priority": 80,
+  "topics": [
+    "people",
+    "history"
+  ],
+  "strand": "occupation",
+  "wiki": {
+    "pl": "Witold Pilecki",
+    "en": "Witold Pilecki"
+  },
   "tone": "memorial",
   "text": {
     "pl": "Na rogu placu Starynkiewicza stoi dawny Dom Turystyczny. W powstaniu {1944|tysiąc dziewięćset czterdziestego czwartego} roku bronił go oddział Witolda Pileckiego i Niemcy go nie zdobyli. Cztery lata wcześniej Pilecki na ochotnika trafił do Auschwitz, zorganizował tam konspirację, wysyłał raporty o obozie i w {1943|czterdziestym trzecim} uciekł. W {1948|czterdziestym ósmym} stracono go z wyroku komunistycznego sądu.",

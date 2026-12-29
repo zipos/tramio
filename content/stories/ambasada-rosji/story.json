@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 160,
   "priority": 70,
+  "topics": [
+    "architecture",
+    "history"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Ambasada Rosji w Polsce"
+  },
   "tone": "standard",
   "text": {
     "pl": "Za ogrodzeniem jest ambasada Rosji. Stoi w parku, na sztucznym wzgórzu. Budowano ją w połowie lat pięćdziesiątych z materiałów przywiezionych ze Związku Radzieckiego, a robotników przysłano z budowy Pałacu Kultury. Pałac był darem dla narodu polskiego. Tutaj ta sama ekipa pracowała już na swoim.",

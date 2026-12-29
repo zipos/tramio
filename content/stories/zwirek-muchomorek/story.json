@@ -12,6 +12,13 @@
   "pointsAt": true,
   "reachM": 100,
   "priority": 50,
+  "topics": [
+    "city"
+  ],
+  "wiki": {
+    "pl": "Bajki z mchu i paproci",
+    "en": "Pohádky z mechu a kapradí"
+  },
   "tone": "standard",
   "text": {
     "pl": "Te dwa akademiki Uniwersytetu Warszawskiego nazywają się Żwirek i Muchomorek, tak jak skrzaty z czechosłowackiej kreskówki, którą polska telewizja zaczęła pokazywać w {1970|tysiąc dziewięćset siedemdziesiątym} roku. Oba stoją przy ulicy Żwirki i Wigury, więc z daleka brzmi to jak hołd dla lotników. Wigura musiał ustąpić miejsca Muchomorkowi.",

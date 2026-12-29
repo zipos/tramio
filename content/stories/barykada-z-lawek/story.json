@@ -12,6 +12,14 @@
   "pointsAt": false,
   "reachM": 60,
   "priority": 74,
+  "topics": [
+    "history"
+  ],
+  "strand": "interwar",
+  "wiki": {
+    "pl": "Zamach na Gabriela Narutowicza",
+    "en": "Assassination of Gabriel Narutowicz"
+  },
   "tone": "standard",
   "text": {
     "pl": "Barykada z ławek stanęła tu, na rogu Pięknej i Alei Ujazdowskich, jedenastego grudnia {1922|tysiąc dziewięćset dwudziestego drugiego} roku. Zbudowali ją przeciwnicy Gabriela Narutowicza, żeby pierwszy prezydent Polski nie dojechał do Sejmu na zaprzysiężenie. Przysięgę złożył. Pięć dni później zastrzelono go w Zachęcie, galerii sztuki.",

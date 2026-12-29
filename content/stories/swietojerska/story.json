@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 120,
   "priority": 65,
+  "topics": [
+    "architecture",
+    "history"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Ambasada Chińskiej Republiki Ludowej w Polsce",
+    "en": "Muranów"
+  },
   "tone": "standard",
   "text": {
     "pl": "Ambasada Chin, z lat pięćdziesiątych. Stara Warszawa styka się tu z czymś zupełnie innym: z Muranowem, dzielnicą, której w {1945|tysiąc dziewięćset czterdziestym piątym} roku po prostu nie było.",

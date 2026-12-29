@@ -26,6 +26,15 @@
     ]
   ],
   "priority": 70,
+  "topics": [
+    "architecture",
+    "transport"
+  ],
+  "strand": "royal",
+  "wiki": {
+    "pl": "Plac Na Rozdrożu w Warszawie",
+    "en": "Crossroads Square"
+  },
   "tone": "standard",
   "text": {
     "pl": "Plac Na Rozdrożu. Wytyczono go w {1768|tysiąc siedemset sześćdziesiątym ósmym} roku, jeszcze za miastem, tam gdzie droga do Wilanowa przecinała królewską aleję do Zamku Ujazdowskiego. Przed wojną nazywał się placem Wolności. Dziś zbiega się tu głównie ruch: pod nami przechodzi Trasa Łazienkowska.",

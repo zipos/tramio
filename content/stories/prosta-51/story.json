@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 80,
   "priority": 95,
+  "topics": [
+    "history"
+  ],
+  "strand": "ghetto",
+  "wiki": {
+    "pl": "Pomnik Ewakuacji Bojowników Getta Warszawskiego",
+    "en": "Simcha Rotem"
+  },
   "tone": "memorial",
   "text": {
     "pl": "Skośnie ścięty walec z brązu przedstawia wejście do kanału, stopni trzymają się rzeźbione dłonie. Dziesiątego maja {1943|tysiąc dziewięćset czterdziestego trzeciego} roku włazem w tej ulicy wyszło kilkudziesięciu bojowców Żydowskiej Organizacji Bojowej. Uciekli z płonącego getta i spędzili w kanałach ponad dobę. Część grupy była jeszcze pod ziemią, kiedy odjechała ciężarówka.",

@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 90,
   "priority": 72,
+  "topics": [
+    "nature"
+  ],
+  "strand": "after-1989",
+  "wiki": {
+    "pl": "Miejski Ogród Zoologiczny im. Antoniny i Jana Żabińskich w Warszawie",
+    "en": "Warsaw Zoo"
+  },
   "tone": "standard",
   "text": {
     "pl": "Betonowa wyspa tuż przy ulicy to dawny wybieg dla niedźwiedzi. Zoo urządziło go po wojnie i zwierzęta mieszkały tu przez dziesiątki lat, w hałasie trasy. W maju {2020|dwa tysiące dwudziestego} roku pijany mężczyzna wszedł do środka i próbował podtopić niedźwiedzicę Sabinę. Dostał zarzuty. Niedźwiedzie przeniesiono do wnętrza ogrodu, dalej od ludzi.",

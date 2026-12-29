@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 270,
   "priority": 75,
+  "topics": [
+    "transport",
+    "architecture"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Zespół Stacji Filtrów w Warszawie",
+    "en": "Lindley Filters"
+  },
   "tone": "standard",
   "text": {
     "pl": "Za ogrodzeniem są warszawskie Filtry. Najciekawsza część jest przykryta ziemią: ceglane sklepienia na granitowych filarach, a pod nimi piasek. Woda przesącza się przez niego w tempie około dziesięciu centymetrów na godzinę. Pierwsza popłynęła do miasta w lipcu {1886|tysiąc osiemset osiemdziesiątego szóstego} roku. Po upadku powstania Niemcy urządzili na tych złożach stajnie.",

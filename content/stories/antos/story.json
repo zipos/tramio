@@ -12,6 +12,13 @@
   "pointsAt": true,
   "reachM": 60,
   "priority": 58,
+  "topics": [
+    "culture"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Antoś pierwszy raz w Warszawie"
+  },
   "tone": "standard",
   "text": {
     "pl": "Tablica na domu przy Wierzbowej upamiętnia film, którego nikt już nie zobaczy, bo taśma zaginęła. „Antoś pierwszy raz w Warszawie” z {1908|tysiąc dziewięćset ósmego} roku to jeden z pierwszych polskich filmów fabularnych. Pokazano go tutaj, w kinie Oaza. Antoś przyjeżdża z prowincji, trafia do modnych kawiarni i zostaje bez pieniędzy.",

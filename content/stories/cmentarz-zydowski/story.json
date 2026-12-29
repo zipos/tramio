@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 120,
   "priority": 90,
+  "topics": [
+    "history"
+  ],
+  "strand": "ghetto",
+  "wiki": {
+    "pl": "Cmentarz żydowski w Warszawie (Wola)",
+    "en": "Jewish Cemetery, Warsaw"
+  },
   "tone": "memorial",
   "text": {
     "pl": "Cmentarz żydowski przy Okopowej założono w {1806|tysiąc osiemset szóstym} roku. Jest na nim około dwustu tysięcy nagrobków. Są też mogiły zbiorowe z getta. Leży w nich od kilkunastu do kilkudziesięciu tysięcy ludzi, bez nazwisk. Dokładne granice tych mogił ustalono dopiero w {2021|dwa tysiące dwudziestym pierwszym} roku.",

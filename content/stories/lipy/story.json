@@ -26,6 +26,14 @@
     ]
   ],
   "priority": 55,
+  "topics": [
+    "nature",
+    "transport"
+  ],
+  "strand": "interwar",
+  "wiki": {
+    "pl": "Ulica Żwirki i Wigury w Warszawie"
+  },
   "tone": "standard",
   "text": {
     "pl": "Lipy wzdłuż tej alei zaczęto sadzić w latach trzydziestych. Jest ich ponad tysiąc i od {1988|tysiąc dziewięćset osiemdziesiątego ósmego} roku mają status pomnika przyrody, wszystkie razem, jako jedna aleja. Latarnie też zaprojektowano wtedy specjalnie dla tej ulicy, drugich takich w Warszawie nie było. Oświetlały jezdnię, a przy okazji pomagały pilotom zorientować się, gdzie są.",

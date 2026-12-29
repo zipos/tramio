@@ -26,6 +26,13 @@
     ]
   ],
   "priority": 65,
+  "topics": [
+    "transport"
+  ],
+  "strand": "after-1989",
+  "wiki": {
+    "pl": "Ulica Marcina Kasprzaka w Warszawie"
+  },
   "tone": "standard",
   "text": {
     "pl": "Przez te estakady tramwaj zniknął stąd na prawie trzydzieści cztery lata. W czerwcu {1990|tysiąc dziewięćset dziewięćdziesiątego} roku zatrzymano go, żeby mogły powstać. Budowa trwała dziesięć lat, a po niej tramwaj po prostu nie wrócił. W {2007|dwa tysiące siódmym} roku tory przysypano ziemią i zrobiono z nich trawnik. W {2022|dwa tysiące dwudziestym drugim} trzeba było je odkopać, żeby położyć nowe.",

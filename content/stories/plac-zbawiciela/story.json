@@ -12,6 +12,15 @@
   "pointsAt": false,
   "reachM": 100,
   "priority": 75,
+  "topics": [
+    "history",
+    "transport"
+  ],
+  "strand": "occupation",
+  "wiki": {
+    "pl": "Plac Zbawiciela w Warszawie",
+    "en": "Saviour Square"
+  },
   "tone": "standard",
   "text": {
     "pl": "Plac Zbawiciela zaplanowano w latach sześćdziesiątych osiemnastego wieku, razem z placem Politechniki. Bunkra w planie nie było. Znaleziono go w {2011|dwa tysiące jedenastym} roku przy remoncie torów, niemiecki, z czasu wojny. Miał trafić do Muzeum Wojska Polskiego, ale wyciąganie mogło opóźnić remont. Został więc pod ziemią, tuż obok szyn. Wygrał rozkład jazdy.",

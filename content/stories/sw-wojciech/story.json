@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 80,
   "priority": 85,
+  "topics": [
+    "history"
+  ],
+  "strand": "uprising-1944",
+  "wiki": {
+    "pl": "Kościół św. Stanisława Biskupa w Warszawie",
+    "en": "Wola massacre"
+  },
   "tone": "memorial",
   "text": {
     "pl": "To neogotycki kościół świętego Wojciecha. W sierpniu {1944|tysiąc dziewięćset czterdziestego czwartego} roku Niemcy trzymali w nim mieszkańców Woli przed wywózką do obozu w Pruszkowie. Naprzeciwko była fabryka. Zabito w niej i spalono około dwóch tysięcy osób. Szóstego sierpnia rozstrzelano tam redemptorystów z pobliskiego klasztoru. W rzezi Woli zginęło ich trzydziestu. Przy ulicy stoi pomnik.",

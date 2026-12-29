@@ -12,6 +12,14 @@
   "pointsAt": false,
   "reachM": 180,
   "priority": 75,
+  "topics": [
+    "city",
+    "transport"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Dom Słowa Polskiego"
+  },
   "tone": "standard",
   "text": {
     "pl": "Stał tu Dom Słowa Polskiego, największa drukarnia Polski Ludowej. W połowie lat siedemdziesiątych dawała pół miliarda gazet rocznie. Do ekspedycji jechały wózkiem przez tunel pod ulicą Prostą i jej torami. Drukarnię rozebrano, a tunel zalano w grudniu {2022|dwa tysiące dwudziestego drugiego} roku. Bano się, że zapadnie się razem z tramwajem.",

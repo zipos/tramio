@@ -26,6 +26,14 @@
     ]
   ],
   "priority": 88,
+  "topics": [
+    "architecture"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Kościół św. Anny w Warszawie (Śródmieście)",
+    "en": "St. Anne's Church, Warsaw"
+  },
   "tone": "standard",
   "text": {
     "pl": "Na tej skarpie stoi kościół świętej Anny. Wiosną {1949|tysiąc dziewięćset czterdziestego dziewiątego} roku, przy budowie trasy, zbocze zaczęło się zsuwać, a ściany kościoła pękały z dnia na dzień. Kościołowi dawano najwyżej dwa tygodnie. Profesor Romuald Cebertowicz wbił w skarpę aluminiowe pręty i puścił przez nią prąd. Woda odeszła do studni, grunt stwardniał. Kościół stoi.",

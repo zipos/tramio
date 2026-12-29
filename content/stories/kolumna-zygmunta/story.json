@@ -12,6 +12,15 @@
   "pointsAt": false,
   "reachM": 160,
   "priority": 82,
+  "topics": [
+    "history",
+    "architecture"
+  ],
+  "strand": "uprising-1944",
+  "wiki": {
+    "pl": "Kolumna Zygmunta III Wazy",
+    "en": "Sigismund's Column"
+  },
   "tone": "standard",
   "text": {
     "pl": "Kolumna Zygmunta stoi na placu Zamkowym. Do {1944|tysiąc dziewięćset czterdziestego czwartego} roku król patrzył z niej w stronę Senatorskiej. We wrześniu runął razem z kolumną, ale stracił tylko szablę i kawałek ręki. Po wojnie stanął sześć metrów dalej, przodem do Krakowskiego Przedmieścia.",

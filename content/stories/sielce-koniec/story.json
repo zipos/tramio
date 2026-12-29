@@ -26,6 +26,13 @@
     ]
   ],
   "priority": 70,
+  "topics": [
+    "transport"
+  ],
+  "wiki": {
+    "pl": "Ulica Jurija Gagarina w Warszawie",
+    "en": "Jurija Gagarina Street, Warsaw"
+  },
   "tone": "standard",
   "text": {
     "pl": "Tory na Sielcach kończą się bez pętli. Tramwaj nie ma gdzie zawrócić, więc motorniczy przechodzi na drugi koniec wagonu i tył staje się przodem. Dlatego jeżdżą tu tylko tramwaje dwukierunkowe. Ulica dostała imię Gagarina w czerwcu {1961|tysiąc dziewięćset sześćdziesiątego pierwszego} roku, niecałe dwa miesiące po jego locie. On okrążył Ziemię. Tramwaj wraca tą samą drogą.",

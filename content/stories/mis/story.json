@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 80,
   "priority": 85,
+  "topics": [
+    "culture"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Glinianki Sznajdra",
+    "en": "Teddy Bear (1981 film)"
+  },
   "tone": "standard",
   "text": {
     "pl": "Glinianki Sznajdra to zalany dół po cegielni. W ostatniej scenie „Misia” Barei wpada do nich słomiany olbrzym, który urwał się ze śmigłowca. W {2011|dwa tysiące jedenastym} roku na wodzie stanęła jego replika. Nie minął rok i ktoś ją spalił. Następną, przy Górczewskiej, też. Teraz pilnuje tu miś mały, metalowy i z cegłą w łapie.",

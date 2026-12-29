@@ -12,6 +12,14 @@
   "pointsAt": false,
   "reachM": 100,
   "priority": 80,
+  "topics": [
+    "city",
+    "history"
+  ],
+  "strand": "occupation",
+  "wiki": {
+    "pl": "Kercelak"
+  },
   "tone": "standard",
   "text": {
     "pl": "Rondo Kercelak nie jest rondem. Nazwę ma po targu, który działał tu przez osiemdziesiąt lat. Sprzedawano na nim żywność, psy, gołębie i rzeczy kradzione. W czasie okupacji także wszy. Kupowali je niemieccy żołnierze, bo zawszony szedł na dwa tygodnie do kwarantanny i na front wracał później. Po wojnie targ zamknięto, a przez jego teren poprowadzono nową trasę.",

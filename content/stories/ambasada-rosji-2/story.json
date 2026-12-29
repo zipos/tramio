@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 100,
   "priority": 74,
+  "topics": [
+    "history"
+  ],
+  "strand": "after-1989",
+  "wiki": {
+    "pl": "Ambasada Rosji w Polsce",
+    "en": "List of streets renamed due to the Russian invasion of Ukraine"
+  },
   "tone": "standard",
   "text": {
     "pl": "Ambasada Rosji stoi za ogrodzeniem. Gmach w stylu klasycznego pałacu postawił sobie Związek Radziecki w {1955|tysiąc dziewięćset pięćdziesiątym piątym} roku. W adresie ma Belwederską. Ale chodnik tuż przed bramą nosi od {2022|dwa tysiące dwudziestego drugiego} roku własną nazwę, nadaną przez radnych Warszawy: aleja Ofiar Rosyjskiej Agresji.",

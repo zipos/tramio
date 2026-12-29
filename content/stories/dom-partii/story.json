@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 120,
   "priority": 74,
+  "topics": [
+    "history",
+    "architecture"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Gmach dawnego Domu Partii w Warszawie",
+    "en": "Central Committee of the Polish United Workers' Party"
+  },
   "tone": "standard",
   "text": {
     "pl": "Wielki gmach na rogu Nowego Światu i Alei Jerozolimskich to dawna siedziba Komitetu Centralnego partii komunistycznej, z {1951|tysiąc dziewięćset pięćdziesiątego pierwszego} roku. Do budowy użyto między innymi granitu z mauzoleum Hindenburga. Czterdzieści lat później odbyła się tu pierwsza po wojnie sesja giełdy. Pieniądze z wynajmu poszły na nową bibliotekę uniwersytetu.",

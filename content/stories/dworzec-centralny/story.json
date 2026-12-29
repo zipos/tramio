@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 200,
   "priority": 80,
+  "topics": [
+    "architecture",
+    "transport"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Dworzec Centralny im. Stanisława Moniuszki",
+    "en": "Warszawa Centralna railway station"
+  },
   "tone": "standard",
   "text": {
     "pl": "Dworzec Centralny. Arseniusz Romanowicz kreślił jego kolejne wersje przez ćwierć wieku, a potem zbudowano go w trzy lata, w pośpiechu, bo do Warszawy wybierał się Leonid Breżniew. Na budowie pracowało wojsko, a projekt zmieniano w trakcie. Wcześniej był tu dworzec tymczasowy. Mieścił się w drewnianych pawilonach po kasach wyścigów konnych.",

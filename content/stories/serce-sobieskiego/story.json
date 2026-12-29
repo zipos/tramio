@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 50,
   "priority": 82,
+  "topics": [
+    "history"
+  ],
+  "strand": "royal",
+  "wiki": {
+    "pl": "Kościół Przemienienia Pańskiego w Warszawie",
+    "en": "John III Sobieski"
+  },
   "tone": "standard",
   "text": {
     "pl": "Kościół kapucynów ma skromną fasadę z herbem Sobieskich. Ufundował go król Jan Trzeci Sobieski i w jednej z kaplic jest jego serce. Ciało pochowano w Krakowie, na Wawelu. A umarł jeszcze gdzie indziej: w pałacu w Wilanowie.",

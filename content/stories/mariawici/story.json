@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 100,
   "priority": 75,
+  "topics": [
+    "architecture"
+  ],
+  "strand": "after-1989",
+  "wiki": {
+    "pl": "Parafia Matki Boskiej Nieustającej Pomocy w Warszawie (starokatolicka mariawitów)",
+    "en": "Mariavite Church"
+  },
   "tone": "standard",
   "text": {
     "pl": "Kościoły mariawitów są tu dwa, nowy i stary, a między nimi cmentarz. Stary zniszczyła wojna, potem go odbudowano, a pokonał go dopiero tramwaj: gdy na początku lat dziewięćdziesiątych ruszyła linia na Jelonki, mury zaczęły pękać. Nowy stoi na betonowych palach, bo przed wojną kopano tu glinę.",

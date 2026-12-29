@@ -12,6 +12,13 @@
   "pointsAt": true,
   "reachM": 100,
   "priority": 90,
+  "topics": [
+    "architecture"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Bazylika Najświętszego Serca Jezusowego w Warszawie"
+  },
   "tone": "standard",
   "text": {
     "pl": "To bazylika Serca Jezusowego. Granitowe kolumny w jej wnętrzu zrobiono dla bazyliki świętego Pawła za Murami w Rzymie. Okazały się za krótkie, więc kupiła je Maria Radziwiłłowa i trafiły na Szmulowiznę. Tu pasują.",

@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 50,
   "priority": 82,
+  "topics": [
+    "history"
+  ],
+  "strand": "uprising-1944",
+  "wiki": {
+    "pl": "Plac Krasińskich w Warszawie",
+    "en": "Krasiński Square"
+  },
   "tone": "memorial",
   "text": {
     "pl": "Na rogu Długiej i placu Krasińskich od ściany domu prowadzi na jezdnię pas ciemnej kostki. Kończy się na włazie do kanału. Pod koniec obrony Starego Miasta, latem {1944|tysiąc dziewięćset czterdziestego czwartego} roku, zeszło tędy kilka tysięcy ludzi. Wychodzili w Śródmieściu i na Żoliborzu. Drugiego września rano na plac weszli Niemcy.",

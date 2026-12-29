@@ -12,6 +12,15 @@
   "pointsAt": false,
   "reachM": 390,
   "priority": 55,
+  "topics": [
+    "culture",
+    "city"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Wytwórnia Filmów Dokumentalnych i Fabularnych",
+    "en": "Documentary and Feature Film Studios"
+  },
   "tone": "standard",
   "text": {
     "pl": "W wytwórni filmowej przy Chełmskiej powstawała Polska Kronika Filmowa. Sto lat wcześniej na tym samym terenie hodowano jedwabniki; stała tam też przędzalnia. Po jedwabiu została tylko nazwa sąsiedniej ulicy: Jedwabnicza.",

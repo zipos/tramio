@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 90,
   "priority": 80,
+  "topics": [
+    "people",
+    "culture"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Fryderyk Chopin",
+    "en": "Frédéric Chopin"
+  },
   "tone": "standard",
   "text": {
     "pl": "To szkoła muzyczna. Napis obok niej głosi, że {2|drugiego} listopada {1830|tysiąc osiemset trzydziestego} roku Chopin pożegnał tu przyjaciół i na zawsze wyjechał z Polski. Miała tu stać Żółta Karczma. Badacz Chopina Piotr Mysłakowski uważa jednak, że to za daleko od rogatki, gdzie czekał dyliżans. Data się więc zgadza, a adres raczej nie.",

@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 90,
   "priority": 80,
+  "topics": [
+    "transport"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Gazownia na Woli",
+    "en": "Warsaw Gasworks Museum"
+  },
   "tone": "standard",
   "text": {
     "pl": "Cegła i komin to gazownia. Zbudowała ją w latach osiemdziesiątych dziewiętnastego wieku niemiecka spółka z Dessau, przy bocznicy kolejowej, bo gaz robiono z węgla, a węgiel trzeba było jakoś dowieźć. Sama ulica jest produktem ubocznym. Składała się z dwóch osobnych kawałków. Połączono je i wybrukowano, kiedy stanęły przy niej gazownia i szpital.",

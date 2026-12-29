@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 90,
   "priority": 75,
+  "topics": [
+    "people",
+    "history"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Marcin Kasprzak",
+    "en": "Marcin Kasprzak"
+  },
   "tone": "standard",
   "text": {
     "pl": "Człowiek z pomnika to Marcin Kasprzak, dekarz i socjalista. W {1904|tysiąc dziewięćset czwartym} roku prowadził przy tej ulicy tajną drukarnię. Kiedy otoczyła ją policja, zaczął strzelać. Zginęło czterech żandarmów, a jego w następnym roku powieszono. W Polsce Ludowej dostał ulicę, pomnik i zakłady radiowe. Zakłady robiły magnetofony, więc w wielu domach Kasprzak stał na półce i grał z kasety.",

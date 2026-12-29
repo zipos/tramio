@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 70,
   "priority": 75,
+  "topics": [
+    "culture",
+    "history"
+  ],
+  "strand": "ghetto",
+  "wiki": {
+    "pl": "Kino „Femina”"
+  },
   "tone": "memorial",
   "text": {
     "pl": "Femina to przedwojenne kino. Od czerwca {1941|tysiąc dziewięćset czterdziestego pierwszego} roku był tu teatr w getcie, na ponad dziewięćset miejsc. Dał czternaście premier, zanim dwudziestego drugiego lipca następnego roku zaczęły się masowe deportacje. Po wojnie wróciło kino. Teraz jest tu supermarket. Nad wejściem został neon, a na przystanku nazwa.",

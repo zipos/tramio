@@ -12,6 +12,15 @@
   "pointsAt": false,
   "reachM": 100,
   "priority": 60,
+  "topics": [
+    "culture",
+    "transport"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Czterdziestolatek",
+    "en": "Being Forty"
+  },
   "tone": "standard",
   "text": {
     "pl": "Trasa Łazienkowska biegnie tu w wykopie. Budował ją inżynier Karwowski, tyle że w telewizji: to na niej pracuje bohater „Czterdziestolatka”. W odcinku o otwarciu trasy widać prawdziwą uroczystość z lipca {1974|tysiąc dziewięćset siedemdziesiątego czwartego} roku. Inżynier jest zmyślony, ale rondo koło Dworca Centralnego ma prawdziwe.",

@@ -12,6 +12,12 @@
   "pointsAt": false,
   "reachM": 170,
   "priority": 62,
+  "topics": [
+    "nature"
+  ],
+  "wiki": {
+    "pl": "Rezerwat przyrody Jeziorko Czerniakowskie"
+  },
   "tone": "standard",
   "text": {
     "pl": "Kilkaset metrów stąd, za domami, leży Jeziorko Czerniakowskie: kawałek dawnego koryta Wisły, który rzeka zostawiła, kiedy się przesunęła. Prawie dwa kilometry długości, największa głębokość niecałe cztery metry. Latem jest tu plaża. W styczniu prawosławna parafia obchodzi nad wodą święto Jordanu.",

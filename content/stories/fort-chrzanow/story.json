@@ -26,6 +26,14 @@
     ]
   ],
   "priority": 70,
+  "topics": [
+    "history"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Fort IV Twierdzy Warszawa",
+    "en": "Warsaw Fortress"
+  },
   "tone": "standard",
   "text": {
     "pl": "W głębi, za blokami, ukrywa się Fort Chrzanów. Rosjanie zbudowali go w latach osiemdziesiątych {XIX|dziewiętnastego} wieku, żeby bronił tej szosy i linii kolejowej. Szosa ma się dobrze. Fort po wojnie był przetwórnią mięsa i magazynem, potem opustoszał, a na jego tyłach wyrosło osiedle. Nazywa się oczywiście Fort Chrzanów.",

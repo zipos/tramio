@@ -26,6 +26,14 @@
     ]
   ],
   "priority": 85,
+  "topics": [
+    "transport"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Most Kierbedzia",
+    "en": "Kierbedź Bridge"
+  },
   "tone": "standard",
   "text": {
     "pl": "Pod nami Wisła. Most jest z {1949|tysiąc dziewięćset czterdziestego dziewiątego} roku, ale filary ma starsze o osiemdziesiąt pięć lat, po moście Kierbedzia. Tamten planowano jako kolejowy, między dworcami po obu stronach rzeki. Pociągi nigdy po nim nie pojechały. Podróżnych zaczęły wozić wagony ciągnięte po szynach przez konie. To była pierwsza linia tramwajowa w Warszawie. Prowadziła tędy.",

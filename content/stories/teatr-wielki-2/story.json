@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 110,
   "priority": 80,
+  "topics": [
+    "history"
+  ],
+  "strand": "uprising-1944",
+  "wiki": {
+    "pl": "Zbrodnie niemieckie w rejonie placu Teatralnego w Warszawie (1944)",
+    "en": "Nazi war crimes at Theatre Square in Warsaw"
+  },
   "tone": "memorial",
   "text": {
     "pl": "Teatr Wielki. Na początku sierpnia {1944|tysiąc dziewięćset czterdziestego czwartego} roku w jego ruinach Niemcy zamordowali około trzystu pięćdziesięciu cywilów. Tablica jest na ścianie od strony Wierzbowej. Odbudowa teatru trwała do {1965|tysiąc dziewięćset sześćdziesiątego piątego} roku.",

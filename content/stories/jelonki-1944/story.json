@@ -12,6 +12,14 @@
   "pointsAt": false,
   "reachM": 200,
   "priority": 90,
+  "topics": [
+    "history"
+  ],
+  "strand": "uprising-1944",
+  "wiki": {
+    "pl": "Rzeź Woli",
+    "en": "Wola massacre"
+  },
   "tone": "memorial",
   "text": {
     "pl": "{6|Szóstego} sierpnia {1944|tysiąc dziewięćset czterdziestego czwartego} roku Niemcy pognali przez Jelonki do Pruszkowa kilka tysięcy cywilów, przetrzymywanych wcześniej w warsztatach kolejowych na Woli. Po drodze wyciągali z tłumu młodych mężczyzn i rozstrzeliwali ich na miejscu. Zabijali też tych, którzy nie mieli siły iść albo zatrzymali się, żeby napić się wody.",

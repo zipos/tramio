@@ -12,6 +12,14 @@
   "pointsAt": false,
   "reachM": 80,
   "priority": 80,
+  "topics": [
+    "history"
+  ],
+  "strand": "occupation",
+  "wiki": {
+    "pl": "Obrona Ochoty i Woli (8–9 września 1939)",
+    "en": "Defense of Ochota and Wola (1939)"
+  },
   "tone": "standard",
   "text": {
     "pl": "{9|Dziewiątego} września {1939|tysiąc dziewięćset trzydziestego dziewiątego} roku na Wolską wjechały niemieckie czołgi. Tu, przy Redutowej, czekała barykada, a przed nią około stu beczek terpentyny z fabryki pasty do butów. Porucznik Zdzisław Pacak-Kuźmirski kazał je podpalić, gdy czołgi były blisko. Płonęło prawie sto metrów ulicy, a wieczorem Niemcy wycofali się z Woli.",

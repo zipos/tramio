@@ -26,6 +26,15 @@
     ]
   ],
   "priority": 72,
+  "topics": [
+    "history",
+    "people"
+  ],
+  "strand": "occupation",
+  "wiki": {
+    "pl": "Fort IX Twierdzy Warszawa",
+    "en": "Janusz Kusociński"
+  },
   "tone": "standard",
   "text": {
     "pl": "Ulica Powsińska biegnie przez sam środek rosyjskiego fortu. Przebito ją w {1935|tysiąc dziewięćset trzydziestym piątym} roku: koszary zostały po jednej stronie, po drugiej jest dziś park. Cztery lata później fortu bronił Janusz Kusociński, mistrz olimpijski z {Los Angeles|Los Andżeles} w biegu na dziesięć kilometrów. Zgłosił się na ochotnika i został ranny. Jego kamień stoi przy ulicy.",

@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 80,
   "priority": 80,
+  "topics": [
+    "culture",
+    "city"
+  ],
+  "strand": "after-1989",
+  "wiki": {
+    "pl": "Metalowe rzeźby uliczne na Woli w Warszawie"
+  },
   "tone": "standard",
   "text": {
     "pl": "Rzeźby między jezdniami są z {1968|tysiąc dziewięćset sześćdziesiątego ósmego} roku, głównie ze złomu. Wypatruj żyrafy. W latach dziewięćdziesiątych stała przy Górczewskiej. Właściciel myjni obok przemalował ją bez pytania na żółto w niebieskie łaty i dał jej lampki na różki. Miasto pomalowało ją na szaro i przeniosło tu. Mieszkańcy protestowali. Rozbawiony rzeźbiarz uznał, że może być żółta.",

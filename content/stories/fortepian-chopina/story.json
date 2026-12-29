@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 100,
   "priority": 80,
+  "topics": [
+    "history",
+    "culture"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Zamach na Fiodora Berga",
+    "en": "Zamoyski Palace, Warsaw"
+  },
   "tone": "standard",
   "text": {
     "pl": "Pałac Zamoyskich. We wrześniu {1863|tysiąc osiemset sześćdziesiątego trzeciego} roku z poddasza rzucono bomby na powóz carskiego namiestnika. Przeżył. Żołnierze za karę wyrzucili z domu wszystko, co się dało, i spalili na ulicy. Mieszkała tu siostra Chopina, więc spłonął i jego fortepian. Cyprian Norwid napisał o tym wiersz.",

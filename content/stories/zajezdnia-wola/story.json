@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 90,
   "priority": 70,
+  "topics": [
+    "transport"
+  ],
+  "strand": "partitions",
+  "wiki": {
+    "pl": "Wola (zajezdnia tramwajowa)",
+    "en": "Trams in Warsaw"
+  },
   "tone": "standard",
   "text": {
     "pl": "To zajezdnia Wola. Pierwszy tramwaj elektryczny wyjechał w Warszawie w marcu {1908|tysiąc dziewięćset ósmego} roku. Do końca sierpnia konie zniknęły ze wszystkich linii oprócz jednej: stąd do cmentarza prawosławnego na Woli. Ile jeszcze wytrzymały, nie wiadomo. Jedne źródła podają {1914|tysiąc dziewięćset czternasty} rok, inne {1921|dwudziesty pierwszy}.",

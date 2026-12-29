@@ -12,6 +12,14 @@
   "pointsAt": true,
   "reachM": 100,
   "priority": 68,
+  "topics": [
+    "culture"
+  ],
+  "strand": "royal",
+  "wiki": {
+    "pl": "Kościół św. Antoniego z Padwy w Warszawie (Czerniaków)",
+    "en": "St. Anthony of Padua Church (Czerniaków)"
+  },
   "tone": "standard",
   "text": {
     "pl": "Kościół na Czerniakowie ma za patrona świętego Antoniego, ale tutejszym bohaterem jest Bonifacy. Jego relikwie fundator dostał w Rzymie od papieża, w {1693|tysiąc sześćset dziewięćdziesiątym trzecim} roku. Leżą pod ołtarzem, a odpust jest czternastego maja. Ogrodnicy znają tę datę z innego powodu: Bonifacy to ostatni z trzech zimnych ogrodników, tuż przed zimną Zośką.",

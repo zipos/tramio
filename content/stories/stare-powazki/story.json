@@ -12,6 +12,15 @@
   "pointsAt": true,
   "reachM": 150,
   "priority": 84,
+  "topics": [
+    "culture",
+    "people"
+  ],
+  "strand": "communist",
+  "wiki": {
+    "pl": "Cmentarz Powązkowski w Warszawie",
+    "en": "Powązki Cemetery"
+  },
   "tone": "memorial",
   "text": {
     "pl": "Za murem są Stare Powązki, założone w {1790|tysiąc siedemset dziewięćdziesiątym} roku. Pochowano tu około miliona osób. W {1974|tysiąc dziewięćset siedemdziesiątym czwartym} krytyk muzyczny Jerzy Waldorff założył komitet, który ratuje stare nagrobki. Pieniądze na remonty zbierają pierwszego listopada aktorzy i dziennikarze.",

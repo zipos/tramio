@@ -22,6 +22,13 @@
     ]
   ],
   "priority": 70,
+  "topics": [
+    "city"
+  ],
+  "wiki": {
+    "pl": "Karolin (Warszawa)",
+    "en": "Karolin, Warsaw"
+  },
   "tone": "standard",
   "text": {
     "pl": "To ulica Dostawcza. Nazwa zobowiązuje: obok hurtownia, a wzdłuż Połczyńskiej salony samochodowe. Po sąsiedzku leży Karolin. W {XIX|dziewiętnastym} wieku był to folwark z trzynastoma mieszkańcami, a w {1949|tysiąc dziewięćset czterdziestym dziewiątym} roku stało tam osiem domów. Dostawca objechałby wszystkie w kwadrans.",

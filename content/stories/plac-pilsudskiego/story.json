@@ -12,6 +12,15 @@
   "pointsAt": false,
   "reachM": 160,
   "priority": 86,
+  "topics": [
+    "history",
+    "architecture"
+  ],
+  "strand": "interwar",
+  "wiki": {
+    "pl": "Plac marsz. Józefa Piłsudskiego w Warszawie",
+    "en": "Piłsudski Square"
+  },
   "tone": "standard",
   "text": {
     "pl": "Najważniejszych budynków na tym placu nie widać. Na środku stał sobór Aleksandra Newskiego, postawiony przez Rosjan i ukończony w {1912|tysiąc dziewięćset dwunastym} roku. W latach dwudziestych Polacy go rozebrali; potrzeba było prawie piętnastu tysięcy kontrolowanych wybuchów. Pałac Saski wysadzili potem Niemcy. Zostały trzy arkady.",
