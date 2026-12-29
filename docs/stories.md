@@ -1,34 +1,38 @@
 # How a story sounds
 
-The voice speaks to somebody in their twenties who commutes here, half-reads their phone and loves knowing how things work: systems, odd rules, numbers, hidden machinery, why a thing is the way it is. They know the war happened. They have had enough monuments at school.
+The voice informs. It names what is outside the window and gives two or three checked facts about it, in the plain words of a good museum label. It does not pretend to be a person: no jokes, no irony, no riddles, no chat. (A witty version was written and recorded in December 2026. It did not work.)
 
-1. **One idea.** The one thing you would repeat at lunch. Not a summary of the place, not its biography.
-2. **Short.** Polish 25 to 36 words, English 34 to 48: fifteen to nineteen seconds.
-3. **Start with what is in the window**, or with the question somebody has silently asked themselves about it. Never “Did you know”, never “This is one of the most”.
-4. **The present first.** What a thing does today, who uses it, how it works, what it costs, what goes wrong with it. The past only when it explains something you can see now.
-5. **War belongs to history.** Outside that topic there are no uprisings, occupations, partitions, kings or martyrs. Churches only if they are major, or if something odd happens to them: one here was moved on rails.
-6. **Numbers yes, dates no.** At most one year in a story, better none. One or two numbers, and they mean something: “a third of Warsaw”, not “311,000 cubic metres”.
-7. **Dry.** Say the strange thing plainly and stop. The last sentence is the best one: a small turn, not a moral and not an explanation of the joke. No exclamation marks, no slang, no praise.
-8. **Written for the ear.** Short main clauses. No brackets, no lists, no names of architects or companies unless the name is the point.
-9. **Two originals, not a translation.** Same facts. English may add half a sentence for a foreigner; Polish may assume the listener lives here.
-10. **Taste.** Never a joke about a death, an illness, a nationality, a body or a named private person. No advertising: a company may be the subject, in the tone you would use for a bridge.
+The listener is in their twenties, commutes here and likes to know how things work: systems, rules, numbers, hidden machinery.
 
-Too long, too much like school:
+1. **First what it is.** Name the thing so that a rider can find it in the window: “The tower with the spire is Varso Tower.”
+2. **Then two or three facts,** the most interesting first. Every sentence states one. When the facts end, the story ends: no closing line, no moral, no comment.
+3. **Short.** About 30 words in Polish and 40 in English, which is eighteen and sixteen seconds. Never more than twenty-one.
+4. **Nothing to work out.** No questions, no hints, no two facts left side by side for the listener to connect. No “you”, no “look”, no “did you know”.
+5. **Neutral words.** No praise, no slang, no figures of speech, nothing that gives a building feelings. A superlative needs a source like any other fact.
+6. **The present first.** What a thing does today, who uses it, how it works. The past when it explains something that can be seen now.
+7. **War belongs to history.** Outside that topic there are no uprisings, occupations, partitions or kings. Churches only if they are major or the facts are unusual: one here was moved on rails.
+8. **Numbers with their units,** shown as digits and spoken as words: `{310|three hundred and ten} metres`. One date at most.
+9. **Written for the ear.** Short main clauses. No brackets, no lists. Architects and companies only when the story is about them.
+10. **Two originals, not a translation.** The same facts. English may add what a foreigner cannot know; Polish may assume the listener lives here.
+11. **Taste.** A death, an illness or a crime is told plainly, with nothing added for effect. No advertising: a company may be the subject, in the tone you would use for a bridge.
 
-> The tower with the spire is Varso, three hundred and ten metres tall. In 2021 it became the tallest building in the European Union, provided you count the spire. That is eighty metres of it, and without it the title would have stayed with the Commerzbank Tower in Frankfurt. With it, Varso even beats the Shard in London, by less than half a metre. By then, though, London had left the Union.
-
-Better:
+Not like this:
 
 > The tower with the spire is Varso, the tallest building in the European Union. Eighty of its three hundred and ten metres are spire. Take that off and Frankfurt wins. The Shard in London is a touch shorter, but London no longer plays in this league.
+
+Like this:
+
+> The tower with the spire is Varso Tower, the tallest building in the European Union. It is 310 metres high, including an 80-metre spire. The public observation deck is 230 metres above the street.
 
 ## Facts
 
 - Every statement in a text has an entry in `claims` with the page that says it.
-- Anything surprising needs a second, independent source, or it is told as a story people tell. Wikipedia is a good place to start and a bad place to stop: in one round of 42 proposals 36 had to be corrected, mostly because a legend stood there as a fact or a number was out of date.
+- Anything surprising needs a second, independent source, or it stays out. A legend may be told only when the text says in so many words that it is one. Wikipedia is a good place to start and a bad place to stop: in one round of 42 proposals 36 had to be corrected, mostly because a legend stood there as a fact or a number was out of date.
+- Where good sources disagree on a number, the text gives the part they share: “nearly seven thousand tonnes”, or no number.
 - It must be true on the day it is recorded, and what will not stay true for a year is put so that it does.
 - The writer and the checker are never the same.
 
 ## Reading and watching on
 
 - `wiki`: the Polish and the English Wikipedia article about this very thing.
-- `video`: a video in English by a major channel about this very thing, seen by roughly half a million people or more. Most stories have none. One about clams that watch the city's water has Tom Scott.
+- `video`: a video in English by a major channel about this very thing, seen by roughly half a million people or more. Most stories have none.

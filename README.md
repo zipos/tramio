@@ -31,7 +31,7 @@ Most “tour apps” are map pins plus a media player. Tramio has no list of tou
 - **It knows what you are riding.** Every line in the city, recognised from your way through it and from where the city's vehicles are right now. Without a network the timetable has to do.
 - **Stories belong to places, not to lines.** Whatever passes a place can tell about it, in either direction, and “on your left” follows from geometry.
 - **Choosing what to tell is a scheduling problem, and it is solved exactly.** Each story has a span in which it makes sense, a length and a worth. The best line-up is found for the whole ride, and again whenever the ride drifts from the plan.
-- **The voice is on time.** It begins by the real seconds left to the place at the speed you are going, waits at a red light, and never speaks of what is already behind you. `timing` measures that over every route in the city, and on recorded positions of real buses.
+- **The voice is on time.** It begins by the real seconds left to the place at the speed you are going, waits at a red light, and drops a story once its place is out of view. `timing` measures that on pretended daytime rides all over the city, and on recorded positions of real buses.
 - **An hour's ride is a test of a few milliseconds.** The core has no screen, clock or sound: positions and time go in, “tell this now” comes out.
 
 ## How it fits together
@@ -74,8 +74,8 @@ Most “tour apps” are map pins plus a media player. Tramio has no list of tou
 | `iosApp`     | The iOS project (made by xcodegen) and its ride in the simulator.                                                                                             |
 | `tools`      | Runs on a laptop: imports the timetable, assembles the content, simulates rides all over the city.                                                            |
 | `content`    | The network, the stories (texts with sources, recordings, photos) and the [offline map](content/map/README.md).                                               |
-| `tooling`    | Recording the stories, and a ride on an Android emulator.                                                                                                     |
-| `docs`       | [How a story sounds](docs/stories.md), [places to add](docs/next-places.md), the [platform plan](docs/platform-plan.md), licences.                            |
+| `tooling`    | Recording the stories and the positions of real buses, and a ride on an Android emulator.                                                                     |
+| `docs`       | [How a story sounds](docs/stories.md), [places to add](docs/next-places.md), the [platform plan](docs/platform-plan.md), [city packs](docs/city-packs.md), licences. |
 | `design`     | Logo prototypes.                                                                                                                                              |
 
 **Two looks.** The screens, their order and their words are the same on every phone. How they look, move and answer a finger is behind one interface, [`Look`](app/src/commonMain/kotlin/app/tramio/ui/Look.kt): `AppleLook` on an iPhone, `MaterialLook` (Material 3 Expressive, in the colours of the rider's wallpaper) on Android. Lines keep the city's own colours in both: trams, fast and express buses are red, ordinary buses purple, suburban ones green, local ones blue and night buses black.
@@ -84,7 +84,7 @@ Most “tour apps” are map pins plus a media player. Tramio has no list of tou
 
 **Works:** recognising your line, a whole ride with the screen off, calls and headphone buttons, topics and the slider, both looks, offline map. Every push to `main` runs the tests, builds both apps, rides bus 716 on two Android emulators and tram 13 in the iPhone simulator.
 
-**Does not, or not yet:** the iPhone app has only ever run in the simulator. The voice is synthetic, and the app says so. The facts were checked against the sources named in each file by a machine, not by a person. It is one city, and the timetable in the app covers about a month: rides keep working after that, but offline recognition gets worse and diversions go out of date.
+**Does not, or not yet:** the iPhone app has only ever run in the simulator. The voice is synthetic, and the app says so. The facts were checked against the sources named in each file by a machine, not by a person. It is one city, built into the app, and its timetable covers about a month: rides keep working after that, but offline recognition gets worse and diversions go out of date. The plan is to [download cities as packs](docs/city-packs.md).
 
 ## Quick start
 
@@ -94,6 +94,7 @@ Most “tour apps” are map pins plus a media player. Tramio has no list of tou
 ./gradlew :core:jvmTest :tools:test :app:desktopTest   # all tests, half a minute
 ./gradlew :tools:run --args="ride 716"                 # what line 716 tells, and when
 ./gradlew :tools:run --args="timing"                   # how early or late the voice is, all over the city
+./gradlew :tools:run --args="mix 25"                   # what a ride of 25 minutes tells, topic by topic
 ./gradlew :tools:run --args="simulate 300"             # how fast and how well vehicles are recognised
 ./gradlew :app:preview --args="build/preview"          # every screen as a picture, without a phone
 ./gradlew :app:preview --args="build/preview riding android"   # some of them, in Android's look
