@@ -10,7 +10,7 @@ import okio.sink
 import okio.source
 import java.io.File
 
-fun loadNetwork(): Network = File("content/network.bin").source().buffer().use(NetworkFile::read)
+fun loadNetwork(file: File = File("content/network.bin")): Network = file.source().buffer().use(NetworkFile::read)
 
 fun main(args: Array<String>) {
     when (args.firstOrNull()) {

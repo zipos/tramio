@@ -115,10 +115,16 @@ class Ride(
     private fun checkEnd(now: Long, along: Double?) {
         val away = tracker.awaySince
         if (away != null && now - away > GOT_OFF) return end(RideEnd.LEFT_VEHICLE, now)
-        if (along != null && along >= pattern.length - AT_TERMINUS) {
+        if (along != null && atTerminus(along)) {
             val since = terminusSince ?: now.also { terminusSince = it }
             if (speaking == null && now - since > LAST_MINUTE) end(RideEnd.TERMINUS, now)
         } else terminusSince = null
+    }
+
+    /** The last street often doubles back on itself, so being beside the last stop counts as well. */
+    private fun atTerminus(along: Double): Boolean {
+        val last = pattern.stopAlong.last()
+        return along >= last - AT_TERMINUS || (along > last - 600 && (tracker.lastAt?.distanceTo(pattern.stops.last().at) ?: 999.0) < AT_TERMINUS)
     }
 
     private fun end(why: RideEnd, now: Long) {
@@ -136,7 +142,7 @@ class Ride(
             pattern = pattern,
             along = along,
             guessing = tracker.isGuessing(now),
-            offRoute = tracker.awaySince != null,
+            offRoute = tracker.awaySince?.let { now - it > STRAY } == true,
             next = along?.let { nextStop(it, time) },
             secondsLeft = pattern.seconds - time,
             speaking = speaking,
@@ -156,6 +162,8 @@ class Ride(
         /** Seconds: a story whose moment is this close may as well start. */
         const val START_EARLY = 0.6
         const val GOT_OFF = 90_000L
+        /** Milliseconds beside the route that may be a bad position and are not worth a word. */
+        const val STRAY = 6_000L
         const val AT_TERMINUS = 45.0
         const val LAST_MINUTE = 25_000L
     }

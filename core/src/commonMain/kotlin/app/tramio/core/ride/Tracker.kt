@@ -1,6 +1,7 @@
 package app.tramio.core.ride
 
 import app.tramio.core.Fix
+import app.tramio.core.geo.Point
 import app.tramio.core.geo.turn
 import app.tramio.core.network.Pattern
 import kotlin.math.abs
@@ -21,6 +22,9 @@ class Tracker(private val pattern: Pattern) {
         private set
     /** Metres a second, smoothed. */
     var speed: Double = 0.0
+        private set
+    /** The last position that was on the route. */
+    var lastAt: Point? = null
         private set
     private var fixAlong = 0.0
     private var doubted: Pair<Double, Long>? = null
@@ -47,20 +51,24 @@ class Tracker(private val pattern: Pattern) {
             settle(hit.along, fix)
             return
         }
-        val again = if (gap > 20 || awaySince != null) entry(fix, beside)?.takeIf { it > fixAlong - BACK } else null
+        // After a gap it may be further on. After a while beside the route anything goes: a street that
+        // the route uses twice may have been taken for the wrong time.
+        val lost = awaySince?.let { fix.time - it > ASTRAY } == true
+        val again = if (gap > 20 || awaySince != null) entry(fix, beside)?.takeIf { lost || it > fixAlong - BACK } else null
         if (again != null) settle(again, fix) else away(fix.time)
     }
 
-    /** Where to join the route: the nearest pass that runs the way the phone is moving. */
+    /** Where to join the route: a pass that runs the way the phone is moving, the first of equals. */
     private fun entry(fix: Fix, beside: Double): Double? {
-        val passes = pattern.path.passes(fix.at, beside)
         val heading = fix.heading?.takeIf { (fix.speed ?: 0.0) > 2.5 }
-        return passes
+        val passes = pattern.path.passes(fix.at, beside)
             .filter { heading == null || abs(turn(heading, pattern.path.headingAt(it.along))) < 70 }
-            .minByOrNull { it.distance }?.along
+        val nearest = passes.minOfOrNull { it.distance } ?: return null
+        return passes.first { it.distance < nearest + SAME }.along
     }
 
     private fun settle(s: Double, fix: Fix) {
+        lastAt = fix.at
         val gap = (fix.time - lastFix) / 1000.0
         if (lastFix != 0L && gap > 0) {
             val v = fix.speed ?: ((s - fixAlong) / gap).coerceIn(0.0, TOP_SPEED)
@@ -95,6 +103,10 @@ class Tracker(private val pattern: Pattern) {
         private const val TOP_SPEED = 25.0
         private const val PLAUSIBLE = 32.0
         private const val USELESS = 150.0
+        /** Metres by which two passes must differ before the nearer one is the better one. */
+        private const val SAME = 25.0
+        /** Milliseconds beside the route after which its place on the route is open again. */
+        private const val ASTRAY = 8_000L
         /** Seconds without a position before the timetable takes over, and until it gives up. */
         const val SILENT = 8.0
         const val LOST = 150.0

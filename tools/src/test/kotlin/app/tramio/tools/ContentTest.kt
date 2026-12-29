@@ -1,0 +1,60 @@
+package app.tramio.tools
+
+import app.tramio.core.story.Language
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import java.io.File
+import java.security.MessageDigest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+
+/** What the app carries: texts, recordings, pictures and their licences. */
+class ContentTest {
+    private val content = File(System.getProperty("content"))
+    private val library = Library.read(File(content, "stories"))
+    private fun json(id: String, name: String) = Json.parseToJsonElement(File(content, "stories/$id/$name").readText()).jsonObject
+
+    @Test fun everyRecordingSaysTheTextOnTheScreen() {
+        val wrong = library.stories.flatMap { s ->
+            val text = json(s.id, "story.json").getValue("text").jsonObject
+            val voice = json(s.id, "voice.json")
+            listOf("pl", "en").filter { l ->
+                val hash = MessageDigest.getInstance("SHA-256").digest(Library.spoken(text.getValue(l).jsonPrimitive.content).toByteArray()).joinToString("") { "%02x".format(it) }.take(16)
+                voice.getValue(l).jsonObject.getValue("text").jsonPrimitive.content != hash || File(content, "stories/${s.id}/$l.m4a").length() < 20_000
+            }.map { "${s.id} $it" }
+        }
+        assertEquals(emptyList(), wrong, "run tooling/record.py")
+    }
+
+    @Test fun textsFitTheirPlace() {
+        for (s in library.stories) for (l in Language.entries) {
+            assertTrue(s.seconds[l] in 6.0..45.0, "${s.id} takes ${s.seconds[l]} s")
+            assertTrue('{' !in s.text[l] && '|' !in s.text[l], "${s.id} shows its pronunciation marks")
+            assertTrue(s.name[l].length in 2..42, "${s.id}: the name is too long for one line")
+        }
+        assertEquals(library.stories.size, library.stories.map { it.id }.toSet().size)
+    }
+
+    @Test fun everyPictureMayBeShownAndSaysWhoseItIs() {
+        val free = Regex("""(CC0|CC BY(-SA)? [1-4]\.\d.*|Public domain.*|Domena publiczna.*|PD.*)""")
+        for (p in library.stories.flatMap { listOfNotNull(it.photo, it.then) }) {
+            val file = File(content, "stories/${p.file}")
+            assertTrue(file.length() in 5_000..400_000, "${p.file}: ${file.length()} bytes")
+            assertTrue(free.matches(p.licence), "${p.file}: ${p.licence}")
+            assertTrue(p.author.isNotBlank() && p.source.startsWith("https://"), p.file)
+            assertTrue(p.focus.size == 2 && p.focus.all { it in 0.0..1.0 }, p.file)
+        }
+    }
+
+    @Test fun mostStoriesAreOnSomeRoute() {
+        val network = loadNetwork(File(content, "network.bin"))
+        val never = library.stories.filter { s ->
+            network.near(app.tramio.core.geo.LatLon(s.place.lat, s.place.lon).let { app.tramio.core.geo.Point((it.lon - 21.01) * 68_325.0, (it.lat - 52.23) * 111_271.7) }).none { p ->
+                app.tramio.core.ride.Programme(p, app.tramio.core.story.StoryLibrary("", listOf(s)), Language.PL).cues.isNotEmpty()
+            }
+        }
+        assertEquals(emptyList(), never.map { it.id }, "no line passes these")
+    }
+}

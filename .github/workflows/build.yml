@@ -31,6 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
+      fail-fast: false
       matrix:
         abi: [arm64-v8a, x86_64]
     steps:
@@ -49,6 +50,50 @@ jobs:
         with:
           name: apk-${{ matrix.abi }}
           path: out/*.apk
+          retention-days: 30
+
+  ride:
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        # 16 began counting background work against a quota, 17 began limiting background audio.
+        include:
+          - { android: '36', gpu: swangle_indirect }
+          - { android: '37.0', gpu: swiftshader_indirect }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '25' }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew -q :tools:run --args="waypoints 716 Piast" > way.txt && wc -l way.txt
+      - uses: actions/download-artifact@v4
+        with: { name: apk-x86_64, path: apk }
+      - name: Allow hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Ride bus 716
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          system-image-api-level: ${{ matrix.android }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          cores: 4
+          disable-animations: false
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -noaudio -no-boot-anim -camera-back none
+          script: python3 tooling/ride_android.py apk/*.apk ride way.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ride-android-${{ matrix.android }}
+          path: ride
           retention-days: 30
 
   ios:

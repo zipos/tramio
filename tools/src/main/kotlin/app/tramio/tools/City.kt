@@ -45,7 +45,7 @@ class City(private val network: Network, day: Int, private val random: Random) {
                 }
                 if (t <= leave[i]) return pattern.stopAlong[i]
             }
-            return pattern.length
+            return pattern.stopAlong.last()
         }
         /** Last position the vehicle sent before [t]: it reports every 12 seconds or so. */
         fun seen(t: Double, day: Int): Vehicle? {

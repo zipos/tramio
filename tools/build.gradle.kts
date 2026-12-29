@@ -28,3 +28,10 @@ tasks.register<JavaExec>("assembleContent") {
     inputs.dir(rootDir.resolve("content")).withPathSensitivity(PathSensitivity.RELATIVE)
     outputs.dir(out)
 }
+
+tasks.test {
+    systemProperty("content", rootDir.resolve("content").path)
+    inputs.dir(rootDir.resolve("content")).withPathSensitivity(PathSensitivity.RELATIVE)
+    maxHeapSize = "2g"
+    testLogging.showStandardStreams = true
+}

@@ -1,0 +1,381 @@
+#!/usr/bin/env python3
+"""Ride a bus on an Android emulator, with the phone locked in a pocket.
+
+    python3 tooling/ride_android.py app.apk out/
+
+Installs the APK, goes through the real permission dialogs and starts moving along
+bus 716 with the network switched off. The app has to find out by itself what it is
+on. Then the screen goes dark, a phone call comes in the middle of a story, and later
+the rider presses pause on the headphones. The app reports what it does in the log
+under the tag "tramio". Fails unless stories are told near their places, one at a time,
+none during the call or the pause, and the ride ends by itself at the terminus.
+"""
+
+import json
+import math
+import random
+import re
+import subprocess
+import sys
+import threading
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PACKAGE = "app.tramio"
+SPEED_MPS = 11.0
+STOP_EVERY_M, STOP_SEC = 550, 10
+HOLD_SEC = 45
+
+apk, out = Path(sys.argv[1]), Path(sys.argv[2])
+way = [tuple(map(float, row.split(","))) for row in Path(sys.argv[3]).read_text().split()]
+out.mkdir(parents=True, exist_ok=True)
+started = time.time()
+events: list[dict] = []
+failures: list[str] = []
+
+
+def crashed() -> str | None:
+    """The first line that tells the app died, in Java or in native code."""
+    log = (out / "logcat.txt").read_text(errors="replace") if (out / "logcat.txt").exists() else ""
+    ours = rf">>> {re.escape(PACKAGE)} <<<|ANR in {re.escape(PACKAGE)}"
+    java = rf"FATAL EXCEPTION[^\n]*\n[^\n]*Process: {re.escape(PACKAGE)}"
+    hit = re.search(f"{ours}|{java}", log)
+    return hit[0] if hit else None
+
+
+def say(message: str) -> None:
+    print(f"[{time.time() - started:6.1f}] {message}", flush=True)
+
+
+def adb(*args: str, timeout: float = 60, check: bool = False) -> str:
+    done = subprocess.run(["adb", *args], capture_output=True, timeout=timeout, check=check)
+    return done.stdout.decode(errors="replace")
+
+
+def check(ok: bool, message: str) -> bool:
+    say(("ok    " if ok else "FAIL  ") + message)
+    if not ok:
+        failures.append(message)
+    return ok
+
+
+def follow_log() -> None:
+    adb("logcat", "-c")
+    process = subprocess.Popen(["adb", "logcat", "-v", "time"], stdout=subprocess.PIPE)
+    with (out / "logcat.txt").open("wb") as full:
+        for line in process.stdout:
+            full.write(line)
+            hit = re.search(rb"I/tramio *\( *\d+\): (\S+) ?(.*)", line)
+            if hit:
+                events.append({"event": hit[1].decode(), "detail": hit[2].decode().strip(), "at": time.time()})
+                say(f"  app: {hit[1].decode()} {hit[2].decode().strip()}")
+
+
+def wait_for(name: str, since: int = 0, timeout: float = 60) -> dict | None:
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        for event in events[since:]:
+            if event["event"] == name:
+                return event
+        time.sleep(0.3)
+    return None
+
+
+def screenshot(name: str) -> None:
+    png = subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=30)
+    (out / f"{name}.png").write_bytes(png.stdout)
+
+
+def nodes() -> list[dict]:
+    dump = adb("exec-out", "uiautomator", "dump", "/dev/tty", timeout=40)
+    end = dump.rfind("</hierarchy>")
+    if end < 0:
+        return []
+    root = ET.fromstring(dump[dump.index("<?xml") : end + len("</hierarchy>")])
+    return [n.attrib for n in root.iter("node")]
+
+
+def find(pattern: str, timeout: float = 20) -> dict | None:
+    """A visible element whose id or text matches."""
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        for node in nodes():
+            if any(re.fullmatch(pattern, node.get(k, "")) for k in ("resource-id", "text", "content-desc")):
+                return node
+        time.sleep(0.5)
+    return None
+
+
+def tap(pattern: str, timeout: float = 20, optional: bool = False) -> bool:
+    node = find(pattern, timeout)
+    if node is None:
+        if not optional:
+            screenshot(f"missing-{re.sub(r'[^a-z0-9]+', '-', pattern.lower())[:40]}")
+            check(False, f"could not find {pattern!r} on the screen")
+        return False
+    x1, y1, x2, y2 = map(int, re.findall(r"\d+", node["bounds"]))
+    adb("shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
+    return True
+
+
+def tap_until_gone(pattern: str, timeout: float = 20, optional: bool = False) -> None:
+    """Android ignores a tap on a dialog that is still sliding in."""
+    if not tap(pattern, timeout, optional):
+        return
+    for _ in range(5):
+        time.sleep(1.5)
+        screen = nodes()  # empty when the screen could not be read
+        if screen and not any(re.fullmatch(pattern, n.get("resource-id", "")) for n in screen):
+            return
+        tap(pattern, 1, optional=True)
+
+
+def screen_off() -> None:
+    adb("shell", "input", "keyevent", "KEYCODE_SLEEP")
+    time.sleep(1)
+
+
+def holds_wake_lock() -> bool:
+    """Only locks held now. The dump also lists the history, written without quotes."""
+    return "'tramio:ride'" in adb("shell", "dumpsys", "power")
+
+
+def metres(a, b) -> float:
+    dy = (b[0] - a[0]) * 111_320
+    dx = (b[1] - a[1]) * 111_320 * math.cos(math.radians(a[0]))
+    return math.hypot(dx, dy)
+
+
+class Vehicle:
+    """Moves along the line in its own thread, one position a second."""
+
+    def __init__(self) -> None:
+        self.cum = [0.0]
+        for a, b in zip(way, way[1:]):
+            self.cum.append(self.cum[-1] + metres(a, b))
+        self.along = 0.0
+        self.go = self.held = False
+        threading.Thread(target=self.run, daemon=True).start()
+
+    @property
+    def length(self) -> float:
+        return self.cum[-1]
+
+    def at(self, along: float):
+        i = next((i for i, c in enumerate(self.cum) if c >= along), len(self.cum) - 1)
+        if i == 0:
+            return way[0]
+        t = min(1, max(0, (along - self.cum[i - 1]) / (self.cum[i] - self.cum[i - 1] or 1)))
+        a, b = way[i - 1], way[i]
+        return a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])
+
+    def run(self) -> None:
+        waiting, next_stop = 0, STOP_EVERY_M
+        while True:
+            began = time.time()
+            moving = self.go and not self.held and waiting == 0
+            if moving:
+                self.along = min(self.length, self.along + SPEED_MPS)
+                if self.along >= next_stop:
+                    next_stop, waiting = next_stop + STOP_EVERY_M, STOP_SEC
+            elif waiting:
+                waiting -= 1
+            lat, lon = self.at(self.along)
+            lat += random.gauss(0, 3) / 111_320
+            lon += random.gauss(0, 3) / 68_000
+            knots = SPEED_MPS * 1.944 if moving else 0
+            adb("emu", "geo", "fix", f"{lon:.7f}", f"{lat:.7f}", "110", "9", f"{knots:.1f}")
+            time.sleep(max(0, 1 - (time.time() - began)))
+
+
+def place(story: str):
+    p = json.loads((ROOT / "content/stories" / story / "story.json").read_text())["place"]
+    return p["lat"], p["lon"]
+
+
+def begin(vehicle: Vehicle) -> None:
+    say("Boarding")
+    check(find("Allow location", 90) is not None, "the app opens and asks for location")
+    time.sleep(5)
+    screenshot("1-welcome")
+    tap("Allow location")
+    tap_until_gone("com.android.permissioncontroller:id/permission_allow_foreground_only_button", 20)
+    check(find("Finding your line|You seem to be on|You are on", 40) is not None, "it looks for the line")
+    time.sleep(6)
+    screenshot("2-looking")
+    vehicle.go = True
+    mark = len(events)
+    if check(find("Start", 200) is not None, "the app finds a line by itself, without a network"):
+        time.sleep(1)
+        screenshot("3-found")
+        texts = [n["text"] for n in nodes()]
+        check("716" in texts or "713" in texts, f"it is 716, or 713 on the same road ({[t for t in texts if t][:12]})")
+        tap("Start")
+    else:
+        tap("Choose a line")
+        time.sleep(2)
+        screenshot("3-lines")
+        finish()
+    tap_until_gone("com.android.permissioncontroller:id/permission_allow_button", 15, optional=True)
+    check(wait_for("ride", mark, 20) is not None, "the ride begins")
+    check(wait_for("service", mark, 20) is not None, "the ride service runs")
+
+
+def ride(vehicle: Vehicle) -> None:
+    mark = next(i for i, e in enumerate(events) if e["event"] == "ride")
+    where: dict[int, float] = {}
+    call = {"what": "the call", "from": 0.0, "to": 0.0, "mark": 0}
+    button = {"what": "the pause button", "from": 0.0, "to": 0.0, "mark": 0}
+    locked = 0.0
+
+    def hold(it: dict, begins: list[str], ends: list[str]) -> None:
+        """Interrupt the middle of a story and let it go on after HOLD_SEC."""
+        now = time.time()
+        last = next((e for e in reversed(events) if e["event"] in ("tell", "told")), None)
+        if not it["from"]:
+            if last and last["event"] == "tell" and 5 < now - last["at"] < 12:
+                it.update({"from": now, "mark": len(events)})
+                vehicle.held = True  # so that the place is still there afterwards
+                adb(*begins)
+                say(f"{it['what']} begins")
+        elif not it["to"] and now - it["from"] > HOLD_SEC:
+            adb(*ends)
+            it["to"] = time.time()
+            vehicle.held = False
+            say(f"{it['what']} ends")
+            screen_off()  # a call wakes the phone up
+
+    told_on_screen = False
+    deadline = time.time() + 45 * 60
+    while time.time() < deadline and not any(e["event"] == "end" for e in events[mark:]):
+        for i, e in enumerate(events):
+            if e["event"] == "tell":
+                where.setdefault(i, vehicle.along)
+        stop_if_crashed()
+        if not told_on_screen and where:
+            time.sleep(5)
+            screenshot("4-story")
+            adb("shell", "input", "swipe", "540", "1500", "540", "300", "250")
+            time.sleep(2)
+            screenshot("5-text")
+            adb("shell", "input", "swipe", "540", "400", "540", "2200", "250")
+            time.sleep(2)
+            screenshot("6-map")
+            told_on_screen = True
+        elif told_on_screen and not locked:
+            adb("shell", "dumpsys", "battery", "unplug")
+            screen_off()
+            check("mWakefulness=Awake" not in adb("shell", "dumpsys", "power"), "the screen is off")
+            check(holds_wake_lock(), "the ride holds a wake lock")
+            adb("shell", "dumpsys", "deviceidle", "force-idle", "light")
+            locked = time.time()
+        elif locked:
+            hold(call, ["emu", "gsm", "call", "5551234"], ["emu", "gsm", "cancel", "5551234"])
+            if call["to"] and time.time() - call["to"] > 60:
+                press = ["shell", "cmd", "media_session", "dispatch"]
+                hold(button, [*press, "pause"], [*press, "play"])
+            if button["to"] and "card" not in button and events[-1]["event"] == "tell" and time.time() - events[-1]["at"] > 4:
+                button["card"] = 1
+                adb("shell", "input", "keyevent", "KEYCODE_WAKEUP")
+                time.sleep(2)
+                screenshot("7-locked")
+                screen_off()
+        time.sleep(1)
+
+    seen = events[mark:]
+    tells = [(i, events[i]["detail"].split()[0]) for i in sorted(where)]
+    told = [e["detail"] for e in seen if e["event"] == "told"]
+    check(len(tells) >= 8, f"{len(tells)} stories were told")
+    check(len(set(s for _, s in tells)) == len(tells), "none of them twice")
+    speaking = None
+    for e in seen:
+        if e["event"] == "tell":
+            check(speaking is None, f"{e['detail'].split()[0]} does not cut into another story") if speaking else None
+            speaking = e["detail"].split()[0]
+        elif e["event"] in ("told", "dropped"):
+            speaking = None
+    for i, story in tells:
+        away = metres(place(story), vehicle.at(where[i]))
+        if away > 700:
+            check(False, f"{story} was told {away:.0f} m from its place")
+    check(len(told) >= len(tells) - 1, f"{len(told)} of them to the end")
+    check(not any("error" in e["event"] for e in seen), "no errors")
+    for it in (call, button):
+        if not check(bool(it["to"]), f"there was a story to interrupt with {it['what']}"):
+            continue
+        during = [e["event"] for e in events[it["mark"]:] if e["at"] < it["to"] - 1]
+        after = [e["event"] for e in events[it["mark"]:] if e["at"] >= it["to"] - 1]
+        check("held" in during, f"{it['what']} puts the story on hold")
+        check("tell" not in during, f"no new story starts during {it['what']}")
+        check("goes-on" in after, f"the story goes on after {it['what']}")
+    dark = [i for i, _ in tells if events[i]["at"] > locked]
+    check(len(dark) >= 6, f"{len(dark)} stories with the screen off")
+    end = next((e for e in seen if e["event"] == "end"), None)
+    check(end is not None and end["detail"] == "TERMINUS", f"the ride ends by itself at the terminus ({end and end['detail']}, {vehicle.along:.0f} of {vehicle.length:.0f} m)")
+    time.sleep(3)
+    check(not holds_wake_lock(), "the wake lock is released")
+    check("isForeground=true" not in adb("shell", "dumpsys", "activity", "services", PACKAGE), "the service has stopped")
+    adb("shell", "dumpsys", "deviceidle", "unforce")
+    adb("shell", "dumpsys", "battery", "reset")
+    adb("shell", "input", "keyevent", "KEYCODE_WAKEUP")
+    adb("shell", "wm", "dismiss-keyguard")
+    time.sleep(4)
+    screenshot("8-ended")
+
+
+def look_around() -> None:
+    """The way back, from the list of lines, as a trial without a bus."""
+    tap("Done")
+    time.sleep(3)
+    mark = len(events)
+    if tap("Choose a line", 20):
+        time.sleep(3)
+        screenshot("9-lines")
+        tap("13")
+        time.sleep(2)
+        screenshot("10-directions")
+        tap("Trial ride")
+        check(wait_for("tell", mark, 40) is not None, "a trial ride tells the first story")
+        time.sleep(6)
+        screenshot("11-tram")
+
+
+def stop_if_crashed() -> None:
+    """Later steps only time out once the app is gone, so say why at once."""
+    if crashed():
+        screenshot("crash")
+        finish()
+
+
+def main() -> None:
+    adb("install", "-r", str(apk), timeout=240, check=True)
+    adb("shell", "settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
+    # An emulator's own launcher may hang and cover the app. Our crashes are read from the log.
+    adb("shell", "settings", "put", "global", "hide_error_dialogs", "1")
+    # Without the city's live data: there is no such bus on the street today.
+    adb("shell", "svc", "wifi", "disable")
+    adb("shell", "svc", "data", "disable")
+    threading.Thread(target=follow_log, daemon=True).start()
+    vehicle = Vehicle()
+    time.sleep(1)
+    adb("shell", "monkey", "-p", PACKAGE, "-c", "android.intent.category.LAUNCHER", "1")
+    begin(vehicle)
+    ride(vehicle)
+    look_around()
+    finish()
+
+
+def finish() -> None:
+    crash = crashed()
+    check(crash is None, "no crash" + (f": {crash}" if crash else ""))
+    (out / "events.json").write_text(json.dumps(events, indent=1))
+    say(f"{len(failures)} failure(s)")
+    for failure in failures:
+        say(f"  {failure}")
+    sys.exit(1 if failures else 0)
+
+
+if __name__ == "__main__":
+    main()
