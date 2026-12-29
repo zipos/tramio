@@ -334,7 +334,7 @@ class MaterialLook(private val colours: @Composable (dark: Boolean) -> ColorSche
         val source = remember { MutableInteractionSource() }
         Surface(
             onClick, Modifier.fillMaxWidth(), shape = morph(source, if (stories) 26.dp else 14.dp, if (stories) 12.dp else 26.dp),
-            color = if (stories) c.of(service).ink.copy(alpha = if (c.dark) 0.26f else 0.16f).compositeOver(c.card) else c.card, contentColor = if (stories) c.of(service).ink else c.soft, interactionSource = source,
+            color = if (stories) c.of(service).ink.copy(alpha = if (c.dark) 0.26f else 0.16f).compositeOver(c.card) else c.card, contentColor = c.of(service).ink, interactionSource = source,
         ) { Box(Modifier.heightIn(min = 52.dp), Alignment.Center) { Text(line, Tramio.type.strong, LocalContentColor.current, lines = 1) } }
     }
 

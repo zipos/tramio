@@ -273,7 +273,7 @@ object AppleLook : Look {
     override fun LineTile(line: String, service: Service, stories: Boolean, onClick: () -> Unit) {
         val c = Tramio.colors
         Box(Modifier.press(onClick = onClick).background(if (stories) c.of(service).ink.copy(alpha = if (c.dark) 0.22f else 0.1f) else c.fill, Smooth(14.dp)).heightIn(min = 50.dp).fillMaxWidth(), Alignment.Center) {
-            Text(line, Tramio.type.strong, if (stories) c.of(service).ink else c.soft, lines = 1)
+            Text(line, Tramio.type.strong, c.of(service).ink, lines = 1)
         }
     }
 

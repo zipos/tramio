@@ -150,6 +150,7 @@ private val shots = listOf(
     Shot("looking") { model.load(); drive(route("716", "Piastów"), 40.0, 12, live = true) },
     Shot("looking-offline") { model.load(); model.onScreen(true); model.tick() },
     Shot("found") { model.load(); drive(route("716", "Piastów"), 900.0, 90, live = true) },
+    Shot("found-fast") { model.load(); drive(route("523", ""), 900.0, 90, live = true) },
     Shot("found-dark", dark = true) { model.load(); drive(route("13", "Kawęczyńska"), 900.0, 90, live = true) },
     // At the terminus several lines are as likely: every one of them must be in sight.
     Shot("found-many") { model.load(); drive(route("716", "Piastów"), 40.0, 45, live = false) },
@@ -174,6 +175,7 @@ private val shots = listOf(
     Shot("ended-back", small = true, press = { drag(500f, 60f); drag(600f, 200f); drag(600f, 200f); tap(180f, 26f) }) { ride("180", "Wilanów", 2400); model.stopRide() },
     Shot("lines", press = { tap(206f, 880f) }) { model.load(); model.onScreen(true); model.tick() },
     Shot("directions", press = { tap(206f, 880f); tap(140f, 300f) }) { model.load(); model.onScreen(true); model.tick() },
+    Shot("lines-down", press = { tap(206f, 880f); repeat(4) { drag(800f, 180f) } }) { model.load(); model.onScreen(true); model.tick() },
     Shot("settings", press = { tap(376f, 40f) }) { model.load(); model.onScreen(true); model.tick() },
     Shot("topics", press = { tap(376f, 40f); tap(200f, 140f) }) { model.load(); model.onScreen(true); model.tick(); model.choose(Taste(Topic.entries.toSet() - Topic.HISTORY - Topic.PEOPLE, Amount.MANY)) },
     Shot("sources", press = { tap(376f, 40f); tap(200f, 466f) }) { model.load(); model.onScreen(true); model.tick() },
