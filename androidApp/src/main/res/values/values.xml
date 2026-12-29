@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Tramio 2</string>
+    <string name="app_name">Tramio</string>
     <color name="land">#F6F3EB</color>
     <style name="Tramio" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/land</item>

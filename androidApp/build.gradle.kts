@@ -2,6 +2,12 @@ plugins {
     alias(libs.plugins.android.application)
 }
 
+/** "0.1.0", the same for both apps. */
+val number = providers.fileContents(rootProject.layout.projectDirectory.file("version.xcconfig")).asText.get().substringAfter("MARKETING_VERSION = ").trim()
+
+/** The file with the key that every build from CI is signed with. Without it, a build gets the debug key of the computer it is made on. */
+val keystore = providers.environmentVariable("TRAMIO_KEYSTORE").orNull
+
 android {
     namespace = "app.tramio.android"
     compileSdk { version = release(37) { minorApiLevel = 2 } }
@@ -9,18 +15,21 @@ android {
         applicationId = "app.tramio"
         minSdk = 29
         targetSdk = 37
-        versionCode = providers.gradleProperty("build").map { it.toInt() }.getOrElse(1)
-        versionName = "2.0." + versionCode
+        // 0.1.0 is 100, 1.2.3 is 10203. Builds between two releases have the number of the last one, and so install over it.
+        versionCode = number.split(".").fold(0) { code, part -> code * 100 + part.toInt() }
+        versionName = number + providers.gradleProperty("build").map { "+$it" }.getOrElse("")
         // -Pabi=arm64-v8a for a phone, x86_64 for an emulator: half the size of both together.
         providers.gradleProperty("abi").orNull?.let { ndk { abiFilters += it } }
     }
-    signingConfigs.getByName("debug") {
-        // Kept in the repository, so that every build installs over the one before. Not for a store.
-        storeFile = file("debug.keystore")
+    if (keystore != null) signingConfigs.create("release") {
+        storeFile = file(keystore)
+        storePassword = System.getenv("TRAMIO_KEYSTORE_PASSWORD")
+        keyAlias = "tramio"
+        keyPassword = storePassword
     }
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (keystore != null) "release" else "debug")
             isMinifyEnabled = false
         }
     }

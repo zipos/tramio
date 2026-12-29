@@ -7,13 +7,12 @@ final class RideTest: XCTestCase {
 
     override func setUp() { continueAfterFailure = false }
 
+    /// A picture for whoever looks into this later. The Mac takes it (see build.yml): XCTest would fail
+    /// the whole ride when a busy simulator is late with one.
     private func shot(_ name: String) {
-        let picture = XCUIScreen.main.screenshot()
-        try? picture.pngRepresentation.write(to: URL(fileURLWithPath: "\(shots)/\(name).png"))
-        let kept = XCTAttachment(screenshot: picture)
-        kept.name = name
-        kept.lifetime = .keepAlways
-        add(kept)
+        let wish = "\(shots)/\(name).wanted"
+        FileManager.default.createFile(atPath: wish, contents: nil)
+        for _ in 0..<20 where FileManager.default.fileExists(atPath: wish) { sleep(1) }
     }
 
     private func find(_ label: String, _ seconds: TimeInterval = 20) -> XCUIElement {
@@ -54,10 +53,19 @@ final class RideTest: XCTestCase {
         sleep(1)
         // The headsign may be on the map card too: take the pair that stands closest together.
         let all = { (label: String) in self.app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).allElementsBoundByIndex }
-        let buttons = all("Jadę teraz")
-        let pairs = all(headsign).flatMap { way in buttons.map { (button: $0, below: $0.frame.minY - way.frame.minY) } }
-        guard let button = pairs.filter({ $0.below > 0 }).min(by: { $0.below < $1.below })?.button else { return XCTFail("no way to \(headsign)") }
-        button.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        // Now and then a slow simulator loses a tap. The page closes when it was taken.
+        for _ in 0..<5 {
+            let buttons = all("Jadę teraz")
+            if buttons.isEmpty { return }
+            let pairs = all(headsign).flatMap { way in buttons.map { (button: $0, below: $0.frame.minY - way.frame.minY) } }
+            guard let button = pairs.filter({ $0.below > 0 }).min(by: { $0.below < $1.below })?.button else { return XCTFail("no way to \(headsign)") }
+            button.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+            for _ in 0..<8 {
+                sleep(1)
+                if all("Jadę teraz").isEmpty { return }
+            }
+        }
+        XCTFail("the ride does not begin:\n\(app.debugDescription.prefix(6000))")
     }
 
     func testRide() {
@@ -78,7 +86,7 @@ final class RideTest: XCTestCase {
 
         // "Opowieść 1 z 25" and a running clock: a story is being told.
         let telling = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Opowieść '")).firstMatch
-        XCTAssertTrue(telling.waitForExistence(timeout: 240), "no story was told")
+        XCTAssertTrue(telling.waitForExistence(timeout: 240), "no story was told:\n\(app.debugDescription.prefix(6000))")
         sleep(4)
         shot("4-story")
         let sheet = telling.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))

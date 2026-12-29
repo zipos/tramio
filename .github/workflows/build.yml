@@ -1,11 +1,13 @@
 name: Build
 
 # Everything that is known about a change: tests, both apps, and a ride on each.
+# A tag such as v0.1.0 goes the same way, and when all of it is green both apps are published.
 
 on:
   workflow_dispatch:
   push:
     branches: [main, 'try/**']
+    tags: ['v*']
     paths-ignore: ['**.md']
 
 concurrency:
@@ -25,6 +27,9 @@ jobs:
         with: { distribution: temurin, java-version: '25' }
       - uses: gradle/actions/setup-gradle@v4
         with: { cache-read-only: false }
+      - name: The tag has the version of the apps, and there are notes for it
+        if: github.ref_type == 'tag'
+        run: grep -qx "MARKETING_VERSION = ${GITHUB_REF_NAME#v}" version.xcconfig && test -s "docs/releases/${GITHUB_REF_NAME#v}.md"
       - run: ./gradlew :core:jvmTest :tools:test :app:desktopTest --continue
 
   android:
@@ -40,12 +45,28 @@ jobs:
         with: { distribution: temurin, java-version: '25' }
       - uses: gradle/actions/setup-gradle@v4
         with: { cache-read-only: false }
-      - run: ./gradlew :androidApp:assembleRelease -Pabi=${{ matrix.abi }} -Pbuild=${{ github.run_number }}
-      - name: Name the APK
+      - name: Build the app
+        env:
+          KEYSTORE: ${{ secrets.TRAMIO_KEYSTORE_BASE64 }}
+          TRAMIO_KEYSTORE_PASSWORD: ${{ secrets.TRAMIO_KEYSTORE_PASSWORD }}
+          BUILD: ${{ github.ref_type != 'tag' && format('-Pbuild={0}', github.run_number) || '' }}
+        run: |
+          # Always the key of the releases, so that any build installs over any other. A fork has none and signs with a debug key.
+          if [ -n "$KEYSTORE" ]; then
+            export TRAMIO_KEYSTORE="$RUNNER_TEMP/release.p12"
+            base64 -d <<< "$KEYSTORE" > "$TRAMIO_KEYSTORE"
+          fi
+          ./gradlew :androidApp:assembleRelease -Pabi=${{ matrix.abi }} $BUILD
+      - name: Name the APK and say what it is
         run: |
           mkdir out
-          cp androidApp/build/outputs/apk/release/androidApp-release.apk "out/tramio2-${{ github.run_number }}-${GITHUB_SHA::7}-${{ matrix.abi }}.apk"
+          apk=androidApp/build/outputs/apk/release/androidApp-release.apk
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          version=$("$tools/aapt2" dump badging $apk | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")
+          cp $apk "out/Tramio-$version-${{ matrix.abi }}.apk"
           ls -la out
+          "$tools/aapt2" dump badging $apk | grep -E "^package|^application-label:|SdkVersion|^native-code"
+          "$tools/apksigner" verify --print-certs $apk | grep -i "sha-256 digest"
       - uses: actions/upload-artifact@v4
         with:
           name: apk-${{ matrix.abi }}
@@ -122,7 +143,8 @@ jobs:
           brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
           xcodegen generate
           xcodebuild -version
-          xcodebuild build-for-testing -project Tramio.xcodeproj -scheme Tramio -configuration Debug \
+          # Release, because that is what people get, and because Kotlin's debug builds are too slow for this Mac.
+          xcodebuild build-for-testing -project Tramio.xcodeproj -scheme Tramio -configuration Release \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=arm64 CODE_SIGNING_ALLOWED=NO > build.log 2>&1 \
             || { grep -E 'error:|e: |BUILD FAILED|What went wrong' -A3 build.log | head -80; exit 1; }
       - name: Test the core on iOS
@@ -134,13 +156,18 @@ jobs:
           id=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | test("^iPhone [0-9]+( Pro)?$"))][-1].udid')
           xcrun simctl boot "$id"
           xcrun simctl bootstatus "$id" -b | tail -1
-          xcrun simctl install "$id" build/Build/Products/Debug-iphonesimulator/Tramio.app
+          xcrun simctl install "$id" build/Build/Products/Release-iphonesimulator/Tramio.app
           xcrun simctl privacy "$id" grant location app.tramio
           ../gradlew -q -p .. :tools:run --args="waypoints 13 Kaw" > way.txt
           (sleep 45; xcrun simctl location "$id" start --speed=9 --interval=1 - < way.txt) &
-          TEST_RUNNER_SHOTS="$SHOTS" xcodebuild test-without-building -project Tramio.xcodeproj -scheme Tramio \
-            -destination "id=$id" -derivedDataPath build | grep -vE '^\s*$|^    (cd|export|/)' | tail -60
-          exit ${PIPESTATUS[0]}
+          # The test asks for a picture with an empty file, see RideTest.shot.
+          (while sleep 1; do for wish in "$SHOTS"/*.wanted; do
+            [ -e "$wish" ] && { xcrun simctl io "$id" screenshot "${wish%.wanted}.png" || true; rm "$wish"; } > /dev/null 2>&1
+          done; done) &
+          TEST_RUNNER_SHOTS="$SHOTS" xcodebuild test-without-building -project Tramio.xcodeproj -scheme Tramio -configuration Release \
+            -destination "id=$id" -derivedDataPath build > ride.log 2>&1 && passed=true || passed=false
+          grep -E 'error:|Test Case|Executed|\*\* ' ride.log | cut -c1-600
+          $passed
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -148,4 +175,54 @@ jobs:
           path: |
             shots
             iosApp/build.log
+            iosApp/ride.log
           retention-days: 30
+
+  iphone:
+    runs-on: macos-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '25' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.konan
+          key: konan-device-${{ hashFiles('gradle/libs.versions.toml') }}
+      - name: Build the app
+        working-directory: iosApp
+        run: |
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+          xcodegen generate
+          # Not signed: AltStore does that with the Apple ID of whoever installs it.
+          xcodebuild archive -project Tramio.xcodeproj -scheme Tramio -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath build/Tramio CODE_SIGNING_ALLOWED=NO > build.log 2>&1 \
+            || { grep -E 'error:|e: |BUILD FAILED|What went wrong' -A3 build.log | head -80; exit 1; }
+      - name: Pack it and say what it is
+        working-directory: iosApp
+        run: |
+          mkdir -p ../out build/ipa/Payload
+          cp -R build/Tramio.xcarchive/Products/Applications/Tramio.app build/ipa/Payload/
+          app=build/ipa/Payload/Tramio.app
+          version=$(plutil -extract CFBundleShortVersionString raw $app/Info.plist)
+          (cd build/ipa && zip -qry "../../../out/Tramio-$version.ipa" Payload)
+          ls -la ../out $app
+          plutil -p $app/Info.plist
+          lipo -archs $app/Tramio
+          vtool -show-build $app/Tramio
+          find $app -name '*.framework' -o -name '*.dylib'
+          # What the app needs to tell a ride.
+          test -s $app/content/network.bin && test -s $app/content/library.json && test "$(find $app/content -name '*.m4a' | wc -l)" -gt 200
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ipa
+          path: out/*.ipa
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: iphone-log
+          path: iosApp/build.log

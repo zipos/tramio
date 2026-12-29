@@ -8,7 +8,7 @@ import kotlinx.coroutines.MainScope
 import platform.UIKit.UIViewController
 
 /** Everything Swift needs to know about the app. */
-object Tramio2 {
+object AppScreen {
     private val model by lazy { AppModel(IosPhone(), MainScope()).also { it.start() } }
 
     fun screen(): UIViewController = ComposeUIViewController { Root(model, AppleLook) }

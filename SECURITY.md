@@ -2,8 +2,8 @@
 
 ## Supported versions
 
-This is a private project without releases. Security fixes are applied on a
-best-effort basis.
+Test builds for the author and friends are published as pre-releases. Only the
+newest one is supported, on a best-effort basis.
 
 ## Reporting a vulnerability
 
@@ -23,6 +23,12 @@ We aim to acknowledge reports within 7 days.
 ## Secrets
 
 Do not commit API keys, signing keys, `.env` files, keystores, or provisioning
-profiles. The one keystore here, `androidApp/debug.keystore`, is a debug key with
-a public password: it lets one test build replace another and proves nothing.
-Report accidental exposure immediately so credentials can be rotated.
+profiles. Report accidental exposure immediately so credentials can be rotated.
+
+APKs from this repository's releases and CI are signed with a key that is not in
+the repository. SHA-256 of its certificate:
+
+    C7:18:2A:26:C3:A0:D4:E2:07:7D:0F:55:6C:8A:E4:C9:6B:C5:52:EB:A1:7C:CA:14:15:D4:32:63:57:2A:11:7F
+
+Builds made before 29 December 2026 carry a public debug key and cannot be
+updated: remove them first.
