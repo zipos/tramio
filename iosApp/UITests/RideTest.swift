@@ -86,13 +86,20 @@ final class RideTest: XCTestCase {
 
         // "Opowieść 1 z 25" and a running clock: a story is being told.
         let telling = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Opowieść '")).firstMatch
-        XCTAssertTrue(telling.waitForExistence(timeout: 240), "no story was told:\n\(app.debugDescription.prefix(6000))")
-        sleep(4)
-        shot("4-story")
-        let sheet = telling.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-        sheet.press(forDuration: 0.05, thenDragTo: sheet.withOffset(CGVector(dx: 0, dy: -420)))
-        // The handle now offers to fold it. (A list of what comes next is there only if something does.)
-        _ = find("Zwiń", 10)
+        let fold = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Zwiń")).firstMatch
+        let rider = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Pokaż, gdzie jestem")).firstMatch
+        for _ in 0..<4 {
+            XCTAssertTrue(telling.waitForExistence(timeout: 240), "no story was told:\n\(app.debugDescription.prefix(6000))")
+            // A slow simulator may take longer to look than the story to end. Then the next one will do.
+            guard let frame = try? telling.snapshot().frame else { continue }
+            let sheet = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: frame.midX, dy: frame.midY))
+            sheet.press(forDuration: 0.05, thenDragTo: sheet.withOffset(CGVector(dx: 0, dy: -420)))
+            // The handle now offers to fold it. (A list of what comes next is there only if something does.)
+            if fold.waitForExistence(timeout: 10) { break }
+            // The finger came too late and has moved the map instead, which sends the sheet down.
+            if rider.exists { rider.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
+        }
+        XCTAssertTrue(fold.exists, "the sheet does not open:\n\(app.debugDescription.prefix(6000))")
         shot("5-text")
 
         // Locked in a pocket, then taken out again: the ride is still there.
