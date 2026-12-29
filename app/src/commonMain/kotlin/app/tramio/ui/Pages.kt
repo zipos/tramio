@@ -92,7 +92,7 @@ private fun Search(query: String, onChange: (String) -> Unit) = Row(
 ) {
     Icon(Icons.Search, Tramio.colors.soft, 18.dp)
     Box(Modifier.weight(1f)) {
-        if (query.isEmpty()) Text(Tramio.text.searchLine, color = Tramio.colors.faint)
+        if (query.isEmpty()) Text(Tramio.text.searchLine, color = Tramio.colors.soft)
         @Suppress("DEPRECATION")
         BasicTextField(query, onChange, Modifier.fillMaxWidth(), textStyle = Tramio.type.body.copy(color = Tramio.colors.ink), singleLine = true, cursorBrush = SolidColor(Tramio.colors.me), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, imeAction = ImeAction.Search))
     }

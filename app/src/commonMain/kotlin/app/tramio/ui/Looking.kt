@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -30,6 +31,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.tramio.core.live.Vehicle
 import app.tramio.core.recognise.Certainty
@@ -42,7 +47,7 @@ import kotlin.math.roundToInt
 private val Side = 22.dp
 
 @Composable
-fun Welcome(model: AppModel, modifier: Modifier, onLines: () -> Unit) = Column(modifier.fillMaxWidth().padding(start = Side, end = Side, top = 30.dp, bottom = 16.dp)) {
+fun Welcome(model: AppModel, modifier: Modifier, onLines: () -> Unit) = Column(modifier.verticalScroll(rememberScrollState()).fillMaxWidth().padding(start = Side, end = Side, top = 30.dp, bottom = 16.dp)) {
     val t = Tramio.text
     Text(t.welcomeTitle, Tramio.type.large)
     Spacer(Modifier.height(12.dp))
@@ -52,7 +57,7 @@ fun Welcome(model: AppModel, modifier: Modifier, onLines: () -> Unit) = Column(m
     Spacer(Modifier.height(10.dp))
     QuietButton(t.lookAround, Modifier.fillMaxWidth(), onLines)
     Spacer(Modifier.height(14.dp))
-    Text(t.allowNote, Tramio.type.label, Tramio.colors.faint, Modifier.align(Alignment.CenterHorizontally))
+    Text(t.allowNote, Tramio.type.label, Tramio.colors.soft, Modifier.align(Alignment.CenterHorizontally))
 }
 
 @Composable
@@ -64,7 +69,7 @@ fun Looking(model: AppModel, modifier: Modifier, onLines: () -> Unit) {
 }
 
 @Composable
-private fun Searching(model: AppModel, onLines: () -> Unit) = Column(Modifier.fillMaxWidth().padding(top = 26.dp, bottom = 16.dp)) {
+private fun Searching(model: AppModel, onLines: () -> Unit) = Column(Modifier.verticalScroll(rememberScrollState()).fillMaxWidth().padding(top = 26.dp, bottom = 16.dp)) {
     val t = Tramio.text
     val off = model.phone.access.value == LocationAccess.SWITCHED_OFF
     Row(Modifier.padding(horizontal = Side), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
@@ -111,16 +116,15 @@ private fun Radar(on: Boolean) {
 }
 
 @Composable
-private fun Found(model: AppModel, offer: Offer, onLines: () -> Unit) = Column(Modifier.fillMaxWidth().padding(top = 24.dp, bottom = 16.dp)) {
+private fun Found(model: AppModel, offer: Offer, onLines: () -> Unit) = Column(Modifier.verticalScroll(rememberScrollState()).fillMaxWidth().padding(top = 24.dp, bottom = 16.dp)) {
     val t = Tramio.text
     val c = Tramio.colors
     val p = offer.pattern
-    Text(if (model.certainty == Certainty.SURE) t.sure else t.likely, Tramio.type.label, c.soft, Modifier.padding(horizontal = Side))
+    val how = if (model.certainty == Certainty.SURE) t.sure else t.likely
+    // Read aloud by a screen reader as soon as the line is known.
+    Text(how, Tramio.type.label, c.soft, Modifier.padding(horizontal = Side).semantics { liveRegion = LiveRegionMode.Polite; contentDescription = "$how ${p.line}, ${p.headsign}" })
     Row(Modifier.padding(start = Side, end = Side, top = 10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
-        offer.lines.take(2).forEachIndexed { i, line ->
-            if (i > 0) Text(t.or, Tramio.type.label, c.soft)
-            Badge(line, p.mode, size = BadgeSize.LARGE)
-        }
+        Badge(p.line, p.mode, size = BadgeSize.LARGE)
         Column(Modifier.weight(1f)) {
             Text(p.headsign, Tramio.type.heading, lines = 1)
             Text(details(offer), Tramio.type.label, c.soft, lines = 1)
@@ -146,8 +150,8 @@ private fun Found(model: AppModel, offer: Offer, onLines: () -> Unit) = Column(M
     BigButton(t.start, c.of(p.mode), if (c.dark) Color(0xFF141418) else Color.White, Icons.Play, Modifier.fillMaxWidth().padding(start = Side, end = Side, top = 22.dp)) { model.begin(offer) }
     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(start = Side, end = Side, top = 14.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
         Text(t.notThis, Tramio.type.label, c.soft, Modifier.padding(end = 2.dp))
-        for (o in model.offers.drop(1).take(3)) Pill(Modifier.press { model.begin(o) }, padding = androidx.compose.foundation.layout.PaddingValues(start = 5.dp, end = 12.dp, top = 5.dp, bottom = 5.dp)) {
-            Badge(o.lines.joinToString("·"), o.pattern.mode, size = BadgeSize.SMALL)
+        for (o in model.offers.drop(1).take(4)) Pill(Modifier.press { model.begin(o) }, padding = androidx.compose.foundation.layout.PaddingValues(start = 5.dp, end = 12.dp, top = 5.dp, bottom = 5.dp)) {
+            Badge(o.pattern.line, o.pattern.mode, size = BadgeSize.SMALL)
             Text(o.pattern.headsign, Tramio.type.label, lines = 1)
         }
         Pill(Modifier.press(onClick = onLines)) { Text(t.chooseLine, Tramio.type.label) }

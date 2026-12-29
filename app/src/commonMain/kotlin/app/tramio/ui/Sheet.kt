@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 
 enum class Detent {
     /** One row: what is playing, and the map. */
@@ -139,7 +140,8 @@ fun Sheet(
                 return Offset.Zero
             }
             override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
-                if (available.y > 0 && source == NestedScrollSource.UserInput) {
+                // A card with one height only scrolls: there is nowhere to pull it to.
+                if (available.y > 0 && source == NestedScrollSource.UserInput && state.stops.size > 1) {
                     scope.launchNow { state.drag(-available.y) }
                     return Offset(0f, available.y)
                 }
@@ -170,9 +172,13 @@ fun Sheet(
             ),
     ) {
         content()
-        if (stops.size > 1) Box(
-            Modifier.align(Alignment.TopCenter).padding(top = 7.dp).size(38.dp, 5.dp)
-                .background(Tramio.colors.ink.copy(alpha = 0.16f), Smooth(3.dp)),
-        )
+        if (stops.size > 1) {
+            val up = state.detent != Detent.TALL
+            Box(Modifier.align(Alignment.TopCenter).press(if (up) Tramio.text.unfold else Tramio.text.fold) {
+                scope.launch { state.to(if (state.detent == Detent.FIT && Detent.TALL in state.stops) Detent.TALL else Detent.FIT) }
+            }.size(110.dp, 20.dp), Alignment.TopCenter) {
+                Box(Modifier.padding(top = 7.dp).size(38.dp, 5.dp).background(Tramio.colors.ink.copy(alpha = 0.16f), Smooth(3.dp)))
+            }
+        }
     }
 }

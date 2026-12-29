@@ -6,6 +6,7 @@ import app.tramio.core.Fix
 import app.tramio.core.geo.LatLon
 import app.tramio.core.geo.toPoint
 import app.tramio.core.story.Language
+import app.tramio.platform.Answer
 import app.tramio.platform.LocationAccess
 import app.tramio.platform.Phone
 import app.tramio.platform.Watch
@@ -18,6 +19,7 @@ import kotlinx.cinterop.usePinned
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.suspendCancellableCoroutine
+import platform.CoreLocation.CLAccuracyAuthorization
 import platform.CoreLocation.CLActivityTypeOtherNavigation
 import platform.CoreLocation.CLLocation
 import platform.CoreLocation.CLLocationManager
@@ -29,6 +31,7 @@ import platform.CoreLocation.kCLLocationAccuracyBestForNavigation
 import platform.Foundation.NSBundle
 import platform.Foundation.NSData
 import platform.Foundation.NSDate
+import platform.Foundation.NSDateFormatter
 import platform.Foundation.NSHTTPURLResponse
 import platform.Foundation.NSLocale
 import platform.Foundation.NSLog
@@ -58,6 +61,11 @@ class IosPhone : Phone {
     override val language = if ((NSLocale.preferredLanguages.firstOrNull() as? String)?.startsWith("pl") == true) Language.PL else Language.EN
     override val version = NSBundle.mainBundle.objectForInfoDictionaryKey("CFBundleShortVersionString") as? String ?: "?"
 
+    private val httpDate = NSDateFormatter().apply {
+        locale = NSLocale(localeIdentifier = "en_US_POSIX")
+        dateFormat = "EEE, dd MMM yyyy HH:mm:ss zzz"
+    }
+
     // Held here: CoreLocation keeps only a weak reference.
     private val delegate = object : NSObject(), CLLocationManagerDelegateProtocol {
         override fun locationManager(manager: CLLocationManager, didUpdateLocations: List<*>) {
@@ -83,8 +91,10 @@ class IosPhone : Phone {
     )
 
     // Location Services off for the whole phone reads as "denied" here, and the settings help with both.
+    // An approximate position is off by kilometres: no line can be told from another with it.
     private fun accessNow() = when (places.authorizationStatus) {
-        kCLAuthorizationStatusAuthorizedAlways, kCLAuthorizationStatusAuthorizedWhenInUse -> LocationAccess.ALLOWED
+        kCLAuthorizationStatusAuthorizedAlways, kCLAuthorizationStatusAuthorizedWhenInUse ->
+            if (places.accuracyAuthorization == CLAccuracyAuthorization.CLAccuracyAuthorizationFullAccuracy) LocationAccess.ALLOWED else LocationAccess.NOT_ALLOWED
         else -> LocationAccess.NOT_ALLOWED
     }
 
@@ -100,15 +110,19 @@ class IosPhone : Phone {
         places.showsBackgroundLocationIndicator = true
         if (what != Watch.OFF && allowed) places.startUpdatingLocation() else places.stopUpdatingLocation()
         voice.riding(what == Watch.RIDING)
+        // Without positions iOS puts a locked app to sleep in the first silence, so a trial ride keeps the screen on.
+        UIApplication.sharedApplication.idleTimerDisabled = what == Watch.RIDING && !allowed
     }
 
     override suspend fun content(path: String): ByteArray = NSData.dataWithContentsOfFile(root + path)?.toByteArray() ?: error("no $path")
     override suspend fun contentUrl(path: String): String = "file://$root$path"
 
-    override suspend fun fetch(url: String): String = suspendCancellableCoroutine { waiting ->
+    override suspend fun fetch(url: String): Answer = suspendCancellableCoroutine { waiting ->
         val task = NSURLSession.sharedSession.dataTaskWithURL(NSURL(string = url)) { data, response, error ->
-            val status = (response as? NSHTTPURLResponse)?.statusCode
-            if (data != null && status == 200L) waiting.resume(NSString.create(data, NSUTF8StringEncoding).toString())
+            val http = response as? NSHTTPURLResponse
+            val status = http?.statusCode
+            val time = (http?.allHeaderFields?.get("Date") as? String)?.let(httpDate::dateFromString)?.timeIntervalSince1970
+            if (data != null && status == 200L) waiting.resume(Answer(NSString.create(data, NSUTF8StringEncoding).toString(), time?.let { (it * 1000).toLong() }))
             else waiting.resumeWithException(IllegalStateException("HTTP $status ${error?.localizedDescription}"))
         }
         waiting.invokeOnCancellation { task.cancel() }

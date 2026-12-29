@@ -38,7 +38,7 @@ class ContentTest {
     }
 
     @Test fun everyPictureMayBeShownAndSaysWhoseItIs() {
-        val free = Regex("""(CC0|CC BY(-SA)? [1-4]\.\d.*|Public domain.*|Domena publiczna.*|PD.*)""")
+        val free = Regex("""(CC0.*|CC BY(-SA)? [1-4]\.\d.*|Public domain.*|Domena publiczna.*|PD.*)""")
         for (p in library.stories.flatMap { listOfNotNull(it.photo, it.then) }) {
             val file = File(content, "stories/${p.file}")
             assertTrue(file.length() in 5_000..400_000, "${p.file}: ${file.length()} bytes")

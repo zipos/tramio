@@ -1,10 +1,10 @@
 package app.tramio.core.ride
 
 import app.tramio.core.Fix
+import app.tramio.core.geo.Point
 import app.tramio.core.network.Pattern
 import app.tramio.core.story.Language
 import app.tramio.core.story.StoryLibrary
-import kotlin.math.abs
 
 enum class RideEnd { TERMINUS, LEFT_VEHICLE, STOPPED }
 
@@ -48,7 +48,9 @@ class Ride(
     private var ended: RideEnd? = null
     private var terminusSince: Long? = null
     private var movedAt: Long? = null
-    private var movedTo: Double? = null
+    private var movedTo: Point? = null
+    /** When the phone last moved faster than anybody walks. */
+    private var drivenAt = 0L
 
     var state = RideState(pattern, secondsLeft = pattern.seconds, upcoming = programme.plan())
         private set
@@ -56,6 +58,7 @@ class Ride(
     /** Returns the story to start now, if there is one. */
     fun onFix(fix: Fix, now: Long = fix.time): Cue? {
         if (ended != null) return null
+        if ((fix.speed ?: 0.0) > DRIVEN) drivenAt = now
         tracker.onFix(fix)
         return step(now)
     }
@@ -77,7 +80,7 @@ class Ride(
     /** The rider picked a story from the list: tell it whatever the plan says. */
     fun tell(storyId: String, now: Long): Cue? {
         val cue = programme.cues.find { it.story.id == storyId } ?: return null
-        speaking?.let { told += it }
+        speaking?.takeIf { it.story.id != storyId }?.let { told += it }
         begin(cue, now)
         return cue
     }
@@ -117,10 +120,13 @@ class Ride(
 
     private fun checkEnd(now: Long, along: Double?) {
         val away = tracker.awaySince
-        if (away != null && now - away > GOT_OFF) return end(RideEnd.LEFT_VEHICLE, now)
+        // Beside the route and no longer driving. A detour is driven, and before boarding nothing is.
+        if (away != null && drivenAt > 0 && now - maxOf(away, drivenAt) > GOT_OFF) return end(RideEnd.LEFT_VEHICLE, now)
         // Got off beside the route, or location is switched off: no use listening for hours.
+        // Real positions count, not `along`, which the timetable moves on when there are none.
         val moved = movedAt
-        if (moved == null || along != null && abs(along - (movedTo ?: -1e9)) > 50) { movedAt = now; movedTo = along }
+        val at = tracker.lastAt
+        if (moved == null || at != null && (movedTo?.distanceTo(at) ?: 1e9) > 150) { movedAt = now; movedTo = at }
         else if (now - moved > STANDSTILL) return end(RideEnd.LEFT_VEHICLE, now)
         if (along != null && atTerminus(along)) {
             val since = terminusSince ?: now.also { terminusSince = it }
@@ -166,8 +172,9 @@ class Ride(
     }
 
     private companion object {
-        /** Seconds: a story whose moment is this close may as well start. */
-        const val START_EARLY = 0.6
+        /** Seconds: the plan counts in whole ones, so what is due now may be up to one ahead. */
+        const val START_EARLY = 1.0
+        const val DRIVEN = 4.0
         const val GOT_OFF = 90_000L
         const val STANDSTILL = 30 * 60_000L
         /** Milliseconds beside the route that may be a bad position and are not worth a word. */

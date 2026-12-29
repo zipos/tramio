@@ -2,6 +2,7 @@ package app.tramio
 
 import app.tramio.core.Fix
 import app.tramio.core.story.Language
+import app.tramio.platform.Answer
 import app.tramio.platform.Card
 import app.tramio.platform.Clip
 import app.tramio.platform.LocationAccess
@@ -21,7 +22,7 @@ class LaptopPhone(private val content: File, override val language: Language = L
     val logged = mutableListOf<String>()
     var watching = Watch.OFF
     /** Answers a request, or throws like a phone without a network. */
-    var network: (String) -> String = { throw java.io.IOException("no network") }
+    var network: (String) -> Answer = { throw java.io.IOException("no network") }
 
     override val access = MutableStateFlow(LocationAccess.ALLOWED)
     override val fixes = MutableSharedFlow<Fix>(extraBufferCapacity = 8)
@@ -32,7 +33,7 @@ class LaptopPhone(private val content: File, override val language: Language = L
     override fun watch(what: Watch) { watching = what }
     override suspend fun content(path: String): ByteArray = File(content, path).readBytes()
     override suspend fun contentUrl(path: String): String = "file://" + File(content, path).absolutePath
-    override suspend fun fetch(url: String): String = network(url)
+    override suspend fun fetch(url: String): Answer = network(url)
     override fun read(key: String): String? = notes[key]
     override fun write(key: String, value: String?) { if (value == null) notes.remove(key) else notes[key] = value }
     override fun open(url: String) { opened += url }

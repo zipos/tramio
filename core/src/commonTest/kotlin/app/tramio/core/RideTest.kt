@@ -24,10 +24,10 @@ class RideTest {
         val began = mutableListOf<Pair<Cue, Double>>()
         var speakingUntil = Double.MAX_VALUE
         var t = 0.0
-        fun second(fix: Point? = pattern.path.at(pattern.alongAt(t)), accuracy: Double = 8.0) {
+        fun second(fix: Point? = pattern.path.at(pattern.alongAt(t)), accuracy: Double = 8.0, speed: Double = 10.0, heading: Double? = pattern.path.headingAt(pattern.alongAt(t))) {
             val now = NOON + (t * 1000).toLong()
             if (t >= speakingUntil) { ride.onSpoken(now); speakingUntil = Double.MAX_VALUE }
-            val cue = if (fix != null) ride.onFix(Fix(fix, now, accuracy, 10.0, pattern.path.headingAt(pattern.alongAt(t))), now) else ride.onTick(now)
+            val cue = if (fix != null) ride.onFix(Fix(fix, now, accuracy, speed, heading), now) else ride.onTick(now)
             if (cue != null) { began += cue to t; speakingUntil = t + cue.seconds }
             t += 1
         }
@@ -76,7 +76,7 @@ class RideTest {
         val r = rider()
         while (r.t < 120) r.second()
         var walked = 0.0
-        while (r.ride.state.ended == null && r.t < 600) { walked += 1.4; r.second(fix = Point(1200.0, 80 + walked)) }
+        while (r.ride.state.ended == null && r.t < 600) { walked += 1.4; r.second(fix = Point(1200.0, 80 + walked), speed = 1.4) }
         assertEquals(RideEnd.LEFT_VEHICLE, r.ride.state.ended)
         assertTrue(r.t < 260)
     }
@@ -85,10 +85,102 @@ class RideTest {
         val r = rider()
         while (r.t < 60) r.second()
         val home = r.pattern.path.at(r.pattern.alongAt(r.t))
-        while (r.t < 60 + 25 * 60) r.second(fix = home)
+        while (r.t < 60 + 25 * 60) r.second(fix = home, speed = 0.0, heading = null)
         assertNull(r.ride.state.ended, "a long jam is still a ride")
-        while (r.t < 60 + 32 * 60) r.second(fix = home)
+        while (r.t < 60 + 32 * 60) r.second(fix = home, speed = 0.0, heading = null)
         assertEquals(RideEnd.LEFT_VEHICLE, r.ride.state.ended)
+    }
+
+    @Test fun positionsThatComeOnlyNowAndThenEndItAsWell() {
+        // Indoors a position comes every 20 seconds, and in between the timetable guesses on.
+        val r = rider()
+        while (r.t < 60) r.second()
+        val home = r.pattern.path.at(r.pattern.alongAt(r.t))
+        while (r.t < 60 + 32 * 60) r.second(fix = home.takeIf { r.t.toInt() % 20 == 0 }, speed = 0.0, heading = null)
+        assertEquals(RideEnd.LEFT_VEHICLE, r.ride.state.ended)
+    }
+
+    @Test fun aLongDetourIsStillTheRide() {
+        val r = rider()
+        while (r.t < 130) r.second()
+        while (r.t < 330) r.second(fix = r.pattern.path.at(r.pattern.alongAt(r.t)).let { Point(it.x, it.y + 220) }, speed = 8.0)
+        assertNull(r.ride.state.ended)
+        assertTrue(r.ride.state.offRoute)
+        while (r.ride.state.ended == null && r.t < 900) r.second()
+        assertEquals(RideEnd.TERMINUS, r.ride.state.ended)
+        assertEquals("c", r.began.last().first.story.id)
+    }
+
+    @Test fun aBadPositionBeforeATunnelIsNotTheEnd() {
+        val r = rider()
+        while (r.t < 200) r.second()
+        r.second(fix = r.pattern.path.at(r.pattern.alongAt(r.t)).let { Point(it.x, it.y + 120) }, accuracy = 40.0)
+        while (r.t < 320) r.second(fix = null)
+        assertNull(r.ride.state.ended)
+        assertTrue(r.ride.state.guessing)
+        while (r.t < 420) r.second()
+        assertFalse(r.ride.state.offRoute)
+        assertTrue(r.began.any { it.first.story.id == "b" })
+    }
+
+    @Test fun begunAtHomeItWaitsForTheVehicle() {
+        val r = rider()
+        repeat(200) { i -> r.second(fix = Point(0.0, 420.0 - 2 * i), speed = 1.4, heading = null) }
+        assertNull(r.ride.state.ended)
+        r.t = 0.0
+        val late = Rider(r.ride, r.pattern).apply { t = 0.0 }
+        var s = 210
+        while (late.ride.state.ended == null && s < 1000) {
+            val time = s - 210.0
+            val at = late.pattern.path.at(late.pattern.alongAt(time))
+            val cue = late.ride.onFix(Fix(at, NOON + s * 1000L, 8.0, 10.0, late.pattern.path.headingAt(late.pattern.alongAt(time))), NOON + s * 1000L)
+            if (cue != null) { late.began += cue to time; late.speakingUntil = time + cue.seconds }
+            if (time >= late.speakingUntil) { late.ride.onSpoken(NOON + s * 1000L); late.speakingUntil = Double.MAX_VALUE }
+            s++
+        }
+        assertEquals(listOf("a", "b", "c"), late.began.map { it.first.story.id })
+        assertEquals(RideEnd.TERMINUS, late.ride.state.ended)
+    }
+
+    @Test fun theWrongDirectionIsNoticedAndNotTold() {
+        val r = rider()
+        val length = r.pattern.length
+        // Standing at the stop, then off the other way.
+        repeat(20) { r.second(fix = r.pattern.path.at(length - 400), speed = 0.0, heading = null) }
+        var along = length - 400
+        repeat(300) { i ->
+            val stop = i % 60 > 45
+            if (!stop) along -= 10
+            r.second(fix = r.pattern.path.at(along), speed = if (stop) 0.0 else 10.0, heading = if (stop) null else (r.pattern.path.headingAt(along) + 180) % 360)
+        }
+        assertEquals(emptyList(), r.began.map { it.first.story.id })
+        assertTrue(r.ride.state.offRoute)
+    }
+
+    @Test fun aClockThatIsNeverOnTheSecondMissesNothing() {
+        for (phase in 1..9) {
+            val ride = Ride(Sample.east, library, Language.PL)
+            val told = mutableListOf<String>()
+            var until = Long.MAX_VALUE
+            var now = NOON
+            while (ride.state.ended == null && now < NOON + 900_000) {
+                val s = (now - NOON) / 1000.0 + phase / 10.0
+                if (now >= until) { ride.onSpoken(now); until = Long.MAX_VALUE }
+                val along = Sample.east.alongAt(s)
+                ride.onFix(Fix(Sample.east.path.at(along), now, 5.0, 10.0, Sample.east.path.headingAt(along)), now)?.let { told += it.story.id; until = now + (it.seconds * 1000).toLong() }
+                now += 1003
+            }
+            assertEquals(listOf("a", "b", "c"), told, "ticks $phase tenths after the second")
+        }
+    }
+
+    @Test fun askingForTheStoryBeingToldCountsItOnce() {
+        val r = rider()
+        while (r.began.isEmpty()) r.second()
+        val id = r.began.first().first.story.id
+        r.ride.tell(id, NOON + (r.t * 1000).toLong())
+        r.ride.onSpoken(NOON + (r.t * 1000).toLong() + 30_000)
+        assertEquals(listOf(id), r.ride.state.told.map { it.story.id })
     }
 
     @Test fun withoutAnyPositionTheRideDoesNotLastForever() {

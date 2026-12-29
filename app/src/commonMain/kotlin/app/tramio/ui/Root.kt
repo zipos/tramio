@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -19,6 +20,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -86,7 +88,7 @@ private fun Screen(model: AppModel) = BoxWithConstraints(Modifier.fillMaxSize().
         follow,
         PaddingValues(top = top + 56.dp, bottom = with(density) { standing.toDp() }),
         onTouched = { follow = false },
-        onStory = { s -> if (model.stage == Stage.RIDING) model.tell(s.id) },
+        onStory = if (model.stage == Stage.RIDING) { s -> model.tell(s.id) } else null,
         Modifier.fillMaxSize(),
     )
 
@@ -97,15 +99,15 @@ private fun Screen(model: AppModel) = BoxWithConstraints(Modifier.fillMaxSize().
         Row(Modifier.fillMaxWidth().padding(top = 10.dp), Arrangement.End) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (model.stage != Stage.RIDING && model.stage != Stage.LOADING) RoundButton(Icons.Settings, Tramio.text.settings) { page = Page.SETTINGS }
-                AnimatedVisibility(!follow && model.here != null, enter = fadeIn(), exit = fadeOut()) { RoundButton(Icons.Locate, Tramio.text.around, tint = Tramio.colors.me) { follow = true } }
+                AnimatedVisibility(!follow && model.here != null, enter = fadeIn(), exit = fadeOut()) { RoundButton(Icons.Locate, Tramio.text.locate, tint = Tramio.colors.me) { follow = true } }
             }
         }
     }
 
     // Credits stay beside the data they belong to, whatever the sheet does.
-    Row(
+    FlowRow(
         Modifier.align(Alignment.BottomStart).padding(start = 14.dp, bottom = 8.dp).offset { IntOffset(0, -minOf(sheet.pixels, sheet.stop(Detent.FIT)).roundToInt()) },
-        Arrangement.spacedBy(6.dp),
+        Arrangement.spacedBy(6.dp), Arrangement.spacedBy(4.dp),
     ) {
         if (model.vehicles.isNotEmpty() && model.stage == Stage.LOOKING || model.vehicle != null && model.stage == Stage.RIDING) Credit(Tramio.text.dataFrom) { model.phone.open(Zbiorkom.HOME) }
         Credit("© OpenStreetMap") { model.phone.open("https://www.openstreetmap.org/copyright") }
@@ -121,12 +123,15 @@ private fun Screen(model: AppModel) = BoxWithConstraints(Modifier.fillMaxSize().
         screen,
         Modifier.align(Alignment.BottomCenter).widthIn(max = 560.dp),
     ) {
-        val measured = Modifier.onSizeChanged { fit = it.height }
+        // With large text the card scrolls and leaves room for the credits and the settings.
+        val card = Modifier.heightIn(max = screen - top - 100.dp)
         AnimatedContent(model.stage, transitionSpec = { fadeIn() togetherWith fadeOut() }, contentKey = { it }) { stage ->
+            // The screen that is leaving still gets measured, but must not say how high the sheet stands.
+            val measured = if (stage == model.stage) Modifier.onSizeChanged { fit = it.height } else Modifier
             when (stage) {
-                Stage.WELCOME -> Welcome(model, measured.padding(bottom = bottom)) { page = Page.LINES }
-                Stage.LOOKING -> Looking(model, measured.padding(bottom = bottom)) { page = Page.LINES }
-                Stage.RIDING -> model.ride?.let { Riding(model, it, sheet, measured, bottom) { d -> scope.launch { sheet.to(d) } } }
+                Stage.WELCOME -> Welcome(model, card.then(measured).padding(bottom = bottom)) { page = Page.LINES }
+                Stage.LOOKING -> Looking(model, card.then(measured).padding(bottom = bottom)) { page = Page.LINES }
+                Stage.RIDING -> model.ride?.let { Riding(model, it, sheet, measured, screen, bottom) { d -> scope.launch { sheet.to(d) } } }
                 Stage.ENDED -> model.ride?.let { Ended(model, it, measured, bottom) }
                 Stage.LOADING -> {}
             }
@@ -174,7 +179,7 @@ private fun RideBanner(ride: RideState, demo: Boolean) {
                 else -> "${t.inMinutes((next.seconds / 60).roundToInt())}  ·  → ${ride.pattern.headsign}"
             }
             Text(headline, Tramio.type.strong, lines = 1)
-            Text(if (demo) "${t.rehearsing}  ·  → ${ride.pattern.headsign}" else line, Tramio.type.label, c.soft, lines = 1)
+            Text(if (demo) "${t.rehearsing}  ·  → ${ride.pattern.headsign}" else line, Tramio.type.label, c.soft, lines = if (ride.offRoute || ride.guessing) 2 else 1)
         }
         if (!ride.offRoute) Column(Modifier.padding(end = 6.dp), horizontalAlignment = Alignment.End) {
             Text("${(ride.secondsLeft / 60).roundToInt()}", Tramio.type.heading, lines = 1)

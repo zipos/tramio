@@ -38,13 +38,12 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
+import kotlin.math.abs
 import okio.Buffer
 
 /** A route the rider could be on, with everything the card about it shows. */
 data class Offer(
     val option: Option,
-    /** Lines that run the same way from here: 713 and 716 until their roads part. */
-    val lines: List<String>,
     val stories: List<Slot>,
     /** True if the city's own data shows this vehicle. */
     val live: Boolean,
@@ -85,13 +84,19 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     private var demo: Demo? = null
     private var onScreen = false
     private var lastPoll = 0L
+    private var lastSeen = 0L
     private val heard = phone.read("heard").orEmpty().split('\n').filter { it.isNotEmpty() }
         .associateTo(mutableMapOf()) { it.substringBeforeLast(' ') to it.substringAfterLast(' ').toLong() }
 
     fun start() {
         scope.launch {
             load()
-            launch { phone.access.collect { if (it == LocationAccess.ALLOWED && stage == Stage.WELCOME) stage = Stage.LOOKING; watch() } }
+            launch { phone.access.collect { 
+                if (it == LocationAccess.ALLOWED && stage == Stage.WELCOME) stage = Stage.LOOKING
+                // "Allow once" has run out, or it was taken back in the settings.
+                if (it == LocationAccess.NOT_ALLOWED && stage == Stage.LOOKING) stage = Stage.WELCOME
+                watch()
+            } }
             launch { phone.fixes.collect(::onFix) }
             while (isActive) { tick(); delay(1000) }
         }
@@ -145,6 +150,8 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         when (stage) {
             Stage.LOOKING -> {
                 if (onScreen && now - lastPoll > POLL) poll(now)
+                // Without news the vehicles are somewhere else by now.
+                if (online && now - lastSeen > 3 * POLL) { online = false; vehicles = emptyList() }
                 refreshOffers()
             }
             Stage.RIDING -> active?.let { r ->
@@ -164,15 +171,20 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         lastPoll = now
         scope.launch {
             try {
-                val found = withContext(Dispatchers.Default) { Zbiorkom.parse(phone.fetch(Zbiorkom.url(at.at))) }
+                val found = withContext(Dispatchers.Default) {
+                    val answer = phone.fetch(Zbiorkom.url(at.at))
+                    // Who is where at which second only means something by one and the same clock.
+                    val fast = answer.time?.let { phone.now() - it }?.takeIf { abs(it) > 3000 } ?: 0
+                    Zbiorkom.parse(answer.text).map { if (fast == 0L) it else it.copy(time = it.time + fast) }
+                }
                 recogniser.onVehicles(found, phone.now())
+                lastSeen = phone.now()
                 vehicles = found
                 online = true
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Throwable) {
                 // No signal, or the service is away. The road and the timetable still work.
-                if (phone.now() - lastPoll > 3 * POLL || !online) { online = false; vehicles = emptyList() }
             }
         }
     }
@@ -185,27 +197,17 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         offers = offersFrom(guess)
     }
 
-    /** Merges lines that share the road from here on: they are one ride until the rider says more. */
+    /** One offer for each line and destination, the likeliest first. */
     private fun offersFrom(guess: Guess): List<Offer> {
         val out = mutableListOf<Offer>()
         for (o in guess.options) {
-            val twin = out.indexOfFirst { it.option.vehicle == null && o.vehicle == null && it.pattern.line != o.pattern.line && sameRoad(it.option, o) }
-            if (twin >= 0) {
-                out[twin] = out[twin].let { t -> t.copy(lines = (t.lines + o.pattern.line).distinct()) }
-                continue
-            }
             if (out.any { it.pattern.line == o.pattern.line && it.pattern.headsign == o.pattern.headsign && it.option.vehicle?.id == o.vehicle?.id }) continue
             out += offer(o)
         }
         return out
     }
 
-    private fun sameRoad(a: Option, b: Option): Boolean = (1..6).all { i ->
-        val p = a.pattern.path.at(a.along + i * 400.0)
-        b.pattern.path.project(p, b.along - 200, b.along + i * 400.0 + 600).distance < 40
-    }
-
-    private fun offer(o: Option) = Offer(o, listOf(o.pattern.line), stories(o.pattern, o.along), o.vehicle != null)
+    private fun offer(o: Option) = Offer(o, stories(o.pattern, o.along), o.vehicle != null)
 
     private var programmes = LinkedHashMap<Triple<Int, Language, Int>, Programme>()
 
@@ -239,7 +241,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     /** Rides [pattern] for real, picked by hand. */
     fun begin(pattern: Pattern) {
         // Without positions there is nothing to go by, and Android would not let them in later.
-        if (phone.access.value == LocationAccess.NOT_ALLOWED) phone.askForLocation() else begin(pattern, null, null)
+        if (phone.access.value != LocationAccess.ALLOWED) phone.askForLocation() else begin(pattern, null, null)
     }
 
     private fun begin(pattern: Pattern, vehicle: Vehicle?, demo: Demo?) {
@@ -303,6 +305,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
 
     fun tell(storyId: String) {
         val r = active ?: return
+        if (r.state.speaking?.story?.id == storyId) return
         phone.voice.stop()
         held = false
         r.pause(false)

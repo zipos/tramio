@@ -28,6 +28,10 @@ class Tracker(private val pattern: Pattern) {
         private set
     private var fixAlong = 0.0
     private var doubted: Pair<Double, Long>? = null
+    /** The first of the positions beside the route that nothing has explained yet. */
+    private var strayAt: Long? = null
+    /** Seen moving against the route. Standing still proves nothing until it moves the right way. */
+    private var against = false
 
     fun onFix(fix: Fix) {
         if (fix.accuracy > USELESS || (lastFix != 0L && fix.time <= lastFix)) return
@@ -40,7 +44,11 @@ class Tracker(private val pattern: Pattern) {
         }
         val gap = (fix.time - lastFix) / 1000.0
         val hit = pattern.path.project(fix.at, fixAlong - BACK, fixAlong + 60 + TOP_SPEED * gap)
-        if (hit.distance <= beside) {
+        val moving = fix.heading?.takeIf { (fix.speed ?: 0.0) > MOVING }
+        val contrary = moving != null && abs(turn(moving, pattern.path.headingAt(hit.along))) > 110
+        if (contrary && hit.distance <= beside) against = true
+        val unsure = against && moving == null
+        if (hit.distance <= beside && !contrary && !unsure) {
             // One stray position far ahead is an echo between houses. Two that agree are real.
             val pace = (hit.along - fixAlong) / gap.coerceAtLeast(1.0)
             val stray = doubted
@@ -54,13 +62,13 @@ class Tracker(private val pattern: Pattern) {
         // After a gap it may be further on. After a while beside the route anything goes: a street that
         // the route uses twice may have been taken for the wrong time.
         val lost = awaySince?.let { fix.time - it > ASTRAY } == true
-        val again = if (gap > 20 || awaySince != null) entry(fix, beside)?.takeIf { lost || it > fixAlong - BACK } else null
+        val again = if (!unsure && (gap > 20 || strayAt != null)) entry(fix, beside)?.takeIf { lost || it > fixAlong - BACK } else null
         if (again != null) settle(again, fix) else away(fix.time)
     }
 
     /** Where to join the route: a pass that runs the way the phone is moving, the first of equals. */
     private fun entry(fix: Fix, beside: Double): Double? {
-        val heading = fix.heading?.takeIf { (fix.speed ?: 0.0) > 2.5 }
+        val heading = fix.heading?.takeIf { (fix.speed ?: 0.0) > MOVING }
         val passes = pattern.path.passes(fix.at, beside)
             .filter { heading == null || abs(turn(heading, pattern.path.headingAt(it.along))) < 70 }
         val nearest = passes.minOfOrNull { it.distance } ?: return null
@@ -79,11 +87,16 @@ class Tracker(private val pattern: Pattern) {
         along = fixAlong
         lastFix = fix.time
         awaySince = null
+        strayAt = null
+        against = false
         doubted = null
     }
 
+    /** One bad position at the mouth of a tunnel is no reason to be off the route. */
     private fun away(time: Long) {
-        if (awaySince == null) awaySince = time
+        val since = strayAt
+        if (since == null) strayAt = time
+        else if (awaySince == null && time - since >= CONFIRMED) awaySince = since
     }
 
     /** Moves on by the timetable when positions stop coming. */
@@ -107,6 +120,10 @@ class Tracker(private val pattern: Pattern) {
         private const val SAME = 25.0
         /** Milliseconds beside the route after which its place on the route is open again. */
         private const val ASTRAY = 8_000L
+        /** Milliseconds over which positions beside the route must agree to be believed. */
+        private const val CONFIRMED = 5_000L
+        /** Metres a second from which the direction of movement can be trusted. */
+        private const val MOVING = 2.5
         /** Seconds without a position before the timetable takes over, and until it gives up. */
         const val SILENT = 8.0
         const val LOST = 150.0

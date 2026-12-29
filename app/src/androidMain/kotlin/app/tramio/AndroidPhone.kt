@@ -27,6 +27,7 @@ import app.tramio.core.Fix
 import app.tramio.core.geo.LatLon
 import app.tramio.core.geo.toPoint
 import app.tramio.core.story.Language
+import app.tramio.platform.Answer
 import app.tramio.platform.LocationAccess
 import app.tramio.platform.Phone
 import app.tramio.platform.Watch
@@ -74,7 +75,7 @@ class AndroidPhone(private val context: Context) : Phone {
 
     /** Looks again at what is allowed: after a dialog, after the settings, after a quick-settings tap. */
     fun refresh() {
-        if (has(ACCESS_FINE_LOCATION)) refused = false
+        if (has(ACCESS_FINE_LOCATION)) write(REFUSED, null)
         access.value = accessNow()
         listen()
     }
@@ -83,19 +84,16 @@ class AndroidPhone(private val context: Context) : Phone {
         val a = activity ?: return
         when {
             access.value == LocationAccess.SWITCHED_OFF -> a.startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
-            refused -> openSettings()
+            // Refused twice, Android shows no dialog any more: only its settings help.
+            read(REFUSED) != null && !a.shouldShowRequestPermissionRationale(ACCESS_FINE_LOCATION) -> openSettings()
             else -> {
                 askedAt = SystemClock.elapsedRealtime()
-                couldAskAgain = a.shouldShowRequestPermissionRationale(ACCESS_FINE_LOCATION)
                 a.requestPermissions(arrayOf(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION), ASK_LOCATION)
             }
         }
     }
 
     private var askedAt = 0L
-    private var couldAskAgain = false
-    /** After a second "no" Android shows no dialog any more: only its settings help. */
-    private var refused = false
 
     private fun openSettings() {
         activity?.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)))
@@ -103,10 +101,9 @@ class AndroidPhone(private val context: Context) : Phone {
 
     /** The rider has answered a permission dialog, or Android has done so for them. */
     fun answered(request: Int) {
-        if (request == ASK_LOCATION && !has(ACCESS_FINE_LOCATION) && activity?.shouldShowRequestPermissionRationale(ACCESS_FINE_LOCATION) == false) {
-            val nothingShown = SystemClock.elapsedRealtime() - askedAt < 500
-            refused = couldAskAgain || nothingShown
-            if (nothingShown) openSettings()
+        if (request == ASK_LOCATION && !has(ACCESS_FINE_LOCATION)) {
+            if (activity?.shouldShowRequestPermissionRationale(ACCESS_FINE_LOCATION) == true) write(REFUSED, "once")
+            else if (SystemClock.elapsedRealtime() - askedAt < 500) openSettings()
         }
         refresh()
     }
@@ -182,13 +179,13 @@ class AndroidPhone(private val context: Context) : Phone {
         }
     }
 
-    override suspend fun fetch(url: String): String = runInterruptible(Dispatchers.IO) {
+    override suspend fun fetch(url: String): Answer = runInterruptible(Dispatchers.IO) {
         val c = URL(url).openConnection() as HttpURLConnection
         try {
             c.connectTimeout = 6000
             c.readTimeout = 8000
             check(c.responseCode == 200) { "HTTP ${c.responseCode}" }
-            c.inputStream.use { it.readBytes().decodeToString() }
+            Answer(c.inputStream.use { it.readBytes().decodeToString() }, c.date.takeIf { it > 0 })
         } finally {
             c.disconnect()
         }
@@ -210,6 +207,7 @@ class AndroidPhone(private val context: Context) : Phone {
 
     private companion object {
         const val ASK_LOCATION = 1
+        const val REFUSED = "location-refused"
         const val ASK_NOTIFICATIONS = 2
     }
 }

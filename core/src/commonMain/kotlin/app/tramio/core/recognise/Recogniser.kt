@@ -67,6 +67,8 @@ class Recogniser(private val network: Network) {
     fun onVehicles(vehicles: List<Vehicle>, now: Long) {
         lastFeed = now
         for (v in vehicles) {
+            // The feed goes on listing a vehicle for minutes after its last word.
+            if (v.time < now - STALE) continue
             val seen = sightings.getOrPut(v.id) { ArrayDeque() }
             if (seen.isNotEmpty() && seen.last().time >= v.time) continue
             if (seen.isNotEmpty() && (seen.last().line != v.line || seen.last().headsign != v.headsign)) {
@@ -97,8 +99,9 @@ class Recogniser(private val network: Network) {
             company[pattern.id] = maxOf(company[pattern.id] ?: 0.0, together)
             weights += Option(pattern, last, 0.0, along) to exp(score)
         }
-        // The road alone. With fresh live data a vehicle nobody sees is unlikely, though not impossible.
-        if (steps.size >= 3) {
+        // The road alone, once driven: people walk along it too. With fresh live data a vehicle nobody
+        // sees is unlikely, though not impossible.
+        if (steps.size >= 3 && track.any { (it.speed ?: 0.0) > DRIVEN }) {
             val doubt = if (live) 0.03 else 1.0
             for ((option, score) in roads(steps, now)) weights += option to exp(score) * doubt
         }
@@ -254,6 +257,8 @@ class Recogniser(private val network: Network) {
         const val ELSEWHERE = 1 / (PI * 250 * 250)
         const val NONE_OF_THESE = 3.0
         const val STEP = 40.0
+        /** Metres a second that nobody walks. */
+        const val DRIVEN = 4.0
         /** Metres: how far a phone strays from the middle of the road it is on. */
         const val ROAD = 14.0
         const val BESIDE = 60.0

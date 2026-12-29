@@ -63,6 +63,9 @@ interface Voice {
     fun show(card: Card?)
 }
 
+/** What a server said, and what time it had when it said so, if it told. */
+class Answer(val text: String, val time: Long? = null)
+
 /** Everything the app needs from the phone it runs on. Android, iOS and the laptop each have one. */
 interface Phone {
     val access: StateFlow<LocationAccess>
@@ -79,7 +82,7 @@ interface Phone {
     /** The same file as a URL that the map engine can read directly, copied out of the app if need be. */
     suspend fun contentUrl(path: String): String
     /** The text behind an https address. Throws if there is no network. */
-    suspend fun fetch(url: String): String
+    suspend fun fetch(url: String): Answer
 
     fun read(key: String): String?
     fun write(key: String, value: String?)

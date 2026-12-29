@@ -22,9 +22,17 @@ final class RideTest: XCTestCase {
         return one
     }
 
-    /// A tap in the middle: Compose draws the button, so there is nothing for XCTest to scroll to.
-    private func tap(_ label: String) {
-        find(label).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+    /// A tap in the middle, once the button has come to rest: cards slide in, and Compose draws the
+    /// button, so XCTest does not wait for it.
+    private func tap(_ label: String, _ seconds: TimeInterval = 20) {
+        let button = find(label, seconds)
+        var frame = button.frame
+        for _ in 0..<20 {
+            sleep(1)
+            if button.frame == frame { break }
+            frame = button.frame
+        }
+        button.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
     }
 
     func testRide() {
@@ -35,9 +43,10 @@ final class RideTest: XCTestCase {
         shot("1-looking")
 
         // Moving along with the tram, the app must name its line by itself.
-        let start = find("Zacznij", 240)
+        _ = find("Zacznij", 240)
+        sleep(2)
         shot("2-found")
-        start.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        tap("Zacznij")
         sleep(3)
         shot("3-riding")
 
@@ -48,7 +57,7 @@ final class RideTest: XCTestCase {
         shot("4-story")
         let sheet = telling.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
         sheet.press(forDuration: 0.05, thenDragTo: sheet.withOffset(CGVector(dx: 0, dy: -420)))
-        sleep(2)
+        _ = find("Przed Tobą", 10)
         shot("5-text")
 
         // Locked in a pocket, then taken out again: the ride is still there.

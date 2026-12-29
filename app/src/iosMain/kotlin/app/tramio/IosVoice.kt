@@ -24,6 +24,8 @@ import platform.AVFAudio.AVAudioSessionRouteChangeReasonOldDeviceUnavailable
 import platform.AVFAudio.AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation
 import platform.AVFAudio.otherAudioPlaying
 import platform.AVFAudio.setActive
+import platform.CallKit.CXCall
+import platform.CallKit.CXCallObserver
 import platform.Foundation.NSNotificationCenter
 import platform.Foundation.NSNumber
 import platform.Foundation.NSOperationQueue
@@ -60,7 +62,13 @@ class IosVoice(private val root: String) : Voice {
     private var card: Card? = null
     private var riding = false
     private var overMusic = false
+    /** Set while music that began during the ride has the sound. */
+    private var yielded = false
+    private var waiting = Wait.NO
+    private var ticks = 0
     private var ticker: NSTimer? = null
+    private val calls = CXCallObserver()
+    private val calling get() = calls.calls.any { it is CXCall && !it.hasEnded }
     private val busy get() = clips.isNotEmpty()
 
     private val delegate = object : NSObject(), AVAudioPlayerDelegateProtocol {
@@ -71,11 +79,20 @@ class IosVoice(private val root: String) : Voice {
         val centre = NSNotificationCenter.defaultCenter
         centre.addObserverForName(AVAudioSessionInterruptionNotification, null, NSOperationQueue.mainQueue) { note ->
             val began = (note?.userInfo?.get(AVAudioSessionInterruptionTypeKey) as? NSNumber)?.unsignedIntegerValue == AVAudioSessionInterruptionTypeBegan
-            if (began) hold(true) else if (riding) hold(false)
+            if (began) {
+                // Music that the rider puts on between two stories: from now on speak over it.
+                if (riding && !busy && !calling) { yielded = !overMusic; mix() }
+                // What the rider has paused stays paused when this is over.
+                else hold(true, if (waiting != Wait.NO || !held) Wait.FOR_THE_END else Wait.NO)
+            } else if (riding) {
+                // The one moment when iOS gives the sound back to an app in a pocket.
+                if (yielded) { yielded = false; own() } else if (!overMusic) session.setActive(true, null)
+                if (waiting != Wait.NO) hold(false)
+            }
         }
         centre.addObserverForName(AVAudioSessionRouteChangeNotification, null, NSOperationQueue.mainQueue) { note ->
             val gone = (note?.userInfo?.get(AVAudioSessionRouteChangeReasonKey) as? NSNumber)?.unsignedIntegerValue == AVAudioSessionRouteChangeReasonOldDeviceUnavailable
-            if (gone && busy) hold(true)
+            if (gone) hold(true)
         }
         val remote = MPRemoteCommandCenter.sharedCommandCenter()
         remote.playCommand.addTargetWithHandler { hold(false); MPRemoteCommandHandlerStatusSuccess }
@@ -91,21 +108,43 @@ class IosVoice(private val root: String) : Voice {
         if (on == riding) return
         riding = on
         if (on) {
-            overMusic = session.otherAudioPlaying
-            val options = if (overMusic) AVAudioSessionCategoryOptionDuckOthers or AVAudioSessionCategoryOptionInterruptSpokenAudioAndMixWithOthers else 0uL
-            session.setCategory(AVAudioSessionCategoryPlayback, AVAudioSessionModeSpokenAudio, options, null)
-            if (!overMusic) session.setActive(true, null)
+            yielded = false
+            if (session.otherAudioPlaying) mix() else own()
         } else session.setActive(false, AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation, null)
+    }
+
+    /** The sound belongs to the ride, and the lock screen shows it. */
+    private fun own() {
+        overMusic = false
+        session.setCategory(AVAudioSessionCategoryPlayback, AVAudioSessionModeSpokenAudio, 0uL, null)
+        session.setActive(true, null)
+    }
+
+    /** The sound belongs to something else, and stories only lower it. */
+    private fun mix() {
+        overMusic = true
+        val options = AVAudioSessionCategoryOptionDuckOthers or AVAudioSessionCategoryOptionInterruptSpokenAudioAndMixWithOthers
+        session.setCategory(AVAudioSessionCategoryPlayback, AVAudioSessionModeSpokenAudio, options, null)
+    }
+
+    /** Starts or goes on. In a pocket iOS may refuse the sound for the app alone, but not together with others. */
+    private fun sound(): Boolean {
+        var active = session.setActive(true, null)
+        if (!active && !overMusic) { mix(); active = session.setActive(true, null) }
+        return active && player?.play() == true
     }
 
     override fun play(clips: List<Clip>) {
         this.clips = clips
         index = 0
         held = false
-        session.setActive(true, null)
+        waiting = Wait.NO
         open(0.0)
         ticker?.invalidate()
-        ticker = NSTimer.scheduledTimerWithTimeInterval(0.25, true) { publish() }
+        ticker = NSTimer.scheduledTimerWithTimeInterval(0.25, true) {
+            if (waiting == Wait.FOR_SOUND && !calling && ++ticks % 6 == 0) hold(false)
+            publish()
+        }
         show()
     }
 
@@ -115,8 +154,8 @@ class IosVoice(private val root: String) : Voice {
         player = AVAudioPlayer(NSURL.fileURLWithPath(root + clips[index].file), null).also {
             it.delegate = delegate
             it.currentTime = from
-            if (!held) it.play()
         }
+        if (!held && !sound()) hold(true, Wait.FOR_SOUND)
         publish()
     }
 
@@ -142,15 +181,19 @@ class IosVoice(private val root: String) : Voice {
         show()
     }
 
-    private fun hold(on: Boolean) {
+    /** Stops or lets go on, whoever asked for it. [wait]: go on by itself, and when. */
+    private fun hold(on: Boolean, wait: Wait = Wait.NO) {
+        if (!riding) return
+        if (on) player?.pause() else if (busy && !sound()) return hold(true, Wait.FOR_SOUND)
+        waiting = wait
         val changed = held != on
         held = on
-        if (on) player?.pause()
         if (changed) onHeld(on)
-        if (!on && busy) { session.setActive(true, null); player?.play() }
         publish()
         show()
     }
+
+    private enum class Wait { NO, FOR_THE_END, FOR_SOUND }
 
     override fun pause() = hold(true)
     override fun resume() = hold(false)

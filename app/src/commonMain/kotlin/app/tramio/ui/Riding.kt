@@ -24,8 +24,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -34,6 +36,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import app.tramio.core.ride.Cue
@@ -48,16 +51,18 @@ import kotlin.math.roundToInt
 private val Edge = 20.dp
 
 @Composable
-fun Riding(model: AppModel, ride: RideState, sheet: SheetState, measured: Modifier, bottom: Dp, onDetent: (Detent) -> Unit) = BoxWithConstraints(Modifier.fillMaxSize()) {
+fun Riding(model: AppModel, ride: RideState, sheet: SheetState, measured: Modifier, screen: Dp, bottom: Dp, onDetent: (Detent) -> Unit) = BoxWithConstraints(Modifier.fillMaxSize()) {
     val c = Tramio.colors
     val tint = c.of(ride.pattern.mode)
     val playback by model.phone.voice.playback.collectAsState()
     val cue = ride.speaking ?: ride.upcoming.firstOrNull()?.cue
     val open = sheet.progress(Detent.MINI, Detent.FIT)
     val pictured = cue?.story?.photo != null
-    val hero = if (pictured) (maxWidth - Edge * 2) * 0.62f else 0.dp
+    val hero = if (pictured) minOf((maxWidth - Edge * 2) * 0.62f, screen * 0.35f) else 0.dp
+    val list = rememberLazyListState()
+    LaunchedEffect(sheet.detent) { if (sheet.detent != Detent.TALL) list.animateScrollToItem(0) }
 
-    LazyColumn(Modifier.fillMaxSize().alpha(((open - 0.35f) / 0.65f).coerceIn(0f, 1f)), userScrollEnabled = sheet.detent == Detent.TALL, contentPadding = PaddingValues(bottom = bottom + 90.dp)) {
+    LazyColumn(Modifier.fillMaxSize().alpha(((open - 0.35f) / 0.65f).coerceIn(0f, 1f)), list, userScrollEnabled = sheet.detent == Detent.TALL, contentPadding = PaddingValues(bottom = bottom + 90.dp)) {
         item(key = "now") {
             Column(measured.fillMaxWidth().padding(top = if (pictured) 24.dp + hero else 8.dp, bottom = bottom + 14.dp)) {
                 Now(model, ride, cue, playback, tint, pictured)
@@ -70,6 +75,7 @@ fun Riding(model: AppModel, ride: RideState, sheet: SheetState, measured: Modifi
             }
             s.story.then?.let { old -> item(key = "then") { OldPhoto(old, tint, model) } }
         }
+        item(key = "end") { QuietButton(Tramio.text.endRide, Modifier.fillMaxWidth().padding(start = Edge, end = Edge, top = 24.dp)) { model.stopRide() } }
         val coming = if (ride.speaking == null) ride.upcoming.drop(1) else ride.upcoming
         if (coming.isNotEmpty()) {
             item(key = "coming") { Section(Tramio.text.comingUp) }
@@ -79,16 +85,17 @@ fun Riding(model: AppModel, ride: RideState, sheet: SheetState, measured: Modifi
             item(key = "told") { Section(Tramio.text.told) }
             items(ride.told.reversed(), key = { "t" + it.story.id }) { told -> ToldRow(told, model, tint) }
         }
-        item(key = "end") { QuietButton(Tramio.text.endRide, Modifier.fillMaxWidth().padding(horizontal = Edge, vertical = 26.dp)) { model.stopRide() } }
     }
 
     // One picture for both heights: it grows out of the small row as the sheet is pulled up.
     if (cue != null) {
         Box(
-            Modifier.offset(lerp(14.dp, Edge, open), lerp(15.dp, 24.dp, open)).size(lerp(52.dp, if (pictured) maxWidth - Edge * 2 else 52.dp, open), lerp(52.dp, if (pictured) hero else 52.dp, open))
+            // It scrolls away together with the text under it.
+            Modifier.offset { IntOffset(0, if (list.firstVisibleItemIndex == 0) -list.firstVisibleItemScrollOffset else -10_000) }
+                .offset(lerp(14.dp, Edge, open), lerp(15.dp, 24.dp, open)).size(lerp(52.dp, if (pictured) maxWidth - Edge * 2 else 52.dp, open), lerp(52.dp, if (pictured) hero else 52.dp, open))
                 .alpha(if (pictured) 1f else (1 - open * 2.5f).coerceAtLeast(0f))
                 .clip(Smooth(lerp(13.dp, 24.dp, open)))
-                .then(if (open < 0.5f) Modifier.press { onDetent(Detent.FIT) } else Modifier),
+                .then(if (open < 0.5f) Modifier.press(cue.story.name[model.language]) { onDetent(Detent.FIT) } else Modifier),
         ) {
             Crossfade(cue.story, animationSpec = tween(500)) { Picture(it.photo, tint, Modifier.fillMaxSize()) }
             if (pictured && open > 0.6f) Row(Modifier.align(Alignment.BottomStart).padding(12.dp).alpha((open - 0.6f) / 0.4f), Arrangement.spacedBy(6.dp)) { Tag(cue, ride, null) }
@@ -140,8 +147,8 @@ private fun Now(model: AppModel, ride: RideState, cue: Cue?, playback: Playback,
         Progress(playback, tint, Modifier.padding(start = Edge + 2.dp, end = Edge + 2.dp, top = 16.dp))
     }
     if (cue != null) Row(Modifier.fillMaxWidth().padding(top = 12.dp), Arrangement.spacedBy(26.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
-        RoundButton(Icons.Back, "−10 s", size = 50.dp, color = c.fill, raised = false, tint = if (speaking) c.ink else c.faint) { if (speaking) model.back() }
-        RoundButton(if (model.held) Icons.Play else Icons.Pause, if (model.held) t.start else "Pause", size = 70.dp, color = tint, tint = if (c.dark) Color(0xFF141418) else Color.White, raised = false) { model.toggle() }
+        RoundButton(Icons.Back, t.back, size = 50.dp, color = c.fill, raised = false, tint = if (speaking) c.ink else c.faint) { if (speaking) model.back() }
+        RoundButton(if (model.held) Icons.Play else Icons.Pause, if (model.held) t.resume else t.pause, size = 70.dp, color = tint, tint = if (c.dark) Color(0xFF141418) else Color.White, raised = false) { model.toggle() }
         RoundButton(Icons.Skip, t.nextStory, size = 50.dp, color = c.fill, raised = false) {
             if (speaking) model.skip() else ride.upcoming.firstOrNull()?.let { model.tell(it.story.id) }
         }
@@ -168,7 +175,7 @@ private fun MiniRow(model: AppModel, ride: RideState, cue: Cue?, playback: Playb
         else ride.upcoming.firstOrNull()?.let { "${t.nextStory}  ·  ${t.inMinutes(minutesTo(ride, it))}" } ?: t.lastStory
         Text(line, Tramio.type.label, Tramio.colors.soft, lines = 1)
     }
-    if (cue != null) RoundButton(if (model.held) Icons.Play else Icons.Pause, if (model.held) t.start else "Pause", size = 46.dp, color = Tramio.colors.fill, raised = false) { model.toggle() }
+    if (cue != null) RoundButton(if (model.held) Icons.Play else Icons.Pause, if (model.held) t.resume else t.pause, size = 46.dp, color = Tramio.colors.fill, raised = false) { model.toggle() }
 }
 
 @Composable
@@ -197,7 +204,7 @@ internal fun ToldRow(cue: Cue, model: AppModel, tint: Color) = Row(
 
 @Composable
 private fun PhotoCredit(p: Photo, model: AppModel) = Text(
-    "${p.caption[model.language]}. ${Tramio.text.photo} ${p.author}, ${p.licence}", Tramio.type.small, Tramio.colors.faint,
+    "${p.caption[model.language]}. ${Tramio.text.photo} ${p.author}, ${p.licence}", Tramio.type.small, Tramio.colors.soft,
     Modifier.press { model.phone.open(p.source) }.padding(start = Edge + 2.dp, end = Edge + 2.dp, top = 12.dp),
 )
 

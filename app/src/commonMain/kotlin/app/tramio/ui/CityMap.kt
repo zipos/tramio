@@ -89,7 +89,7 @@ fun interface MapStandIn { @Composable fun Draw(scene: Scene, view: View, insets
 val LocalMapStandIn = staticCompositionLocalOf<MapStandIn?> { null }
 
 @Composable
-fun CityMap(phone: Phone, scene: Scene, view: View, follow: Boolean, insets: PaddingValues, onTouched: () -> Unit, onStory: (Story) -> Unit, modifier: Modifier = Modifier) {
+fun CityMap(phone: Phone, scene: Scene, view: View, follow: Boolean, insets: PaddingValues, onTouched: () -> Unit, onStory: ((Story) -> Unit)?, modifier: Modifier = Modifier) {
     LocalMapStandIn.current?.let { still ->
         Box(modifier) { still.Draw(scene, view, insets) { place -> Pins(scene, onStory, view.bearing, place) } }
         return
@@ -176,7 +176,7 @@ internal fun geoJson(p: Pattern, from: Double, to: Double): String {
 
 /** Vehicles, stories and the rider, as ordinary Compose content pinned to the ground. */
 @Composable
-internal fun Pins(scene: Scene, onStory: (Story) -> Unit, bearing: Double, place: @Composable (Point) -> Modifier) {
+internal fun Pins(scene: Scene, onStory: ((Story) -> Unit)?, bearing: Double, place: @Composable (Point) -> Modifier) {
     val c = Tramio.colors
     for (v in scene.vehicles) key(v.id) {
         val at = gliding(v.at)
@@ -186,7 +186,7 @@ internal fun Pins(scene: Scene, onStory: (Story) -> Unit, bearing: Double, place
     for (s in scene.stories) key(s.id) {
         val at = remember(s) { LatLon(s.place.lat, s.place.lon).toPoint() }
         val current = s.id == scene.current?.id
-        Box(place(at)) { StoryPin(s, tint, current) { onStory(s) } }
+        Box(place(at)) { StoryPin(s, tint, current, onStory?.let { { it(s) } }) }
     }
     scene.me?.let { me -> Box(place(gliding(me, 1050))) { Me(scene.heading?.let { it - bearing }, scene.estimated) } }
 }
@@ -211,10 +211,10 @@ private fun VehiclePin(line: String, mode: Mode, mine: Boolean) {
 }
 
 @Composable
-private fun StoryPin(story: Story, tint: Color, current: Boolean, onClick: () -> Unit) {
+private fun StoryPin(story: Story, tint: Color, current: Boolean, onClick: (() -> Unit)?) {
     val size: Dp = if (current) 58.dp else 34.dp
     Box(
-        Modifier.press(story.name.pl, onClick = onClick).shadow(if (current) 14.dp else 5.dp, CircleShape)
+        (if (onClick != null) Modifier.press(story.name[Tramio.language], onClick = onClick) else Modifier).shadow(if (current) 14.dp else 5.dp, CircleShape)
             .background(if (current) tint else Tramio.colors.sheet, CircleShape).padding(if (current) 3.5.dp else 2.5.dp),
     ) { Picture(story.photo, tint, Modifier.size(size - 6.dp).clip(CircleShape)) }
 }

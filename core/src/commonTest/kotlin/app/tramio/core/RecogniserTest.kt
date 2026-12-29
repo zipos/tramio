@@ -50,6 +50,29 @@ class RecogniserTest {
         assertTrue(g.options.map { it.pattern.line }.containsAll(listOf("1", "2")))
     }
 
+    @Test fun aVehicleThatFellSilentIsForgotten() {
+        for (age in listOf(0, 100, 149, 151, 239, 241, 300, 4000)) {
+            val r = Recogniser(Sample.network)
+            r.onFix(Fix(Point(300.0, 0.0), NOON, 8.0, 0.0, null))
+            repeat(2) { r.onVehicles(listOf(seen(Sample.east, "silent", 300.0, NOON - age * 1000L)), NOON) }
+            assertTrue(r.guess(NOON).certainty != Certainty.SURE)
+            r.onVehicles(listOf(seen(Sample.east, "silent", 300.0, NOON - age * 1000L)), NOON + 241_000)
+            assertTrue(r.guess(NOON + 241_000).options.none { it.vehicle != null }, "seen $age s ago")
+        }
+    }
+
+    @Test fun walkingAlongTheStreetIsNotRiding() {
+        for (live in listOf(true, false)) {
+            val r = Recogniser(Sample.network)
+            for (i in 0..230) {
+                val now = NOON + i * 1000L
+                r.onFix(Fix(Point(300 + i * 1.4, 11.0), now, 8.0, 1.4, 90.0))
+                if (live && i % 8 == 0) r.onVehicles(emptyList(), now)
+                assertEquals(Certainty.LOOKING, r.guess(now).certainty, "after $i s on foot, live $live")
+            }
+        }
+    }
+
     @Test fun standingAtAStopProvesNothing() {
         val r = Recogniser(Sample.network)
         for (i in 0..120) {

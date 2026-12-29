@@ -21,6 +21,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
@@ -34,6 +35,7 @@ import app.tramio.core.network.Pattern
 import app.tramio.core.story.Language
 import app.tramio.model.AppModel
 import app.tramio.model.Stage
+import app.tramio.platform.Answer
 import app.tramio.platform.LocationAccess
 import app.tramio.ui.LocalMapStandIn
 import app.tramio.ui.MapStandIn
@@ -68,7 +70,7 @@ private const val HEIGHT = 915
 private const val DENSITY = 2f
 
 /** One picture: how to get the app into a state, then what to press. */
-private class Shot(val name: String, val dark: Boolean = false, val language: Language = Language.PL, val press: suspend Stage3.() -> Unit = {}, val setUp: suspend Stage3.() -> Unit)
+private class Shot(val name: String, val dark: Boolean = false, val language: Language = Language.PL, val small: Boolean = false, val press: suspend Stage3.() -> Unit = {}, val setUp: suspend Stage3.() -> Unit)
 
 /** The app on the bench: a model, a phone wound by hand and a scene to draw. */
 private class Stage3(val phone: LaptopPhone, val model: AppModel) {
@@ -86,9 +88,12 @@ private class Stage3(val phone: LaptopPhone, val model: AppModel) {
     }
 
     suspend fun drag(fromY: Float, toY: Float, x: Float = 200f) {
-        scene.sendPointerEvent(PointerEventType.Press, Offset(x * DENSITY, fromY * DENSITY)); frames(1)
-        repeat(12) { i -> scene.sendPointerEvent(PointerEventType.Move, Offset(x, fromY + (toY - fromY) * (i + 1) / 12) * DENSITY, timeMillis = nanos / 1_000_000 + 16); frames(1) }
-        scene.sendPointerEvent(PointerEventType.Release, Offset(x, toY) * DENSITY); settle()
+        // A finger: lists do not follow a mouse.
+        fun send(what: PointerEventType, y: Float) = scene.sendPointerEvent(what, Offset(x, y) * DENSITY, timeMillis = nanos / 1_000_000, type = PointerType.Touch)
+        send(PointerEventType.Press, fromY); frames(1)
+        repeat(12) { i -> send(PointerEventType.Move, fromY + (toY - fromY) * (i + 1) / 12); frames(1) }
+        repeat(4) { send(PointerEventType.Move, toY); frames(2) }
+        send(PointerEventType.Release, toY); settle()
     }
 
     fun second() { phone.clock += 1000; phone.voice.pass(1.0); model.tick() }
@@ -100,7 +105,7 @@ private class Stage3(val phone: LaptopPhone, val model: AppModel) {
     suspend fun drive(p: Pattern, from: Double, seconds: Int, live: Boolean) {
         model.onScreen(true)
         val begin = p.timeAt(from)
-        if (live) phone.network = { traffic(p, begin + (phone.clock - start) / 1000.0) }
+        if (live) phone.network = { Answer(traffic(p, begin + (phone.clock - start) / 1000.0)) }
         repeat(seconds) { i ->
             val along = p.alongAt(begin + i)
             model.onFix(Fix(p.path.at(along), phone.clock, 6.0, 8.0, p.path.headingAt(along)))
@@ -136,6 +141,14 @@ private val shots = listOf(
     Shot("riding-dark", dark = true) { ride("13", "Kawęczyńska", 420) },
     Shot("riding-mini", press = { drag(720f, 880f) }) { ride("716", "Piastów", 150) },
     Shot("riding-tall", press = { drag(720f, 160f) }) { ride("716", "Piastów", 150) },
+    Shot("riding-tall-scrolled", press = { drag(720f, 160f); drag(700f, 500f) }) { ride("180", "Wilanów", 700) },
+    Shot("riding-tall-back", press = { drag(720f, 160f); drag(700f, 300f); tap(206f, 18f) }) { ride("180", "Wilanów", 700) },
+    // Straight from the card: the sheet must grow to what the ride needs.
+    Shot("riding-begun", press = { tap(206f, 826f); repeat(90) { second() }; settle() }) { model.load(); drive(route("180", "Wilanów"), 11_000.0, 90, live = true) },
+    // The smallest phone with the largest text.
+    Shot("small-welcome", small = true) { phone.access.value = LocationAccess.NOT_ALLOWED; model.load() },
+    Shot("small-found", small = true) { model.load(); drive(route("13", "Kawęczyńska"), 900.0, 90, live = true) },
+    Shot("small-riding", small = true) { ride("180", "Wilanów", 700) },
     Shot("riding-quiet") { ride("716", "Piastów", 150, quiet = true) },
     Shot("riding-en", language = Language.EN) { ride("180", "Wilanów", 700) },
     Shot("ended") { ride("716", "Piastów", 600); model.stopRide() },
@@ -162,7 +175,7 @@ fun main(args: Array<String>): Unit = runBlocking {
         val bench = Stage3(phone, AppModel(phone, this))
         shot.setUp(bench)
         val still = Still(phone, maps)
-        bench.scene = ImageComposeScene((WIDTH * DENSITY).roundToInt(), (HEIGHT * DENSITY).roundToInt(), Density(DENSITY), coroutineContext) {
+        bench.scene = ImageComposeScene(((if (shot.small) 360 else WIDTH) * DENSITY).roundToInt(), ((if (shot.small) 640 else HEIGHT) * DENSITY).roundToInt(), Density(DENSITY, if (shot.small) 1.6f else 1f), coroutineContext) {
             CompositionLocalProvider(LocalMapStandIn provides still) { Root(bench.model, shot.dark) }
         }
         bench.settle()

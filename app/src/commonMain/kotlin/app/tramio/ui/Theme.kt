@@ -101,11 +101,13 @@ class Type(text: FontFamily, display: FontFamily) {
 private val LocalPalette = staticCompositionLocalOf { Light }
 private val LocalType = staticCompositionLocalOf<Type> { error("no theme") }
 private val LocalStrings = staticCompositionLocalOf { strings(Language.PL) }
+private val LocalLanguage = staticCompositionLocalOf { Language.PL }
 
 object Tramio {
     val colors: Palette @Composable @ReadOnlyComposable get() = LocalPalette.current
     val type: Type @Composable @ReadOnlyComposable get() = LocalType.current
     val text: Strings @Composable @ReadOnlyComposable get() = LocalStrings.current
+    val language: Language @Composable @ReadOnlyComposable get() = LocalLanguage.current
 }
 
 @Composable
@@ -120,6 +122,7 @@ fun TramioTheme(language: Language, dark: Boolean = isSystemInDarkTheme(), conte
         LocalPalette provides if (dark) Dark else Light,
         LocalType provides Type(text, display),
         LocalStrings provides strings(language),
+        LocalLanguage provides language,
         content = content,
     )
 }

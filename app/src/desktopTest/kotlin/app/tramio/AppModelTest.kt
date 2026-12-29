@@ -2,11 +2,13 @@ package app.tramio
 
 import app.tramio.core.Fix
 import app.tramio.core.geo.Point
+import app.tramio.core.geo.toLatLon
 import app.tramio.core.network.Pattern
 import app.tramio.core.recognise.Certainty
 import app.tramio.core.story.Language
 import app.tramio.model.AppModel
 import app.tramio.model.Stage
+import app.tramio.platform.Answer
 import app.tramio.platform.LocationAccess
 import app.tramio.platform.Watch
 import java.io.File
@@ -16,8 +18,13 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 
 /** The whole app without a screen: the real content, a phone wound by hand. */
 class AppModelTest {
@@ -76,7 +83,7 @@ class AppModelTest {
         drive(p, 20.0, 200)
         assertTrue(model.certainty != Certainty.LOOKING)
         // Several lines share this road, and without live data the timetable cannot say which one came.
-        val offer = assertNotNull(model.offers.find { "716" in it.lines }, "offers ${model.offers.map { it.lines }}")
+        val offer = assertNotNull(model.offers.find { it.pattern.line == "716" }, "offers ${model.offers.map { it.pattern.line }}")
         model.begin(offer)
         drive(offer.pattern, 220.0, 900)
         assertTrue(phone.voice.played.size >= 5, "told ${phone.voice.played}")
@@ -118,6 +125,78 @@ class AppModelTest {
         assertEquals(1, phone.voice.played.size, "nothing new while on hold")
         model.toggle()
         assertTrue("dropped ${phone.voice.played.single().last().split('/')[1]}" in phone.logged, "its place is long gone")
+    }
+
+    private fun feed(p: Pattern, along: Double, time: Long, now: Long = time): Answer {
+        val at = p.path.at(along).toLatLon()
+        return Answer("""{"positions":[{"vehicle":{"id":"9415","type":"3","agency":"0"},"routeName":"${p.line}","location":[${at.lon},${at.lat}],"timestamp":$time,"headsign":"${p.headsign}"}]}""", now)
+    }
+
+    /** Lets a request that a tick has started come back. */
+    private suspend fun Bench.seconds(n: Int, at: Point) = repeat(n) { second(); model.onFix(Fix(at, phone.clock, 7.0, 0.0, null)); delay(4) }
+
+    @Test fun vehiclesLeaveTheMapWhenTheNetworkDoes() = bench {
+        val p = route("716", "Piast")
+        phone.network = { feed(p, 100.0, phone.clock) }
+        model.onScreen(true)
+        seconds(20, p.path.at(90.0))
+        assertEquals(1, model.vehicles.size)
+        phone.network = { throw java.io.IOException("no network") }
+        seconds(12, p.path.at(90.0))
+        assertEquals(1, model.vehicles.size, "one missed answer is nothing")
+        seconds(30, p.path.at(90.0))
+        assertEquals(emptyList(), model.vehicles)
+        assertFalse(model.online)
+    }
+
+    @Test fun aPhoneWithAWrongClockStillSeesWhoMovesWithIt() = bench {
+        val p = route("716", "Piast")
+        // The phone is five minutes fast. The city's clock is right.
+        var along = 300.0
+        phone.network = { feed(p, along, phone.clock - 302_000, phone.clock - 300_000) }
+        model.onScreen(true)
+        repeat(60) {
+            second()
+            along += 10
+            model.onFix(Fix(p.path.at(along), phone.clock, 7.0, 10.0, p.path.headingAt(along)))
+            delay(4)
+        }
+        assertTrue(kotlin.math.abs(phone.clock - model.vehicles.single().time) < 12_000, "by the clock of the phone")
+        assertEquals("716", assertNotNull(model.offers.firstOrNull()).pattern.line)
+        assertNotNull(model.offers.first().option.vehicle)
+    }
+
+    @Test fun asksAgainWhenLocationIsTakenAway() = runBlocking(Dispatchers.Default.limitedParallelism(1)) {
+        val phone = LaptopPhone(File(System.getProperty("content"))).apply { clock = 1_798_540_200_000 }
+        val life = CoroutineScope(coroutineContext + Job())
+        val model = AppModel(phone, life).also { it.start() }
+        withTimeout(20_000) { while (model.stage != Stage.LOOKING) delay(20) }
+        phone.access.value = LocationAccess.NOT_ALLOWED
+        withTimeout(2000) { while (model.stage != Stage.WELCOME) delay(20) }
+        phone.access.value = LocationAccess.ALLOWED
+        withTimeout(2000) { while (model.stage != Stage.LOOKING) delay(20) }
+        life.cancel()
+    }
+
+    @Test fun theStoryBeingToldDoesNotStartAgain() = bench {
+        val p = route("13", "Kaw")
+        model.rehearse(p, p.alongAt(model.stories(p).first().start - 3))
+        repeat(12) { second() }
+        val id = assertNotNull(model.ride?.speaking).story.id
+        model.tell(id)
+        assertEquals(1, phone.voice.played.size)
+        model.stopRide()
+        assertEquals(listOf(id), assertNotNull(model.ride).told.map { it.story.id })
+    }
+
+    @Test fun aTrialRideWaitsWhileThePhoneSleeps() = bench {
+        val p = route("13", "Kaw")
+        model.rehearse(p, 0.0)
+        repeat(20) { second() }
+        val along = assertNotNull(model.ride?.along)
+        phone.clock += 600_000
+        second()
+        assertTrue(assertNotNull(model.ride?.along) < along + 60)
     }
 
     @Test fun aStoryFromTheListComesAtOnce() = bench {
