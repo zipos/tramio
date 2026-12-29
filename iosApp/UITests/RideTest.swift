@@ -99,8 +99,8 @@ final class RideTest: XCTestCase {
         XCUIDevice.shared.press(.home)
         sleep(20)
         app.activate()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 30), "the app did not come back")
         sleep(3)
         shot("6-back")
-        XCTAssertEqual(app.state, .runningForeground)
     }
 }
