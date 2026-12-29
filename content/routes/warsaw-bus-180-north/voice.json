@@ -37,7 +37,7 @@
   },
   "poi-brzeska:en": {
     "label": "Supertonic 3",
-    "seconds": 27.3,
+    "seconds": 27.2,
     "text": "d61076b331042407",
     "voice": "supertonic-3/M2"
   },
@@ -103,7 +103,7 @@
   },
   "poi-fortepian-chopina:pl": {
     "label": "Supertonic 3",
-    "seconds": 30.0,
+    "seconds": 29.9,
     "text": "a3cdc487d0521132",
     "voice": "supertonic-3/M2"
   },
@@ -427,13 +427,13 @@
   },
   "poi-swiety-jan:pl": {
     "label": "Supertonic 3",
-    "seconds": 28.5,
+    "seconds": 28.3,
     "text": "769e9e7f623f18b0",
     "voice": "supertonic-3/M2"
   },
   "poi-teatr-wielki:en": {
     "label": "Supertonic 3",
-    "seconds": 25.7,
+    "seconds": 25.8,
     "text": "938db12340e63886",
     "voice": "supertonic-3/M2"
   },
@@ -463,13 +463,13 @@
   },
   "poi-uniwersus:pl": {
     "label": "Supertonic 3",
-    "seconds": 29.5,
+    "seconds": 29.3,
     "text": "1a415dde2f439e10",
     "voice": "supertonic-3/M2"
   },
   "poi-wilanow:en": {
     "label": "Supertonic 3",
-    "seconds": 23.2,
+    "seconds": 23.1,
     "text": "cd6ba76f21b00eb3",
     "voice": "supertonic-3/M2"
   },

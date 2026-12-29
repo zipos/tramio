@@ -175,7 +175,7 @@
   },
   "poi-nowy-swiat:pl": {
     "label": "Supertonic 3",
-    "seconds": 27.0,
+    "seconds": 27.1,
     "text": "35e0f1f999ee8b1e",
     "voice": "supertonic-3/M2"
   },
@@ -193,7 +193,7 @@
   },
   "poi-pawiak:en": {
     "label": "Supertonic 3",
-    "seconds": 28.1,
+    "seconds": 28.2,
     "text": "a3e2208ffe9d1897",
     "voice": "supertonic-3/M2"
   },
@@ -343,7 +343,7 @@
   },
   "poi-teatr-wielki:pl": {
     "label": "Supertonic 3",
-    "seconds": 26.6,
+    "seconds": 26.7,
     "text": "a1938d9d1be98484",
     "voice": "supertonic-3/M2"
   },
@@ -367,7 +367,7 @@
   },
   "poi-wilanow:pl": {
     "label": "Supertonic 3",
-    "seconds": 26.5,
+    "seconds": 26.4,
     "text": "b436e63bbdefa11c",
     "voice": "supertonic-3/M2"
   },

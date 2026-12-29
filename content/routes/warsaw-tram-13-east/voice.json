@@ -1,7 +1,7 @@
 {
   "poi-bazar-rozyckiego:en": {
     "label": "Supertonic 3",
-    "seconds": 28.5,
+    "seconds": 28.4,
     "text": "63f76395796ddcc3",
     "voice": "supertonic-3/M2"
   },
@@ -79,13 +79,13 @@
   },
   "poi-jamnik:pl": {
     "label": "Supertonic 3",
-    "seconds": 27.6,
+    "seconds": 27.5,
     "text": "474b638682a3bfe1",
     "voice": "supertonic-3/M2"
   },
   "poi-kaweczynska:en": {
     "label": "Supertonic 3",
-    "seconds": 28.7,
+    "seconds": 28.6,
     "text": "4e6953079840e052",
     "voice": "supertonic-3/M2"
   },

@@ -134,6 +134,18 @@ def tap(pattern: str, timeout: float = 20, optional: bool = False) -> bool:
     return True
 
 
+def tap_until_gone(pattern: str, timeout: float = 20, optional: bool = False) -> None:
+    """Android ignores a tap on a dialog that is still sliding in."""
+    if not tap(pattern, timeout, optional):
+        return
+    for _ in range(5):
+        time.sleep(1.5)
+        screen = nodes()  # empty when the screen could not be read
+        if screen and not any(re.fullmatch(pattern, n.get("resource-id", "")) for n in screen):
+            return
+        tap(pattern, 1, optional=True)
+
+
 def stop_if_crashed() -> None:
     """Later steps only time out once the app is gone, so say why at once."""
     if crashed():
@@ -247,8 +259,8 @@ def preview(pois: list[str]) -> None:
 
 def allow_permissions() -> None:
     controller = "com.android.permissioncontroller:id/permission_allow"
-    tap(f"{controller}_foreground_only_button", 20)
-    tap(f"{controller}_button", 10, optional=True)
+    tap_until_gone(f"{controller}_foreground_only_button", 20)
+    tap_until_gone(f"{controller}_button", 10, optional=True)
 
 
 def set_location(on: bool) -> None:

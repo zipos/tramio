@@ -43,7 +43,7 @@
   },
   "poi-karczmy:pl": {
     "label": "Supertonic 3",
-    "seconds": 26.4,
+    "seconds": 26.7,
     "text": "cdf574f4e5a28770",
     "voice": "supertonic-3/M2"
   },
@@ -61,7 +61,7 @@
   },
   "poi-szosa-e30:en": {
     "label": "Supertonic 3",
-    "seconds": 25.5,
+    "seconds": 25.3,
     "text": "84bd8d32047ce5c4",
     "voice": "supertonic-3/M2"
   },

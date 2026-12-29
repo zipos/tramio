@@ -43,7 +43,7 @@
   },
   "poi-cmentarz-powstancow:pl": {
     "label": "Supertonic 3",
-    "seconds": 34.2,
+    "seconds": 34.3,
     "text": "a7b62ae79dc9c151",
     "voice": "supertonic-3/M2"
   },
@@ -223,7 +223,7 @@
   },
   "poi-twarda-28:pl": {
     "label": "Supertonic 3",
-    "seconds": 31.1,
+    "seconds": 31.0,
     "text": "748277fa2a55af5b",
     "voice": "supertonic-3/M2"
   },
