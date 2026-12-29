@@ -226,3 +226,35 @@ jobs:
         with:
           name: iphone-log
           path: iosApp/build.log
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: [check, android, ride, ios, iphone]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/download-artifact@v4
+        with: { name: apk-arm64-v8a, path: out }
+      - uses: actions/download-artifact@v4
+        with: { name: ipa, path: out }
+      - name: Publish both apps
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          ls -la out
+          test -s "out/Tramio-$version-arm64-v8a.apk" && test -s "out/Tramio-$version.ipa"
+          gh release create "$GITHUB_REF_NAME" --verify-tag --prerelease --title "Tramio $version" \
+            --notes-file "docs/releases/$version.md" out/*
+      - name: Tell AltStore
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          python3 tooling/altstore.py "out/Tramio-$version.ipa" "docs/releases/$version.md"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "chore: AltStore gets $version" altstore.json
+          git push

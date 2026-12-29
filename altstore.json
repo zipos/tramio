@@ -1,0 +1,23 @@
+{
+  "name": "Tramio",
+  "subtitle": "Test builds of Tramio",
+  "website": "https://github.com/zipos/tramio",
+  "iconURL": "https://raw.githubusercontent.com/zipos/tramio/main/iosApp/Resources/Assets.xcassets/AppIcon.appiconset/icon.png",
+  "apps": [
+    {
+      "name": "Tramio",
+      "bundleIdentifier": "app.tramio",
+      "developerName": "zipos",
+      "subtitle": "Stories about what is outside the window of Warsaw's buses and trams",
+      "localizedDescription": "Tramio recognises the bus or tram you are riding in Warsaw and tells short stories about the places you pass, in Polish or English, also with the screen locked.\n\nA test build for its author and friends. Data: zbiorkom.live. Map: © OpenStreetMap.",
+      "iconURL": "https://raw.githubusercontent.com/zipos/tramio/main/iosApp/Resources/Assets.xcassets/AppIcon.appiconset/icon.png",
+      "category": "other",
+      "versions": [],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    }
+  ],
+  "news": []
+}

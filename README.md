@@ -14,7 +14,7 @@ Tramio turns ordinary city buses and trams into GPS-narrated audio tours, offlin
 ![iOS 15.5 and later](https://img.shields.io/badge/iOS-15.5%2B-000000?logo=apple&logoColor=white)
 ![Offline first](https://img.shields.io/badge/offline-first-2ea44f)
 
-[How it thinks](#how-it-thinks) · [How a story sounds](docs/stories.md) · [Platform plan](docs/platform-plan.md) · [The first version](https://github.com/zipos/tramio/tree/mvp)
+[Install](#install) · [How it thinks](#how-it-thinks) · [How a story sounds](docs/stories.md) · [Platform plan](docs/platform-plan.md) · [The first version](https://github.com/zipos/tramio/tree/mvp)
 
 </div>
 
@@ -22,7 +22,18 @@ Tramio turns ordinary city buses and trams into GPS-narrated audio tours, offlin
 
 You board a real tram or bus in Warsaw. The app works out which one it is, you confirm with one tap and put the phone away. When something worth knowing comes up outside the window, a voice tells you about it in a few sentences, in Polish or English, also with the screen locked. Then it is quiet again.
 
-> A private project for its author and friends: no release, no download. Before there is one, its author has to talk to the people behind the live data (see [Data and licences](#data-and-licences)). The code is open under strong copyleft, **[AGPL-3.0-or-later](LICENSE)**.
+> Test builds for its author and friends, numbered 0.x. Before there is more than that, its author has to talk to the people behind the live data (see [Data and licences](#data-and-licences)). The code is open under strong copyleft, **[AGPL-3.0-or-later](LICENSE)**.
+
+## Install
+
+Both apps are on the [releases page](https://github.com/zipos/tramio/releases), marked as pre-releases. Neither is in a store.
+
+| Phone                      | With                                                                                                                                                | Updates                               |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| Android 10 and later       | **[Obtainium](docs/install.md#android-with-obtainium)**: add `https://github.com/zipos/tramio` and switch on “Include prereleases”                   | By itself                             |
+| iPhone, iOS 15.5 and later | **[AltStore](docs/install.md#iphone-with-altstore)**, or [iloader](docs/install.md#iphone-with-iloader-while-altstore-is-broken) while its sign-in is broken | From a computer, renewed every 7 days |
+
+[The guide](docs/install.md) has every step, and what to remove first if you had an older build.
 
 ## Why this is interesting
 
@@ -74,8 +85,8 @@ Most “tour apps” are map pins plus a media player. Tramio has no list of tou
 | `iosApp`     | The iOS project (made by xcodegen) and its ride in the simulator.                                                                                             |
 | `tools`      | Runs on a laptop: imports the timetable, assembles the content, simulates rides all over the city.                                                            |
 | `content`    | The network, the stories (texts with sources, recordings, photos) and the [offline map](content/map/README.md).                                               |
-| `tooling`    | Recording the stories and the positions of real buses, and a ride on an Android emulator.                                                                     |
-| `docs`       | [How a story sounds](docs/stories.md), [places to add](docs/next-places.md), the [platform plan](docs/platform-plan.md), [city packs](docs/city-packs.md), licences. |
+| `tooling`    | Recording the stories and the positions of real buses, a ride on an Android emulator, and the entry for AltStore.                                              |
+| `docs`       | [Installing](docs/install.md), [How a story sounds](docs/stories.md), [places to add](docs/next-places.md), the [platform plan](docs/platform-plan.md), [city packs](docs/city-packs.md), licences. |
 | `design`     | Logo prototypes.                                                                                                                                              |
 
 **Two looks.** The screens, their order and their words are the same on every phone. How they look, move and answer a finger is behind one interface, [`Look`](app/src/commonMain/kotlin/app/tramio/ui/Look.kt): `AppleLook` on an iPhone, `MaterialLook` (Material 3 Expressive, in the colours of the rider's wallpaper) on Android. Lines keep the city's own colours in both: trams, fast and express buses are red, ordinary buses purple, suburban ones green, local ones blue and night buses black.
@@ -84,7 +95,7 @@ Most “tour apps” are map pins plus a media player. Tramio has no list of tou
 
 **Works:** recognising your line, a whole ride with the screen off, calls and headphone buttons, topics and the slider, both looks, offline map. Every push to `main` runs the tests, builds both apps, rides bus 716 on two Android emulators and tram 13 in the iPhone simulator.
 
-**Does not, or not yet:** the iPhone app has only ever run in the simulator. The voice is synthetic, and the app says so. The facts were checked against the sources named in each file by a machine, not by a person. More than half of the stories are in the centre, so on every second ride of 25 minutes across the city there is nothing to hear yet. It is one city, built into the app, and its timetable covers about a month: rides keep working after that, but offline recognition gets worse and diversions go out of date. The plan is to [download cities as packs](docs/city-packs.md).
+**Does not, or not yet:** the iPhone app has only ever run in the simulator, and its builds are not signed: AltStore or iloader does that. The voice is synthetic, and the app says so. The facts were checked against the sources named in each file by a machine, not by a person. More than half of the stories are in the centre, so on every second ride of 25 minutes across the city there is nothing to hear yet. It is one city, built into the app, and its timetable covers about a month: rides keep working after that, but offline recognition gets worse and diversions go out of date. The plan is to [download cities as packs](docs/city-packs.md).
 
 ## Quick start
 
@@ -132,6 +143,16 @@ uvx --from graphifyy graphify callers Ride.onFix   # who calls it, with file and
 ```
 
 Its Kotlin parser does not know all of today's Kotlin: `Programme`, `AppModel`, `CityMap`, `Pages` and a few more are read only in part, so a missing link there means nothing.
+
+### A release
+
+Set the version in [`version.xcconfig`](version.xcconfig), write `docs/releases/<version>.md`, and push a tag:
+
+```sh
+git tag v0.1.0 && git push origin v0.1.0
+```
+
+The tag goes through the same tests and rides as every push. When all of them are green, both apps are published as a pre-release, and [`altstore.json`](altstore.json) tells AltStore. That file must stay where it is: phones ask for it by its address.
 
 ## Data and licences
 
