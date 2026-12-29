@@ -14,3 +14,4 @@ __pycache__/
 iosApp/*.xcodeproj/
 iosApp/Info.plist
 iosApp/build/
+graphify-out/

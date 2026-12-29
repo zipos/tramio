@@ -46,6 +46,17 @@ cd iosApp && xcodegen generate && open Tramio.xcodeproj
 
 Every push to `kotlin` runs the tests, builds both apps, rides bus 716 on two Android emulators with the screen off, a phone call and a press on the headphones' button, and rides tram 13 in the iPhone simulator. The APKs and the screenshots are kept with each [run](https://github.com/zipos/tramio/actions).
 
+### A map of the code
+
+[Graphify](https://github.com/Graphify-Labs/graphify) draws which part of the code uses which, and answers questions about it. It is not part of the build and changes nothing here:
+
+```sh
+uvx --from graphifyy graphify update .             # writes graphify-out/, with graph.html to look at
+uvx --from graphifyy graphify callers Ride.onFix  # who calls it, with file and line
+```
+
+This runs on your machine without an AI model. Its Kotlin parser does not know all of today's Kotlin: `Programme`, `AppModel`, `CityMap`, `Pages` and a few more are read only in part, so a missing link there means nothing.
+
 ### Two looks
 
 The screens, their order and their words are the same on every phone. How they look, move and answer a finger is behind one interface, [`Look`](app/src/commonMain/kotlin/app/tramio/ui/Look.kt): `AppleLook` on an iPhone, `MaterialLook` (Material 3 Expressive, in the colours of the rider's wallpaper) on Android. Lines keep the city's own colours in both: trams, fast and express buses are red, ordinary buses purple, suburban ones green, local ones blue and night buses black.
