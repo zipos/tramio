@@ -106,7 +106,7 @@ const styles = StyleSheet.create({
   disabled: { opacity: 0.45 },
   buttonText: { fontSize: 17, fontWeight: '600', textAlign: 'center' },
   compactText: { fontSize: 15 },
-  badge: { borderRadius: 8, paddingHorizontal: 10, paddingVertical: 5, alignSelf: 'flex-start' },
+  badge: { borderRadius: 8, paddingHorizontal: 10, paddingVertical: 5 },
   badgeText: { fontSize: 15, fontWeight: '700', letterSpacing: 0.3 },
   notice: { borderRadius: 12, padding: 12, gap: 10 },
   noticeText: { fontSize: 14, lineHeight: 20 },

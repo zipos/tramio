@@ -282,6 +282,33 @@ describe('TourRuntime — a simulated ride', () => {
     expect(audio.played).toContain(ALL[2]);
   });
 
+  it('drops a story that a call kept from starting until its place was gone', async () => {
+    await startRide(CONFIG, 900);
+    audio.frozen = true; // the call has the sound
+    await drive(1180);
+    expect(playing(runtime.getState())).toBe('p1200');
+    audio.callbacks?.onInterrupted?.('call');
+    await drive(1580);
+    expect(playing(runtime.getState())).toBe('p1200');
+    await drive(1640);
+    expect(playing(runtime.getState())).toBeNull();
+    audio.frozen = false;
+    await drive(2640);
+    expect(playing(runtime.getState())).toBe('p2600');
+  });
+
+  it('tells a place that went by while GPS was silent', async () => {
+    await startRide(CONFIG, 900);
+    await drive(1100);
+    alongM = 1320; // 20 s without a fix
+    await advance(20);
+    await drive(1370);
+    expect(audio.played).toEqual([ALL[2]]);
+    await wait(SEGMENT_SEC + 5);
+    await drive(1500);
+    expect(audio.played).toHaveLength(1);
+  });
+
   it('does not wait for a call for ever', async () => {
     await startRide();
     await drive(130);

@@ -36,7 +36,12 @@ import type {
   TourSession,
   TourState,
 } from '../../../engine/src';
-import { INITIAL_STATE, reduce, projectOnRoute } from '../../../engine/src';
+import {
+  INITIAL_STATE,
+  MAX_QUEUED_TRIGGER_DISTANCE_M,
+  reduce,
+  projectOnRoute,
+} from '../../../engine/src';
 import { LocationAdapter, type LocationDeliveryStatus } from './locationAdapter';
 import { DEFAULT_PLAYBACK_SPEED, type PlaybackSpeed } from './playbackSpeed';
 import { configureTourAudioSession, releaseTourAudioSession } from './audioSession';
@@ -1086,6 +1091,18 @@ export class TourRuntime {
     this.dispatch({ kind: 'AudioFinished', segmentId });
   }
 
+  /** A story the call has not let begin, whose place is out of sight by now. */
+  private leftBehind(): boolean {
+    const session = this.getSession();
+    const poiId = session?.playing?.poiId;
+    const hereM = session?.lastAccepted?.alongRouteM;
+    const place = this.config?.geofences.find((g) => g.poiId === poiId)?.geometry;
+    if (!this.config || hereM === undefined || place?.kind !== 'circle') return false;
+    if ((this.audioPort?.getStatus().positionSec ?? 0) > 0) return false;
+    const placeM = projectOnRoute(this.config.route, place.center).alongRouteM;
+    return hereM - placeM > MAX_QUEUED_TRIGGER_DISTANCE_M;
+  }
+
   private checkAudioStall(): void {
     const playing = this.getPlayingSegment();
     if ((!playing && !this.replaying) || !this.activeSourceIsAudio || !this.audioPort) return;
@@ -1095,8 +1112,9 @@ export class TourRuntime {
     };
     const now = Date.now();
     if (this.interruption) {
-      const limitMs = this.interruption.kind === 'call' ? CALL_LIMIT_MS : AUDIO_STALL_MS;
-      if (now - this.interruption.atMs >= limitMs) giveUp();
+      const call = this.interruption.kind === 'call';
+      const limitMs = call ? CALL_LIMIT_MS : AUDIO_STALL_MS;
+      if (now - this.interruption.atMs >= limitMs || (call && this.leftBehind())) giveUp();
       return;
     }
     if (this.paused) return;

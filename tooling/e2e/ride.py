@@ -6,10 +6,10 @@
 Installs the release APK, checks a preview, then starts a live ride through the
 real permission dialogs, feeds GPS fixes along the route and turns the screen
 off. On the way a phone call comes in, and later the rider presses pause on the
-headphones for a while. At the terminus the rider starts the way back. The app
-reports what it does as `[tramio] event {json}` lines in logcat. Fails unless
-every story plays, in order, with the screen off, and nothing is told during the
-call or the pause.
+headphones for a while. At the terminus the rider starts the way back while
+talking on the phone. The app reports what it does as `[tramio] event {json}`
+lines in logcat. Fails unless every story plays, in order, with the screen off,
+and nothing is told during the calls or the pause.
 
 Google's "Location Accuracy" dialog opens after the start. On Android 17 the
 rider accepts it. On Android 16 location is off to begin with, the rider leaves
@@ -202,9 +202,10 @@ class Vehicle:
         a, b = self.line[i - 1], self.line[i]
         return [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]
 
-    def report(self, along: float, speed: float) -> None:
+    def report(self, along: float, speed: float, aside: float = 0) -> None:
+        """A GPS fix at that point of the line, or some metres north of it."""
         lat, lon = self.at(along)
-        lat += random.gauss(0, 3) / 111_320
+        lat += (aside + random.gauss(0, 3)) / 111_320
         lon += random.gauss(0, 3) / 68_000
         knots = speed * 1.944
         adb("emu", "geo", "fix", f"{lon:.7f}", f"{lat:.7f}", "110", "9", f"{knots:.1f}")
@@ -383,10 +384,14 @@ def ride(pois: list[str], vehicle: Vehicle) -> None:
 
 
 def ride_back(pois: list[str], vehicle: Vehicle) -> None:
-    """The way home, in the same app session: the service has to start a second time."""
+    """The way home, in the same app session: the service has to start a second time.
+
+    The rider is on the phone when the bus leaves. The first story cannot start, and
+    its place is out of sight by the end of the call, so the second one is told.
+    """
     say("The way back")
     tap("ended-home")
-    vehicle.report(0, 0)
+    vehicle.report(0, 0, aside=150)
     check(scroll_to(f"route-{BACK}"), "the way back is listed")
     tap(f"route-{BACK}")
     mark = len(events)
@@ -395,12 +400,32 @@ def ride_back(pois: list[str], vehicle: Vehicle) -> None:
         wait_for("background", mark, 30, mode="background") is not None,
         "the location service runs again",
     )
+    for _ in range(3):
+        vehicle.report(0, 0, aside=150)
+        time.sleep(1)
+    adb("emu", "gsm", "call", "5551234")
     time.sleep(2)
+    adb("emu", "gsm", "accept", "5551234")
+    say("a call begins before the first story")
     screen_off()
     check(holds_wake_lock(), "the way back holds a wake lock")
-    told = lambda: [e["segment"].split(":")[0] for e in events[mark:] if e["event"] == "done"]
-    vehicle.drive(lambda along: None, until=lambda: len(told()) >= 2)
-    check(told()[:2] == pois[:2], f"the way back tells its first stories ({told()[:2]})")
+    hung_up = []
+
+    def names(kind: str) -> list[str]:
+        return [e["segment"].split(":")[0] for e in events[mark:] if e["event"] == kind]
+
+    def tick(along: float) -> None:
+        if along > 480 and not hung_up:
+            check(names("play")[:1] == pois[:1], "the first story comes up during the call")
+            check(not names("done"), "nothing is told during that call")
+            adb("emu", "gsm", "cancel", "5551234")
+            hung_up.append(len(events))
+            say("the call ends")
+
+    vehicle.drive(tick, until=lambda: len(names("done")) >= 2)
+    check(names("stalled") == pois[:1], "the story of a place out of sight is dropped")
+    told = names("done")
+    check(told[:2] == pois[1:3], f"the way back goes on with the next stories ({told[:2]})")
 
 
 def stories(route_id: str) -> list[str]:

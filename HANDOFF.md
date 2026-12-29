@@ -187,6 +187,8 @@ Each of these was a way for a locked phone to go silent.
 6. **Tracking never waits for Google's "Location Accuracy" dialog.** The service
    starts first and the dialog comes last, so a rider may lock the phone without
    answering. If location is off, the app says so and picks up once it is on.
+7. **A GPS gap does not swallow a story.** After 5 s or more without a fix, the
+   pipeline tells the last place that went by, if it is at most 250 m behind.
 
 `tooling/e2e/ride.py` checks all of this on an emulator with the screen off.
 

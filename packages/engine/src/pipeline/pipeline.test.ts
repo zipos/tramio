@@ -9,6 +9,7 @@
 
 import {
   MAX_ACCURACY_M,
+  MAX_CATCH_UP_M,
   MAX_SPEED_MPS,
   SMOOTH_WINDOW,
   initialPipelineState,
@@ -328,5 +329,63 @@ describe('FIX 1: pipeline step rejects out-of-order timestamps with large displa
     // Window unchanged
     expect(r1.nextState.smoothingWindow).toHaveLength(1);
     expect(r1.nextState.smoothingWindow[0]).toEqual([51.0, 17.005]);
+  });
+});
+
+describe('a place passed while GPS was silent', () => {
+  const M_PER_DEG = 111_320 * Math.cos((51 * Math.PI) / 180);
+  const at = (alongM: number, offM = 0): LatLng => [51 + offM / 111_320, 17 + alongM / M_PER_DEG];
+  const place = (poiId: string, alongM: number): Geofence => ({
+    poiId,
+    geometry: { kind: 'circle', center: at(alongM), radiusMeters: 80 },
+    dwellSec: 3,
+    priority: 50,
+    authorIndex: 0,
+  });
+
+  /** One fix a second at 11 m/s from `fromM`, silent between the two ends of `gap`. */
+  function ride(
+    places: Geofence[],
+    gap: [number, number],
+    { toM = gap[1] + 60, offM = 0, consumed = new Set<string>() } = {},
+  ): Array<{ poiId: string; atM: number }> {
+    let state = initialPipelineState([at(0), at(1400)], places, consumed);
+    const fired: Array<{ poiId: string; atM: number }> = [];
+    for (let m = 100, ts = 0; m <= toM; m += 11, ts += 1000) {
+      if (m > gap[0] && m < gap[1]) continue;
+      const out = expectAccepted(step(state, rawAt(ts, at(m, offM)), ts));
+      state = out.nextState;
+      if (out.fire !== undefined) {
+        fired.push({ poiId: out.fire, atM: m });
+        state = { ...state, consumed: new Set([...state.consumed, out.fire]) };
+      }
+    }
+    return fired;
+  }
+
+  it('is told once new fixes fill the smoothing window', () => {
+    const fired = ride([place('a', 500)], [400, 620]);
+    expect(fired.map((f) => f.poiId)).toEqual(['a']);
+    expect(fired[0]!.atM).toBeLessThan(500 + MAX_CATCH_UP_M);
+  });
+
+  it('is the last one when several went by', () => {
+    expect(ride([place('a', 450), place('b', 610)], [350, 720])).toHaveLength(1);
+    expect(ride([place('a', 450), place('b', 610)], [350, 720])[0]!.poiId).toBe('b');
+  });
+
+  it('stays untold when it is too far behind', () => {
+    expect(ride([place('a', 500)], [400, 500 + MAX_CATCH_UP_M + 40])).toEqual([]);
+  });
+
+  it('stays untold when it was told before, or the vehicle is not on the route', () => {
+    expect(ride([place('a', 500)], [400, 620], { consumed: new Set(['a']) })).toEqual([]);
+    expect(ride([place('a', 500)], [400, 620], { offM: 120 })).toEqual([]);
+  });
+
+  it('needs a real gap: a few lost fixes change nothing', () => {
+    const steady = ride([place('a', 500)], [0, 0], { toM: 700 });
+    expect(steady).toEqual(ride([place('a', 500)], [300, 340], { toM: 700 }));
+    expect(steady).toHaveLength(1);
   });
 });

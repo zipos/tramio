@@ -39,6 +39,7 @@ Each raw fix passes through `step()` in order:
 4. **Projection**: snap onto the route polyline.
 5. **Dwell accumulator**: per POI. A POI must stay in the candidate set for its dwell time. Dropping out resets it.
 6. **Direction filter**: route tangent vs heading. Currently disabled in the Warsaw config.
+7. **Catching up after a gap**: after 5 s or more without a fix, once 3 new fixes are in, the last unheard POI that went by fires if it is at most 250 m behind and the vehicle is on the route.
 
 A dwell completion becomes a `GeofenceDwell` event for the reducer.
 

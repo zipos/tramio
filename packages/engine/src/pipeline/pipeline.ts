@@ -18,7 +18,14 @@
 // @see Requirements 5.1, 5.2, 5.3, 5.4, 5.5
 
 import type { AcceptedUpdate, Geofence, LatLng, PositionUpdate } from '../types';
-import { angularDiffDeg, haversine, pointInCircle, pointInPolygon, projectOnRoute } from './geo';
+import {
+  angularDiffDeg,
+  haversine,
+  pointInCircle,
+  pointInPolygon,
+  projectOnRoute,
+  type RouteProjection,
+} from './geo';
 
 /** Maximum accepted horizontal accuracy, in meters (Req 5.1). */
 export const MAX_ACCURACY_M = 50;
@@ -28,6 +35,13 @@ export const MAX_SPEED_MPS = 120 / 3.6;
 
 /** Window length over which EMA smoothing is computed (Req 5.5). */
 export const SMOOTH_WINDOW = 3;
+
+/** Silence this long can hide a whole trigger circle from the dwell timer. */
+export const GAP_SEC = 5;
+/** After such a gap, a place at most this far behind the vehicle is still told. */
+export const MAX_CATCH_UP_M = 250;
+/** Both ends of the gap must lie this close to the route. */
+const CATCH_UP_MAX_OFFSET_M = 80;
 
 /**
  * Reason returned by Stages 1-2 when a raw update is rejected. Exposed so
@@ -84,6 +98,8 @@ export interface PipelineState {
    * Stage 4 for POIs in this set so we never re-trigger one (Req 1.5).
    */
   readonly consumed: ReadonlySet<string>;
+  /** Set after a GPS gap, until enough new fixes have come in to look back over it. */
+  readonly gap?: { readonly fromM: number; readonly fixes: number };
 }
 
 /** Output of `step` on success: an accepted update plus an optional fired POI. */
@@ -223,6 +239,27 @@ function directionMatches(
   return angularDiffDeg(tangentDeg, headingDeg) <= filter.toleranceDeg;
 }
 
+/** The last untold POI between the start of a gap and the vehicle, if it is still near. */
+function missedInGap(
+  state: PipelineState,
+  fromM: number,
+  here: RouteProjection,
+  headingDeg: number | undefined,
+): string | undefined {
+  if (here.offsetM > CATCH_UP_MAX_OFFSET_M) return undefined;
+  let missed: string | undefined;
+  let nearestM = Math.max(fromM, here.alongRouteM - MAX_CATCH_UP_M);
+  for (const g of state.geofences) {
+    if (state.consumed.has(g.poiId) || g.geometry.kind !== 'circle') continue;
+    const atM = projectOnRoute(state.route, g.geometry.center).alongRouteM;
+    if (atM <= nearestM || atM > here.alongRouteM) continue;
+    if (!directionMatches(g, here.tangentDeg, headingDeg)) continue;
+    nearestM = atM;
+    missed = g.poiId;
+  }
+  return missed;
+}
+
 /**
  * Advance the pipeline by one raw update.
  *
@@ -295,8 +332,28 @@ export function step(state: PipelineState, raw: PositionUpdate, ts: number): Pip
   // POIs that dropped out of the candidate set lose their accumulator.
   // (We just don't carry them forward in `nextDwell`.)
 
+  // A place passed while GPS was silent never collected any dwell. Once the
+  // smoothing window holds only new fixes, tell the last one that was missed.
+  const { gap: pending, ...rest } = state;
+  let gap = pending;
+  if (
+    gap === undefined &&
+    state.lastAccepted !== undefined &&
+    state.lastEmitted !== undefined &&
+    ts - state.lastAccepted.ts >= GAP_SEC * 1000 &&
+    projectOnRoute(state.route, state.lastEmitted.smoothed).offsetM <= CATCH_UP_MAX_OFFSET_M
+  ) {
+    gap = { fromM: state.lastEmitted.alongRouteM, fixes: 0 };
+  }
+  if (gap !== undefined) gap = { ...gap, fixes: gap.fixes + 1 };
+  if (gap !== undefined && gap.fixes >= SMOOTH_WINDOW) {
+    fire ??= missedInGap(state, gap.fromM, projection, raw.headingDeg);
+    gap = undefined;
+  }
+
   const nextState: PipelineState = {
-    ...state,
+    ...rest,
+    ...(gap !== undefined ? { gap } : {}),
     lastAccepted: raw,
     lastEmitted: accepted,
     smoothingWindow: nextWindow,
