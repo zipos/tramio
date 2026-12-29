@@ -5,7 +5,7 @@ name: Build
 on:
   workflow_dispatch:
   push:
-    branches: [kotlin, 'try/**']
+    branches: [main, 'try/**']
     paths-ignore: ['**.md']
 
 concurrency:

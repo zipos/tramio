@@ -210,7 +210,7 @@ private fun Sources(model: AppModel, top: Dp, bottom: Dp, back: () -> Unit, lice
                     Source("© OpenStreetMap (ODbL), Protomaps", "https://www.openstreetmap.org/copyright", model)
                     Source("Zarząd Transportu Miejskiego w Warszawie, ${model.network.version.take(10)}", "https://www.wtp.waw.pl", model)
                     Source("GTFS: Mikołaj Kuranowski", "https://mkuran.pl/gtfs/", model)
-                    Source("Tramio ${model.phone.version}, AGPL-3.0", "https://github.com/zipos/tramio/tree/kotlin", model)
+                    Source("Tramio ${model.phone.version}, AGPL-3.0", "https://github.com/zipos/tramio", model)
                 }
             }
             item { Tramio.look.Door(Tramio.text.licences, Tramio.text.licencesOf, Place(1, 2), licences) }
