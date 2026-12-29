@@ -200,6 +200,8 @@ export class TourRuntime {
   private interruption: { kind: AudioInterruption; atMs: number } | null = null;
   /** A story already told is being repeated. The engine does not know about it. */
   private replaying = false;
+  /** The rider wants the current story from the start, wherever the vehicle is. */
+  private askedAgain = false;
   private pausedListeners = new Set<(paused: boolean) => void>();
   /** Last observed playback position, for the stalled-audio check. */
   private audioProgress = { positionSec: -1, atMs: 0, retried: false };
@@ -600,6 +602,7 @@ export class TourRuntime {
 
     this.stopAllPlayback();
     this.replaying = engineSegmentId === null;
+    this.askedAgain = true;
 
     this.setPaused(false);
     this.audioProgress = { positionSec: -1, atMs: Date.now(), retried: false };
@@ -730,6 +733,7 @@ export class TourRuntime {
   private handlePlaySegment(cmd: Extract<EngineCommand, { kind: 'PlaySegment' }>): void {
     const { segmentId, source, language, assetPath } = cmd;
     rideLog('play', { segment: segmentId, source });
+    this.askedAgain = false;
     this.setPaused(false);
     this.audioProgress = { positionSec: -1, atMs: Date.now(), retried: false };
 
@@ -1093,6 +1097,7 @@ export class TourRuntime {
 
   /** A story the call has not let begin, whose place is out of sight by now. */
   private leftBehind(): boolean {
+    if (this.askedAgain) return false;
     const session = this.getSession();
     const poiId = session?.playing?.poiId;
     const hereM = session?.lastAccepted?.alongRouteM;

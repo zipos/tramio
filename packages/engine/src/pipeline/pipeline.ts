@@ -239,7 +239,11 @@ function directionMatches(
   return angularDiffDeg(tangentDeg, headingDeg) <= filter.toleranceDeg;
 }
 
-/** The last untold POI between the start of a gap and the vehicle, if it is still near. */
+/**
+ * The last untold POI between the start of a gap and the vehicle, if it is
+ * still near. A place before one that was already told stays untold: its story
+ * would come out of order.
+ */
 function missedInGap(
   state: PipelineState,
   fromM: number,
@@ -250,12 +254,16 @@ function missedInGap(
   let missed: string | undefined;
   let nearestM = Math.max(fromM, here.alongRouteM - MAX_CATCH_UP_M);
   for (const g of state.geofences) {
-    if (state.consumed.has(g.poiId) || g.geometry.kind !== 'circle') continue;
+    if (g.geometry.kind !== 'circle') continue;
     const atM = projectOnRoute(state.route, g.geometry.center).alongRouteM;
-    if (atM <= nearestM || atM > here.alongRouteM) continue;
-    if (!directionMatches(g, here.tangentDeg, headingDeg)) continue;
-    nearestM = atM;
-    missed = g.poiId;
+    if (atM <= nearestM) continue;
+    if (state.consumed.has(g.poiId)) {
+      nearestM = atM;
+      missed = undefined;
+    } else if (atM <= here.alongRouteM && directionMatches(g, here.tangentDeg, headingDeg)) {
+      nearestM = atM;
+      missed = g.poiId;
+    }
   }
   return missed;
 }
@@ -332,8 +340,9 @@ export function step(state: PipelineState, raw: PositionUpdate, ts: number): Pip
   // POIs that dropped out of the candidate set lose their accumulator.
   // (We just don't carry them forward in `nextDwell`.)
 
-  // A place passed while GPS was silent never collected any dwell. Once the
-  // smoothing window holds only new fixes, tell the last one that was missed.
+  // A place passed while GPS was silent never collected any dwell. Once a few
+  // new fixes are in, tell the last one that was missed. Measure from the newest
+  // fix: after two silences in a row the smoothed position is far behind.
   const { gap: pending, ...rest } = state;
   let gap = pending;
   if (
@@ -347,7 +356,8 @@ export function step(state: PipelineState, raw: PositionUpdate, ts: number): Pip
   }
   if (gap !== undefined) gap = { ...gap, fixes: gap.fixes + 1 };
   if (gap !== undefined && gap.fixes >= SMOOTH_WINDOW) {
-    fire ??= missedInGap(state, gap.fromM, projection, raw.headingDeg);
+    const here = projectOnRoute(state.route, raw.coord);
+    fire ??= missedInGap(state, gap.fromM, here, raw.headingDeg);
     gap = undefined;
   }
 

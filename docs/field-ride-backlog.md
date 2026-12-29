@@ -26,7 +26,7 @@ Done on 2026-12-28: recorded voices in both languages (synthetic, ElevenLabs is 
 - A ride ends by itself only at the last stop. A rider who gets off early, stays on past the end or goes straight down into the metro has to press End. Later: end it after about 5 quiet minutes more than 250 m from the route, and only once the rider has travelled along it. Ending too early on a diversion would be worse than ending late.
 - The location service starts once the notification permission dialog is answered. A rider who ignores that dialog and locks the phone hears nothing.
 - Positions come from Google Play services only. A phone without them gets no fixes.
-- Only one story waits in the queue. If a third place comes up before the first story ends, the middle one is skipped. The built-in tours are spaced so this needs about 58 km/h.
+- Only one story waits in the queue. If a third place comes up before the first story ends, the middle one is skipped. The built-in tours are spaced so this needs about 58 km/h. A story caught up after a GPS gap starts late, so it can push out the next but one: on 713/716 east the goods station can cost Terpentyna.
 - Both 180 tours follow the diversion of 4 December 2026 to 6 January 2027. What to change back is in `content/routes/warsaw-bus-180-north/regular-alignment.json`.
 
 ### Trigger model / content density

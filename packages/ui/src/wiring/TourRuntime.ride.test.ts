@@ -297,6 +297,19 @@ describe('TourRuntime — a simulated ride', () => {
     expect(playing(runtime.getState())).toBe('p2600');
   });
 
+  it('keeps a story the rider asked to hear again during a call', async () => {
+    await startRide(CONFIG, 900);
+    await drive(1300);
+    expect(playing(runtime.getState())).toBe('p1200');
+    audio.frozen = true;
+    audio.callbacks?.onInterrupted?.('call');
+    runtime.replayLastSegment();
+    audio.callbacks?.onInterrupted?.('call');
+    await drive(1700);
+    expect(audio.positionSec).toBe(0);
+    expect(playing(runtime.getState())).toBe('p1200');
+  });
+
   it('tells a place that went by while GPS was silent', async () => {
     await startRide(CONFIG, 900);
     await drive(1100);

@@ -378,6 +378,27 @@ describe('a place passed while GPS was silent', () => {
     expect(ride([place('a', 500)], [400, 500 + MAX_CATCH_UP_M + 40])).toEqual([]);
   });
 
+  it('is measured from the newest fix, also after two silences in a row', () => {
+    // Three fixes: before, between and after. Their mean is far behind the vehicle.
+    let state = initialPipelineState([at(0), at(1400)], [place('a', 500), place('b', 900)]);
+    const fired: string[] = [];
+    [380, 391, 402, 620, 631, 960].forEach((m, i) => {
+      const ts = [0, 1, 2, 24, 25, 57][i]! * 1000;
+      const out = expectAccepted(step(state, rawAt(ts, at(m)), ts));
+      state = out.nextState;
+      if (out.fire !== undefined) fired.push(out.fire);
+    });
+    expect(fired).toEqual(['b']);
+  });
+
+  it('stays untold once a later place was told', () => {
+    const places = [place('a', 450), place('b', 610)];
+    expect(ride(places, [350, 560], { toM: 580, consumed: new Set(['b']) })).toEqual([]);
+    expect(ride([...places].reverse(), [350, 560], { toM: 580, consumed: new Set(['b']) })).toEqual(
+      [],
+    );
+  });
+
   it('stays untold when it was told before, or the vehicle is not on the route', () => {
     expect(ride([place('a', 500)], [400, 620], { consumed: new Set(['a']) })).toEqual([]);
     expect(ride([place('a', 500)], [400, 620], { offM: 120 })).toEqual([]);
