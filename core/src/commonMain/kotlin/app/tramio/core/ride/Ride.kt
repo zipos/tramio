@@ -57,6 +57,8 @@ class Ride(
     private var breathUntil = 0L
     private var pausedAt: Long? = null
     private var ended: RideEnd? = null
+    /** The story that broke off when the ride ended. */
+    private var cut: Cue? = null
     private var terminusSince: Long? = null
     private var movedAt: Long? = null
     private var movedTo: Point? = null
@@ -68,6 +70,9 @@ class Ride(
 
     var state = RideState(pattern, secondsLeft = pattern.seconds, upcoming = programme.plan())
         private set
+
+    /** Every story this ride passes, told or not, by its id. The same from the first stop to the last. */
+    val passes: Set<String> = programme.cues.map { it.story.id }.toSet()
 
     /** Returns the story to start now, if there is one. */
     fun onFix(fix: Fix, now: Long = fix.time): Cue? {
@@ -141,6 +146,13 @@ class Ride(
         if (ended == null) return
         ended = null
         pausedAt = null
+        // What broke off begins again, unless its place has gone by meanwhile.
+        cut?.let { broken ->
+            val along = tracker.along
+            val again = done - broken.story.group
+            if (along != null && programme.plan(clock(along, now), again).any { it.story.id == broken.story.id }) { done -= broken.story.group; told -= broken }
+        }
+        cut = null
         // As if just boarded: what made it look finished must happen anew.
         terminusSince = null
         movedAt = null
@@ -229,6 +241,7 @@ class Ride(
 
     private fun end(why: RideEnd, now: Long) {
         ended = why
+        cut = speaking
         speaking?.let { told += it }
         speaking = null
         refresh(now)

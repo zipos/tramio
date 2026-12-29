@@ -387,6 +387,34 @@ class RideTest {
         assertEquals(RideEnd.TERMINUS, r.ride.state.ended)
     }
 
+    @Test fun aStoryCutOffByMistakeBeginsAgainWhileItsPlaceIsThere() {
+        val r = rider()
+        while (r.began.isEmpty()) r.second()
+        r.second()
+        r.ride.stop(NOON + (r.t * 1000).toLong())
+        assertEquals(listOf("a"), r.ride.state.told.map { it.story.id })
+        r.speakingUntil = Double.MAX_VALUE
+        r.ride.goOn(NOON + (r.t * 1000).toLong())
+        assertEquals(emptyList(), r.ride.state.told)
+        r.second()
+        assertEquals(listOf("a", "a"), r.began.map { it.first.story.id })
+        while (r.ride.state.ended == null && r.t < 900) r.second()
+        assertEquals(listOf("a", "a", "b", "c"), r.began.map { it.first.story.id })
+        assertEquals(listOf("a", "b", "c"), r.ride.state.told.map { it.story.id })
+    }
+
+    @Test fun andNotOnceItsPlaceHasGoneBy() {
+        val r = rider()
+        while (r.began.isEmpty()) r.second()
+        r.second()
+        r.ride.stop(NOON + (r.t * 1000).toLong())
+        r.speakingUntil = Double.MAX_VALUE
+        repeat(60) { r.second() }
+        r.ride.goOn(NOON + (r.t * 1000).toLong())
+        while (r.ride.state.ended == null && r.t < 900) r.second()
+        assertEquals(listOf("a", "b", "c"), r.began.map { it.first.story.id })
+    }
+
     /** What made it look like the end counts no more, or it would end again in the same second. */
     @Test fun aRideTakenForLeftGoesOnAndMayEndOnceMore() {
         val r = rider()
