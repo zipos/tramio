@@ -15,7 +15,7 @@ object Content {
         wanted["network.bin"] = File(content, "network.bin")
         for (s in library.stories) {
             for (name in listOf("pl.m4a", "en.m4a")) wanted["stories/${s.id}/$name"] = File(content, "stories/${s.id}/$name")
-            for (p in listOfNotNull(s.photo, s.then)) wanted["stories/${p.file}"] = File(content, "stories/${p.file}")
+            for (file in listOfNotNull(s.photo?.file, s.photo?.thumb, s.then?.file)) wanted["stories/$file"] = File(content, "stories/$file")
         }
         File(content, "voice").listFiles().orEmpty().filter { it.extension == "m4a" }.forEach { wanted["voice/${it.name}"] = it }
         val map = File(content, "map")

@@ -1,8 +1,11 @@
 package app.tramio.core.story
 
+import app.tramio.core.geo.LatLon
+import app.tramio.core.geo.toPoint
 import app.tramio.core.network.Mode
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 
 @Serializable
 enum class Language { @SerialName("pl") PL, @SerialName("en") EN }
@@ -122,7 +125,10 @@ data class Story(
     val modes: List<Mode>? = null,
     val photo: Photo? = null,
     val then: Photo? = null,
-)
+) {
+    /** The place on the ground, in metres. */
+    @Transient val at = LatLon(place.lat, place.lon).toPoint()
+}
 
 @Serializable
 data class StoryLibrary(

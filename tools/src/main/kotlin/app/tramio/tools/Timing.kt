@@ -93,7 +93,7 @@ object Timing {
             val step = if (along >= cue.along) -1 else 1
             while (level in 0.0..drive.ends - drive.begins && (drive.alongAt(drive.begins + level) >= cue.along) == (step < 0)) level += step
             if (level < 0 || level > drive.ends - drive.begins) return@mapNotNull null
-            val place = LatLon(cue.story.place.lat, cue.story.place.lon).toPoint()
+            val place = cue.story.at
             Hit(drive.pattern, cue, level - at, cue.along - along, drive.pattern.path.at(cue.along).distanceTo(place), cue.along - drive.alongAt(drive.begins + at + cue.seconds))
         }
     }

@@ -1426,7 +1426,8 @@ function buildStyle(flavour) {
         kind('district'),
         { ...caps, 'text-size': ramp(10, 9.5, 13, 11.5), 'text-font': [FONTS.semibold] },
         { 'text-color': c.districtText },
-        { minzoom: 10.5, maxzoom: 13.5 },
+        // The whole city fits a phone just above zoom 10: there these say which part is which.
+        { minzoom: 10, maxzoom: 13.5 },
       ),
       text(
         'label-town',
@@ -1442,7 +1443,7 @@ function buildStyle(flavour) {
         kind('city'),
         { 'text-size': 17, 'text-font': [FONTS.semibold] },
         { 'text-color': c.townText },
-        { maxzoom: 10.5 },
+        { maxzoom: 10 },
       ),
     ],
   };

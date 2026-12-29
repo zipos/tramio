@@ -100,7 +100,7 @@ class Programme(
 
     private fun cueFor(story: Story): Cue? {
         if (story.modes != null && pattern.mode !in story.modes) return null
-        val place = LatLon(story.place.lat, story.place.lon).toPoint()
+        val place = story.at
         val pass = pattern.path.passes(place, story.reachM)
             .filter { pass -> story.heading?.let { abs(turn(it.deg, pattern.path.headingAt(pass.along))) <= it.tolerance } ?: true }
             .minByOrNull { it.distance } ?: return null
