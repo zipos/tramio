@@ -14,6 +14,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "0.2.0",
+          "buildVersion": "1",
+          "date": "2026-12-29T20:55:35Z",
+          "localizedDescription": "The map now goes all the way out to the whole city, with every place there is a story about. Tap one to read or hear it, on a ride or on the sofa. And everything that lies over the map can be put away with one movement.",
+          "downloadURL": "https://github.com/zipos/tramio/releases/download/v0.2.0/Tramio-0.2.0.ipa",
+          "size": 110088805,
+          "sha256": "fe2b6141ac4ba529dfd632108148451c4c1e226335db1fcaf4ae390a515a10e2",
+          "minOSVersion": "15.5"
+        },
+        {
           "version": "0.1.0",
           "buildVersion": "1",
           "date": "2026-12-29T15:19:04Z",
