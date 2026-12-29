@@ -1,0 +1,58 @@
+# xcodegen generate, then open Tramio.xcodeproj. Needs macOS, Xcode and a JDK 25.
+name: Tramio
+options:
+  bundleIdPrefix: app.tramio
+  deploymentTarget: { iOS: "15.5" }
+  developmentLanguage: pl
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "2.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    ARCHS: arm64
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  Tramio:
+    type: application
+    platform: iOS
+    sources: [Sources, Resources]
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Tramio 2
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleLocalizations: [pl, en]
+        UILaunchScreen: {}
+        UIBackgroundModes: [location, audio]
+        CADisableMinimumFrameDurationOnPhone: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSLocationWhenInUseUsageDescription: Tramio recognises your line and tells stories about the places you pass.
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.tramio
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        FRAMEWORK_SEARCH_PATHS: $(SRCROOT)/../app/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)
+        OTHER_LDFLAGS: [$(inherited), -framework, TramioKit]
+    preBuildScripts:
+      - name: Kotlin
+        basedOnDependencyAnalysis: false
+        script: cd "$SRCROOT/.." && ./gradlew :app:embedAndSignAppleFrameworkForXcode :tools:assembleContent
+    postCompileScripts:
+      - name: Content
+        basedOnDependencyAnalysis: false
+        script: rsync -a --delete "$SRCROOT/../build/content/" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/content/"
+  TramioUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies: [{ target: Tramio }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.tramio.uitests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Tramio:
+    build: { targets: { Tramio: all, TramioUITests: [test] } }
+    test: { targets: [TramioUITests] }

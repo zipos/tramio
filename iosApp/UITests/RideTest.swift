@@ -1,0 +1,62 @@
+import XCTest
+
+/// Rides tram 13 in the simulator, which moves along the line (see .github/workflows/build.yml).
+final class RideTest: XCTestCase {
+    private let app = XCUIApplication()
+    private let shots = ProcessInfo.processInfo.environment["SHOTS"] ?? NSTemporaryDirectory()
+
+    override func setUp() { continueAfterFailure = false }
+
+    private func shot(_ name: String) {
+        let picture = XCUIScreen.main.screenshot()
+        try? picture.pngRepresentation.write(to: URL(fileURLWithPath: "\(shots)/\(name).png"))
+        let kept = XCTAttachment(screenshot: picture)
+        kept.name = name
+        kept.lifetime = .keepAlways
+        add(kept)
+    }
+
+    private func find(_ label: String, _ seconds: TimeInterval = 20) -> XCUIElement {
+        let one = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch
+        XCTAssertTrue(one.waitForExistence(timeout: seconds), "no \"\(label)\" on the screen:\n\(app.debugDescription.prefix(6000))")
+        return one
+    }
+
+    /// A tap in the middle: Compose draws the button, so there is nothing for XCTest to scroll to.
+    private func tap(_ label: String) {
+        find(label).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+    }
+
+    func testRide() {
+        app.launchArguments = ["-AppleLanguages", "(pl)", "-AppleLocale", "pl_PL"]
+        app.launch()
+        _ = find("Wybierz linię", 60)
+        sleep(6)
+        shot("1-looking")
+
+        // Moving along with the tram, the app must name its line by itself.
+        let start = find("Zacznij", 240)
+        shot("2-found")
+        start.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        sleep(3)
+        shot("3-riding")
+
+        // "Opowieść 1 z 25" and a running clock: a story is being told.
+        let telling = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Opowieść '")).firstMatch
+        XCTAssertTrue(telling.waitForExistence(timeout: 240), "no story was told")
+        sleep(4)
+        shot("4-story")
+        let sheet = telling.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        sheet.press(forDuration: 0.05, thenDragTo: sheet.withOffset(CGVector(dx: 0, dy: -420)))
+        sleep(2)
+        shot("5-text")
+
+        // Locked in a pocket, then taken out again: the ride is still there.
+        XCUIDevice.shared.press(.home)
+        sleep(20)
+        app.activate()
+        sleep(3)
+        shot("6-back")
+        XCTAssertEqual(app.state, .runningForeground)
+    }
+}

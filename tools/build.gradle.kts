@@ -18,7 +18,7 @@ tasks.named<JavaExec>("run") {
 }
 
 /** Everything the app carries, gathered in build/content. */
-val assembleContent by tasks.registering(JavaExec::class) {
+tasks.register<JavaExec>("assembleContent") {
     group = "build"
     val out = rootDir.resolve("build/content")
     classpath = sourceSets.main.get().runtimeClasspath

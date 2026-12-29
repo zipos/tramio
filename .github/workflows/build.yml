@@ -50,3 +50,54 @@ jobs:
           name: apk-${{ matrix.abi }}
           path: out/*.apk
           retention-days: 30
+
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 75
+    env:
+      SHOTS: ${{ github.workspace }}/shots
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '25' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.konan
+          key: konan-${{ hashFiles('gradle/libs.versions.toml') }}
+      - name: Compile the shared code
+        run: ./gradlew :app:compileKotlinIosSimulatorArm64
+      - name: Build the app
+        working-directory: iosApp
+        run: |
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+          xcodegen generate
+          xcodebuild -version
+          xcodebuild build-for-testing -project Tramio.xcodeproj -scheme Tramio -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=arm64 CODE_SIGNING_ALLOWED=NO > build.log 2>&1 \
+            || { grep -E 'error:|e: |BUILD FAILED|What went wrong' -A3 build.log | head -80; exit 1; }
+      - name: Test the core on iOS
+        run: ./gradlew :core:iosSimulatorArm64Test
+      - name: Ride tram 13 in the simulator
+        working-directory: iosApp
+        run: |
+          mkdir -p "$SHOTS"
+          id=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | test("^iPhone [0-9]+( Pro)?$"))][-1].udid')
+          xcrun simctl boot "$id"
+          xcrun simctl bootstatus "$id" -b | tail -1
+          xcrun simctl install "$id" build/Build/Products/Debug-iphonesimulator/Tramio.app
+          xcrun simctl privacy "$id" grant location app.tramio
+          ../gradlew -q -p .. :tools:run --args="waypoints 13 Kaw" > way.txt
+          (sleep 45; xcrun simctl location "$id" start --speed=9 --interval=1 - < way.txt) &
+          TEST_RUNNER_SHOTS="$SHOTS" xcodebuild test-without-building -project Tramio.xcodeproj -scheme Tramio \
+            -destination "id=$id" -derivedDataPath build | grep -vE '^\s*$|^    (cd|export|/)' | tail -60
+          exit ${PIPESTATUS[0]}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios
+          path: |
+            shots
+            iosApp/build.log
+          retention-days: 30

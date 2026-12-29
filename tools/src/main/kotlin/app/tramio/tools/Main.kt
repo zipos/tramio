@@ -1,5 +1,6 @@
 package app.tramio.tools
 
+import app.tramio.core.geo.toLatLon
 import app.tramio.core.network.Network
 import app.tramio.core.network.NetworkFile
 import app.tramio.core.ride.Programme
@@ -21,6 +22,7 @@ fun main(args: Array<String>) {
             Simulate.report("no network", Simulate.recognise(network, n, live = false))
         }
         "content" -> Content.assemble(File("content"), File(args[1]))
+        "waypoints" -> waypoints(args[1], args[2])
         "ride" -> plan(args[1], args.getOrElse(2) { "" })
         else -> println("usage: network <warsaw-gtfs.zip> | content <folder> | simulate [rides] | ride <line> [headsign]")
     }
@@ -46,4 +48,10 @@ private fun plan(line: String, headsign: String) {
             println("  %5.0f m %5.0f s  %-6s %-28s %s".format(c.along, p.timeAt(c.along), c.side ?: "", c.story.id, s?.let { "from %.0f to %.0f".format(it.start, it.end) } ?: "left out"))
         }
     }
+}
+
+/** A line as "lat,lon" rows, for a simulator or an emulator that moves along it. */
+private fun waypoints(line: String, headsign: String) {
+    val p = loadNetwork().line(line).filter { it.headsign.contains(headsign, true) }.maxBy { p -> p.starts.values.maxOf { it.size } }
+    for (i in 0 until p.path.size) p.path.point(i).toLatLon().let { println("${it.lat},${it.lon}") }
 }

@@ -54,7 +54,7 @@ compose.resources {
 }
 
 /** Draws every screen without a window: ./gradlew :app:preview --args="build/preview [name filter]" */
-val preview by tasks.registering(JavaExec::class) {
+tasks.register<JavaExec>("preview") {
     group = "verification"
     val main = kotlin.jvm("desktop").compilations.getByName("main")
     dependsOn(":tools:assembleContent")

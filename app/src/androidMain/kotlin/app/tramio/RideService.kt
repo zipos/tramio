@@ -14,6 +14,7 @@ import android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
 import android.graphics.drawable.Icon
 import android.os.IBinder
 import android.os.PowerManager
+import app.tramio.shared.R
 
 /** Keeps the app running, with positions and sound, while the phone is locked in a pocket. */
 class RideService : Service() {
