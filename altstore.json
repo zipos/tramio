@@ -12,10 +12,23 @@
       "localizedDescription": "Tramio recognises the bus or tram you are riding in Warsaw and tells short stories about the places you pass, in Polish or English, also with the screen locked.\n\nA test build for its author and friends. Data: zbiorkom.live. Map: © OpenStreetMap.",
       "iconURL": "https://raw.githubusercontent.com/zipos/tramio/main/iosApp/Resources/Assets.xcassets/AppIcon.appiconset/icon.png",
       "category": "other",
-      "versions": [],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "buildVersion": "1",
+          "date": "2026-12-29T15:19:04Z",
+          "localizedDescription": "The first build to hand out: a test for its author and a few friends, not an announcement.",
+          "downloadURL": "https://github.com/zipos/tramio/releases/download/v0.1.0/Tramio-0.1.0.ipa",
+          "size": 108887874,
+          "sha256": "65c201a0fd99e724a09f5e46edc1cc59d46d826de59fb5050c62a2955dc6d076",
+          "minOSVersion": "15.5"
+        }
+      ],
       "appPermissions": {
         "entitlements": [],
-        "privacy": {}
+        "privacy": {
+          "NSLocationWhenInUseUsageDescription": "Tramio recognises your line and tells stories about the places you pass."
+        }
       }
     }
   ],
