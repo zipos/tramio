@@ -72,7 +72,7 @@ curl -Lo warsaw.zip https://mkuran.pl/gtfs/warsaw.zip
 
 ### A new story
 
-One folder in `content/stories`: `story.json` with its topics and strand, the Wikipedia article for whoever wants to read on, the place, how far away it can be told (`reachM`), whether a rider can find it by "on your left" (`pointsAt`), both texts and a source for every claim. A text must be true for any line that passes, in either direction. `{1944|nineteen forty-four}` shows the first half and speaks the second. Then:
+One folder in `content/stories`: `story.json` with its topics and strand, the Wikipedia article for whoever wants to read on, the place, how far away it can be told (`reachM`), whether a rider can find it by "on your left" (`pointsAt`), both texts and a source for every claim. A text must be true for any line that passes, in either direction. Places worth adding next, checked but not written yet, are in [`docs/next-places.md`](docs/next-places.md). `{1944|nineteen forty-four}` shows the first half and speaks the second. Then:
 
 ```sh
 uv run --with supertonic --with soundfile tooling/record.py   # records what changed, listens back
