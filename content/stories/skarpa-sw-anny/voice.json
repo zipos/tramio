@@ -1,14 +1,14 @@
 {
   "pl": {
-    "label": "Supertonic 3",
-    "seconds": 32.4,
-    "text": "756d63c29d221183",
-    "voice": "supertonic-3/M2"
+    "seconds": 31.9,
+    "text": "3f0304426b1bd258",
+    "voice": "supertonic-3/M2",
+    "label": "Supertonic 3"
   },
   "en": {
-    "label": "Supertonic 3",
-    "seconds": 28.0,
-    "text": "af479f8ea988dd87",
-    "voice": "supertonic-3/M2"
+    "seconds": 27.5,
+    "text": "b324ca3f82a4d8e8",
+    "voice": "supertonic-3/M2",
+    "label": "Supertonic 3"
   }
 }
