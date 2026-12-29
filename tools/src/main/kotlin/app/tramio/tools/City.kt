@@ -52,7 +52,8 @@ class City(private val network: Network, day: Int, private val random: Random) {
             val at = t - (t + phase).mod(12.0)
             if (at < begins - 120 || at > ends) return null
             val along = alongAt(at)
-            val p = pattern.path.at(along).noisy(7.0)
+            // The same report reads the same to whoever asks, and however many ask at once.
+            val p = pattern.path.at(along).noisy(7.0, Random(name.hashCode() * 31 + at.toInt()))
             val next = pattern.stopAlong.indexOfFirst { it > along - 20 }.coerceAtLeast(0)
             return Vehicle(name, pattern.line, pattern.mode, pattern.headsign, p, pattern.path.headingAt(along), millis(day, at), 0,
                 (next until minOf(next + 3, pattern.stops.size)).map { Call(it, pattern.stops[it].name) }, name)
@@ -67,17 +68,17 @@ class City(private val network: Network, day: Int, private val random: Random) {
         }
     }
 
-    fun gauss() = sqrt(-2 * ln(1 - random.nextDouble())) * cos(2 * PI * random.nextDouble())
-    private fun Point.noisy(m: Double) = Point(x + gauss() * m, y + gauss() * m)
+    fun gauss(random: Random = this.random) = sqrt(-2 * ln(1 - random.nextDouble())) * cos(2 * PI * random.nextDouble())
+    private fun Point.noisy(m: Double, random: Random) = Point(x + gauss(random) * m, y + gauss(random) * m)
 
     /** The phone in a pocket: error that drifts, not a fresh one every second. */
-    inner class Phone(private val sigma: Double = 9.0) {
-        private var ex = gauss() * sigma
-        private var ey = gauss() * sigma
+    inner class Phone(private val sigma: Double = 9.0, private val random: Random = this.random) {
+        private var ex = gauss(random) * sigma
+        private var ey = gauss(random) * sigma
         private var last: Pair<Double, Point>? = null
         fun fix(t: Double, true_: Point): Fix {
-            ex = ex * 0.97 + gauss() * sigma * 0.24
-            ey = ey * 0.97 + gauss() * sigma * 0.24
+            ex = ex * 0.97 + gauss(random) * sigma * 0.24
+            ey = ey * 0.97 + gauss(random) * sigma * 0.24
             val before = last
             last = t to true_
             val v = if (before != null && t > before.first) before.second.distanceTo(true_) / (t - before.first) else 0.0

@@ -90,6 +90,7 @@ class Recogniser(private val network: Network) {
         val weights = mutableListOf<Pair<Option, Double>>()
 
         val company = HashMap<Int, Double>()
+        val way = way()
         for ((id, seen) in sightings) {
             val last = seen.last()
             if (last.at.distanceTo(here.at) > 1500) continue
@@ -98,7 +99,9 @@ class Recogniser(private val network: Network) {
             val pattern = patternOf.getOrPut(key(id, last)) { patternFor(last) } ?: continue
             val along = alongOn(pattern, here) ?: continue
             company[pattern.id] = maxOf(company[pattern.id] ?: 0.0, together)
-            weights += Option(pattern, last, 0.0, along) to exp(score)
+            // Two that meet are side by side for a moment too, but they do not go the same way.
+            val against = way != null && abs(turn(way, pattern.path.headingAt(along))) > OPPOSITE
+            weights += Option(pattern, last, 0.0, along) to exp(if (against) score - 5 else score)
         }
         // The road alone, once driven: people walk along it too. With fresh live data a vehicle nobody
         // sees is unlikely, though not impossible.
@@ -177,6 +180,13 @@ class Recogniser(private val network: Network) {
         if (span > 25) return null
         val f = (time - a.time) / 1000.0 / span
         return Mine(Point(a.at.x + (b.at.x - a.at.x) * f, a.at.y + (b.at.y - a.at.y) * f), a.at.distanceTo(b.at) / span, 0.0)
+    }
+
+    /** Where the last few dozen metres led, or null after standing for a while. */
+    private fun way(): Double? {
+        val here = track.last()
+        val from = track.lastOrNull { it.at.distanceTo(here.at) > 30 } ?: return null
+        return if (here.time - from.time < 30_000) from.at.headingTo(here.at) else null
     }
 
     /** The way so far, one point every 40 metres or so: standing still adds nothing. */
@@ -265,5 +275,7 @@ class Recogniser(private val network: Network) {
         /** Metres: how far a phone strays from the middle of the road it is on. */
         private const val ROAD = 14.0
         private const val BESIDE = 60.0
+        /** Degrees between the way travelled and a route that runs the other way. */
+        private const val OPPOSITE = 120.0
     }
 }
