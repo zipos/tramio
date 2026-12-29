@@ -60,7 +60,7 @@ fun Riding(model: AppModel, ride: RideState, layers: Layers, room: Room, onFit: 
             toggle()
             Tramio.look.RoundButton(Tramio.icons.skip, t.nextStory, false) { model.skip() }
         } else if (next != null) Bar(
-            room, next.story.name[model.language], if (model.held) t.paused else "${t.nextStory}  ·  ${t.inMinutes(((next.start - ride.clock) / 60).roundToInt())}",
+            room, next.story.name[model.language], if (model.held) t.paused else "${t.inMinutes(((next.start - ride.clock) / 60).roundToInt())}  ·  ${t.nextStory.lowercase()}",
             { if (layers.base.standing == Detent.MINI) layers.raise() else layers.open(next.story, listed = true) }, { Thumb(next.story, tint) },
         ) { toggle() }
         else {

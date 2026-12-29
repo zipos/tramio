@@ -198,6 +198,53 @@ class SheetTest {
         assertEquals(Detent.FIT, base)
     }
 
+    /** Its lists would have it twice, and a list with the same row twice takes the app down. */
+    @Test fun aStoryCanBeHeardTwiceInARide() = riding {
+        val first = model.ride!!.speaking!!.story
+        then { model.skip() }
+        repeat(2) {
+            then { layers.open(first, listed = true) }
+            then { layers.listen(first) }
+            assertEquals(first, model.ride!!.speaking!!.story)
+            then { layers.showRoute() }
+            then { model.skip() }
+        }
+        then { layers.listen(first) }
+        then { model.stopRide() }
+        assertEquals(1, model.ride!!.told.count { it.story.id == first.id })
+    }
+
+    @Test fun theSummaryComesBackFromUnderACard() = riding {
+        then { model.stopRide() }
+        val story = model.ride!!.told.first().story
+        then { layers.open(story, listed = true) }
+        assertEquals(Detent.FIT to Detent.GONE, card to base)
+        then { layers.touched() }
+        assertNull(layers.place)
+        assertEquals(Detent.FIT to Wish.Fingers, base to layers.wish)
+        // The same once a story told from there is over.
+        then { layers.open(story, listed = true) }
+        then { layers.listen(story) }
+        then { layers.city() }
+        assertEquals(Detent.MINI to Detent.GONE, card to base)
+        while (model.listening != null) second()
+        rest(1500)
+        assertEquals(Detent.FIT, base)
+    }
+
+    @Test fun aCardCaughtOnItsWayOutIsStillOpen() = riding {
+        val story = model.ride!!.upcoming.last().story
+        then { layers.open(story, listed = true) }
+        layers.close()
+        pass(64)
+        assertFalse(layers.isOpen)
+        pull(700f, 450f); rest(1500)
+        assertTrue(card != Detent.GONE && layers.isOpen, "$card, open: ${layers.isOpen}")
+        while (layers.isOpen) then { layers.back() }
+        assertNull(layers.place)
+        assertEquals(Detent.FIT, base)
+    }
+
     @Test fun theSummaryGoesAwayLikeEverythingElse() = riding {
         then { model.stopRide() }
         assertEquals(Stage.ENDED, model.stage)
@@ -231,10 +278,15 @@ class SheetTest {
             assertEquals(Detent.FIT, card)
             pull(650f, 900f); rest(1300)
             assertEquals(Detent.MINI, card)
+            // Back to the rider on the map is no word against the voice either.
+            then { layers.home() }
+            assertEquals(Detent.MINI to Wish.Rider, card to layers.wish)
+            assertEquals(story, model.listening)
             // It is over: a row that says so helps nobody.
             while (model.listening != null) second()
             rest(1500)
             assertNull(layers.place)
+            assertEquals(Detent.FIT, base)
             // Put away while it speaks, it falls silent.
             then { layers.open(story) }
             then { layers.listen(story) }

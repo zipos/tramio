@@ -282,8 +282,9 @@ class MaterialLook(private val colours: @Composable (dark: Boolean) -> ColorSche
     @Composable
     override fun LineTile(line: String, service: Service, stories: Boolean, onClick: () -> Unit) {
         val c = Tramio.colors
+        val has = Tramio.text.hasStories
         Surface(
-            onClick, Modifier.fillMaxWidth().button(), shape = RoundedCornerShape(12.dp),
+            onClick, Modifier.semantics { if (stories) stateDescription = has }.fillMaxWidth().button(), shape = RoundedCornerShape(12.dp),
             color = if (!stories) c.card else if (c.dark) c.of(service).ink.copy(alpha = 0.2f).compositeOver(c.page) else c.of(service).ink.copy(alpha = 0.16f).compositeOver(c.card), contentColor = c.of(service).ink,
         ) { Box(Modifier.heightIn(min = 52.dp), Alignment.Center) { Text(line, Tramio.type.strong, LocalContentColor.current, lines = 1) } }
     }

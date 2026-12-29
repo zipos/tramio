@@ -62,6 +62,27 @@ class AppModelTest {
         assertEquals(Stage.RIDING, model.stage)
     }
 
+    /** Picked by hand before the phone may say where it is: the way through its dialogs must not cost the choice. */
+    @Test fun aLinePickedWithoutLocationBeginsOnceItIsAllowed() = bench(LocationAccess.NOT_ALLOWED) {
+        val p = route("716", "Piast")
+        model.onScreen(true)
+        model.onScreen(false)
+        model.begin(p)
+        assertEquals(LocationAccess.ALLOWED, phone.access.value)
+        assertEquals(Stage.WELCOME, model.stage, "not behind another app")
+        model.onScreen(true)
+        assertEquals(p, assertNotNull(model.ride).pattern)
+        // Once, and not hours later.
+        model.stopRide()
+        model.onScreen(true)
+        assertEquals(Stage.LOOKING, model.stage)
+        phone.access.value = LocationAccess.NOT_ALLOWED
+        model.begin(p)
+        phone.clock += 60 * 60_000
+        model.onScreen(true)
+        assertEquals(Stage.LOOKING, model.stage)
+    }
+
     @Test fun listensOnlyWhileLookedAtOrRiding() = bench {
         assertEquals(Watch.OFF, phone.watching)
         model.onScreen(true)
@@ -265,6 +286,18 @@ class AppModelTest {
         assertFalse(phone.speaking)
     }
 
+    @Test fun aStoryOnHoldIsForgottenAfterAWhile() = bench {
+        val story = model.library.stories.first()
+        model.listen(story)
+        repeat(3) { second() }
+        model.toggle()
+        repeat(9 * 60) { second() }
+        assertEquals(story, model.listening, "a phone call is no reason")
+        repeat(2 * 60) { second() }
+        assertNull(model.listening)
+        assertFalse(phone.speaking, "the phone may sleep")
+    }
+
     @Test fun whoStopsAStoryHearsNothingMoreOfIt() = bench {
         val (a, b) = model.library.stories.take(2)
         model.listen(a)
@@ -302,6 +335,34 @@ class AppModelTest {
         model.listen(story)
         assertNull(model.listening)
         assertEquals(story.id, assertNotNull(model.ride).speaking?.story?.id)
+        // The hold on a story is not one on the ride that follows, and its button works.
+        model.stopRide()
+        model.listen(story)
+        model.toggle()
+        model.rehearse(p, 0.0)
+        assertFalse(model.held)
+        model.toggle()
+        assertTrue(model.held)
+    }
+
+    /** The card of a place offers it in the middle of a ride. */
+    @Test fun aTopicSwitchedOnCountsForTheRideUnderWay() = bench {
+        val p = route("13", "Kaw")
+        val all = model.stories(p).size
+        model.choose(model.taste.copy(topics = setOf(Topic.WILD)))
+        model.rehearse(p, 0.0)
+        second()
+        val few = assertNotNull(model.ride).upcoming.size
+        assertTrue(few < all)
+        model.choose(model.taste.copy(topics = Topic.entries.toSet()))
+        assertTrue(assertNotNull(model.ride).upcoming.size > few)
+        // And between the end by mistake and the way back.
+        repeat(400) { second() }
+        model.stopRide()
+        model.choose(model.taste.copy(topics = setOf(Topic.WILD)))
+        model.goOn()
+        second()
+        assertTrue(assertNotNull(model.ride).upcoming.all { Topic.WILD in it.story.topics })
     }
 
     @Test fun aRideEndedByMistakeGoesOn() = bench {
@@ -366,6 +427,13 @@ class AppModelTest {
         phone.clock += 60_000
         model.onScreen(true)
         assertEquals(before + 1, model.returns)
+        // An iPhone passes through "inactive" on the way back.
+        model.onScreen(false)
+        phone.clock += 60_000
+        model.onScreen(false)
+        phone.clock += 200
+        model.onScreen(true)
+        assertEquals(before + 2, model.returns)
     }
 
     @Test fun aTrialRideGoesOnFromWhereItWas() = bench {
@@ -392,6 +460,13 @@ class AppModelTest {
         phone.clock += 10 * 60_000
         model.onScreen(true)
         assertEquals(Stage.ENDED, model.stage)
+        // Whoever listens to one of its stories again is not done with it.
+        phone.clock += 21 * 60_000
+        model.listen(model.ride!!.told.first().story)
+        model.onScreen(true)
+        assertNotNull(model.listening)
+        model.hush()
+        phone.clock -= 21 * 60_000
         model.onScreen(false)
         phone.clock += 30 * 60_000
         model.onScreen(true)

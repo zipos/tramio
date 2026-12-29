@@ -152,6 +152,7 @@ private val shots = listOf(
     Shot("welcome") { phone.access.value = LocationAccess.NOT_ALLOWED; model.load() },
     Shot("looking") { model.load(); drive(route("716", "Piastów"), 40.0, 12, live = true) },
     Shot("looking-offline") { model.load(); model.onScreen(true); model.tick() },
+    Shot("switched-off") { phone.access.value = LocationAccess.SWITCHED_OFF; model.load(); model.onScreen(true); model.tick() },
     Shot("found") { model.load(); drive(route("716", "Piastów"), 900.0, 90, live = true) },
     Shot("found-fast") { model.load(); drive(route("523", ""), 900.0, 90, live = true) },
     Shot("found-dark", dark = true) { model.load(); drive(route("13", "Kawęczyńska"), 900.0, 90, live = true) },
@@ -166,8 +167,8 @@ private val shots = listOf(
     Shot("place-tall", press = { tap(215f, 167f); drag(640f, 160f) }) { phone.access.value = LocationAccess.NOT_ALLOWED; model.load() },
     Shot("place-lines", press = { tap(215f, 167f); drag(640f, 160f); drag(800f, 200f); drag(800f, 200f) }) { phone.access.value = LocationAccess.NOT_ALLOWED; model.load() },
     // Told without a ride, with the card out of the way.
-    Shot("place-told", press = { tap(215f, 167f); tap(206f, 846f); drag(560f, 880f); repeat(4) { second() }; settle() }) { phone.access.value = LocationAccess.NOT_ALLOWED; model.load() },
-    Shot("looking-tall", press = { drag(700f, 160f) }) { model.load(); model.heardLast(); drive(route("716", "Piastów"), 40.0, 3, live = false) },
+    Shot("place-told", press = { tap(215f, 167f); tap(206f, 850f); drag(560f, 780f); repeat(4) { second() }; settle() }) { phone.access.value = LocationAccess.NOT_ALLOWED; model.load() },
+    Shot("looking-tall", press = { drag(800f, 160f) }) { model.load(); model.heardLast(); drive(route("716", "Piastów"), 40.0, 3, live = false) },
     Shot("found-tall", press = { drag(700f, 160f) }) { model.load(); drive(route("716", "Piastów"), 900.0, 90, live = true) },
     Shot("found-low", press = { drag(620f, 900f) }) { model.load(); drive(route("716", "Piastów"), 900.0, 90, live = true) },
     // Ended by a slip of the finger, and closed as well.

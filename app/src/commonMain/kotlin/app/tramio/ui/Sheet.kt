@@ -4,6 +4,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
@@ -40,6 +41,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.collapse
@@ -162,6 +164,12 @@ class SheetState(private val spring: AnimationSpec<Float>, initial: Detent = Det
 /** The part of a full sheet that does not scroll, so that it can always be pulled down there. */
 private val Head = 56.dp
 
+/** So much of a sheet lies below the screen. */
+private val BEYOND = 80.dp
+
+/** Free at the end of the list in a sheet, above [bottom], so that its last row can be scrolled into sight. */
+internal fun SheetState.end(bottom: Dp) = bottom + BEYOND + if (Detent.TALL in stops) Head - 12.dp else 0.dp
+
 @Composable
 fun Sheet(
     state: SheetState,
@@ -174,6 +182,8 @@ fun Sheet(
     title: String? = null,
     /** Called when it has been pulled or sent away. Null: it cannot be. */
     onGone: (() -> Unit)? = null,
+    /** It lies on another sheet, and a shadow alone does not part white from white. */
+    edge: Boolean = false,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val density = LocalDensity.current
@@ -211,7 +221,9 @@ fun Sheet(
     LaunchedEffect(state) { snapshotFlow { state.detent == Detent.GONE && state.height.value < 2f }.collect { if (it && opened) gone?.invoke() } }
 
     // A little longer than it ever stands, so that nothing shows under it when it is pulled too far.
-    val whole = minOf(with(density) { (stops.values.maxOrNull() ?: 0f).toDp() } + 80.dp, screen)
+    val whole = minOf(with(density) { (stops.values.maxOrNull() ?: 0f).toDp() } + BEYOND, screen)
+    // And no shorter than it stands, when what comes next is lower and it is still on its way down.
+    val more by remember(whole) { derivedStateOf { (state.pixels - with(density) { whole.toPx() }).coerceAtLeast(0f) } }
     val nested = remember(state, reach) {
         object : NestedScrollConnection {
             override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
@@ -247,11 +259,12 @@ fun Sheet(
     Box(
         modifier
             .fillMaxWidth()
-            .height(whole)
-            .offset { IntOffset(0, (whole.toPx() - state.pixels).roundToInt()) }
+            .height(whole + with(density) { more.toDp() })
+            .offset { IntOffset(0, (whole.toPx() + more - state.pixels).roundToInt()) }
             .shadow(28.dp, Tramio.look.sheetShape, clip = false, ambientColor = Color(0x33000000), spotColor = Color(0x40000000))
             .clip(Tramio.look.sheetShape)
             .background(Tramio.colors.sheet)
+            .then(if (edge) Modifier.border(1.dp, Tramio.colors.gone, Tramio.look.sheetShape) else Modifier)
             .nestedScroll(nested)
             .draggable(
                 rememberDraggableState { dy -> scope.launchNow { state.drag(-dy) } },
@@ -265,13 +278,16 @@ fun Sheet(
         if (full > 0f) {
             val passed by remember(state) { derivedStateOf { state.list?.let { it.firstVisibleItemIndex > 0 || it.firstVisibleItemScrollOffset > beyond } == true } }
             val named by animateFloatAsState(if (title != null && passed) 1f else 0f)
-            Row(Modifier.fillMaxWidth().alpha(full).background(Tramio.colors.sheet).height(Head).padding(start = 22.dp, end = 8.dp, top = 8.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+            // Under its lower edge lies the list, which must not get what is meant for the head.
+            Row(Modifier.fillMaxWidth().alpha(full).background(Tramio.colors.sheet).pointerInput(Unit) {}.height(Head).padding(start = 22.dp, end = 8.dp, top = 8.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
                 Text(title.orEmpty(), Tramio.type.strong, modifier = Modifier.weight(1f).alpha(named), lines = 1)
                 Tramio.look.RoundButton(Tramio.icons.down, Tramio.text.fold, false) { scope.launch { state.to(Detent.FIT) } }
             }
         }
         if (stops.size > 1) {
-            val up = state.standing != Detent.TALL
+            // One rest up, or where there is none, down: a grip that does nothing is worse than none.
+            val here = state.standing
+            val goal = if (here != Detent.FIT) Detent.FIT else if (Detent.TALL in state.stops) Detent.TALL else if (Detent.MINI in state.stops) Detent.MINI else null
             Box(
                 Modifier.align(Alignment.TopCenter)
                     // For whoever cannot pull: a screen reader offers these by name.
@@ -279,9 +295,8 @@ fun Sheet(
                         if (state.standing == Detent.FIT && Detent.MINI in state.stops) collapse { scope.launch { state.to(Detent.MINI) }; true }
                         if (Detent.GONE in state.stops) dismiss { scope.launch { state.to(Detent.GONE) }; true }
                     }
-                    .press(if (up) Tramio.text.unfold else Tramio.text.fold) {
-                        scope.launch { state.to(if (state.standing == Detent.FIT && Detent.TALL in state.stops) Detent.TALL else Detent.FIT) }
-                    }.size(140.dp, 22.dp),
+                    .then(if (goal == null) Modifier else Modifier.press(if (state.stop(goal) > state.stop(here)) Tramio.text.unfold else Tramio.text.fold) { scope.launch { state.to(goal) } })
+                    .size(140.dp, 22.dp),
                 Alignment.TopCenter,
             ) { Tramio.look.Handle(Modifier) }
         }

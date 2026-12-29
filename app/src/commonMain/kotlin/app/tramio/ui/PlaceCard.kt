@@ -77,8 +77,8 @@ fun PlaceCard(model: AppModel, layers: Layers, story: Story, room: Room, under: 
                     for (s in here) look.TextChip(s.name[model.language]) { layers.open(s) }
                 }
                 if (!model.taste.wants(story)) Column(Modifier.padding(top = 12.dp)) {
-                    Text(t.topicOff(story.topics.joinToString(", ") { t.topic(it) }), Tramio.type.label, c.soft, Modifier.padding(horizontal = 2.dp))
-                    look.WordButton(t.switchOn, Modifier) { model.choose(model.taste.copy(topics = model.taste.topics + story.topics)) }
+                    Text(t.topicsOff(story.topics.map(t.topic)), Tramio.type.label, c.soft, Modifier.padding(horizontal = 2.dp))
+                    look.WordButton(if (story.topics.size == 1) t.switchOn else t.switchOnAll, Modifier) { model.choose(model.taste.copy(topics = model.taste.topics + story.topics)) }
                 }
             }
         }

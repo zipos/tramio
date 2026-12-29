@@ -92,7 +92,7 @@ fun Banner(ride: RideState, trial: Boolean, modifier: Modifier, onRoute: () -> U
         Column(Modifier.padding(bottom = 7.dp)) {
             Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp, top = 7.dp), Arrangement.spacedBy(4.dp), Alignment.CenterVertically) {
                 Plate(ride.pattern.line, service)
-                if (narrow) Box(Modifier.weight(1f).padding(end = 4.dp), Alignment.CenterEnd) { s.secondTime?.let { Time(it, Tramio.type.label, c.soft) } }
+                if (narrow) Box(Modifier.weight(1f).padding(start = 8.dp, end = 4.dp)) { Entry(s.second, s.secondTime, Tramio.type.label, c.soft, s.towards) }
                 else Column(Modifier.weight(1f).padding(start = 8.dp, end = 4.dp)) {
                     Entry(s.first, s.firstTime, Tramio.type.strong, c.ink)
                     Entry(s.second, s.secondTime, Tramio.type.label, c.soft, s.towards)

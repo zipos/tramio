@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import app.tramio.core.story.Article
 import app.tramio.core.story.Photo
 import app.tramio.core.story.Story
@@ -98,7 +99,7 @@ fun Rise(sheet: SheetState, room: Room, bar: @Composable () -> Unit, same: Boole
     val still = same && top
     LazyColumn(
         Modifier.fillMaxSize().graphicsLayer { alpha = if (still) 1f else ((open() - 0.35f) / 0.65f).coerceIn(0f, 1f) }, list,
-        userScrollEnabled = sheet.standing == Detent.TALL || Detent.TALL !in sheet.stops, contentPadding = PaddingValues(bottom = room.bottom + 100.dp), content = content,
+        userScrollEnabled = sheet.standing == Detent.TALL || Detent.TALL !in sheet.stops, contentPadding = PaddingValues(bottom = sheet.end(room.bottom)), content = content,
     )
     // It takes every tap that lands on it: under it lies whatever the list has scrolled to.
     if (low && !still) Box(Modifier.fillMaxWidth().graphicsLayer { alpha = (1 - open() / 0.6f).coerceIn(0f, 1f) }.pointerInput(Unit) {}) { bar() }
@@ -121,7 +122,9 @@ private fun Grown(p: Growing, room: Room, list: LazyListState, open: () -> Float
             alpha = if (sign) (1 - open() * 2.5f).coerceAtLeast(0f) else 1f
             clip = true
             shape = RoundedCornerShape(lerp(12.dp, corner, open()))
-        }.then(if (low) Modifier.press(p.story.name[Tramio.language], p.onLow) else Modifier),
+        }
+            // The row beside it says the same and does the same: a screen reader needs only one of them.
+            .then(if (low) Modifier.clearAndSetSemantics {}.press(onClick = p.onLow) else Modifier),
     ) {
         Crossfade(p.story, animationSpec = tween(400)) { Picture(it, p.tint, Modifier.fillMaxSize()) }
         if (!low) Box(Modifier.matchParentSize().graphicsLayer { alpha = ((open() - 0.6f) / 0.4f).coerceIn(0f, 1f) }, content = p.over)

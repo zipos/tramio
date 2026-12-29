@@ -65,18 +65,19 @@ class Layers(private val model: AppModel, private val scope: CoroutineScope, spr
     private fun leaveRider(to: Wish) {
         wish = to
         away = true
-        // Whatever is put away from now on leaves the map as it is.
-        before = to to true
+        // Whatever is put away from now on leaves the map as it is. The summary of a ride has no lower rest and comes back.
+        before = to to (model.stage != Stage.ENDED)
         if (isOpen) aside()
         makeRoom()
     }
 
-    /** Back to the rider, with the sheet as high as it was. */
+    /** Back to the rider, with the sheet as high as it was. A story that is being told goes on. */
     fun home() {
-        close()
+        val telling = isOpen && model.listening == place
+        if (telling) aside() else close()
         wish = Wish.Rider
         away = false
-        scope.launchNow { base.rise() }
+        if (telling) before = Wish.Rider to false else scope.launchNow { base.rise() }
     }
 
     /** Opens the card of a place. [listed]: it was picked from a list, so the map has yet to go there. */
@@ -110,6 +111,14 @@ class Layers(private val model: AppModel, private val scope: CoroutineScope, spr
         model.hush()
         if (wish is Wish.Near || wish is Wish.Seen) wish = before.first
         if (!before.second) scope.launchNow { base.rise() }
+    }
+
+    /** A finger has caught the card on its way out: then it is still open. */
+    fun kept() {
+        if (isOpen || place == null) return
+        before = wish to base.ducked
+        isOpen = true
+        if (card.detent == Detent.MINI && model.listening == null) close() else scope.launchNow { base.duck() }
     }
 
     /** Nothing of the card shows any more, unless another one is on its way up already. */

@@ -448,19 +448,30 @@ internal object Limits {
     /** The whole city, and the smallest scale with the names of its districts on it. */
     const val FAR = 10.0
     private const val NEAR = 18.0
-    private val city = BoundingBox(west = 20.78, south = 52.03, east = 21.32, north = 52.41)
+    /** A line that goes farther south than this has left town, though the box below goes on. */
+    private const val OUT = 52.03
+    /** In the south there is more than the map has: the sheet covers it, and what lies there has to come up from under it. */
+    private val city = BoundingBox(west = 20.78, south = 51.95, east = 21.32, north = 52.41)
+
+    private fun BoundingBox.holds(p: LatLon) = p.lon in west..east && p.lat in south..north
+
+    private fun ends(route: Pattern?) = route?.let { r -> (0 until r.path.size).map { r.path.point(it).toLatLon() } }.orEmpty()
+
+    private fun box(ends: List<LatLon>) = if (ends.isEmpty()) city else BoundingBox(
+        west = minOf(city.west, ends.minOf { it.lon } - 0.08), south = minOf(city.south, ends.minOf { it.lat } - 0.3),
+        east = maxOf(city.east, ends.maxOf { it.lon } + 0.08), north = maxOf(city.north, ends.maxOf { it.lat } + 0.08),
+    )
+
+    /** True if the camera can get to [place] with this route on the map. */
+    fun reach(route: Pattern?, place: Point) = box(ends(route)).holds(place.toLatLon())
 
     fun of(route: Pattern?): CameraConstraints {
-        val ends = route?.let { r -> (0 until r.path.size).map { r.path.point(it).toLatLon() } }.orEmpty()
-        val away = ends.any { it.lon < city.west || it.lon > city.east || it.lat < city.south || it.lat > city.north }
+        val ends = ends(route)
         return CameraConstraints {
             // A quarter of the lines runs out of town, where there is no map any more, but still a road to follow.
-            minZoom = if (away) FAR - 1 else FAR
+            minZoom = if (ends.all { city.holds(it) && it.lat > OUT }) FAR else FAR - 1
             maxZoom = NEAR
-            boundingBox = if (!away) city else BoundingBox(
-                west = minOf(city.west, ends.minOf { it.lon } - 0.08), south = minOf(city.south, ends.minOf { it.lat } - 0.08),
-                east = maxOf(city.east, ends.maxOf { it.lon } + 0.08), north = maxOf(city.north, ends.maxOf { it.lat } + 0.08),
-            )
+            boundingBox = box(ends)
             // Flat before the far side of a tilted map shows where the city ends.
             maxPitch = PitchLimit.Curve { lowZoom = 12.0; highZoom = 15.0; lowPitch = 0.0; highPitch = 60.0 }
         }

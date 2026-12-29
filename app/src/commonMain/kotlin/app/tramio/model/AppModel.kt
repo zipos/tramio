@@ -89,6 +89,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
 
     var ride by mutableStateOf<RideState?>(null); private set
     var held by mutableStateOf(false); private set
+    private var heldAt = 0L
     var isDemo by mutableStateOf(false); private set
     /** The vehicle being ridden, if known. */
     var vehicle by mutableStateOf<Vehicle?>(null); private set
@@ -110,6 +111,8 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     private var past: Past? = null
     /** The route of that ride, as long as the rider can still go on with it. */
     var unfinished by mutableStateOf<Pattern?>(null); private set
+    /** A line picked by hand before the phone may say where it is, and when that was. */
+    private var wanted: Pair<Pattern, Long>? = null
     private var begunAt = 0L
     private var endedAt = 0L
     private var onScreen = false
@@ -127,6 +130,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
                 // "Allow once" has run out, or it was taken back in the settings.
                 if (it == LocationAccess.NOT_ALLOWED && stage == Stage.LOOKING) stage = Stage.WELCOME
                 watch()
+                beginWanted()
             } }
             launch { phone.fixes.collect(::onFix) }
             while (isActive) { tick(); delay(1000) }
@@ -150,12 +154,14 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     fun onScreen(on: Boolean) {
         val now = phone.now()
         if (on) hiddenAt?.let { if (now - it > POCKET) returns++ }
-        hiddenAt = if (on) null else now
+        // An iPhone says "away" once more on the way back.
+        hiddenAt = if (on) null else hiddenAt ?: now
         onScreen = on
         expire(now)
         // The summary of this morning's ride is not what anybody opens the app for in the evening.
-        if (on && stage == Stage.ENDED && now - endedAt > STALE) again()
+        if (on && stage == Stage.ENDED && now - endedAt > STALE && (listening == null || held)) again()
         if (stage != Stage.LOADING) watch()
+        beginWanted()
     }
 
     private fun watch() = phone.watch(
@@ -170,14 +176,19 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     fun choose(language: Language) {
         this.language = language
         phone.write("language", language.name)
-        refreshOffers()
+        retune()
     }
 
     fun choose(taste: Taste) {
         this.taste = taste
         phone.write("topics-off", (Topic.entries - taste.topics).joinToString(" ") { it.name })
         phone.write("amount", taste.amount.name)
+        retune()
+    }
+
+    private fun retune() {
         refreshOffers()
+        active?.let { it.retune(language, taste, phone.now()); ride = it.state }
     }
 
     fun storiesAbout(topic: Topic) = library.stories.filter { topic in it.topics }.distinctBy { it.group }.size
@@ -195,6 +206,8 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     internal fun tick() {
         val now = phone.now()
         expire(now)
+        // Put on hold and forgotten, it would keep the phone awake for nothing.
+        if (listening != null && held && now - heldAt > FORGOTTEN) hush()
         when (stage) {
             Stage.LOOKING -> {
                 if (onScreen && now - lastPoll > POLL) poll(now)
@@ -305,13 +318,24 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
 
     /** Rides [pattern] for real, picked by hand. */
     fun begin(pattern: Pattern) {
-        // Without positions there is nothing to go by, and Android would not let them in later.
-        if (phone.access.value != LocationAccess.ALLOWED) phone.askForLocation() else begin(pattern, null, null)
+        if (phone.access.value == LocationAccess.ALLOWED) return begin(pattern, null, null)
+        // Without positions there is nothing to go by. It begins as soon as they are allowed.
+        wanted = pattern to phone.now()
+        phone.askForLocation()
+    }
+
+    /** Only with the app in front: from behind another one Android would not let positions in. */
+    private fun beginWanted() {
+        val (pattern, at) = wanted ?: return
+        if (!onScreen || phone.access.value != LocationAccess.ALLOWED) return
+        wanted = null
+        if (phone.now() - at < PATIENCE && (stage == Stage.LOOKING || stage == Stage.WELCOME)) begin(pattern, null, null)
     }
 
     private fun begin(pattern: Pattern, vehicle: Vehicle?, demo: Demo?) {
         interrupt()
         forget()
+        wanted = null
         begunAt = phone.now()
         this.demo = demo
         isDemo = demo != null
@@ -353,6 +377,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
 
     private fun onHeld(on: Boolean) {
         held = on
+        heldAt = phone.now()
         val r = active ?: return
         r.pause(on, phone.now())
         phone.log(if (on) "held" else "goes-on")
@@ -400,6 +425,8 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     private fun interrupt() {
         if (listening == null) return
         phone.voice.stop()
+        // On hold the voice would stay so, and with it the ride.
+        phone.voice.show(null)
         listening = null
     }
 
@@ -457,7 +484,8 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
 
     private class Past(val ride: Ride, val demo: Demo?, val vehicle: Vehicle?)
 
-    private fun forget() {
+    /** The rider does not want that ride back. */
+    fun forget() {
         past = null
         unfinished = null
     }
@@ -470,6 +498,8 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         val p = past?.takeIf { unfinished != null } ?: return
         val r = p.ride
         interrupt()
+        // They may have been to the settings in between.
+        r.retune(language, taste, phone.now())
         r.goOn(phone.now())
         active = r
         demo = p.demo
@@ -545,6 +575,10 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         /** Out of sight for so long, the phone was in a pocket. */
         const val POCKET = 30_000L
         const val FRESH = 2 * 60_000L
+        /** A story without a ride that has been on hold for so long is not wanted any more. */
+        const val FORGOTTEN = 10 * 60_000L
+        /** How long the way through the phone's settings may take. */
+        const val PATIENCE = 3 * 60_000L
         /** As far as anybody walks from a stop, in metres. */
         const val WALK = 800.0
         /** The first seven topics, as an older version may have left them in the phone, and what became of them. */

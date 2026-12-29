@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -37,8 +38,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.backhandler.BackHandler
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -51,7 +54,9 @@ import app.tramio.core.recognise.Certainty
 import app.tramio.core.ride.RideState
 import app.tramio.model.AppModel
 import app.tramio.model.Stage
+import kotlin.math.PI
 import kotlin.math.abs
+import kotlin.math.cos
 import kotlin.math.roundToInt
 
 @Composable
@@ -85,7 +90,7 @@ private fun Everything(model: AppModel, layers: Layers) = BoxWithConstraints(Mod
     // These come before the sheets, which must not find a rest gone that is still being left.
     LaunchedEffect(stage) { layers.stage() }
     LaunchedEffect(model.listening) { if (model.listening == null) layers.told() }
-    LaunchedEffect(card.detent) { if (card.detent == Detent.GONE) layers.left() }
+    LaunchedEffect(card.detent) { if (card.detent == Detent.GONE) layers.left() else layers.kept() }
     LaunchedEffect(base.standing) { layers.raised() }
     val returns = remember { model.returns }
     LaunchedEffect(model.returns) { if (model.returns != returns) layers.returned() }
@@ -136,6 +141,7 @@ private fun Everything(model: AppModel, layers: Layers) = BoxWithConstraints(Mod
                 else -> null
             },
             onGone = if (stage == Stage.ENDED) model::again else null,
+            edge = riding && layers.isOpen,
         ) {
             key(stage) {
                 val shown = remember { Animatable(0f) }
@@ -153,7 +159,8 @@ private fun Everything(model: AppModel, layers: Layers) = BoxWithConstraints(Mod
         }
 
         layers.place?.let { story ->
-            val telling = model.listening == story || card.detent == Detent.MINI
+            // The row it goes on in stays a rest until it has gone, or the large photo would flash up in it on the way out.
+            val telling = model.listening == story || card.detent == Detent.MINI || card.detent == Detent.GONE && Detent.MINI in card.stops
             Sheet(
                 card, mini = low.takeIf { !riding && telling }, fit = minOf(fitCard, ceiling - 60.dp), tall = ceiling, height,
                 Modifier.align(Alignment.BottomCenter).widthIn(max = WIDE), title = story.name[model.language], onGone = layers::gone,
@@ -189,13 +196,18 @@ private fun Cover(page: Page?, content: @Composable (Page) -> Unit) {
     var last by remember { mutableStateOf(page) }
     if (page != null) last = page
     AnimatedVisibility(page != null, enter = slideInVertically(Tramio.look.spring()) { it } + fadeIn(), exit = slideOutVertically(Tramio.look.spring()) { it } + fadeOut()) {
-        Box(Modifier.fillMaxSize().background(Tramio.colors.page)) { last?.let { content(it) } }
+        // What lies under it must not feel the finger.
+        Box(Modifier.fillMaxSize().background(Tramio.colors.page).pointerInput(Unit) {}) { last?.let { content(it) } }
     }
 }
 
+/** It has to be there, but on a small phone with large letters it must not lie over the rider. */
 @Composable
-private fun Credit(text: String, onClick: () -> Unit) =
-    Text(text, Tramio.type.small, Tramio.colors.soft, Modifier.press(onClick = onClick).background(Tramio.colors.sheet.copy(alpha = 0.78f), androidx.compose.foundation.shape.RoundedCornerShape(8.dp)).padding(horizontal = 8.dp, vertical = 4.dp))
+private fun Credit(text: String, onClick: () -> Unit) = LocalDensity.current.let { d ->
+    CompositionLocalProvider(LocalDensity provides Density(d.density, minOf(d.fontScale, 1f))) {
+        Text(text, Tramio.type.small, Tramio.colors.soft, Modifier.press(onClick = onClick).background(Tramio.colors.sheet.copy(alpha = 0.78f), RoundedCornerShape(8.dp)).padding(horizontal = 8.dp, vertical = 4.dp))
+    }
+}
 
 @Composable
 private fun scene(model: AppModel, layers: Layers): Scene {
@@ -257,17 +269,19 @@ private fun own(model: AppModel, clear: Clear, width: Dp, height: Dp): View {
     return when (model.stage) {
         Stage.RIDING -> {
             val along = ride?.along
-            if (ride == null || along == null) View(model.here?.at ?: ride?.pattern?.path?.at(0.0) ?: Centre, 14.6)
+            if (ride == null || along == null) View(model.here?.at?.takeIf { Limits.reach(ride?.pattern, it) } ?: ride?.pattern?.path?.at(0.0) ?: Centre, 14.6)
             else {
                 val heading = ride.pattern.path.headingAt(along + 70, 120.0)
                 // The city turns only when the road really does.
                 var held by remember(ride.pattern) { mutableStateOf(heading) }
                 if (abs(turn(held, heading)) > 9) held = heading
-                View(ride.pattern.path.at(along + 90), 15.6, held, 42.0)
+                // Looks a little ahead, as long as that leaves the vehicle itself in sight above the sheet.
+                val half = (height - clear.top - clear.bottom) / 2 - 40.dp
+                View(ride.pattern.path.at(along + (half.value * metresPerDp(15.6) / cos(42 * PI / 180)).coerceIn(0.0, 90.0)), 15.6, held, 42.0)
             }
         }
         Stage.ENDED -> ride?.pattern?.let { p -> remember(p, clear, width, height) { framing((0 until p.path.size).map(p.path::point), width, height, clear) } } ?: View(Centre, 12.0)
-        Stage.LOOKING -> View(model.here?.at ?: Centre, if (model.here != null) 15.2 else 12.4)
-        else -> View(model.here?.at ?: Centre, 12.4)
+        // The map ends with the city. Of whoever is somewhere else it shows no empty corner, but the centre.
+        else -> model.here?.at?.takeIf { Limits.reach(model.offers.firstOrNull()?.pattern, it) }.let { at -> View(at ?: Centre, if (at != null && model.stage == Stage.LOOKING) 15.2 else 12.4) }
     }
 }

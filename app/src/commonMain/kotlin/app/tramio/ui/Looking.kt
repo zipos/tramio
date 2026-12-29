@@ -50,7 +50,7 @@ fun Welcome(model: AppModel, layers: Layers, room: Room, onFit: (Dp) -> Unit) {
     val density = LocalDensity.current
     val lines = { layers.page = Page.Lines() }
     Rise(layers.base, room, {
-        Bar(room, t.noLocation, t.byHand, { layers.raise() }) {
+        Bar(room, t.noLocation, t.whyLocation, { layers.raise() }) {
             Tramio.look.RoundButton(Tramio.icons.search, t.chooseLine, false, lines)
             Tramio.look.ShortButton(t.allow, Purpose.ALLOW, null) { model.phone.askForLocation() }
         }
@@ -75,18 +75,15 @@ fun Looking(model: AppModel, layers: Layers, room: Room, onFit: (Dp) -> Unit) {
     val best = model.offers.firstOrNull()?.takeIf { model.certainty != Certainty.LOOKING }
     val which = best?.pattern?.let { it.line to it.headsign }
 
-    // A button must not turn into the one for another line under a finger that is already on its way.
-    var steady by remember { mutableStateOf(true) }
-    var before by remember { mutableStateOf(which) }
+    // Low, the sheet does not rise when a line is found: the phone says so.
     val haptics = LocalHapticFeedback.current
-    LaunchedEffect(which) {
-        val old = before
-        before = which
-        // Low, the sheet does not rise for it: the phone says so.
-        if (old == null && which != null && layers.base.standing == Detent.MINI) haptics.performHapticFeedback(HapticFeedbackType.Confirm)
-        if (old != null && which != null && old != which) { steady = false; delay(600); steady = true }
+    var known by remember { mutableStateOf(which != null) }
+    LaunchedEffect(which != null) {
+        if (which != null && !known && layers.base.standing == Detent.MINI) haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+        known = which != null
     }
-    val begin = { o: Offer -> if (steady) model.begin(o) }
+    val steady = steady(which)
+    val begin = { o: Offer -> if (steady()) model.begin(o) }
     val lines = { layers.page = Page.Lines() }
     val off = model.phone.access.value == LocationAccess.SWITCHED_OFF
 
@@ -96,7 +93,7 @@ fun Looking(model: AppModel, layers: Layers, room: Room, onFit: (Dp) -> Unit) {
             best != null -> Bar(room, best.pattern.headsign, promise(model, best), { layers.raise() }, { Plate(best.pattern.line, best.pattern.service, Modifier.padding(start = 6.dp)) }) {
                 Tramio.look.SmallButton(Tramio.icons.play, t.start, best.pattern.service) { begin(best) }
             }
-            go != null -> Bar(room, t.goOnWith(go.line), go.headsign, { model.goOn() }, { Plate(go.line, go.service, Modifier.padding(start = 6.dp)) }) {
+            go != null -> Bar(room, t.goOnWith(go.line), if (off) t.switchedOff else waiting(model, off), { layers.raise() }, { Plate(go.line, go.service, Modifier.padding(start = 6.dp)) }) {
                 Tramio.look.SmallButton(Tramio.icons.play, t.goOnWith(go.line), go.service) { model.goOn() }
             }
             else -> Bar(room, if (off) t.switchedOff else t.looking, waiting(model, off), { layers.raise() }, { Tramio.look.Searching(!off) }) {
@@ -133,6 +130,20 @@ fun Looking(model: AppModel, layers: Layers, room: Room, onFit: (Dp) -> Unit) {
     }
 }
 
+/** False for a moment after [what] has changed: no button may turn into another one under a finger that is already on its way. */
+@Composable
+private fun steady(what: Any?): () -> Boolean {
+    var last by remember { mutableStateOf(what) }
+    var moved by remember { mutableStateOf(false) }
+    LaunchedEffect(what) {
+        // The first of its kind takes nobody's place.
+        moved = last != null && what != null && last != what
+        last = what
+        if (moved) { delay(600); moved = false }
+    }
+    return { !moved }
+}
+
 /** True if there is something under the card to pull the sheet up for. */
 fun hasMore(model: AppModel) = model.offers.isNotEmpty() && model.certainty != Certainty.LOOKING || nearby(model).isNotEmpty() || model.heard.isNotEmpty()
 
@@ -150,7 +161,10 @@ private fun promise(model: AppModel, o: Offer) = Tramio.text.let { t -> if (o.st
 
 @Composable
 private fun Unfinished(model: AppModel) = model.unfinished?.let { p ->
-    Tramio.look.MainButton(Tramio.text.goOnWith(p.line), Purpose.ASIDE, null, null, Modifier.fillMaxWidth().padding(start = Edge, end = Edge, bottom = 16.dp)) { model.goOn() }
+    Row(Modifier.padding(start = Edge, end = Edge - 6.dp, bottom = 16.dp), Arrangement.spacedBy(4.dp), Alignment.CenterVertically) {
+        Tramio.look.MainButton(Tramio.text.goOnWith(p.line), Purpose.ASIDE, null, null, Modifier.weight(1f)) { model.goOn() }
+        Tramio.look.RoundButton(Tramio.icons.close, Tramio.text.close, false) { model.forget() }
+    }
 }
 
 @Composable
@@ -170,12 +184,16 @@ private fun Searching(model: AppModel, off: Boolean, onLines: () -> Unit) = Colu
         var all by remember { mutableStateOf(false) }
         Text(t.around, Tramio.type.label, Tramio.colors.soft, Modifier.padding(start = Edge + 2.dp, top = 20.dp, bottom = 9.dp))
         // They wrap: a finger that starts at the edge to push a row aside goes back a step on Android.
+        // The nearest ones, but in the order of their numbers: who is nearest changes all the time.
+        val chips = near.take(if (all) 12 else 4).sortedWith(compareBy({ it.line.padStart(4) }, { it.id }))
+        val steady = steady(chips.map { it.id })
         FlowRow(Modifier.padding(horizontal = Edge), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
-            for (v in if (all) near.take(12) else near.take(4)) Tramio.look.LineChip(v.line, v.service, v.headsign.orEmpty(), small = true) { model.ride(v) }
+            for (v in chips) Tramio.look.LineChip(v.line, v.service, v.headsign.orEmpty(), small = true) { if (steady()) model.ride(v) }
             if (!all && near.size > 4) Tramio.look.TextChip("+${minOf(near.size, 12) - 4}") { all = true }
         }
     }
-    Tramio.look.MainButton(t.chooseLine, Purpose.ASIDE, null, null, Modifier.fillMaxWidth().padding(start = Edge, end = Edge, top = 20.dp), onLines)
+    if (off) Tramio.look.MainButton(t.switchOnLocation, Purpose.ALLOW, null, null, Modifier.fillMaxWidth().padding(start = Edge, end = Edge, top = 20.dp)) { model.phone.askForLocation() }
+    Tramio.look.MainButton(t.chooseLine, Purpose.ASIDE, null, null, Modifier.fillMaxWidth().padding(start = Edge, end = Edge, top = if (off) 10.dp else 20.dp), onLines)
 }
 
 @Composable

@@ -50,10 +50,13 @@ class SilentVoice(private val content: File) : Voice {
     override var onStopRide: () -> Unit = {}
     val played = mutableListOf<List<String>>()
     var card: Card? = null
+    /** Like the real ones it says so only when it changes, and a new story or no card at all ends it. */
+    private var held = false
 
     override fun play(clips: List<Clip>) {
         for (c in clips) check(File(content, c.file).isFile) { "no recording ${c.file}" }
         played += clips.map { it.file }
+        held = false
         playback.value = Playback(playing = true, busy = true, length = clips.sumOf { it.seconds })
     }
 
@@ -65,9 +68,9 @@ class SilentVoice(private val content: File) : Voice {
         else { playback.value = Playback(); onEnd() }
     }
 
-    override fun pause() { playback.value = playback.value.copy(playing = false); onHeld(true) }
-    override fun resume() { onHeld(false); playback.value = playback.value.copy(playing = playback.value.busy) }
+    override fun pause() { if (held) return; held = true; playback.value = playback.value.copy(playing = false); onHeld(true) }
+    override fun resume() { if (!held) return; held = false; onHeld(false); playback.value = playback.value.copy(playing = playback.value.busy) }
     override fun seek(seconds: Double) { playback.value = playback.value.copy(seconds = seconds) }
     override fun stop() { playback.value = Playback() }
-    override fun show(card: Card?) { this.card = card }
+    override fun show(card: Card?) { this.card = card; if (card == null) held = false }
 }

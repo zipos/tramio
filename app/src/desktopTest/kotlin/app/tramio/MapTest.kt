@@ -1,7 +1,9 @@
 package app.tramio
 
 import androidx.compose.ui.unit.dp
+import app.tramio.core.geo.LatLon
 import app.tramio.core.geo.toLatLon
+import app.tramio.core.geo.toPoint
 import app.tramio.core.network.NetworkFile
 import app.tramio.core.story.Story
 import app.tramio.core.story.StoryLibrary
@@ -16,6 +18,7 @@ import java.io.File
 import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlinx.serialization.json.Json
 import okio.Buffer
@@ -49,6 +52,44 @@ class MapTest {
             if (limits.minZoom < Limits.FAR) far++
         }
         assertTrue(far in 1 until network.patterns.size / 2, "$far of ${network.patterns.size} leave town")
+    }
+
+    /** The engine keeps the whole view inside its box, also what the sheet covers. How far it pushes a view at [y] to the north, in metres. */
+    private fun pushed(south: Double, y: Double, below: Double) = (LatLon(south, 21.0).toPoint().y - (y - below)).coerceAtLeast(0.0)
+
+    @Test fun aPlaceCanComeUpFromUnderItsCard() {
+        val south = Limits.of(null).boundingBox!!.south
+        // A card in a ride, with the ride's row and what the phone takes at the lower edge.
+        val card = 408 + 34
+        for ((w, h) in listOf(360 to 800, 375 to 812, 390 to 844, 412 to 915, 440 to 956)) for (zoom in listOf(Limits.FAR, framing(stories.map { it.at }, w.dp, h.dp, Clear(100.dp, 114.dp)).zoom)) {
+            val scale = metresPerDp(zoom.coerceAtLeast(Limits.FAR))
+            // It wants to stand 40 dp above the card.
+            for (s in stories) assertTrue(pushed(south, s.at.y, (card + 40) * scale) / scale < 40, "${s.id} stays under its card on $w x $h at $zoom")
+        }
+    }
+
+    @Test fun aRouteIsSeenToItsEndAboveTheSummary() {
+        val network = NetworkFile.read(Buffer().write(File(content, "network.bin").readBytes()))
+        val clear = Clear(40.dp, (294 + 34).dp)
+        val lost = mutableSetOf<String>()
+        for ((w, h) in listOf(360 to 800, 390 to 844, 412 to 915)) for (p in network.patterns) {
+            val points = (0 until p.path.size).map(p.path::point)
+            val limits = Limits.of(p)
+            val view = framing(points, w.dp, h.dp, clear)
+            val scale = metresPerDp(view.zoom.coerceAtLeast(limits.minZoom.toDouble()))
+            val middle = clear.middle(h.dp) * h
+            val up = pushed(limits.boundingBox!!.south, view.at.y, (h - middle) * scale)
+            if (middle + (view.at.y + up - points.minOf { it.y }) / scale > h - clear.bottom.value) lost += "${p.line} on $w x $h"
+        }
+        assertEquals(emptySet(), lost)
+    }
+
+    @Test fun nobodyIsShownAnEmptyCornerOfTheMap() {
+        assertTrue(Limits.reach(null, LatLon(52.23, 21.0).toPoint()))
+        assertFalse(Limits.reach(null, LatLon(50.06, 19.94).toPoint()), "at home in another town")
+        val network = NetworkFile.read(Buffer().write(File(content, "network.bin").readBytes()))
+        val out = network.patterns.first { p -> (0 until p.path.size).any { !Limits.reach(null, p.path.point(it)) } }
+        for (i in 0 until out.path.size) assertTrue(Limits.reach(out, out.path.point(i)), "a line that leaves town takes the map with it")
     }
 
     @Test fun aFingerHitsWhatIsClearlyNearest() {

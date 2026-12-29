@@ -98,6 +98,9 @@ private val Dark = Palette(
     me = Color(0xFF3B95FF), accent = Color(0xFFF5F5F7), gone = Color(0xFF4A4B54),
 )
 
+/** The ground of the button that asks for the location: dark enough for white letters, in both themes. */
+private val Ask = Color(0xFF0B66E0)
+
 /** An iPhone's way: calm surfaces, corners that flow, things that shrink a little under the finger. */
 object AppleLook : Look {
     override val icons get() = Phosphor
@@ -160,7 +163,7 @@ object AppleLook : Look {
         val c = Tramio.colors
         when (purpose) {
             Purpose.GO -> c.of(service ?: Service.REGULAR).let { Big(text, it.sign, it.on, icon, modifier, onClick) }
-            Purpose.ALLOW -> Big(text, c.me, Color.White, icon, modifier, onClick)
+            Purpose.ALLOW -> Big(text, Ask, Color.White, icon, modifier, onClick)
             Purpose.DONE -> Big(text, c.ink, c.sheet, icon, modifier, onClick)
             Purpose.ASIDE -> Big(text, c.fill, c.ink, icon, modifier, onClick)
         }
@@ -169,7 +172,7 @@ object AppleLook : Look {
     @Composable
     override fun ShortButton(text: String, purpose: Purpose, service: Service?, onClick: () -> Unit) {
         val c = Tramio.colors
-        val (ground, ink) = when (purpose) { Purpose.GO -> c.of(service ?: Service.REGULAR).let { it.sign to it.on }; Purpose.ALLOW -> c.me to Color.White; Purpose.DONE -> c.ink to c.sheet; Purpose.ASIDE -> c.fill to c.ink }
+        val (ground, ink) = when (purpose) { Purpose.GO -> c.of(service ?: Service.REGULAR).let { it.sign to it.on }; Purpose.ALLOW -> Ask to Color.White; Purpose.DONE -> c.ink to c.sheet; Purpose.ASIDE -> c.fill to c.ink }
         Box(Modifier.press(onClick = onClick).background(ground, CircleShape).heightIn(min = 44.dp).padding(horizontal = 18.dp), Alignment.Center) { Text(text, Tramio.type.strong, ink, lines = 1) }
     }
 
@@ -235,13 +238,13 @@ object AppleLook : Look {
 
     @Composable
     override fun LineChip(line: String, service: Service, headsign: String, small: Boolean, onClick: () -> Unit) =
-        Pill(Modifier.press(onClick = onClick), padding = if (small) PaddingValues(5.dp, 5.dp, 12.dp, 5.dp) else PaddingValues(6.dp, 6.dp, 13.dp, 6.dp)) {
+        Pill(Modifier.press(onClick = onClick).heightIn(min = 44.dp), padding = if (small) PaddingValues(11.dp, 5.dp, 14.dp, 5.dp) else PaddingValues(6.dp, 6.dp, 13.dp, 6.dp)) {
             Badge(line, service, size = if (small) BadgeSize.SMALL else BadgeSize.NORMAL)
             Text(headsign, Tramio.type.label, lines = 1)
         }
 
     @Composable
-    override fun TextChip(text: String, onClick: () -> Unit) = Pill(Modifier.press(onClick = onClick)) { Text(text, Tramio.type.label) }
+    override fun TextChip(text: String, onClick: () -> Unit) = Pill(Modifier.press(onClick = onClick).heightIn(min = 44.dp), padding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)) { Text(text, Tramio.type.label) }
 
     @Composable
     override fun Page(title: String, top: Dp, back: (() -> Unit)?, onClose: () -> Unit, content: @Composable () -> Unit) = Column(Modifier.fillMaxSize().background(Tramio.colors.page)) {
@@ -273,7 +276,8 @@ object AppleLook : Look {
     @Composable
     override fun LineTile(line: String, service: Service, stories: Boolean, onClick: () -> Unit) {
         val c = Tramio.colors
-        Box(Modifier.press(onClick = onClick).background(if (stories) c.of(service).ink.copy(alpha = if (c.dark) 0.22f else 0.1f) else c.fill, Smooth(14.dp)).heightIn(min = 50.dp).fillMaxWidth(), Alignment.Center) {
+        val has = Tramio.text.hasStories
+        Box(Modifier.semantics { if (stories) stateDescription = has }.press(onClick = onClick).background(if (stories) c.of(service).ink.copy(alpha = if (c.dark) 0.22f else 0.1f) else c.fill, Smooth(14.dp)).heightIn(min = 50.dp).fillMaxWidth(), Alignment.Center) {
             Text(line, Tramio.type.strong, c.of(service).ink, lines = 1)
         }
     }
