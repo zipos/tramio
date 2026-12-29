@@ -14,6 +14,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -149,9 +150,10 @@ private fun Found(model: AppModel, offer: Offer, onLines: () -> Unit) = Column(M
         }
     } else Text(t.noStoriesBody, Tramio.type.body, c.soft, Modifier.padding(start = Side, end = Side, top = 16.dp))
     BigButton(t.start, c.of(p.mode), if (c.dark) Color(0xFF141418) else Color.White, Icons.Play, Modifier.fillMaxWidth().padding(start = Side, end = Side, top = 22.dp)) { model.begin(offer) }
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(start = Side, end = Side, top = 14.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+    // All in sight: whoever is on another line must not have to find out that a row scrolls.
+    FlowRow(Modifier.fillMaxWidth().padding(start = Side, end = Side, top = 14.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
         Text(t.notThis, Tramio.type.label, c.soft, Modifier.padding(end = 2.dp))
-        for (o in model.offers.drop(1).take(4)) Pill(Modifier.press { model.begin(o) }, padding = androidx.compose.foundation.layout.PaddingValues(start = 5.dp, end = 12.dp, top = 5.dp, bottom = 5.dp)) {
+        for (o in model.offers.drop(1).take(3)) Pill(Modifier.press { model.begin(o) }, padding = androidx.compose.foundation.layout.PaddingValues(start = 5.dp, end = 12.dp, top = 5.dp, bottom = 5.dp)) {
             Badge(o.pattern.line, o.pattern.mode, size = BadgeSize.SMALL)
             Text(o.pattern.headsign, Tramio.type.label, lines = 1)
         }

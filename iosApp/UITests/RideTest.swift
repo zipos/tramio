@@ -57,7 +57,8 @@ final class RideTest: XCTestCase {
         shot("4-story")
         let sheet = telling.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
         sheet.press(forDuration: 0.05, thenDragTo: sheet.withOffset(CGVector(dx: 0, dy: -420)))
-        _ = find("Przed Tobą", 10)
+        // The handle now offers to fold it. (A list of what comes next is there only if something does.)
+        _ = find("Zwiń", 10)
         shot("5-text")
 
         // Locked in a pocket, then taken out again: the ride is still there.

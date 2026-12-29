@@ -89,13 +89,16 @@ def screenshot(name: str) -> None:
     (out / f"{name}.png").write_bytes(png.stdout)
 
 
-def nodes() -> list[dict]:
-    dump = adb("exec-out", "uiautomator", "dump", "/dev/tty", timeout=40)
-    end = dump.rfind("</hierarchy>")
-    if end < 0:
-        return []
-    root = ET.fromstring(dump[dump.index("<?xml") : end + len("</hierarchy>")])
-    return [n.attrib for n in root.iter("node")]
+def nodes(tries: int = 3) -> list[dict]:
+    """What is on the screen. Android gives up reading a screen that moves, so it is asked again."""
+    for _ in range(tries):
+        dump = adb("exec-out", "uiautomator", "dump", "/dev/tty", timeout=40)
+        end = dump.rfind("</hierarchy>")
+        if end >= 0:
+            root = ET.fromstring(dump[dump.index("<?xml") : end + len("</hierarchy>")])
+            return [n.attrib for n in root.iter("node")]
+        time.sleep(0.5)
+    return []
 
 
 def find(pattern: str, timeout: float = 20) -> dict | None:
@@ -216,10 +219,10 @@ def begin(vehicle: Vehicle) -> None:
         # Several lines share this road, and without live data only the timetable can say which one
         # came. This bus is not in it, so another line may look likelier.
         best = next((t for t in texts if re.fullmatch(r"[0-9NLE·-]{1,9}", t)), "")
-        if best in ("716", "713"):
+        if best == "716":
             tap("Start")
-        elif "716" in texts or "713" in texts:
-            tap("716|713")
+        elif "716" in texts:
+            tap("716")
         else:
             choose()
     tap_until_gone("com.android.permissioncontroller:id/permission_allow_button", 15, optional=True)
@@ -380,14 +383,24 @@ def stop_if_crashed() -> None:
         finish()
 
 
+def offline() -> bool:
+    """Without the city's live data: there is no such bus on the street today. Just after it
+    has started, a phone may ignore this, so it is asked until it has no network."""
+    for _ in range(20):
+        adb("shell", "svc", "wifi", "disable")
+        adb("shell", "svc", "data", "disable")
+        time.sleep(2)
+        if "Active default network: none" in adb("shell", "dumpsys", "connectivity", timeout=40):
+            return True
+    return False
+
+
 def main() -> None:
     adb("install", "-r", str(apk), timeout=240, check=True)
     adb("shell", "settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
     # An emulator's own launcher may hang and cover the app. Our crashes are read from the log.
     adb("shell", "settings", "put", "global", "hide_error_dialogs", "1")
-    # Without the city's live data: there is no such bus on the street today.
-    adb("shell", "svc", "wifi", "disable")
-    adb("shell", "svc", "data", "disable")
+    check(offline(), "the network is off")
     threading.Thread(target=follow_log, daemon=True).start()
     vehicle = Vehicle()
     time.sleep(1)

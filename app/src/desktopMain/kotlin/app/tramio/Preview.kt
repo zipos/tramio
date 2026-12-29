@@ -138,6 +138,9 @@ private val shots = listOf(
     Shot("looking-offline") { model.load(); model.onScreen(true); model.tick() },
     Shot("found") { model.load(); drive(route("716", "Piastów"), 900.0, 90, live = true) },
     Shot("found-dark", dark = true) { model.load(); drive(route("13", "Kawęczyńska"), 900.0, 90, live = true) },
+    // At the terminus several lines are as likely: every one of them must be in sight.
+    Shot("found-many") { model.load(); drive(route("716", "Piastów"), 40.0, 45, live = false) },
+    Shot("small-many", small = true) { model.load(); drive(route("716", "Piastów"), 40.0, 45, live = false) },
     Shot("riding") { ride("716", "Piastów", 150) },
     Shot("riding-dark", dark = true) { ride("13", "Kawęczyńska", 420) },
     Shot("riding-mini", press = { drag(720f, 880f) }) { ride("716", "Piastów", 150) },
