@@ -81,6 +81,22 @@ class RideTest {
         assertTrue(r.t < 260)
     }
 
+    @Test fun gettingOffIntoAHouseByTheRouteEndsTheRideToo() {
+        val r = rider()
+        while (r.t < 60) r.second()
+        val home = r.pattern.path.at(r.pattern.alongAt(r.t))
+        while (r.t < 60 + 25 * 60) r.second(fix = home)
+        assertNull(r.ride.state.ended, "a long jam is still a ride")
+        while (r.t < 60 + 32 * 60) r.second(fix = home)
+        assertEquals(RideEnd.LEFT_VEHICLE, r.ride.state.ended)
+    }
+
+    @Test fun withoutAnyPositionTheRideDoesNotLastForever() {
+        val r = rider()
+        while (r.t < 32 * 60) r.second(fix = null)
+        assertEquals(RideEnd.LEFT_VEHICLE, r.ride.state.ended)
+    }
+
     @Test fun aDetourIsForgiven() {
         val r = rider()
         while (r.t < 150) r.second()

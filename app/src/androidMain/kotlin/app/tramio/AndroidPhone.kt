@@ -18,6 +18,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Looper
+import android.os.SystemClock
 import android.provider.Settings
 import android.util.Log
 import androidx.core.content.ContextCompat
@@ -65,13 +66,15 @@ class AndroidPhone(private val context: Context) : Phone {
     private fun has(permission: String) = context.checkSelfPermission(permission) == PERMISSION_GRANTED
 
     private fun accessNow() = when {
-        !has(ACCESS_FINE_LOCATION) && !has(ACCESS_COARSE_LOCATION) -> LocationAccess.NOT_ALLOWED
+        // An approximate position is off by kilometres: no line can be told from another with it.
+        !has(ACCESS_FINE_LOCATION) -> LocationAccess.NOT_ALLOWED
         !places.isLocationEnabled -> LocationAccess.SWITCHED_OFF
         else -> LocationAccess.ALLOWED
     }
 
     /** Looks again at what is allowed: after a dialog, after the settings, after a quick-settings tap. */
     fun refresh() {
+        if (has(ACCESS_FINE_LOCATION)) refused = false
         access.value = accessNow()
         listen()
     }
@@ -80,16 +83,31 @@ class AndroidPhone(private val context: Context) : Phone {
         val a = activity ?: return
         when {
             access.value == LocationAccess.SWITCHED_OFF -> a.startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
-            // Refused for good: Android shows no dialog any more, so lead to the switch.
-            notes.getBoolean("asked", false) && !a.shouldShowRequestPermissionRationale(ACCESS_FINE_LOCATION) ->
-                a.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)))
-            else -> a.requestPermissions(arrayOf(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION), ASK_LOCATION)
+            refused -> openSettings()
+            else -> {
+                askedAt = SystemClock.elapsedRealtime()
+                couldAskAgain = a.shouldShowRequestPermissionRationale(ACCESS_FINE_LOCATION)
+                a.requestPermissions(arrayOf(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION), ASK_LOCATION)
+            }
         }
     }
 
-    /** The rider has answered a permission dialog. */
+    private var askedAt = 0L
+    private var couldAskAgain = false
+    /** After a second "no" Android shows no dialog any more: only its settings help. */
+    private var refused = false
+
+    private fun openSettings() {
+        activity?.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)))
+    }
+
+    /** The rider has answered a permission dialog, or Android has done so for them. */
     fun answered(request: Int) {
-        if (request == ASK_LOCATION) notes.edit { putBoolean("asked", true) }
+        if (request == ASK_LOCATION && !has(ACCESS_FINE_LOCATION) && activity?.shouldShowRequestPermissionRationale(ACCESS_FINE_LOCATION) == false) {
+            val nothingShown = SystemClock.elapsedRealtime() - askedAt < 500
+            refused = couldAskAgain || nothingShown
+            if (nothingShown) openSettings()
+        }
         refresh()
     }
 
@@ -108,7 +126,7 @@ class AndroidPhone(private val context: Context) : Phone {
             val fix = Fix(
                 at = LatLon(location.latitude, location.longitude).toPoint(),
                 // The time of the fix by the phone's own clock: GPS time may differ by seconds.
-                time = System.currentTimeMillis() - (android.os.SystemClock.elapsedRealtimeNanos() - location.elapsedRealtimeNanos) / 1_000_000,
+                time = System.currentTimeMillis() - (SystemClock.elapsedRealtimeNanos() - location.elapsedRealtimeNanos) / 1_000_000,
                 accuracy = if (location.hasAccuracy()) location.accuracy.toDouble() else 50.0,
                 speed = if (location.hasSpeed()) location.speed.toDouble() else null,
                 heading = if (location.hasBearing()) location.bearing.toDouble() else null,

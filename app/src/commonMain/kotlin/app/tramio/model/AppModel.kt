@@ -237,7 +237,10 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     fun ride(v: Vehicle) { recogniser.patternFor(v)?.let { begin(it, v, null) } }
 
     /** Rides [pattern] for real, picked by hand. */
-    fun begin(pattern: Pattern) = begin(pattern, null, null)
+    fun begin(pattern: Pattern) {
+        // Without positions there is nothing to go by, and Android would not let them in later.
+        if (phone.access.value == LocationAccess.NOT_ALLOWED) phone.askForLocation() else begin(pattern, null, null)
+    }
 
     private fun begin(pattern: Pattern, vehicle: Vehicle?, demo: Demo?) {
         this.demo = demo

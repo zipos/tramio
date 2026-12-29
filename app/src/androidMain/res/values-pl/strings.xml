@@ -1,4 +1,7 @@
 <resources>
     <string name="channel">Przejazd</string>
     <string name="end">Zakończ</string>
+    <string name="play">Wznów</string>
+    <string name="pause">Wstrzymaj</string>
+    <string name="skip">Dalej</string>
 </resources>

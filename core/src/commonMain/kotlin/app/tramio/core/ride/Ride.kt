@@ -4,6 +4,7 @@ import app.tramio.core.Fix
 import app.tramio.core.network.Pattern
 import app.tramio.core.story.Language
 import app.tramio.core.story.StoryLibrary
+import kotlin.math.abs
 
 enum class RideEnd { TERMINUS, LEFT_VEHICLE, STOPPED }
 
@@ -46,6 +47,8 @@ class Ride(
     private var paused = false
     private var ended: RideEnd? = null
     private var terminusSince: Long? = null
+    private var movedAt: Long? = null
+    private var movedTo: Double? = null
 
     var state = RideState(pattern, secondsLeft = pattern.seconds, upcoming = programme.plan())
         private set
@@ -115,6 +118,10 @@ class Ride(
     private fun checkEnd(now: Long, along: Double?) {
         val away = tracker.awaySince
         if (away != null && now - away > GOT_OFF) return end(RideEnd.LEFT_VEHICLE, now)
+        // Got off beside the route, or location is switched off: no use listening for hours.
+        val moved = movedAt
+        if (moved == null || along != null && abs(along - (movedTo ?: -1e9)) > 50) { movedAt = now; movedTo = along }
+        else if (now - moved > STANDSTILL) return end(RideEnd.LEFT_VEHICLE, now)
         if (along != null && atTerminus(along)) {
             val since = terminusSince ?: now.also { terminusSince = it }
             if (speaking == null && now - since > LAST_MINUTE) end(RideEnd.TERMINUS, now)
@@ -162,6 +169,7 @@ class Ride(
         /** Seconds: a story whose moment is this close may as well start. */
         const val START_EARLY = 0.6
         const val GOT_OFF = 90_000L
+        const val STANDSTILL = 30 * 60_000L
         /** Milliseconds beside the route that may be a bad position and are not worth a word. */
         const val STRAY = 6_000L
         const val AT_TERMINUS = 45.0

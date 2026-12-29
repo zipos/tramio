@@ -33,6 +33,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.backhandler.BackHandler
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
@@ -61,6 +62,7 @@ fun Root(model: AppModel, dark: Boolean? = null) {
     if (dark == null) TramioTheme(model.language, content = content) else TramioTheme(model.language, dark, content)
 }
 
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 private fun Screen(model: AppModel) = BoxWithConstraints(Modifier.fillMaxSize().background(Tramio.colors.sheet)) {
     val density = LocalDensity.current
@@ -131,6 +133,8 @@ private fun Screen(model: AppModel) = BoxWithConstraints(Modifier.fillMaxSize().
         }
     }
 
+    BackHandler(sheet.detent == Detent.TALL) { scope.launch { sheet.to(Detent.FIT) } }
+    BackHandler(page != Page.NONE) { page = Page.NONE }
     Cover(page == Page.LINES) { Lines(model, top, bottom) { page = Page.NONE } }
     Cover(page == Page.SETTINGS) { Settings(model, top, bottom) { page = Page.NONE } }
 }

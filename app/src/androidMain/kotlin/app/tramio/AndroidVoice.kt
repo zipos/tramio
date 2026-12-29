@@ -71,8 +71,9 @@ class AndroidVoice(private val context: Context) : Voice {
             when (change) {
                 AudioManager.AUDIOFOCUS_GAIN -> { hasFocus = true; if (waiting) hold(false) }
                 // Another app plays for good: the rider chose it. A story waits for the play button.
-                AudioManager.AUDIOFOCUS_LOSS -> { hasFocus = false; if (busy) hold(true, forNow = calling) }
-                else -> { hasFocus = false; if (busy) hold(true, forNow = true) }
+                AudioManager.AUDIOFOCUS_LOSS -> { hasFocus = false; if (busy) hold(true, forNow = calling && (waiting || !held)) }
+                // A story the rider has paused stays paused when this is over.
+                else -> { hasFocus = false; if (busy && !held) hold(true, forNow = true) }
             }
         }, main)
         .build()
@@ -81,7 +82,7 @@ class AndroidVoice(private val context: Context) : Voice {
         setCallback(object : MediaSession.Callback() {
             override fun onPlay() = hold(false)
             override fun onPause() = hold(true, forNow = false)
-            override fun onSkipToNext() { if (busy) finished() }
+            override fun onSkipToNext() = skip()
             override fun onRewind() = seek((playback.value.seconds - 10).coerceAtLeast(0.0))
             override fun onSeekTo(pos: Long) = seek(pos / 1000.0)
             override fun onStop() = onStopRide()
@@ -89,7 +90,7 @@ class AndroidVoice(private val context: Context) : Voice {
         })
     }
 
-    private val busy get() = clips.isNotEmpty()
+    val busy get() = clips.isNotEmpty()
     private val calling get() = audio.mode != AudioManager.MODE_NORMAL
 
     override fun play(clips: List<Clip>) {
@@ -117,6 +118,8 @@ class AndroidVoice(private val context: Context) : Voice {
 
     /** Stops or lets go on, whoever asked for it. [forNow]: go on by itself as soon as possible. */
     private fun hold(on: Boolean, forNow: Boolean = false) {
+        // Earphones pulled out after a ride say nothing about the next one.
+        if (card == null) return
         waiting = on && forNow
         val changed = held != on
         if (!on && busy && !takeFocus()) { // Still on the phone.
@@ -130,6 +133,8 @@ class AndroidVoice(private val context: Context) : Voice {
         if (!on && busy) player.play()
         publish()
     }
+
+    fun skip() { if (busy) finished() }
 
     private fun finished() {
         clear()
@@ -170,6 +175,7 @@ class AndroidVoice(private val context: Context) : Voice {
     }
 
     private var shown: Any? = null
+    private var drawnButtons: Any? = null
 
     private fun publish() {
         val length = clips.sumOf { it.seconds }
@@ -182,6 +188,8 @@ class AndroidVoice(private val context: Context) : Voice {
         val now = listOf(held, clips, card, if (busy) (at / 5).toInt() else 0)
         if (now == shown) return
         shown = now
+        val buttons = held to busy
+        if (buttons != drawnButtons) { drawnButtons = buttons; onCard() }
         val c = card
         session.setPlaybackState(
             PlaybackState.Builder().setActions(actions)

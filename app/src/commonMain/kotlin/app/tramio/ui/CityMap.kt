@@ -1,6 +1,7 @@
 package app.tramio.ui
 
 import androidx.compose.animation.core.Animatable
+import kotlinx.coroutines.CancellationException
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.VectorConverter
@@ -94,7 +95,10 @@ fun CityMap(phone: Phone, scene: Scene, view: View, follow: Boolean, insets: Pad
         return
     }
     val dark = Tramio.colors.dark
-    val style by produceState<String?>(null, dark) { value = mapStyle(phone, dark) }
+    val style by produceState<String?>(null, dark) {
+        // On a full phone the map cannot be unpacked. The ride and its stories need none.
+        value = try { mapStyle(phone, dark) } catch (e: CancellationException) { throw e } catch (e: Exception) { phone.log("map-error", e.toString()); null }
+    }
     val json = style
     if (json == null) {
         Box(modifier.fillMaxSize().background(if (dark) Color(0xFF17191E) else Color(0xFFF4F2EC)))

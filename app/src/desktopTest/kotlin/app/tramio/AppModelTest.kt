@@ -44,6 +44,14 @@ class AppModelTest {
 
     @Test fun asksForLocationFirst() = bench(LocationAccess.NOT_ALLOWED) { assertEquals(Stage.WELCOME, model.stage) }
 
+    @Test fun noRideWithoutLocation() = bench(LocationAccess.NOT_ALLOWED) {
+        model.begin(route("716", "Piast"))
+        assertEquals(Stage.WELCOME, model.stage)
+        phone.access.value = LocationAccess.ALLOWED
+        model.begin(route("716", "Piast"))
+        assertEquals(Stage.RIDING, model.stage)
+    }
+
     @Test fun listensOnlyWhileLookedAtOrRiding() = bench {
         assertEquals(Watch.OFF, phone.watching)
         model.onScreen(true)

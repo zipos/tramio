@@ -1,4 +1,7 @@
 <resources>
     <string name="channel">Ride</string>
     <string name="end">End</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="skip">Next</string>
 </resources>

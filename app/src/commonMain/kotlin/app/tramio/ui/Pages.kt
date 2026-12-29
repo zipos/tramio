@@ -27,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.backhandler.BackHandler
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.input.ImeAction
@@ -53,9 +54,11 @@ private fun PageHead(title: String, top: Dp, back: (() -> Unit)?, onClose: () ->
 }
 
 /** Every line of the city, for riders who know better than the app, or who are at home. */
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 fun Lines(model: AppModel, top: Dp, bottom: Dp, onClose: () -> Unit) {
     var line by remember { mutableStateOf<Pair<String, Mode>?>(null) }
+    BackHandler(line != null) { line = null }
     val chosen = line
     if (chosen != null) Directions(model, chosen.first, chosen.second, top, bottom, { line = null }, onClose)
     else {
