@@ -270,23 +270,48 @@ def choose() -> None:
     """The way for riders who know better."""
     say("Choosing the line by hand")
     tap("Choose a line")
-    time.sleep(2)
     tap("Line number")
     adb("shell", "input", "text", "716")
-    time.sleep(1)
+    # An emulator without a graphics card may take ten seconds to get through three keys.
+    typed = lambda n: n.get("text") == "716" and n.get("class") == "android.widget.EditText"
+    tile = lambda n: n.get("text") == "716" and n.get("class") != "android.widget.EditText"
+    if not check(until(typed) is not None, "716 is typed"):
+        finish()
     adb("shell", "input", "keyevent", "KEYCODE_BACK")  # the keyboard
+    # Typed in, 716 leaves its own tile and no other.
+    until(lambda n: re.fullmatch(r"\d{1,3}", n.get("text", "")) and n["text"] != "716", gone=True)
+    found = until(tile)
+    if not check(found is not None, "716 is in the list"):
+        screenshot("missing-716")
+        finish()
+    press(found)
+    check(find(RIDE_NOW, 30) is not None, "its directions are shown")
     time.sleep(1)
-    texts = [n for n in nodes() if n.get("text") == "716" and n.get("class") != "android.widget.EditText"]
-    check(bool(texts), "716 is in the list")
-    press(texts[-1])
-    time.sleep(2)
     screenshot("3-directions")
-    for card in [n for n in nodes() if "Piast" in n.get("text", "")]:
-        button = next((n for n in nodes() if n.get("text") == RIDE_NOW and top(n) > top(card)), None)
-        if button:
-            press(button)
-            return
+    for _ in range(5):
+        screen = nodes()
+        for card in [n for n in screen if "Piast" in n.get("text", "")]:
+            button = next((n for n in screen if n.get("text") == RIDE_NOW and top(n) > top(card)), None)
+            if button:
+                press(button)
+                return
+        time.sleep(1)
     check(False, "the direction to Piastow can be picked")
+    finish()
+
+
+def until(fits, timeout: float = 40, gone: bool = False) -> dict | None:
+    """The last element that fits, or with [gone] nothing as soon as none does."""
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        screen = nodes()
+        hits = [n for n in screen if fits(n)]
+        if hits and not gone:
+            return hits[-1]
+        if screen and not hits and gone:
+            return None
+        time.sleep(0.5)
+    return None
 
 
 def ride(vehicle: Vehicle) -> None:
