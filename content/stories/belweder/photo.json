@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 850,
+    "year": 2010,
+    "caption": {
+      "pl": "Belweder, 2010",
+      "en": "The Belweder, 2010"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Mkos",
+    "licence": "CC BY-SA 3.0 PL",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Pa%C5%82ac_Belweder_w_Warszawie.jpg"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1200,
+    "height": 900,
+    "year": 2024,
+    "caption": {
+      "pl": "Willa Schneiderów, 2024",
+      "en": "The Schneider villa, 2024"
+    },
+    "focus": [
+      0.45,
+      0.5
+    ],
+    "author": "Leszek Jańczuk",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Zb%C3%B3r_KZ_Warszawa-Wola_2024-08-25_001.jpg"
+  }
+}

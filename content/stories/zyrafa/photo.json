@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 954,
+    "year": 2021,
+    "caption": {
+      "pl": "Żyrafa na skwerze Pacaka-Kuźmirskiego, 2021",
+      "en": "The giraffe on Pacak-Kuźmirski Square, 2021"
+    },
+    "focus": [
+      0.45,
+      0.55
+    ],
+    "author": "Panek",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Skwer_ku%C5%BAmirskiego_pacaka_%C5%BCyrafa_jana_kazimierza_12.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 1060,
+    "year": null,
+    "caption": {
+      "pl": "Żyrafa przy ulicy Kasprzaka w latach 60.",
+      "en": "The giraffe by Kasprzaka Street in the 1960s"
+    },
+    "focus": [
+      0.75,
+      0.4
+    ],
+    "author": "nieznany / unknown",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Metalowa_%C5%BCyrafa_przy_ul._Kasprzaka_w_Warszawie_w_latach_60.jpg"
+  }
+}

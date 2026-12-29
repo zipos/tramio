@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2021,
+    "caption": {
+      "pl": "Ulica Smocza przy Dzielnej, 2021",
+      "en": "Smocza Street at the corner of Dzielna, 2021"
+    },
+    "focus": [
+      0.6,
+      0.55
+    ],
+    "author": "Cybularny",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:2021_Warszawa_Smocza-Dzielna.jpg"
+  }
+}

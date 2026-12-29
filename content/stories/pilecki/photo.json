@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2010,
+    "caption": {
+      "pl": "Dawny Dom Turystyczny, 2010",
+      "en": "The former tourist hostel, 2010"
+    },
+    "focus": [
+      0.6,
+      0.4
+    ],
+    "author": "Sandra Cohen-Rose and Colin Rose",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Warsaw_Art_Deco_(5090795293).jpg"
+  }
+}

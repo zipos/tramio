@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 841,
+    "year": 2026,
+    "caption": {
+      "pl": "Uniwersus, 2026",
+      "en": "Uniwersus, 2026"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY 3.0 PL",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Budynek_Universus_w_Warszawie_2026.jpg"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1024,
+    "height": 683,
+    "year": 2019,
+    "caption": {
+      "pl": "Kamień ku czci żołnierzy pułku „Garłuch”, 2019",
+      "en": "The stone in memory of the soldiers of the Garłuch regiment, 2019"
+    },
+    "focus": [
+      0.5,
+      0.45
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 PL",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Upami%C4%99tnienie_Gar%C5%82uch_ul._%C5%BBwirki_i_Wigury.jpg"
+  }
+}

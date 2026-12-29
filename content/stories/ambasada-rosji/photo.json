@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 853,
+    "year": 2011,
+    "caption": {
+      "pl": "Gmach ambasady Rosji od frontu, 2011",
+      "en": "The front of the Russian embassy, 2011"
+    },
+    "focus": [
+      0.5,
+      0.55
+    ],
+    "author": "Wistula",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Belwed40DSC_0996.JPG"
+  }
+}

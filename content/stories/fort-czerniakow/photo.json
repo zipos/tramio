@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 850,
+    "year": 2010,
+    "caption": {
+      "pl": "Kazamaty Fortu Czerniaków, 2010",
+      "en": "The casemates of Fort Czerniaków, 2010"
+    },
+    "focus": [
+      0.45,
+      0.5
+    ],
+    "author": "Wistula",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Sadyba7_DSC0694.JPG"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 901,
+    "year": 1939,
+    "caption": {
+      "pl": "Niemieccy żołnierze w zajętym forcie, 29 września 1939",
+      "en": "German soldiers in the captured fort, 29 September 1939"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Wagner",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Zaj%C4%99cie_przez_wojska_niemieckie_fortu_na_Sadybie_(2-24).jpg"
+  }
+}

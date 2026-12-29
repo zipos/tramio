@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 845,
+    "year": 2020,
+    "caption": {
+      "pl": "Wytwórnia filmowa przy Chełmskiej, 2020",
+      "en": "The film studio on Chełmska Street, 2020"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 PL",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Wytw%C3%B3rnia_Film%C3%B3w_Dokumentalnych_i_Fabularnych_w_Warszawie_2020.jpg"
+  }
+}

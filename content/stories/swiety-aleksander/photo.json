@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 909,
+    "year": 2022,
+    "caption": {
+      "pl": "Kościół św. Aleksandra, 2022",
+      "en": "St Alexander’s church, 2022"
+    },
+    "focus": [
+      0.55,
+      0.45
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Aleksandra_w_Warszawie_2022a.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 920,
+    "year": null,
+    "caption": {
+      "pl": "Ten sam kościół z dwiema wieżami, około 1900 roku",
+      "en": "The same church with its two towers, around 1900"
+    },
+    "focus": [
+      0.4,
+      0.45
+    ],
+    "author": "Unknown",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Alexander_Church_Warsaw.jpg"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1200,
+    "height": 900,
+    "year": 2014,
+    "caption": {
+      "pl": "Większa z glinianek Jelonek, 2014",
+      "en": "The larger of the Jelonek clay pits, 2014"
+    },
+    "focus": [
+      0.55,
+      0.42
+    ],
+    "author": "Emptywords",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Glinianka_Jelonek_wi%C4%99ksza_2014.jpg"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 852,
+    "year": 2015,
+    "caption": {
+      "pl": "Palma na rondzie de Gaulle’a, 2015",
+      "en": "The palm tree on the de Gaulle roundabout, 2015"
+    },
+    "focus": [
+      0.48,
+      0.5
+    ],
+    "author": "Валерий Дед",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:2015,_Palma_-_panoramio.jpg"
+  }
+}

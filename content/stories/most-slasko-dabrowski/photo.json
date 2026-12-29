@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 816,
+    "year": 2017,
+    "caption": {
+      "pl": "Most Śląsko-Dąbrowski, 2017",
+      "en": "The Śląsko-Dąbrowski Bridge, 2017"
+    },
+    "focus": [
+      0.5,
+      0.45
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Most_%C5%9Al%C4%85sko-D%C4%85browski_2017.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 921,
+    "year": 1934,
+    "caption": {
+      "pl": "Tramwaj na moście Kierbedzia, 1934",
+      "en": "A tram on the Kierbedź Bridge, 1934"
+    },
+    "focus": [
+      0.4,
+      0.5
+    ],
+    "author": "Willem van de Poll",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Brug_over_de_Weichsel_(Wisla)_die_Warschau_met_voorstad_Praga_verbindt,_Bestanddeelnr_190-0033.jpg"
+  }
+}

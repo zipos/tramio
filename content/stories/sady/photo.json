@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 670,
+    "year": 2024,
+    "caption": {
+      "pl": "Gmach sądów od frontu, 2024",
+      "en": "The front of the law courts, 2024"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Gmach_S%C4%85d%C3%B3w_na_Lesznie_w_Warszawie_2024.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 1143,
+    "year": null,
+    "caption": {
+      "pl": "Sądy w latach 60., nad wejściem napis o sprawiedliwości",
+      "en": "The courts in the 1960s, with the line about justice above the doors"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Edmund Kupiecki",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:S%C4%85dy_na_Lesznie_02.jpg"
+  }
+}

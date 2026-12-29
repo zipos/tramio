@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 774,
+    "year": 2013,
+    "caption": {
+      "pl": "Ulica Andersa na Muranowie, 2013",
+      "en": "Andersa Street in Muranów, 2013"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 PL",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ulica_gen._W%C5%82adys%C5%82awa_Andersa_Warszawa_05.JPG"
+  }
+}

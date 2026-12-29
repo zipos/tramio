@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 960,
+    "height": 1280,
+    "year": 2018,
+    "caption": {
+      "pl": "Krzyż przydrożny między Połczyńską a Fortem Wola, 2018",
+      "en": "The wayside cross between Połczyńska and Fort Wola, 2018"
+    },
+    "focus": [
+      0.5,
+      0.32
+    ],
+    "author": "Cybularny",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Warszawa_Wolska_przy_Forcie_Wola_krzy%C5%BC.jpg"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 853,
+    "year": 2019,
+    "caption": {
+      "pl": "Kościół św. Anny nad Trasą W-Z, 2019",
+      "en": "St Anne’s above the W-Z route, 2019"
+    },
+    "focus": [
+      0.45,
+      0.5
+    ],
+    "author": "SchiDD",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:PL-Warschau-Annakirche-2.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 989,
+    "year": 1945,
+    "caption": {
+      "pl": "Kościół św. Anny wśród ruin, 1945",
+      "en": "St Anne’s among the ruins, 1945"
+    },
+    "focus": [
+      0.45,
+      0.4
+    ],
+    "author": "Leonard Jabrzemski",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Anny_w_Warszawie_w_1945_roku.jpg"
+  }
+}

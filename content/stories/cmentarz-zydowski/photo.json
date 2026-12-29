@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 854,
+    "year": 2017,
+    "caption": {
+      "pl": "Aleja główna cmentarza przy Okopowej, 2017",
+      "en": "The main avenue of the cemetery on Okopowa, 2017"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 PL",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Aleja_g%C5%82%C3%B3wna_cmentarza_%C5%BCydowskiego_na_Woli_w_Warszawie_2017.jpg"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 854,
+    "year": 2017,
+    "caption": {
+      "pl": "Ulica Wiertnicza, 2017",
+      "en": "Wiertnicza Street, 2017"
+    },
+    "focus": [
+      0.5,
+      0.55
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ulica_Wiertnicza_w_Warszawie_2017.jpg"
+  }
+}

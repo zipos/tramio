@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 741,
+    "year": 2018,
+    "caption": {
+      "pl": "Terminal Lotniska Chopina, 2018",
+      "en": "The terminal of Chopin Airport, 2018"
+    },
+    "focus": [
+      0.4,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 PL",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Lotnisko_Chopina_w_Warszawie_2018b.jpg"
+  }
+}

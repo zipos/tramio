@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1120,
+    "height": 811,
+    "year": 2012,
+    "caption": {
+      "pl": "Akademiki Żwirek i Muchomorek, 2012",
+      "en": "The Żwirek and Muchomorek halls, 2012"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Panek",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:DS_%C5%BBwirek_i_Muchomorek.jpg"
+  }
+}

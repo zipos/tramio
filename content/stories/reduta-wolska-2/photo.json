@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2012,
+    "caption": {
+      "pl": "Kościół św. Wawrzyńca na dawnej reducie, 2012",
+      "en": "St Lawrence’s church on the old redoubt, 2012"
+    },
+    "focus": [
+      0.6,
+      0.45
+    ],
+    "author": "Jolanta Dyr",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Lawrence_church_in_Warsaw_(Wola)_-_04.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 871,
+    "year": null,
+    "caption": {
+      "pl": "Szturm na redutę na Woli w 1831 roku, rycina z XIX wieku",
+      "en": "The storming of the Wola redoubt in 1831, a 19th-century print"
+    },
+    "focus": [
+      0.55,
+      0.45
+    ],
+    "author": "nieznany / unknown",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Russian_assault_on_Wola_redoubt_1831.JPG"
+  }
+}

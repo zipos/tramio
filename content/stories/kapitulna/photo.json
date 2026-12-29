@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2009,
+    "caption": {
+      "pl": "Mury obronne Starego Miasta i kościół św. Marcina, 2009",
+      "en": "The Old Town walls and St Martin’s church, 2009"
+    },
+    "focus": [
+      0.55,
+      0.5
+    ],
+    "author": "Alina Zienowicz",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Barbakan_in_Warsaw_2009_(1).jpg"
+  }
+}

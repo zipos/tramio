@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 755,
+    "year": 2015,
+    "caption": {
+      "pl": "Gmach Zachęty, 2015",
+      "en": "The Zachęta gallery, 2015"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Robert Drózd",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Zach%C4%99ta_-_budynek_z_oddalenia.jpg"
+  }
+}

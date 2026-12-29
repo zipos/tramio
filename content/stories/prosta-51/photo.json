@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 720,
+    "year": 2015,
+    "caption": {
+      "pl": "Pomnik przy Prostej 51, 2015",
+      "en": "The memorial at Prosta 51, 2015"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Anton Nordenfur",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Simcha_02.JPG"
+  }
+}

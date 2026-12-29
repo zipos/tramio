@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2022,
+    "caption": {
+      "pl": "Plac Zawiszy i Aleje Jerozolimskie z lotu ptaka, 2022",
+      "en": "Plac Zawiszy and Aleje Jerozolimskie from the air, 2022"
+    },
+    "focus": [
+      0.5,
+      0.55
+    ],
+    "author": "Emptywords",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Plac_Zawiszy_2022_Warsaw_aerial.jpg"
+  }
+}

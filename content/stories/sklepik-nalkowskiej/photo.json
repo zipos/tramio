@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 936,
+    "height": 527,
+    "year": null,
+    "caption": {
+      "pl": "Zofia Nałkowska około 1919 roku",
+      "en": "Zofia Nałkowska, around 1919"
+    },
+    "focus": [
+      0.5,
+      0.4
+    ],
+    "author": "Unknown",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Zofia_Na%C5%82kowska_(ok_1919).jpg"
+  }
+}

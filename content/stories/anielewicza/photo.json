@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1120,
+    "height": 760,
+    "year": 2012,
+    "caption": {
+      "pl": "Kopiec i kamień w miejscu bunkra przy Miłej, 2012",
+      "en": "The mound and stone at the site of the bunker on Miła Street, 2012"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 PL",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Mila_18_Memorial_in_Warsaw.JPG"
+  }
+}

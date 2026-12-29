@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 806,
+    "year": null,
+    "caption": {
+      "pl": "Targ na placu Kercelego przed 1939 rokiem",
+      "en": "The market on Kercelego Square before 1939"
+    },
+    "focus": [
+      0.5,
+      0.55
+    ],
+    "author": "nieznany / unknown",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Targowisko_na_placu_Kercelego_w_Warszawie.jpg"
+  }
+}

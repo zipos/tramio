@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 755,
+    "year": 2019,
+    "caption": {
+      "pl": "Jamnik przy Kijowskiej 11, 2019",
+      "en": "The Dachshund block at Kijowska 11, 2019"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Jamnik_ul._Kijowska_11_w_Warszawie.jpg"
+  }
+}

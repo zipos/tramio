@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 828,
+    "year": 2014,
+    "caption": {
+      "pl": "Pas ciemnej kostki od ściany domu przy placu Krasińskich do włazu, 2014",
+      "en": "The strip of dark paving from a house wall on Krasiński Square to the manhole, 2014"
+    },
+    "focus": [
+      0.4,
+      0.65
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Upami%C4%99tnie_w%C5%82az_do_kana%C5%82u_na_placu_Krasi%C5%84skich_2015_02.JPG"
+  }
+}

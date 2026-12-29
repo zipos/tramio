@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1120,
+    "height": 840,
+    "year": 2022,
+    "caption": {
+      "pl": "Plac Zbawiciela z lotu ptaka, 2022",
+      "en": "Plac Zbawiciela from the air, 2022"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Emptywords",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Plac_Zbawiciela_Warsaw_2022_aerial.jpg"
+  }
+}

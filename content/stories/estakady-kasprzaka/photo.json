@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 751,
+    "year": 2012,
+    "caption": {
+      "pl": "Filary estakady nad rondem Tybetu, 2012",
+      "en": "The flyover pillars at the Tibet roundabout, 2012"
+    },
+    "focus": [
+      0.4,
+      0.55
+    ],
+    "author": "Panek",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Rondo_tybetu_galeria10.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2006,
+    "caption": {
+      "pl": "Nieczynne tory na Kasprzaka, 2006",
+      "en": "The disused rails on Kasprzaka, 2006"
+    },
+    "focus": [
+      0.5,
+      0.55
+    ],
+    "author": "Monika Kostera (urbanlegend)",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Stare_torowisko_tramwajowe_-_ulica_Kasprzaka.jpg"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 863,
+    "year": 2019,
+    "caption": {
+      "pl": "Palma i tramwaj w Alejach Jerozolimskich, 2019",
+      "en": "The palm and a tram on Jerusalem Avenue, 2019"
+    },
+    "focus": [
+      0.35,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Rondo_gen._Charlesa_de_Gaulle%E2%80%99a_w_Warszawie_2019.jpg"
+  }
+}

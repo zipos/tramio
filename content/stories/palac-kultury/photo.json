@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 853,
+    "year": 2024,
+    "caption": {
+      "pl": "Pałac Kultury od strony stacji metra Centrum, 2024",
+      "en": "The Palace of Culture from Centrum metro station, 2024"
+    },
+    "focus": [
+      0.5,
+      0.4
+    ],
+    "author": "Cybularny",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:2024_Warszawa_Pa%C5%82ac_Kultury_i_Nauki_oraz_patelnia,_1.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1120,
+    "height": 686,
+    "year": 1953,
+    "caption": {
+      "pl": "Budowa Pałacu Kultury, 1953",
+      "en": "The Palace of Culture under construction, 1953"
+    },
+    "focus": [
+      0.5,
+      0.4
+    ],
+    "author": "Unknown author",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Budowa_Pa%C5%82acu_Kultury_i_Nauki_001.jpg"
+  }
+}

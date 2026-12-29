@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 853,
+    "year": 2024,
+    "caption": {
+      "pl": "Tory tramwajowe na Gagarina, 2024",
+      "en": "Tram tracks on Gagarina, 2024"
+    },
+    "focus": [
+      0.5,
+      0.55
+    ],
+    "author": "Cybularny",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:2024_Warszawa_tory_tramwajowe_na_Gagarina,_1.jpg"
+  }
+}

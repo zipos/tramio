@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2012,
+    "caption": {
+      "pl": "Pomnik Lotnika, 2012",
+      "en": "The Airman, 2012"
+    },
+    "focus": [
+      0.5,
+      0.4
+    ],
+    "author": "Jolanta Dyr",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Lotnika_Monument_in_Warsaw_-_02.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1120,
+    "height": 756,
+    "year": null,
+    "caption": {
+      "pl": "Pierwszy pomnik Lotnika na placu Unii Lubelskiej, przed 1939",
+      "en": "The first Airman, on Plac Unii Lubelskiej, before 1939"
+    },
+    "focus": [
+      0.5,
+      0.4
+    ],
+    "author": "Unknown author",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Pomnik_Lotnika_plac_Unii_Lubelskiej_przed_1939.jpg"
+  }
+}

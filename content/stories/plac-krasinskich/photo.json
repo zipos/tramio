@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 871,
+    "year": 2023,
+    "caption": {
+      "pl": "Ulica pod gmachem Sądu Najwyższego, 2023",
+      "en": "The street running under the Supreme Court, 2023"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Plac_Krasi%C5%84skich_w_Warszawie_2023a.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 910,
+    "year": null,
+    "caption": {
+      "pl": "Plac Krasińskich i pałac Krasińskich około 1900 roku",
+      "en": "Krasiński Square and the Krasiński Palace, around 1900"
+    },
+    "focus": [
+      0.4,
+      0.5
+    ],
+    "author": "Unknown",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Krasinski_Square_Warsaw.jpg"
+  }
+}

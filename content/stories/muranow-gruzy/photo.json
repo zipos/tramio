@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1200,
+    "height": 843,
+    "year": 1945,
+    "caption": {
+      "pl": "Gruzy getta na Muranowie, 1945",
+      "en": "The rubble of the ghetto in Muranów, 1945"
+    },
+    "focus": [
+      0.4,
+      0.5
+    ],
+    "author": "Unknown",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Muran%C3%B3w_Warsaw_Ghetto_1945.jpg"
+  }
+}

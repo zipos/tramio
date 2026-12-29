@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 853,
+    "year": 2026,
+    "caption": {
+      "pl": "Tory przy stacji Warszawa Główna Towarowa, 2026",
+      "en": "Tracks at the Warszawa Główna goods station, 2026"
+    },
+    "focus": [
+      0.55,
+      0.6
+    ],
+    "author": "Duży Bartek",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Warszawa_G%C5%82%C3%B3wna_Towarowa.03.jpg"
+  }
+}

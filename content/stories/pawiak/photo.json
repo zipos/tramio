@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 840,
+    "year": 2014,
+    "caption": {
+      "pl": "Wiąz z brązu i ocalały słup bramy Pawiaka, 2014",
+      "en": "The bronze elm and the surviving gatepost of Pawiak, 2014"
+    },
+    "focus": [
+      0.45,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Pawiak_0013.JPG"
+  }
+}

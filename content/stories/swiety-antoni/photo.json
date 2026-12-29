@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 935,
+    "year": 2019,
+    "caption": {
+      "pl": "Kościół św. Antoniego na Czerniakowie, 2019",
+      "en": "St Anthony’s church in Czerniaków, 2019"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Antoniego_Padewskiego_w_Warszawie_2019.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 957,
+    "year": null,
+    "caption": {
+      "pl": "Droga do kościoła na Czerniakowie około 1885 roku",
+      "en": "The road to the church in Czerniaków, around 1885"
+    },
+    "focus": [
+      0.45,
+      0.5
+    ],
+    "author": "Konrad Brandel",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Konrad_Brandel_Ulica_Czerniakowska_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Antoniego_Padewskiego_ok._1885.jpg"
+  }
+}

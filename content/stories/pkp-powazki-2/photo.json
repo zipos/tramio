@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 971,
+    "year": 2023,
+    "caption": {
+      "pl": "Perony przystanku Warszawa Powązki, 2023",
+      "en": "The platforms of Warszawa Powązki, 2023"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Warszawa_Pow%C4%85zki_2023.jpg"
+  }
+}

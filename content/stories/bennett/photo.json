@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 727,
+    "height": 511,
+    "year": 1935,
+    "caption": {
+      "pl": "Start balonów w zawodach Gordona Bennetta, Warszawa, 1935",
+      "en": "Balloons taking off for the Gordon Bennett Cup, Warsaw, 1935"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Unknown author",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Gordon_Bennett_1935_warszawa2.jpg"
+  }
+}

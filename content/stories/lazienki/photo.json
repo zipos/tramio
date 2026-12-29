@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 854,
+    "year": 2020,
+    "caption": {
+      "pl": "Pomnik Chopina w Łazienkach jesienią, 2020",
+      "en": "The Chopin monument in Łazienki in autumn, 2020"
+    },
+    "focus": [
+      0.5,
+      0.45
+    ],
+    "author": "Radek Kucharski",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Chopin_Monument_in_autumn_colors_(51891190420).jpg"
+  }
+}

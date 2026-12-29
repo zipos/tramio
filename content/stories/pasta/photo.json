@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2024,
+    "caption": {
+      "pl": "PAST-a z kotwicą na dachu, widok z góry, 2024",
+      "en": "The PAST tower with the anchor on its roof, seen from above, 2024"
+    },
+    "focus": [
+      0.55,
+      0.35
+    ],
+    "author": "Emptywords",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Zielna_Street_buildings_Warsaw_2024_aerial.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 1187,
+    "year": 1948,
+    "caption": {
+      "pl": "PAST-a po wojnie, 1948",
+      "en": "The PAST tower after the war, 1948"
+    },
+    "focus": [
+      0.6,
+      0.4
+    ],
+    "author": "Unknown author",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "source": "https://commons.wikimedia.org/wiki/File:PASTA_w_Warszawie_1948.jpg"
+  }
+}

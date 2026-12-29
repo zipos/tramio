@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 923,
+    "year": 2018,
+    "caption": {
+      "pl": "Głaz z budowy Varso na Polu Mokotowskim, 2018",
+      "en": "The boulder from the Varso site, now in Pole Mokotowskie park, 2018"
+    },
+    "focus": [
+      0.5,
+      0.55
+    ],
+    "author": "Panek",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:G%C5%82az_varso_4.jpg"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1200,
+    "height": 800,
+    "year": 2024,
+    "caption": {
+      "pl": "Plac Na Rozdrożu i Trasa Łazienkowska z góry, 2024",
+      "en": "Plac Na Rozdrożu and the Łazienkowska expressway from above, 2024"
+    },
+    "focus": [
+      0.55,
+      0.5
+    ],
+    "author": "Kapitel",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Warszawa_plac_Na_Rozdrozu_(dron).jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1200,
+    "height": 859,
+    "year": 1974,
+    "caption": {
+      "pl": "Schody z placu na przystanek Trasy Łazienkowskiej, 1974",
+      "en": "Stairs from the square down to the expressway bus stop, 1974"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Unknown",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Plac_Na_Rozdro%C5%BCu_na_poczatku_lata_70.jpg"
+  }
+}

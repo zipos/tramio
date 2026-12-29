@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 854,
+    "year": 2026,
+    "caption": {
+      "pl": "Dawna Poczta Saska (pałac Wesslów), 2026",
+      "en": "The former Saxon Post Office (Wessel Palace), 2026"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY 3.0 PL",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Pa%C5%82ac_Wessl%C3%B3w_w_Warszawie_2026.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1120,
+    "height": 708,
+    "year": 1945,
+    "caption": {
+      "pl": "Ruiny Poczty Saskiej, około 1945",
+      "en": "The Saxon Post Office in ruins, around 1945"
+    },
+    "focus": [
+      0.5,
+      0.4
+    ],
+    "author": "Unknown author",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Pa%C5%82ac_Wessl%C3%B3w_Poczta_Saska_po_wojnie.jpg"
+  }
+}

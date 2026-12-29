@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 745,
+    "year": 2013,
+    "caption": {
+      "pl": "Muzeum POLIN od strony pomnika, 2013",
+      "en": "The POLIN museum, seen from the monument side, 2013"
+    },
+    "focus": [
+      0.38,
+      0.55
+    ],
+    "author": "Wojciech Kryński",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Museum_of_the_History_of_Polish_Jews_in_Warsaw_building_0011.jpg"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 713,
+    "year": 2016,
+    "caption": {
+      "pl": "Pomnik Ronalda Reagana naprzeciw ambasady USA, 2016",
+      "en": "Ronald Reagan facing the American embassy, 2016"
+    },
+    "focus": [
+      0.65,
+      0.5
+    ],
+    "author": "Roman Eugeniusz",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:%C5%9Ar%C3%B3dmie%C5%9Bcie_Po%C5%82udniowe,_Warszawa,_Poland_-_panoramio_(84).jpg"
+  }
+}

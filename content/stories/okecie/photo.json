@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 720,
+    "year": 2017,
+    "caption": {
+      "pl": "Samolot startuje przed terminalem Lotniska Chopina, 2017",
+      "en": "A plane taking off in front of the Chopin Airport terminal, 2017"
+    },
+    "focus": [
+      0.55,
+      0.5
+    ],
+    "author": "PanSG",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Lotnisko_Chopina_-_startuj%C4%85cy_samolot_Airbus_A320.JPG"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1024,
+    "height": 830,
+    "year": 1975,
+    "caption": {
+      "pl": "Dworzec lotniczy Okęcie, około 1975",
+      "en": "The terminal at Okęcie, around 1975"
+    },
+    "focus": [
+      0.6,
+      0.45
+    ],
+    "author": "T. Hermańczyk",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Port_lotniczy_Ok%C4%99cie_ok._1975.jpg"
+  }
+}

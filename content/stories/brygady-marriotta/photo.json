@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2016,
+    "caption": {
+      "pl": "Wieżowiec, w którym mieścił się Marriott, 2016",
+      "en": "The tower that housed the Marriott, 2016"
+    },
+    "focus": [
+      0.5,
+      0.4
+    ],
+    "author": "Mister No",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Warsaw_Marriott_Hotel_-_panoramio.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 790,
+    "year": null,
+    "caption": {
+      "pl": "Marriott i Dworzec Centralny na starym zdjęciu, najwcześniej 1989",
+      "en": "The Marriott and Central Station in an old photo, 1989 at the earliest"
+    },
+    "focus": [
+      0.45,
+      0.55
+    ],
+    "author": "Roman Eugeniusz",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Warsaw,Poland,EU._Warszawa,Polska,UE._-_panoramio.jpg"
+  }
+}

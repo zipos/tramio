@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 720,
+    "year": 2022,
+    "caption": {
+      "pl": "Tabliczka ulicy Kubusia Puchatka, 2022",
+      "en": "The Kubusia Puchatka street sign, 2022"
+    },
+    "focus": [
+      0.72,
+      0.35
+    ],
+    "author": "Klub Lewicy",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:%C5%9Awi%C4%99tokrzyska_Kubusia_Puchatka_tabliczki_MSI_2022.jpg"
+  }
+}

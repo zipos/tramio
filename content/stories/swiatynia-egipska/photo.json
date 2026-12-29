@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1100,
+    "height": 759,
+    "year": 2017,
+    "caption": {
+      "pl": "Świątynia Egipska w Łazienkach, 2017",
+      "en": "The Egyptian Temple in Łazienki Park, 2017"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:%C5%9Awi%C4%85tynia_Egipska_%C5%81azienki_Kr%C3%B3lewskie_2017.jpg"
+  }
+}

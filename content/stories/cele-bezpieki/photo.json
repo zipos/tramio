@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 853,
+    "year": 2017,
+    "caption": {
+      "pl": "Ministerstwo Sprawiedliwości, 2017",
+      "en": "The Ministry of Justice, 2017"
+    },
+    "focus": [
+      0.55,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ministerstwo_Sprawiedliwo%C5%9Bci_2017.jpg"
+  }
+}

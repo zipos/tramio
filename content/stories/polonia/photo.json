@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 883,
+    "year": 2022,
+    "caption": {
+      "pl": "Hotel Polonia, 2022",
+      "en": "The Polonia hotel, 2022"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 PL",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Hotel_Polonia_Palace_w_Warszawie_2022.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 1016,
+    "year": 1947,
+    "caption": {
+      "pl": "Hotel Polonia, 1947",
+      "en": "The Polonia hotel, 1947"
+    },
+    "focus": [
+      0.45,
+      0.4
+    ],
+    "author": "Unknown author",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Hotrel_Polonia_w_Warszawie_1947.jpg"
+  }
+}

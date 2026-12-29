@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 883,
+    "year": 1944,
+    "caption": {
+      "pl": "Mieszkańcy Warszawy pędzeni do obozu w Pruszkowie, 1944",
+      "en": "Warsaw civilians being driven to the camp in Pruszków, 1944"
+    },
+    "focus": [
+      0.5,
+      0.65
+    ],
+    "author": "nieznany / unknown",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Wyp%C4%99dzani_mieszka%C5%84cy_Warszawy_w_drodze_do_Dulagu_121_w_Pruszkowie.jpg"
+  }
+}

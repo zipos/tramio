@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 792,
+    "height": 1200,
+    "year": 2011,
+    "caption": {
+      "pl": "Replika słomianego misia na Gliniankach Sznajdra, 2011",
+      "en": "The replica straw bear on the pond, 2011"
+    },
+    "focus": [
+      0.5,
+      0.4
+    ],
+    "author": "Hiuppo",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:POL_Mi%C5%9B_Bemowo.jpg"
+  }
+}

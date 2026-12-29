@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 853,
+    "year": 1934,
+    "caption": {
+      "pl": "Pałac Saski z kolumnadą, 1934",
+      "en": "The Saxon Palace with its colonnade, 1934"
+    },
+    "focus": [
+      0.5,
+      0.55
+    ],
+    "author": "Willem van de Poll",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Place_de_Saxe.jpg"
+  }
+}

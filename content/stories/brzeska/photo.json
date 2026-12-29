@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 853,
+    "year": 2013,
+    "caption": {
+      "pl": "Portret Jolanty Brzeskiej na ścianie przy Wilczej, 2013",
+      "en": "A portrait of Jolanta Brzeska on a wall on Wilcza Street, 2013"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Mateusz Opasiński",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Jolanta_Brzeska_graffiti_(6).JPG"
+  }
+}

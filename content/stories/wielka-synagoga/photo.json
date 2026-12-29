@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 807,
+    "year": null,
+    "caption": {
+      "pl": "Wielka Synagoga na Tłomackiem, pocztówka z lat 1915–1918",
+      "en": "The Great Synagogue on Tłomackie, a postcard from 1915–1918"
+    },
+    "focus": [
+      0.5,
+      0.55
+    ],
+    "author": "nieznany / unknown",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Wielka_Synagoga_na_T%C5%82omackiem_pomi%C4%99dzy_1915_a_1918.jpg"
+  }
+}

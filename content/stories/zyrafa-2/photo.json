@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 975,
+    "year": 2021,
+    "caption": {
+      "pl": "Metalowa żyrafa, 2021",
+      "en": "The metal giraffe, 2021"
+    },
+    "focus": [
+      0.5,
+      0.55
+    ],
+    "author": "Panek",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Skwer_ku%C5%BAmirskiego_pacaka_%C5%BCyrafa_cerkiew.jpg"
+  }
+}

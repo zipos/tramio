@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 927,
+    "height": 1280,
+    "year": 1829,
+    "caption": {
+      "pl": "Fryderyk Chopin na portrecie Ambrożego Mieroszewskiego, 1829",
+      "en": "Frédéric Chopin, portrait by Ambroży Mieroszewski, 1829"
+    },
+    "focus": [
+      0.5,
+      0.33
+    ],
+    "author": "Ambroży Mieroszewski",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Fryderyk_Chopin.jpg"
+  }
+}

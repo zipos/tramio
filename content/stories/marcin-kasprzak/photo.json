@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1120,
+    "height": 840,
+    "year": 2012,
+    "caption": {
+      "pl": "Popiersie Marcina Kasprzaka, 2012",
+      "en": "The bust of Marcin Kasprzak, 2012"
+    },
+    "focus": [
+      0.52,
+      0.45
+    ],
+    "author": "Mateusz Opasiński",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Pomnik_Marcina_Kasprzaka_w_Warszawie.JPG"
+  }
+}

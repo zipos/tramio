@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1000,
+    "height": 750,
+    "year": 2018,
+    "caption": {
+      "pl": "Lokomotywa-pomnik przy Okrężnej, 2018",
+      "en": "The locomotive monument on Okrężna Street, 2018"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Janusz Jakubowski",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Fort_Sadyba_(43977155405).jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1125,
+    "height": 775,
+    "year": 1892,
+    "caption": {
+      "pl": "Uroczystość przy torach kolejki wilanowskiej, 1892",
+      "en": "A ceremony by the tracks of the Wilanów railway, 1892"
+    },
+    "focus": [
+      0.6,
+      0.55
+    ],
+    "author": "Konrad Brandel",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Otwarcie_kolejki_warszawsko-wilanowskiej_(31948857).jpg"
+  }
+}

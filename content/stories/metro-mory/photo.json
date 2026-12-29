@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2023,
+    "caption": {
+      "pl": "Budowa bazy metra za stacją Karolin, 2023",
+      "en": "The metro depot beyond Karolin station under construction, 2023"
+    },
+    "focus": [
+      0.5,
+      0.45
+    ],
+    "author": "Bartosz Nadolski",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Budowa_STP_Karolin.jpg"
+  }
+}

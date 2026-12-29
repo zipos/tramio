@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 843,
+    "year": 2017,
+    "caption": {
+      "pl": "Hala zajezdni Wola, 2017",
+      "en": "A hall at the Wola depot, 2017"
+    },
+    "focus": [
+      0.55,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Zajezdnia_Wola_w_Warszawie_Hala_warsztatowa_Zak%C5%82adu_Naprawy_Tramwaj%C3%B3w.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 881,
+    "year": 1936,
+    "caption": {
+      "pl": "Zajezdnia Wola w czasie strajku, 1936",
+      "en": "The Wola depot during a strike, 1936"
+    },
+    "focus": [
+      0.55,
+      0.6
+    ],
+    "author": "nieznany / unknown",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Zajezdnia_tramwajowa_Wola_1936.jpg"
+  }
+}

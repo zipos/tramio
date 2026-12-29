@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2012,
+    "caption": {
+      "pl": "Kamień przy wejściu na cmentarz od Wolskiej, 2012",
+      "en": "The stone at the cemetery entrance on Wolska, 2012"
+    },
+    "focus": [
+      0.5,
+      0.55
+    ],
+    "author": "Jolanta Dyr",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cmentarz_Powsta%C5%84c%C3%B3w_Warszawy_-_01.JPG"
+  }
+}

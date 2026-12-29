@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 717,
+    "year": null,
+    "caption": {
+      "pl": "Dwie kolumny, święty Jan Nepomucen i kościół św. Aleksandra",
+      "en": "The two columns, Saint John of Nepomuk and St Alexander’s church"
+    },
+    "focus": [
+      0.55,
+      0.5
+    ],
+    "author": "Polcia2010",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Plac_Trzech_Krzy%C5%BCy_w_Warszawie.jpg"
+  }
+}

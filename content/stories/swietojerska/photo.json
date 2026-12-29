@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 693,
+    "year": 2023,
+    "caption": {
+      "pl": "Ambasada Chin, 2023",
+      "en": "The Chinese embassy, 2023"
+    },
+    "focus": [
+      0.5,
+      0.55
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ambasada_Chi%C5%84skiej_Republiki_Ludowej_w_Polsce_2023.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 714,
+    "year": null,
+    "caption": {
+      "pl": "Świętojerska i nowe domy Muranowa około 1960 roku",
+      "en": "Świętojerska and the new blocks of Muranów, around 1960"
+    },
+    "focus": [
+      0.4,
+      0.5
+    ],
+    "author": "Zbyszko Siemaszko",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ulica_%C5%9Awi%C4%99tojerska_w_Warszawie_ok._1960.jpg"
+  }
+}

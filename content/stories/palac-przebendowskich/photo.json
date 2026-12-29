@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 877,
+    "year": 2017,
+    "caption": {
+      "pl": "Pałac Przebendowskich, 2017",
+      "en": "The Przebendowski Palace, 2017"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Pa%C5%82ac_Przebendowskich_Radziwi%C5%82%C5%82%C3%B3w_w_Warszawie_elewacja_zachodnia.jpg"
+  }
+}

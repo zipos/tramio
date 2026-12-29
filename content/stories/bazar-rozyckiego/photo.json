@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 793,
+    "year": 2021,
+    "caption": {
+      "pl": "Brama bazaru od strony Targowej, 2021",
+      "en": "The bazaar gate on Targowa, 2021"
+    },
+    "focus": [
+      0.55,
+      0.55
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Bazar_R%C3%B3%C5%BCyckiego_brama_ul._Targowa_2021.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 753,
+    "year": null,
+    "caption": {
+      "pl": "Wejście od Targowej z kioskiem w kształcie syfonu, lata 1915–1918",
+      "en": "The Targowa entrance with its siphon-shaped kiosk, 1915–1918"
+    },
+    "focus": [
+      0.6,
+      0.5
+    ],
+    "author": "nieznany / unknown",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Bazar_R%C3%B3%C5%BCyckiego_przed_wojn%C4%85_wej%C5%9Bcie_od_strony_ul._Targowej.jpg"
+  }
+}

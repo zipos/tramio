@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 889,
+    "year": 2026,
+    "caption": {
+      "pl": "Kamienica przy Twardej 28 z zamurowanymi oknami, 2026",
+      "en": "The tenement at Twarda 28 with its windows bricked up, 2026"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY 3.0 PL",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Kamienica_Lejba_Osnosa_w_Warszawie_2026.jpg"
+  }
+}

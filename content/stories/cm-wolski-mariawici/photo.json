@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 909,
+    "year": 2023,
+    "caption": {
+      "pl": "Starszy kościół mariawitów, 2023",
+      "en": "The older Mariavite church, 2023"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Dawny_ko%C5%9Bci%C3%B3%C5%82_Matki_Boskiej_Nieustaj%C4%85cej_Pomocy_w_Warszawie_2023.jpg"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 809,
+    "year": 2019,
+    "caption": {
+      "pl": "Dawny Dom Partii, 2019",
+      "en": "The former Party building, 2019"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Centrum_Bankowo-Finansowe_w_Warszawie_2019a.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1100,
+    "height": 816,
+    "year": null,
+    "caption": {
+      "pl": "Siedziba Komitetu Centralnego w latach 60.",
+      "en": "The Central Committee building in the 1960s"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Unknown",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Gmach_KC_PZPR_w_Warszawie_w_latach_60.jpg"
+  }
+}

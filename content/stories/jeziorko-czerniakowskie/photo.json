@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 864,
+    "year": 2021,
+    "caption": {
+      "pl": "Jeziorko Czerniakowskie z góry, 2021",
+      "en": "Lake Czerniaków from above, 2021"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Emptywords",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Jeziorko_Czerniakowska_aerial_2021.jpg"
+  }
+}

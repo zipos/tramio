@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 854,
+    "year": 2019,
+    "caption": {
+      "pl": "Dawna garbarnia Temlera i Szwedego, 2019",
+      "en": "The former Temler and Szwede tannery, 2019"
+    },
+    "focus": [
+      0.55,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Temler_i_Szwede_2019.jpg"
+  }
+}

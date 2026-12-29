@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1120,
+    "height": 788,
+    "year": 2023,
+    "caption": {
+      "pl": "Pomnik Umschlagplatz przy Stawkach, 2023",
+      "en": "The Umschlagplatz memorial on Stawki Street, 2023"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY 3.0 PL",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Pomnik_Umschlagplatz_2023.jpg"
+  }
+}

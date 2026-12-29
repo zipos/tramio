@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 853,
+    "year": 2019,
+    "caption": {
+      "pl": "Pociąg na przystanku Warszawa Powązki, 2019",
+      "en": "A train at the Warszawa Powązki stop, 2019"
+    },
+    "focus": [
+      0.6,
+      0.55
+    ],
+    "author": "STRABAG POL",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:STRABAG_Stacja_Warszawa_Pow%C4%85zki.jpg"
+  }
+}

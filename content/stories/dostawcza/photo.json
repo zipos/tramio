@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2022,
+    "caption": {
+      "pl": "Róg Dostawczej i Połczyńskiej, 2022",
+      "en": "The corner of Dostawcza and Połczyńska, 2022"
+    },
+    "focus": [
+      0.53,
+      0.45
+    ],
+    "author": "Gizm07",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Dostawcza_-_Po%C5%82czy%C5%84ska.jpg"
+  }
+}

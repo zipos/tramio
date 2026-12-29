@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 854,
+    "year": 2017,
+    "caption": {
+      "pl": "Filtr powolny pod ziemią: woda pod ceglanymi sklepieniami, 2017",
+      "en": "A slow sand filter underground: water beneath brick vaults, 2017"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 PL",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Filtr_powolny_Zesp%C3%B3%C5%82_Stacji_Filtr%C3%B3w_w_Warszawie.jpg"
+  }
+}

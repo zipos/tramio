@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2024,
+    "caption": {
+      "pl": "Tramwaje na końcowym przystanku Sielce, 2024",
+      "en": "Trams at the Sielce terminus, 2024"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Cybularny",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:2024_Warszawa_przystanek_Sielce_05_i_06,_1.jpg"
+  }
+}

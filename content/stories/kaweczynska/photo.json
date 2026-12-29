@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 676,
+    "year": 2013,
+    "caption": {
+      "pl": "Zajezdnia Praga, 2013",
+      "en": "The Praga tram depot, 2013"
+    },
+    "focus": [
+      0.55,
+      0.55
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Zajezdnia_Tramwajowa_Praga_ul._Kaw%C4%99czy%C5%84ska.JPG"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 899,
+    "year": 1937,
+    "caption": {
+      "pl": "Strajk w zajezdni, 1937",
+      "en": "A strike at the depot, 1937"
+    },
+    "focus": [
+      0.45,
+      0.55
+    ],
+    "author": "nieznany / unknown",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Zajezdnia_Praga_ul._Kaw%C4%99czy%C5%84ska_16_w_1937.jpg"
+  }
+}

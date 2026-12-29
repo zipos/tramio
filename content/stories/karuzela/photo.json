@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 785,
+    "year": 1943,
+    "caption": {
+      "pl": "Dym nad płonącym gettem, widok z ulicy Wolskiej, 1943",
+      "en": "Smoke over the burning ghetto, seen from Wolska Street, 1943"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Unknown",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Warsaw_Ghetto_Uprising_view_from_Wolska_Street.jpg"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 871,
+    "year": 2015,
+    "caption": {
+      "pl": "Wschodni domek rogatek mokotowskich, 2015",
+      "en": "The eastern Mokotów toll house, 2015"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 PL",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Rogatki_Mokotowskie_wschodni_domek_rogatkowy.JPG"
+  }
+}

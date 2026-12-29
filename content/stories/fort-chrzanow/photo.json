@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1200,
+    "height": 900,
+    "year": 2008,
+    "caption": {
+      "pl": "Ruiny Fortu Chrzanów zimą, 2008",
+      "en": "The ruins of Fort Chrzanów in winter, 2008"
+    },
+    "focus": [
+      0.4,
+      0.52
+    ],
+    "author": "Hubert Śmietanka",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:POL_Fort_Chrzanow_2.jpg"
+  }
+}

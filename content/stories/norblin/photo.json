@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1120,
+    "height": 840,
+    "year": 2026,
+    "caption": {
+      "pl": "Stare hale fabryki Norblina, 2026",
+      "en": "The old halls of the Norblin factory, 2026"
+    },
+    "focus": [
+      0.55,
+      0.5
+    ],
+    "author": "Cybularny",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:2026_Warszawa_Zak%C5%82ad_Platerniczy_Norblin%C3%B3w,_9.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 848,
+    "year": 1890,
+    "caption": {
+      "pl": "Fabryka od strony Żelaznej, 1890",
+      "en": "The factory from Żelazna, 1890"
+    },
+    "focus": [
+      0.5,
+      0.6
+    ],
+    "author": "nieznany / unknown",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Fabryka_Norblin,_Bracia_Buch_i_T._Werner_1890.jpg"
+  }
+}

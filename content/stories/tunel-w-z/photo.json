@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2009,
+    "caption": {
+      "pl": "Tramwaj wyjeżdża z tunelu, 2009",
+      "en": "A tram leaving the tunnel, 2009"
+    },
+    "focus": [
+      0.55,
+      0.45
+    ],
+    "author": "Szczebrzeszynski",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Tunel_WZ_2009_03.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 960,
+    "height": 1159,
+    "year": 1948,
+    "caption": {
+      "pl": "Budowa tunelu w otwartym wykopie, 1948",
+      "en": "The tunnel being built in an open trench, 1948"
+    },
+    "focus": [
+      0.5,
+      0.52
+    ],
+    "author": "Leonard Jabrzemski",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:East-West_road_tunnel_construction_1947-1948.jpg"
+  }
+}

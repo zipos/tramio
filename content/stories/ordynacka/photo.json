@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 921,
+    "year": 2019,
+    "caption": {
+      "pl": "Pawilony z barami przy Nowym Świecie, 2019",
+      "en": "The bar pavilions behind Nowy Świat, 2019"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Pawilony_Nowy_%C5%9Awiat_od_strony_zachodniej_2019.jpg"
+  }
+}

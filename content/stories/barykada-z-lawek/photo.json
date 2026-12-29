@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 911,
+    "year": 1922,
+    "caption": {
+      "pl": "Gabriel Narutowicz odjeżdża z Sejmu po zaprzysiężeniu, 11 grudnia 1922",
+      "en": "Gabriel Narutowicz leaving parliament after taking the oath, 11 December 1922"
+    },
+    "focus": [
+      0.42,
+      0.45
+    ],
+    "author": "Unknown",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Narutowicz_opuszcza_Sejm_(HistoriaPolski_str.146).jpg"
+  }
+}

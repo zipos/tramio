@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 863,
+    "year": 1932,
+    "caption": {
+      "pl": "Franciszek Żwirko (z lewej) i Stanisław Wigura przy samolocie RWD-6, 1932",
+      "en": "Franciszek Żwirko (left) and Stanisław Wigura beside their RWD-6, 1932"
+    },
+    "focus": [
+      0.5,
+      0.45
+    ],
+    "author": "Unknown author",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Powitanie_w_Warszawie_polskiej_ekipy_ze_zwyci%C4%99zc%C4%85_Mi%C4%99dzynarodowych_Zawod%C3%B3w_Samolot%C3%B3w_Turystycznych_(Challenge_1932)_pilotem_Franciszkiem_%C5%BBwirkiem_(1-M-1244-14).jpg"
+  }
+}

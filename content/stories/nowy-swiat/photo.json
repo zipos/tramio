@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 854,
+    "year": 2019,
+    "caption": {
+      "pl": "Dwupiętrowe kamienice Nowego Światu, 2019",
+      "en": "The even fronts of Nowy Świat, two floors above the shops, 2019"
+    },
+    "focus": [
+      0.5,
+      0.45
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ulica_Nowy_%C5%9Awiat_w_Warszawie_2019.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 876,
+    "year": null,
+    "caption": {
+      "pl": "Nowy Świat przy Ordynackiej przed 1939 rokiem: kamienice różnej wysokości",
+      "en": "Nowy Świat near Ordynacka Street before 1939, with houses of different heights"
+    },
+    "focus": [
+      0.4,
+      0.5
+    ],
+    "author": "Unknown",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ulica_Nowy_%C5%9Awiat_w_Warszawie_na_wysoko%C5%9Bci_ulicy_Ordynackiej_przed_1939.jpg"
+  }
+}

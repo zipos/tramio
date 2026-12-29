@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 855,
+    "year": 2017,
+    "caption": {
+      "pl": "Zachęta od strony Królewskiej, 2017",
+      "en": "The Zachęta seen from Królewska Street, 2017"
+    },
+    "focus": [
+      0.45,
+      0.55
+    ],
+    "author": "Tilman2007",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Warszawa,_pl._Ma%C5%82achowskiego_3_20170516_002.jpg"
+  }
+}

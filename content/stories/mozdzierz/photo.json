@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 850,
+    "year": 2010,
+    "caption": {
+      "pl": "Moździerz Schneidera kalibru 280 mm w Forcie Czerniaków, 2010",
+      "en": "The 280 mm Schneider mortar at Fort Czerniaków, 2010"
+    },
+    "focus": [
+      0.55,
+      0.5
+    ],
+    "author": "Wistula",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Sadyba3_DSC0691.JPG"
+  }
+}

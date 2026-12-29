@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 855,
+    "year": 2017,
+    "caption": {
+      "pl": "Teatr Wielki od strony placu Teatralnego, 2017",
+      "en": "The Teatr Wielki seen from Theatre Square, 2017"
+    },
+    "focus": [
+      0.48,
+      0.45
+    ],
+    "author": "Tilman2007",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Warszawa,_ul._Senatorska_21,_25_20170516_001.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1200,
+    "height": 787,
+    "year": 1945,
+    "caption": {
+      "pl": "Ruiny Teatru Wielkiego, 1945",
+      "en": "The ruins of the Teatr Wielki, 1945"
+    },
+    "focus": [
+      0.5,
+      0.4
+    ],
+    "author": "Unknown",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Teatr_Wielki_w_1945.jpg"
+  }
+}

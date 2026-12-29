@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1120,
+    "height": 708,
+    "year": 2017,
+    "caption": {
+      "pl": "Mogiły na Cmentarzu Powstańców Warszawy, 2017",
+      "en": "Graves in the Warsaw Insurgents Cemetery, 2017"
+    },
+    "focus": [
+      0.6,
+      0.55
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cmentarz_Powsta%C5%84c%C3%B3w_Warszawy_2017.jpg"
+  }
+}

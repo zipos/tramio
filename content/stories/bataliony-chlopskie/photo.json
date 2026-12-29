@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 847,
+    "year": 2019,
+    "caption": {
+      "pl": "Pomnik Batalionów Chłopskich, 2019",
+      "en": "The Peasant Battalions monument, 2019"
+    },
+    "focus": [
+      0.45,
+      0.55
+    ],
+    "author": "LuciedeH",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Pomnik_%C5%BBo%C5%82nierzy_Batalion%C3%B3w_Ch%C5%82opskich_i_Ludowego_Zwi%C4%85zku_Kobiet_02.jpg"
+  }
+}

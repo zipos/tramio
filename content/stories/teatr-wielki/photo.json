@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 851,
+    "year": 2023,
+    "caption": {
+      "pl": "Apollo i jego czwórka koni na fasadzie Teatru Wielkiego, 2023",
+      "en": "Apollo and his four horses on the façade of the Teatr Wielki, 2023"
+    },
+    "focus": [
+      0.55,
+      0.5
+    ],
+    "author": "Scotch Mist",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Warsaw_2023_193.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 938,
+    "year": null,
+    "caption": {
+      "pl": "Teatr Wielki jeszcze bez kwadrygi, około 1900 roku",
+      "en": "The Teatr Wielki around 1900, still without the chariot"
+    },
+    "focus": [
+      0.45,
+      0.45
+    ],
+    "author": "Unknown",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Theatre_Square_Warsaw_about_1900.jpg"
+  }
+}

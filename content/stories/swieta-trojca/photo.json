@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 926,
+    "year": 2021,
+    "caption": {
+      "pl": "Kościół Świętej Trójcy, 2021",
+      "en": "Holy Trinity church, 2021"
+    },
+    "focus": [
+      0.52,
+      0.45
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Awi%C4%99tej_Tr%C3%B3jcy_w_Warszawie_2021.jpg"
+  }
+}

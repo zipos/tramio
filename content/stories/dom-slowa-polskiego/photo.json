@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 840,
+    "year": 2011,
+    "caption": {
+      "pl": "Wejście do Domu Słowa Polskiego, 2011",
+      "en": "The entrance to the Dom Słowa Polskiego works, 2011"
+    },
+    "focus": [
+      0.5,
+      0.6
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Dom_S%C5%82owa_Polskiego_w_Warszawie.JPG"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 779,
+    "year": 1950,
+    "caption": {
+      "pl": "Budowa drukarni, 1950",
+      "en": "The printing works under construction, 1950"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "nieznany / unknown",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Budowa_Domu_S%C5%82owa_Polskiego_w_Warszawie_1950.jpg"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1120,
+    "height": 730,
+    "year": 2015,
+    "caption": {
+      "pl": "Pomnik Ofiar Rzezi Woli, 2015",
+      "en": "The memorial to the victims of the Wola massacre, 2015"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Pomnik_Ofiar_Rzezi_Woli_2015.JPG"
+  }
+}

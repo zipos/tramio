@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 960,
+    "height": 642,
+    "year": 1944,
+    "caption": {
+      "pl": "Uwolnieni więźniowie Gęsiówki z żołnierzami „Zośki”, 5 sierpnia 1944",
+      "en": "Freed prisoners of Gęsiówka with soldiers of the Zośka battalion, 5 August 1944"
+    },
+    "focus": [
+      0.5,
+      0.45
+    ],
+    "author": "Unknown",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Gesiowka.jpg"
+  }
+}

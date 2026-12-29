@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1120,
+    "height": 746,
+    "year": 2025,
+    "caption": {
+      "pl": "Blok osiedla Muranów przy Nowolipiu, 2025",
+      "en": "A block of the Muranów estate on Nowolipie Street, 2025"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Cybularny",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:2025_Warszawa_Nowolipie_3,_1.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 943,
+    "year": 1949,
+    "caption": {
+      "pl": "Budowa osiedla na gruzach getta, 1949",
+      "en": "Building the estate on the rubble of the ghetto, 1949"
+    },
+    "focus": [
+      0.5,
+      0.55
+    ],
+    "author": "Unknown author",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Budowa_osiedla_Muran%C3%B3w_w_1949_roku.jpg"
+  }
+}

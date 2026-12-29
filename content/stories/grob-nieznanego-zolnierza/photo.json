@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2019,
+    "caption": {
+      "pl": "Grób Nieznanego Żołnierza, 2019",
+      "en": "The Tomb of the Unknown Soldier, 2019"
+    },
+    "focus": [
+      0.5,
+      0.6
+    ],
+    "author": "Kgbo",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Tomb_of_the_Unknown_Soldier_in_Warsaw_in_2019,_Poland,_2019_front_view.jpg"
+  }
+}

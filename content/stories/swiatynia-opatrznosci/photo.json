@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1100,
+    "height": 825,
+    "year": 2018,
+    "caption": {
+      "pl": "Pozostałość Świątyni Opatrzności w Ogrodzie Botanicznym, 2018",
+      "en": "What is left of the Temple of Providence in the Botanical Garden, 2018"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Nihil novi",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Temple_of_Divine_Providence,_ruined_chapel,_Warsaw_University_Botanical_Garden.jpg"
+  }
+}

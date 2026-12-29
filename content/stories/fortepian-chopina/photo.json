@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 880,
+    "year": 2019,
+    "caption": {
+      "pl": "Pałac Zamoyskich przy Nowym Świecie, 2019",
+      "en": "The Zamoyski Palace on Nowy Świat, 2019"
+    },
+    "focus": [
+      0.5,
+      0.45
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 PL",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Pa%C5%82ac_Zamoyskich_w_Warszawie_ul._Nowy_%C5%9Awiat_2019.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 876,
+    "year": null,
+    "caption": {
+      "pl": "Żołnierze niszczą pałac w 1863 roku, dawna ilustracja",
+      "en": "Soldiers sacking the palace in 1863, an old illustration"
+    },
+    "focus": [
+      0.55,
+      0.5
+    ],
+    "author": "Unknown author",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Russians_demolishing_Zamoyski_Palace_in_Warsaw_1863.JPG"
+  }
+}

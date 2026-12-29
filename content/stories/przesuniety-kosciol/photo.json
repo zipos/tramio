@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2012,
+    "caption": {
+      "pl": "Kościół przy alei „Solidarności”, 2012",
+      "en": "The church on aleja Solidarności, 2012"
+    },
+    "focus": [
+      0.5,
+      0.45
+    ],
+    "author": "Mateusz Polkowski",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_klasztorny_karmelit%C3%B3w_trzewiczkowych,_ob._par._p.w._Narodzenia_NMP_%E2%80%93_mpolkowski.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 1048,
+    "year": 1962,
+    "caption": {
+      "pl": "Plac budowy przy przesuniętym kościele, 1962",
+      "en": "The building site around the moved church, 1962"
+    },
+    "focus": [
+      0.35,
+      0.42
+    ],
+    "author": "Henryk Jurko",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Przesuni%C4%99ty_ko%C5%9Bci%C3%B3%C5%82_Narodzenia_Naj%C5%9Bwi%C4%99tszej_Maryi_Panny_w_Warszawie_1960.jpg"
+  }
+}

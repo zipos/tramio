@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 806,
+    "year": 2014,
+    "caption": {
+      "pl": "Wejście do kina Femina, 2014",
+      "en": "The entrance to the Femina cinema, 2014"
+    },
+    "focus": [
+      0.55,
+      0.45
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Kino_Femina_w_Warszawie_01.JPG"
+  }
+}

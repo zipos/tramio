@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 853,
+    "year": 2023,
+    "caption": {
+      "pl": "Święty Jan Nepomucen przed siedzibą TVN, 2023",
+      "en": "Saint John of Nepomuk outside the TVN building, 2023"
+    },
+    "focus": [
+      0.4,
+      0.6
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Media_Business_Center_w_Warszawie_2023.jpg"
+  }
+}

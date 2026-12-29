@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2006,
+    "caption": {
+      "pl": "Pomnik „Polegli Niepokonani” na cmentarzu, 2006",
+      "en": "The “Fallen Undefeated” monument in the cemetery, 2006"
+    },
+    "focus": [
+      0.55,
+      0.45
+    ],
+    "author": "Zu",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Polegli_Niepokonani.JPG"
+  }
+}

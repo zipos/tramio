@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2012,
+    "caption": {
+      "pl": "Bazylika przy Kawęczyńskiej, 2012",
+      "en": "The basilica on Kawęczyńska, 2012"
+    },
+    "focus": [
+      0.55,
+      0.5
+    ],
+    "author": "Przemysław Jahr",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Warszawa_-_ko%C5%9Bci%C3%B3%C5%82_pw_Najswi%C4%99tszego_Serca_Jezusa.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 890,
+    "year": null,
+    "caption": {
+      "pl": "Bazylika w latach 20. XX wieku",
+      "en": "The basilica in the 1920s"
+    },
+    "focus": [
+      0.5,
+      0.45
+    ],
+    "author": "Henryk Poddębski",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Bazylika_Naj%C5%9Bwi%C4%99tszego_Serca_Jezusowego_w_Warszawie_w_latach_20a.jpg"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 848,
+    "year": 2013,
+    "caption": {
+      "pl": "Wnętrze kościoła z ołtarzem głównym, 2013",
+      "en": "Inside the church, with the high altar, 2013"
+    },
+    "focus": [
+      0.5,
+      0.55
+    ],
+    "author": "Filip Wijas",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_p.w._%C5%9Bw._Bonifacego_Warszawa_1.JPG"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2022,
+    "caption": {
+      "pl": "Kościół św. Karola Boromeusza na Powązkach, 2022",
+      "en": "St Charles Borromeo church at Powązki, 2022"
+    },
+    "focus": [
+      0.53,
+      0.42
+    ],
+    "author": "Wistula",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_pw._%C5%9Bw._Karola_Boromeusza,_Warsaw.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1200,
+    "height": 947,
+    "year": null,
+    "caption": {
+      "pl": "Ten sam kościół i dorożka, przed 1939 rokiem",
+      "en": "The same church with a horse cab, before 1939"
+    },
+    "focus": [
+      0.55,
+      0.45
+    ],
+    "author": "Unknown",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Karola_Boromeusza_w_Warszawie_przed_1939.jpg"
+  }
+}

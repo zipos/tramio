@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 663,
+    "year": 2023,
+    "caption": {
+      "pl": "Uniwersus przy Belwederskiej, 2023",
+      "en": "The Uniwersus on Belwederska, 2023"
+    },
+    "focus": [
+      0.42,
+      0.45
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Budynek_Uniwersus_w_Warszawie_2023.jpg"
+  }
+}

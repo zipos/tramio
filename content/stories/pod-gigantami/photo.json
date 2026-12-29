@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 835,
+    "year": 2016,
+    "caption": {
+      "pl": "Dwaj giganci przy wejściu do kamienicy, 2016",
+      "en": "The two giants at the door of the house, 2016"
+    },
+    "focus": [
+      0.5,
+      0.45
+    ],
+    "author": "Roman Eugeniusz",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:%C5%9Ar%C3%B3dmie%C5%9Bcie_Po%C5%82udniowe,_Warszawa,_Poland_-_panoramio_(123).jpg"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 762,
+    "year": 2017,
+    "caption": {
+      "pl": "Pusty plac Piłsudskiego, w głębi trzy arkady Pałacu Saskiego, 2017",
+      "en": "The empty square, with three arches of the Saxon Palace at the back, 2017"
+    },
+    "focus": [
+      0.72,
+      0.5
+    ],
+    "author": "Filipiades",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Plac_Pi%C5%82sudskiego_z_panoram%C4%85_warszawy.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 762,
+    "year": null,
+    "caption": {
+      "pl": "Sobór św. Aleksandra Newskiego na placu, lata 10. XX wieku",
+      "en": "The Alexander Nevsky cathedral on the square, in the 1910s"
+    },
+    "focus": [
+      0.45,
+      0.5
+    ],
+    "author": "Unknown",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Warszawa_Alexandro-Nevsky_sobor_1910-e_01.jpg"
+  }
+}

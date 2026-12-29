@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1200,
+    "height": 900,
+    "year": 2012,
+    "caption": {
+      "pl": "Macewy na cmentarzu przy Okopowej, 2012",
+      "en": "Gravestones in the cemetery on Okopowa, 2012"
+    },
+    "focus": [
+      0.5,
+      0.6
+    ],
+    "author": "Jolanta Dyr",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:251012_General_views_of_Jewish_Cemetery_in_Warsaw_-_34.jpg"
+  }
+}

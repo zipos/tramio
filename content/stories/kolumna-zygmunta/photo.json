@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 850,
+    "year": 2012,
+    "caption": {
+      "pl": "Plac Zamkowy i kolumna Zygmunta, 2012",
+      "en": "Castle Square and Sigismund's Column, 2012"
+    },
+    "focus": [
+      0.5,
+      0.4
+    ],
+    "author": "Jorge Láscar",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Castle_Square_and_Sigismund%27s_Column_(9629610371).jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1120,
+    "height": 660,
+    "year": 1945,
+    "caption": {
+      "pl": "Strącony posąg króla, 1945",
+      "en": "The king's statue, brought down, 1945"
+    },
+    "focus": [
+      0.5,
+      0.55
+    ],
+    "author": "Unknown author",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Overthrown_statue_of_King_Sigismund_1945.jpg"
+  }
+}

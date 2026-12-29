@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1120,
+    "height": 869,
+    "year": 2012,
+    "caption": {
+      "pl": "Lipy przy Żwirki i Wigury jesienią, 2012",
+      "en": "The limes along Żwirki i Wigury in autumn, 2012"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Panek",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:%C5%BBwirki_i_wigury_w_warszawie_jesie%C5%84_aleja_lipowa.jpg"
+  }
+}

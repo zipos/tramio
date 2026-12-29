@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2012,
+    "caption": {
+      "pl": "Dom z ogrodem przy Goraszewskiej, 2012",
+      "en": "A house and garden on Goraszewska Street, 2012"
+    },
+    "focus": [
+      0.45,
+      0.45
+    ],
+    "author": "Krysiul",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Intersection_of_Godebskiego_and_Goraszewska_Street_in_Warsaw_03.jpg"
+  }
+}

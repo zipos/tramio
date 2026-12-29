@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1092,
+    "height": 1280,
+    "year": 2025,
+    "caption": {
+      "pl": "Wieża Varso, 2025",
+      "en": "Varso Tower, 2025"
+    },
+    "focus": [
+      0.45,
+      0.3
+    ],
+    "author": "Cybularny",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:2025_Warszawa_Varso_Tower,_2.jpg"
+  }
+}

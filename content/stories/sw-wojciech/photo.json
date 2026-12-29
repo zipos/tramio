@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 753,
+    "height": 1280,
+    "year": 2017,
+    "caption": {
+      "pl": "Kościół św. Wojciecha od strony Wolskiej, 2017",
+      "en": "St Adalbert’s church from Wolska, 2017"
+    },
+    "focus": [
+      0.52,
+      0.55
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Stanis%C5%82awa_Biskupa_i_M%C4%99czennika_w_Warszawie_2017.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 858,
+    "year": null,
+    "caption": {
+      "pl": "Ulica Wolska z kościołem przed 1939 rokiem",
+      "en": "Wolska with the church before 1939"
+    },
+    "focus": [
+      0.55,
+      0.45
+    ],
+    "author": "Zdzisław Marcinkowski",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ulica_Wolska_w_Warszawie_przed_1939_rokiem.jpg"
+  }
+}

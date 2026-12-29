@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2018,
+    "caption": {
+      "pl": "Wirnik turbiny parowej przy Nowowiejskiej, 2018",
+      "en": "The steam turbine rotor on Nowowiejska Street, 2018"
+    },
+    "focus": [
+      0.5,
+      0.55
+    ],
+    "author": "Cybularny",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Warszawa_Nowowiejska_wirnik_turbiny_parowej,_Instytut_Techniki_Cieplnej.jpg"
+  }
+}

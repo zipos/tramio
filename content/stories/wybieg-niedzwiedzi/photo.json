@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 857,
+    "year": 2026,
+    "caption": {
+      "pl": "Dawny wybieg niedźwiedzi z instalacją artystyczną, 2026",
+      "en": "The former bear enclosure with an art installation, 2026"
+    },
+    "focus": [
+      0.55,
+      0.65
+    ],
+    "author": "Panek",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Wybieg_mi%C5%9Bk%C3%B3w_ze_sztucznymi_kaktusami.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1169,
+    "height": 1280,
+    "year": null,
+    "caption": {
+      "pl": "Niedźwiedzie na wybiegu w latach 50.",
+      "en": "Bears in the enclosure in the 1950s"
+    },
+    "focus": [
+      0.55,
+      0.5
+    ],
+    "author": "nieznany / unknown",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Wybieg_dla_nied%C5%BAwiedzi_brunatnych_w_Warszawie_w_latach_50.jpg"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 853,
+    "year": 2018,
+    "caption": {
+      "pl": "Dawny Prudential, dziś Hotel Warszawa, 2018",
+      "en": "The former Prudential, now Hotel Warszawa, 2018"
+    },
+    "focus": [
+      0.65,
+      0.45
+    ],
+    "author": "Rakoon",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:20180803_094926_August_2018_in_Warsaw.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1280,
+    "height": 880,
+    "year": 1944,
+    "caption": {
+      "pl": "Pocisk trafia w Prudential, 28 sierpnia 1944",
+      "en": "The shell hits the Prudential, 28 August 1944"
+    },
+    "focus": [
+      0.45,
+      0.5
+    ],
+    "author": "Sylwester Braun",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Warsaw_Uprising_-_Prudential_Hit_-_frame_2.jpg"
+  }
+}

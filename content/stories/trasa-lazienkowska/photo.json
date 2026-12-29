@@ -1,0 +1,38 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 862,
+    "year": 2017,
+    "caption": {
+      "pl": "Trasa Łazienkowska w wykopie przy rondzie Jazdy Polskiej, 2017",
+      "en": "The Trasa Łazienkowska in its cutting near Rondo Jazdy Polskiej, 2017"
+    },
+    "focus": [
+      0.5,
+      0.55
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 PL",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Trasa_%C5%81azienkowska_przy_rondzie_Jazdy_Polskiej_2017.jpg"
+  },
+  "then": {
+    "file": "then.webp",
+    "width": 1024,
+    "height": 952,
+    "year": null,
+    "caption": {
+      "pl": "Nowa Trasa Łazienkowska widziana z placu Na Rozdrożu, lata 70.",
+      "en": "The new Trasa Łazienkowska seen from Plac Na Rozdrożu, 1970s"
+    },
+    "focus": [
+      0.5,
+      0.6
+    ],
+    "author": "Unknown author",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Trasa_%C5%81azienkowska_widziana_z_placu_Na_Rozdro%C5%BCu_w_latach_70.jpg"
+  }
+}

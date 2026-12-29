@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1200,
+    "height": 795,
+    "year": 2014,
+    "caption": {
+      "pl": "Kościół św. Wawrzyńca, 2014",
+      "en": "St Lawrence’s church, 2014"
+    },
+    "focus": [
+      0.5,
+      0.45
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Wawrzy%C5%84ca_w_Warszawie.JPG"
+  }
+}

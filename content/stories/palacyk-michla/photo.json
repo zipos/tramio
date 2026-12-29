@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 960,
+    "height": 688,
+    "year": 2014,
+    "caption": {
+      "pl": "Kamień w miejscu walk o Pałacyk Michla, 2014",
+      "en": "The stone marking the fight for Michler’s Palace, 2014"
+    },
+    "focus": [
+      0.52,
+      0.45
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:Kamie%C5%84_pami%C4%85tkowy_pa%C5%82acyk_Michlera_ul._Wolska_40.JPG"
+  }
+}

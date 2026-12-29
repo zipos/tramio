@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 842,
+    "year": 2026,
+    "caption": {
+      "pl": "Pętla Cm. Wolski, 2026",
+      "en": "The Wolski Cemetery loop, 2026"
+    },
+    "focus": [
+      0.35,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/pl/",
+    "source": "https://commons.wikimedia.org/wiki/File:P%C4%99tla_tramwajowa_Cmentarz_Wolski_2026.jpg"
+  }
+}

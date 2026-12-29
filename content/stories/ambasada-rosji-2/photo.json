@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2022,
+    "caption": {
+      "pl": "Brama ambasady i tabliczka alei Ofiar Rosyjskiej Agresji, 2022",
+      "en": "The embassy gate and the sign for Avenue of the Victims of Russian Aggression, 2022"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Cybularny",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:2022_Warszawa_ambasada_Rosji_i_aleja_Ofiar_Rosyjskiej_Agresji,_1.jpg"
+  }
+}
