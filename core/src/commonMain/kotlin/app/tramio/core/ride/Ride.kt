@@ -44,8 +44,14 @@ class Ride(
     private val done = mutableSetOf<String>()
     private val told = mutableListOf<Cue>()
     private var speaking: Cue? = null
+    /** When the voice will be through with it, if nobody interferes. */
+    private var speakingUntil = 0L
+    /** Silence ends at this moment, or where the timetable says it would: whichever comes first. */
     private var quietUntil = 0L
-    private var paused = false
+    private var quietTo = 0.0
+    /** In any case the voice draws breath. */
+    private var breathUntil = 0L
+    private var pausedAt: Long? = null
     private var ended: RideEnd? = null
     private var terminusSince: Long? = null
     private var movedAt: Long? = null
@@ -70,13 +76,22 @@ class Ride(
         return step(now)
     }
 
-    /** The voice has finished, or the rider skipped the story. */
+    /** The voice has finished, or the rider skipped the story and wants the next one. */
     fun onSpoken(now: Long) {
+        val quiet = if (left(now) > CUT_SHORT) BREATH else programme.silence
         speaking?.let { told += it }
         speaking = null
-        quietUntil = now + (programme.silence * 1000).toLong()
+        quietUntil = now + (quiet * 1000).toLong()
+        breathUntil = now + (BREATH * 1000).toLong()
+        quietTo = (tracker.along?.let(pattern::timeAt) ?: Double.MAX_VALUE) + quiet
         refresh(now)
     }
+
+    /** The rider has moved the voice to another place in the story, [seconds] from its end. */
+    fun onSeek(seconds: Double, now: Long) { speakingUntil = (pausedAt ?: now) + (seconds * 1000).toLong() }
+
+    /** Seconds the voice still needs for the story it is telling. */
+    private fun left(now: Long) = if (speaking == null) 0.0 else ((speakingUntil - (pausedAt ?: now)) / 1000.0).coerceAtLeast(0.0)
 
     /** The rider picked a story from the list: tell it whatever the plan says. */
     fun tell(storyId: String, now: Long): Cue? {
@@ -87,7 +102,11 @@ class Ride(
     }
 
     /** No new story starts while paused; the ride itself goes on. */
-    fun pause(on: Boolean) { paused = on }
+    fun pause(on: Boolean, now: Long) {
+        val since = pausedAt
+        if (on && since == null) pausedAt = now
+        else if (!on && since != null) { speakingUntil += now - since; pausedAt = null }
+    }
 
     /** True if the story being told was put on hold for so long that its place is out of sight. */
     fun outlived(): Boolean {
@@ -101,7 +120,7 @@ class Ride(
     private fun step(now: Long): Cue? {
         val along = tracker.along
         checkEnd(now, along)
-        if (ended == null && along != null && tracker.awaySince == null && speaking == null && !paused && now >= quietUntil) {
+        if (ended == null && along != null && tracker.awaySince == null && speaking == null && pausedAt == null && quiet(now, pattern.timeAt(along)) <= 0) {
             val time = pattern.timeAt(along)
             val first = programme.plan(time, done).firstOrNull()
             if (first != null && first.start <= time + START_EARLY) {
@@ -113,8 +132,12 @@ class Ride(
         return null
     }
 
+    /** Seconds of silence still to come. The plan counts by the timetable, and a fast tram must not lose what it promised. */
+    private fun quiet(now: Long, time: Double) = maxOf((breathUntil - now) / 1000.0, minOf((quietUntil - now) / 1000.0, quietTo - time), 0.0)
+
     private fun begin(cue: Cue, now: Long) {
         speaking = cue
+        speakingUntil = now + (cue.seconds * 1000).toLong()
         done += cue.story.group
         refresh(now)
     }
@@ -152,7 +175,7 @@ class Ride(
         val along = tracker.along
         val time = along?.let(pattern::timeAt) ?: 0.0
         // What is told next has to wait for the end of this story, and for the silence after it.
-        val busy = speaking?.let { time + it.seconds + programme.silence } ?: (time + (quietUntil - now).coerceAtLeast(0) / 1000.0)
+        val busy = time + if (speaking != null) left(now) + programme.silence else quiet(now, time)
         state = RideState(
             pattern = pattern,
             along = along,
@@ -176,6 +199,10 @@ class Ride(
     private companion object {
         /** Seconds: the plan counts in whole ones, so what is due now may be up to one ahead. */
         const val START_EARLY = 1.0
+        /** Seconds. */
+        val BREATH = Amount.ALL.silence
+        /** A story that stops with more than this many seconds to go was not heard to its end. */
+        const val CUT_SHORT = 3.0
         const val DRIVEN = 4.0
         const val GOT_OFF = 90_000L
         const val STANDSTILL = 30 * 60_000L

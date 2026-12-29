@@ -5,9 +5,11 @@ import app.tramio.core.Sample.library
 import app.tramio.core.Sample.story
 import app.tramio.core.geo.Point
 import app.tramio.core.network.Pattern
+import app.tramio.core.ride.Amount
 import app.tramio.core.ride.Cue
 import app.tramio.core.ride.Ride
 import app.tramio.core.ride.RideEnd
+import app.tramio.core.ride.Taste
 import app.tramio.core.story.Language
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -231,12 +233,12 @@ class RideTest {
         val r = rider()
         while (r.began.isEmpty()) r.second()
         r.speakingUntil = Double.MAX_VALUE
-        r.ride.pause(true)
+        r.ride.pause(true, NOON + (r.t * 1000).toLong())
         assertFalse(r.ride.outlived())
         while (r.t < 170) r.second()
         assertEquals(1, r.began.size)
         assertTrue(r.ride.outlived(), "the place was passed more than a minute ago")
-        r.ride.pause(false)
+        r.ride.pause(false, NOON + (r.t * 1000).toLong())
         r.ride.onSpoken(NOON + 170_000)
         while (r.t < 330) r.second()
         assertEquals("b", r.began.last().first.story.id)
@@ -262,6 +264,45 @@ class RideTest {
         while (r.ride.state.ended == null && r.t < 900) r.second()
         assertEquals(RideEnd.TERMINUS, r.ride.state.ended)
         assertEquals(listOf("end"), r.began.map { it.first.story.id })
+    }
+
+    /** Every 60 seconds something to tell about, for a rider who wants two minutes of quiet in between. */
+    private fun calm(pattern: Pattern = Sample.east) =
+        Rider(Ride(pattern, library(*Array(9) { story("s$it", 500.0 + it * 600, 40.0) }), Language.PL, taste = Taste(amount = Amount.SOME)), pattern)
+
+    @Test fun twoMinutesOfQuietAreTwoMinutes() {
+        val r = calm()
+        while (r.ride.state.ended == null && r.t < 900) r.second()
+        assertTrue(r.began.size >= 3, "${r.began.map { it.first.story.id }}")
+        r.began.zipWithNext { (a, from), (b, to) -> assertTrue(to - from - a.seconds >= Amount.SOME.silence - 2, "${a.story.id} at $from, ${b.story.id} at $to") }
+    }
+
+    @Test fun aFastTramLosesNoneOfTheStoriesItWasPromised() {
+        // A third faster than the timetable: quiet lasts as many stops as planned, not as many minutes.
+        val r = calm()
+        val promised = r.ride.state.upcoming.size
+        var along = 0.0
+        while (r.ride.state.ended == null && r.t < 900) { along = (along + 13.3).coerceAtMost(r.pattern.length); r.second(fix = r.pattern.path.at(along), speed = 13.3) }
+        assertTrue(r.began.size >= promised - 1, "${r.began.size} of $promised")
+    }
+
+    @Test fun whoSkipsAStoryWantsTheNextOneAndNotQuiet() {
+        val r = calm()
+        while (r.began.isEmpty()) r.second()
+        repeat(4) { r.second() }
+        r.speakingUntil = Double.MAX_VALUE
+        r.ride.onSpoken(NOON + (r.t * 1000).toLong())
+        val skipped = r.t
+        while (r.began.size < 2 && r.t < 600) r.second()
+        assertTrue(r.began[1].second - skipped < 75, "the next one came ${r.began[1].second - skipped} s after the skip")
+    }
+
+    @Test fun whatIsAnnouncedStaysAnnouncedWhileTheVoiceSpeaks() {
+        val r = calm()
+        while (r.began.isEmpty()) r.second()
+        val seen = mutableSetOf<List<String>>()
+        repeat(18) { r.second(); seen += r.ride.state.upcoming.map { it.story.id } }
+        assertEquals(1, seen.size, "$seen")
     }
 
     @Test fun boardingHalfWay() {
