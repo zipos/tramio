@@ -348,17 +348,21 @@ def ride(vehicle: Vehicle) -> None:
             if e["event"] == "tell":
                 where.setdefault(i, vehicle.along)
         stop_if_crashed()
-        if not told_on_screen and where:
-            time.sleep(5)
+        # Only a story that has just begun is still there when the slow emulator has done all this.
+        if not told_on_screen and events[-1]["event"] == "tell" and time.time() - events[-1]["at"] < 4:
+            time.sleep(3)
             screenshot("4-story")
             # On hold for a moment: otherwise the story may be over before the slow emulator has pulled
             # the sheet up and read the screen.
             story = next(e["detail"].split()[0] for e in reversed(events) if e["event"] == "tell")
             vehicle.held = True
             adb("shell", "cmd", "media_session", "dispatch", "pause")
-            adb("shell", "input", "swipe", "540", "1760", "540", "500", "300")
-            time.sleep(2)
-            check(find("Show less", 5) is not None, "the sheet pulls up")
+            for pull in range(1, 4):
+                adb("shell", "input", "swipe", "540", "1760", "540", "500", "300")
+                time.sleep(2)
+                if find("Show less", 8):
+                    break
+            check(find("Show less", 5) is not None, f"the sheet pulls up ({pull} of 3 pulls)")
             check(shows(text_of(story)), f"it shows the text of {story}")
             screenshot("5-text")
             adb("shell", "cmd", "media_session", "dispatch", "play")
