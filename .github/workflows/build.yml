@@ -77,6 +77,8 @@ jobs:
     needs: android
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    # A beta shows what is coming. Its own faults must not hold up a release.
+    continue-on-error: ${{ matrix.beta || false }}
     strategy:
       fail-fast: false
       matrix:
@@ -84,6 +86,8 @@ jobs:
         include:
           - { android: '36', gpu: swangle_indirect }
           - { android: '37.0', gpu: swiftshader_indirect }
+          # Only with memory pages of 16 KB, which every native library has to cope with.
+          - { android: '38.0-beta2', gpu: swiftshader_indirect, target: google_apis_ps16k, beta: true }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -105,7 +109,7 @@ jobs:
         with:
           api-level: 36
           system-image-api-level: ${{ matrix.android }}
-          target: google_apis
+          target: ${{ matrix.target || 'google_apis' }}
           arch: x86_64
           profile: pixel_6
           ram-size: 4096M
