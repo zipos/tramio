@@ -36,39 +36,50 @@ Take **AltStore Classic**, not AltStore PAL: PAL is only for apps that went thro
 
 **Once, at the computer**
 
-1. Install AltServer from [altstore.io](https://altstore.io) and start it. Its icon sits in the menu bar (Mac) or next to the clock (Windows).
-2. Connect the iPhone with a cable, unlock it and tap **Trust**. In Finder (or iTunes) switch on **Show this iPhone when on Wi-Fi**.
+1. Install AltServer from [altstore.io](https://altstore.io) with the button **AltServer macOS** or **AltServer Windows**, and start it. The button that only says **Download** is AltStore PAL. Windows also needs [iTunes](https://apple.co/ms). The icon of AltServer sits in the menu bar (Mac) or next to the clock (Windows).
+2. Connect the iPhone with a cable, unlock it and tap **Trust**. In Finder switch on **Show this iPhone when on Wi-Fi** and click **Apply**. In iTunes it is called **Sync with this iPhone over Wi-Fi**.
 3. In the AltServer menu choose **Install AltStore…**, then the iPhone, and sign in with an Apple ID.
-4. On the iPhone open **Settings › General › VPN & Device Management**, tap the Apple ID and **Trust**.
-5. Switch on **Settings › Privacy & Security › Developer Mode**. The iPhone restarts. The switch appears only after step 3.
+4. Change [two settings on the iPhone](#two-settings-on-the-iphone).
 
 **Then, on the iPhone**
 
-6. In AltStore open **Sources**, tap **+** and paste this address:
+5. In AltStore open **Sources**, tap **+** and paste this address:
 
    ```text
    https://raw.githubusercontent.com/zipos/tramio/main/altstore.json
    ```
 
-7. Tap **Add Source**, open Tramio and tap **Free**. New versions appear in AltStore too.
+6. Tap the **+** next to Tramio and confirm with **Add Source**. Open Tramio and tap **FREE**. AltStore may ask for the Apple ID once more. New versions appear in AltStore too.
 
-**Every week:** switch on "Launch at Login" in AltServer, and open AltStore every few days on the same Wi-Fi and tap **Refresh All**. If the seven days run out, Tramio stops opening but keeps its data. Do not delete it: refresh it, and it opens again.
+**Every week:** switch on "Launch at Login" in AltServer, and open AltStore every few days on the same Wi-Fi and tap **Refresh All**. If the seven days run out, neither Tramio nor AltStore opens any more. Do not delete them, or the settings are gone: repeat step 3, then tap **Refresh All**.
 
 ## iPhone, with iloader while AltStore is broken
 
-[iloader](https://iloader.app) does the same from a Mac, a Windows PC or Linux. Its version 2.4.8 of 26 December 2026 repaired this sign-in. It does not look for updates and does not renew anything by itself, so the steps below are repeated every week.
+[iloader](https://iloader.app) does the same from a Mac, a Windows PC or Linux. Its version 2.4.8 of 26 December 2026 repaired this sign-in, though for some people it still fails. It does not look for updates and renews nothing by itself.
 
-1. Install iloader from [iloader.app](https://iloader.app), version 2.4.8 or later. Windows also needs [iTunes](https://apple.co/ms), Linux needs `usbmuxd`.
+1. Install iloader from [iloader.app](https://iloader.app), version 2.4.8 or later. On a Mac take **DMG Installer**, drag iloader into Applications and answer **Open** when the Mac asks. Windows also needs [iTunes](https://apple.co/ms), Linux needs `usbmuxd`.
 2. Download `Tramio-….ipa` from the [releases page](https://github.com/zipos/tramio/releases) to the computer.
 3. Connect the iPhone with a cable, unlock it and tap **Trust**.
-4. In iloader sign in with an Apple ID, choose **Import IPA** and pick the file.
-5. On the iPhone do steps 4 and 5 [from above](#iphone-with-altstore): trust the Apple ID, switch on Developer Mode.
+4. In iloader enter an Apple ID and click **Login** (*Zaloguj*). Apple sends a six-digit code: type it in within two minutes.
+5. Click the iPhone in the list, then **Import IPA** (*Importuj IPA*), and pick the file.
+6. The first time, change [two settings on the iPhone](#two-settings-on-the-iphone).
 
-Within seven days repeat steps 3 and 4 with the same or a newer file and the same Apple ID. Do not delete Tramio in between: installed over itself it keeps its settings.
+**If the sign-in fails** with "503" or never ends, the password is not to blame. Choose another **Anisette Server** (*Serwer Anisette*) in the settings of iloader, or wait a day. Do not try many times in a row: Apple then locks the Apple ID until you unlock it at [iforgot.apple.com](https://iforgot.apple.com).
+
+**Every week:** repeat steps 3 to 5 on the same computer, with the same Apple ID and the same or a newer file. Do not delete Tramio in between: installed over itself it keeps its settings.
 
 iloader can also install SideStore. Leave that out for now: its own sign-in has the same fault.
 
-Both programs send the Apple ID and password to Apple, and both are made by volunteers, not by Apple or by this project. A second, free Apple ID made only for this is the careful choice.
+## Two settings on the iPhone
+
+Tramio opens only when both are done. Each of them restarts the iPhone and asks once more afterwards. The iPhone has to be online and have a passcode.
+
+1. **Settings › General › VPN & Device Management:** tap the Apple ID, then **Trust**, and from iOS 18 on **Allow & Restart**. After the restart follow what the screen says.
+2. **Settings › Privacy & Security › Developer Mode:** switch it on and restart. Then unlock the iPhone, tap **Enable** and enter the passcode. This switch is not there before the iPhone has been connected to the computer.
+
+## The Apple ID
+
+AltStore and iloader use the Apple ID and its password only to sign in to Apple. Neither is made by Apple or by this project. A second, free Apple ID made only for this is the careful choice. After iloader an unknown Mac appears among the devices of the Apple ID: that is iloader.
 
 ## The first ride
 
