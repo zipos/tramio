@@ -9,10 +9,12 @@ on. Without a network only the timetable can tell the lines on one road apart, s
 phone's clock is set to a moment when a 716 leaves: [due], in seconds since 1970. Then
 the screen goes dark, a phone call comes in the middle of a story, and later the rider
 presses pause on the headphones. The app reports what it does in the log under the tag
-"tramio". Fails unless stories are told near their places, one at a time, none during
-the call or the pause, and the ride ends by itself at the terminus.
+"tramio". Fails unless the app finds the line, tells stories before their places have gone
+by, one at a time, none during the call or the pause and the interrupted ones to the end,
+and the ride ends by itself at the terminus.
 """
 
+import bisect
 import json
 import math
 import random
@@ -181,6 +183,7 @@ class Vehicle:
         for a, b in zip(way, way[1:]):
             self.cum.append(self.cum[-1] + metres(a, b))
         self.along = 0.0
+        self.track = [(0.0, 0.0)]
         self.go = self.held = False
         threading.Thread(target=self.run, daemon=True).start()
 
@@ -196,6 +199,16 @@ class Vehicle:
         a, b = way[i - 1], way[i]
         return a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])
 
+    def then(self, moment: float) -> float:
+        """How far along it was at that time."""
+        return self.track[bisect.bisect(self.track, (moment, math.inf)) - 1][1]
+
+    def past(self, spot, along: float) -> float:
+        """Metres from the point of the road that is level with [spot] to [along]."""
+        away = [metres(spot, p) for p in way]
+        level = [c for c, d in zip(self.cum, away) if d < min(away) + 5]
+        return along - min(level, key=lambda c: abs(along - c))
+
     def run(self) -> None:
         waiting, next_stop = 0, STOP_EVERY_M
         while True:
@@ -207,6 +220,7 @@ class Vehicle:
                     next_stop, waiting = next_stop + STOP_EVERY_M, STOP_SEC
             elif waiting:
                 waiting -= 1
+            self.track.append((began, self.along))
             lat, lon = self.at(self.along)
             lat += random.gauss(0, 3) / 111_320
             lon += random.gauss(0, 3) / 68_000
@@ -215,14 +229,18 @@ class Vehicle:
             time.sleep(max(0, 1 - (time.time() - began)))
 
 
+def record(story: str, file: str = "story.json") -> dict:
+    return json.loads((ROOT / "content/stories" / story / file).read_text())
+
+
 def place(story: str):
-    p = json.loads((ROOT / "content/stories" / story / "story.json").read_text())["place"]
+    p = record(story)["place"]
     return p["lat"], p["lon"]
 
 
 def text_of(story: str) -> str:
     """As it stands on the screen: "{1924|nineteen twenty-four}" is written one way and spoken the other."""
-    text = json.loads((ROOT / "content/stories" / story / "story.json").read_text())["text"]["en"]
+    text = record(story)["text"]["en"]
     return re.sub(r"\{([^|}]*)\|[^}]*\}", r"\1", text)
 
 
@@ -266,7 +284,9 @@ def begin(vehicle: Vehicle) -> None:
         texts = [n["text"] for n in offered]
         say(f"it offers {texts[:14]}")
         # Several lines share this road, and without live data only the timetable can say which one
-        # came. This bus is not in it, so another line may look likelier.
+        # came. So another line may look likelier, but this one has to be among them.
+        if due:
+            check("716" in texts, "716 is among them")
         best = next((t for t in texts if re.fullmatch(r"[0-9NLE·-]{1,9}", t)), "")
         if best == "716":
             say("It is right at once")
@@ -341,7 +361,6 @@ def until(fits, timeout: float = 40, gone: bool = False) -> dict | None:
 
 def ride(vehicle: Vehicle) -> None:
     mark = next(i for i, e in enumerate(events) if e["event"] == "ride")
-    where: dict[int, float] = {}
     call = {"what": "the call", "from": 0.0, "to": 0.0, "mark": 0}
     button = {"what": "the pause button", "from": 0.0, "to": 0.0, "mark": 0}
     locked = 0.0
@@ -366,9 +385,6 @@ def ride(vehicle: Vehicle) -> None:
     told_on_screen = False
     deadline = time.time() + 45 * 60
     while time.time() < deadline and not any(e["event"] == "end" for e in events[mark:]):
-        for i, e in enumerate(events):
-            if e["event"] == "tell":
-                where.setdefault(i, vehicle.along)
         stop_if_crashed()
         # Only a story that has just begun is still there when the slow emulator has done all this.
         if not told_on_screen and events[-1]["event"] == "tell" and time.time() - events[-1]["at"] < 4:
@@ -414,7 +430,7 @@ def ride(vehicle: Vehicle) -> None:
         time.sleep(1)
 
     seen = events[mark:]
-    tells = [(i, events[i]["detail"].split()[0]) for i in sorted(where)]
+    tells = [(e, e["detail"].split()[0]) for e in seen if e["event"] == "tell"]
     told = [e["detail"] for e in seen if e["event"] == "told"]
     check(len(tells) >= 8, f"{len(tells)} stories were told")
     check(len(set(s for _, s in tells)) == len(tells), "none of them twice")
@@ -425,12 +441,16 @@ def ride(vehicle: Vehicle) -> None:
             speaking = e["detail"].split()[0]
         elif e["event"] in ("told", "dropped"):
             speaking = None
-    for i, story in tells:
-        away = metres(place(story), vehicle.at(where[i]))
-        if away > 700:
-            check(False, f"{story} was told {away:.0f} m from its place")
+    for e, story in tells:
+        at = vehicle.then(e["at"])
+        away, late = metres(place(story), vehicle.at(at)), vehicle.past(place(story), at)
+        # A few metres go by before the app knows where it is. A story about a street has all of it.
+        if away > 700 or late > (450 if "along" in record(story) else 150):
+            check(False, f"{story} was told {away:.0f} m from its place, {late:.0f} m past it")
+    late = sorted(vehicle.past(place(s), vehicle.then(e["at"])) for e, s in tells)
+    say(f"they began from {-late[0]:.0f} m before to {late[-1]:.0f} m after their places")
     check(len(told) >= len(tells) - 1, f"{len(told)} of them to the end")
-    check(not any("error" in e["event"] for e in seen), "no errors")
+    check(not any("error" in e["event"] for e in events), "no errors")
     for it in (call, button):
         if not check(bool(it["to"]), f"there was a story to interrupt with {it['what']}"):
             continue
@@ -439,7 +459,12 @@ def ride(vehicle: Vehicle) -> None:
         check("held" in during, f"{it['what']} puts the story on hold")
         check("tell" not in during, f"no new story starts during {it['what']}")
         check("goes-on" in after, f"the story goes on after {it['what']}")
-    dark = [i for i, _ in tells if events[i]["at"] > locked]
+        begun = next(e for e in reversed(events[: it["mark"]]) if e["event"] == "tell")
+        ended = next((e for e in events[it["mark"]:] if e["event"] in ("dropped", "told")), {"at": 0.0, "event": "nothing"})
+        story = begun["detail"].split()[0]
+        heard, whole = it["from"] - begun["at"] + ended["at"] - it["to"], record(story, "voice.json")["en"]["seconds"]
+        check(ended["event"] == "told" and heard > 0.8 * whole, f"{story} is told to its end: {heard:.0f} of {whole:.0f} s")
+    dark = [e for e, _ in tells if e["at"] > locked]
     check(len(dark) >= 6, f"{len(dark)} stories with the screen off")
     end = next((e for e in seen if e["event"] == "end"), None)
     check(end is not None and end["detail"] == "TERMINUS", f"the ride ends by itself at the terminus ({end and end['detail']}, {vehicle.along:.0f} of {vehicle.length:.0f} m)")
