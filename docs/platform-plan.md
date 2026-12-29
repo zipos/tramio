@@ -55,7 +55,7 @@ Small = a few files. Medium = several files and new tests.
 
 - **Step 2:** the first Android 16 release does not promote such notifications; [the rule changed in QPR1](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/android16-qpr1-release/core/java/android/app/Notification.java). Samsung reportedly [shows only apps on its own list](https://github.com/sayed0am/unstrap/issues/103). Always ask for promotion and let the system decide; otherwise it stays an ordinary notification.
 - **Step 3:** use the `Criteria` overload below Android 12. In [AOSP](https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android11-release/location/java/android/location/LocationRequest.java) it goes to the fused provider. Keep GPS as the fallback.
-- **Step 4:** our code never releases the map or photos in the background, and R8 is off. Measure a locked ride first. Also log `AUDIOFOCUS_REQUEST_FAILED`, which is now retried without a trace. The 38.0-beta2 image needs the target `google_apis_ps16k`.
+- **Step 4:** our code never releases the map or photos in the background, and R8 is off. Measure a locked ride first. Also log `AUDIOFOCUS_REQUEST_FAILED`, which is now retried without a trace. The 38.0-beta2 image needs the target `google_apis_ps16k`. Bus 716 has been ridden on it since 29 December, by every CI run: the line is found, stories go on with the screen off, a call and the headphones pause them. Its memory is still not measured.
 - **Step 5:** today's CI runner (Xcode 26.6) is enough, and no server is needed.
 
 ## 4. How it fits the code
