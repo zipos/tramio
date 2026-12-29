@@ -223,8 +223,8 @@
   },
   "poi-muranow:pl": {
     "label": "Supertonic 3",
-    "seconds": 27.2,
-    "text": "166f400ca485737a",
+    "seconds": 26.7,
+    "text": "7c602bbfd698bb41",
     "voice": "supertonic-3/M2"
   },
   "poi-niska:en": {
@@ -289,8 +289,8 @@
   },
   "poi-plac-krasinskich:en": {
     "label": "Supertonic 3",
-    "seconds": 22.0,
-    "text": "a7b03527122aa38b",
+    "seconds": 22.1,
+    "text": "8b556445b3622f49",
     "voice": "supertonic-3/M2"
   },
   "poi-plac-krasinskich:pl": {
@@ -325,14 +325,14 @@
   },
   "poi-polin:en": {
     "label": "Supertonic 3",
-    "seconds": 28.3,
-    "text": "7a189c2571a29ac4",
+    "seconds": 27.7,
+    "text": "81121d2a88109c5f",
     "voice": "supertonic-3/M2"
   },
   "poi-polin:pl": {
     "label": "Supertonic 3",
-    "seconds": 27.0,
-    "text": "febf0495ed9a03da",
+    "seconds": 26.8,
+    "text": "e85dc5a99a53217d",
     "voice": "supertonic-3/M2"
   },
   "poi-powazki-iv-brama:en": {
@@ -367,8 +367,8 @@
   },
   "poi-prudential:pl": {
     "label": "Supertonic 3",
-    "seconds": 27.7,
-    "text": "7955be9a9022cb9b",
+    "seconds": 27.2,
+    "text": "d2e818bca6894137",
     "voice": "supertonic-3/M2"
   },
   "poi-sadyba:en": {
@@ -451,8 +451,8 @@
   },
   "poi-trzech-krzyzy:pl": {
     "label": "Supertonic 3",
-    "seconds": 26.6,
-    "text": "b902d455b2551e73",
+    "seconds": 26.2,
+    "text": "bd84bc8ae993a7eb",
     "voice": "supertonic-3/M2"
   },
   "poi-uniwersus:en": {
@@ -463,8 +463,8 @@
   },
   "poi-uniwersus:pl": {
     "label": "Supertonic 3",
-    "seconds": 29.3,
-    "text": "1a415dde2f439e10",
+    "seconds": 28.8,
+    "text": "f8c394db6c14dca9",
     "voice": "supertonic-3/M2"
   },
   "poi-wilanow:en": {

@@ -8,7 +8,7 @@
   "poi-antos:pl": {
     "label": "Supertonic 3",
     "seconds": 25.7,
-    "text": "cfa0b2a68eeb6df8",
+    "text": "9db82b2c6846d8a5",
     "voice": "supertonic-3/M2"
   },
   "poi-barykada-z-lawek:en": {
@@ -67,8 +67,8 @@
   },
   "poi-dom-partii:pl": {
     "label": "Supertonic 3",
-    "seconds": 27.0,
-    "text": "b532bd6cc82e679a",
+    "seconds": 26.7,
+    "text": "7c49dd57adfcb86e",
     "voice": "supertonic-3/M2"
   },
   "poi-garbarnia-temlera:en": {
@@ -79,8 +79,8 @@
   },
   "poi-garbarnia-temlera:pl": {
     "label": "Supertonic 3",
-    "seconds": 27.5,
-    "text": "bc5f8cd31178b55c",
+    "seconds": 27.0,
+    "text": "a52375fbf77c5a56",
     "voice": "supertonic-3/M2"
   },
   "poi-gesiowka:en": {
@@ -307,8 +307,8 @@
   },
   "poi-swieta-trojca:pl": {
     "label": "Supertonic 3",
-    "seconds": 30.0,
-    "text": "ff1865f71e72e570",
+    "seconds": 29.8,
+    "text": "4d3d2b85d8c939c4",
     "voice": "supertonic-3/M2"
   },
   "poi-swiety-aleksander:en": {

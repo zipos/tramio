@@ -224,7 +224,7 @@
   "poi-tunel-w-z:pl": {
     "label": "Supertonic 3",
     "seconds": 32.5,
-    "text": "f813ce107fbca554",
+    "text": "19cf385b1fe6cc3b",
     "voice": "supertonic-3/M2"
   },
   "poi-wielka-synagoga:en": {
@@ -271,8 +271,8 @@
   },
   "poi-zyrafa:pl": {
     "label": "Supertonic 3",
-    "seconds": 36.2,
-    "text": "35dfa6a21b994633",
+    "seconds": 36.0,
+    "text": "31f6bc40299ca08e",
     "voice": "supertonic-3/M2"
   }
 }
