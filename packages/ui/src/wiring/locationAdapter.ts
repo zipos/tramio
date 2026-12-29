@@ -331,7 +331,7 @@ export class LocationAdapter {
     try {
       await Location.enableNetworkProviderAsync();
     } catch {
-      // Declined, or no Google services on this phone. GPS works without it.
+      // Declined. GPS works without it.
     }
   }
 
@@ -646,12 +646,12 @@ export class LocationAdapter {
   }
 
   private async recoverBackgroundChannel(gen: number): Promise<void> {
-    // Stopping the service with the screen off would make it impossible to
-    // start again. Leave it running: the provider resumes on its own.
+    // Android refuses to start the service again once the app is out of sight,
+    // so it is never stopped. Starting it anew only renews the subscription.
     if (IS_ANDROID && AppState.currentState !== 'active') return;
     const sampling = this.currentSampling();
     try {
-      await stopBackgroundLocationUpdates();
+      if (!IS_ANDROID) await stopBackgroundLocationUpdates();
       if (this.cancelled || this.generation !== gen) return;
       await startBackgroundLocationUpdates(sampling);
       if (this.cancelled || this.generation !== gen) return;

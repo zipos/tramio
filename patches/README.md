@@ -14,6 +14,8 @@ silent in the rider's pocket.
 - While the foreground service runs, fixes go straight to JS.
 - The task subscribes to GPS even when location is switched off at the start.
   The library gave up for good, so switching it on later changed nothing.
+- When location is switched on during a ride, the task asks for positions again.
+  Google's location service otherwise left the GPS off until the screen went off.
 - The service holds a partial wake lock for the length of the ride, three hours
   at most, so the CPU does not sleep between a fix and the narration it starts.
 

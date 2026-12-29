@@ -240,6 +240,8 @@ describe('LocationAdapter on Android', () => {
     const before = mockLocation.starts;
     await jest.advanceTimersByTimeAsync(120_000);
     expect(mockLocation.starts).toBeGreaterThan(before);
+    // The rider may lock the phone at any moment, and then it could not start again.
+    expect(mockLocation.stops).toBe(0);
   });
 
   it('keeps the new ride running when the rider switches direction', async () => {
