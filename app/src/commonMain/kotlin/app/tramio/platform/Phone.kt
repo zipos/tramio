@@ -75,7 +75,8 @@ interface Phone {
     val version: String
 
     fun askForLocation()
-    fun watch(what: Watch)
+    /** Which positions are wanted. [speaking]: a story is told without a ride, and has to go on when the phone is locked. */
+    fun watch(what: Watch, speaking: Boolean = false)
 
     /** A file from the app's content, whole. */
     suspend fun content(path: String): ByteArray

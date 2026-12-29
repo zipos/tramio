@@ -15,9 +15,10 @@ import android.graphics.drawable.Icon
 import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
+import app.tramio.platform.Watch
 import app.tramio.shared.R
 
-/** Keeps the app running, with positions and sound, while the phone is locked in a pocket. */
+/** Keeps the app running, with positions and sound, while the phone is locked in a pocket: for a ride, or for a story told without one. */
 class RideService : Service() {
     private val app get() = application as TramioApp
     private var lock: PowerManager.WakeLock? = null
@@ -31,7 +32,7 @@ class RideService : Service() {
             TOGGLE -> { if (voice.held) voice.resume() else voice.pause(); return START_NOT_STICKY }
             SKIP -> { voice.skip(); return START_NOT_STICKY }
         }
-        val canLocate = checkSelfPermission(ACCESS_FINE_LOCATION) == PERMISSION_GRANTED
+        val canLocate = app.phone.watching == Watch.RIDING && checkSelfPermission(ACCESS_FINE_LOCATION) == PERMISSION_GRANTED
         startForeground(ID, notification(), FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK or if (canLocate) FOREGROUND_SERVICE_TYPE_LOCATION else 0)
         running = this
         if (lock == null) lock = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "tramio:ride").apply {
@@ -43,6 +44,9 @@ class RideService : Service() {
         if (!wanted) stopSelf()
         return START_NOT_STICKY
     }
+
+    /** Swiped away from the recent apps: whoever does that wants to be rid of it. */
+    override fun onTaskRemoved(rootIntent: Intent?) = app.phone.voice.onStopRide()
 
     private fun notification(): Notification {
         val voice = app.phone.voice

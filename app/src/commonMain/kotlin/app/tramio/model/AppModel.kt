@@ -12,6 +12,7 @@ import app.tramio.core.live.Zbiorkom
 import app.tramio.core.network.Network
 import app.tramio.core.network.NetworkFile
 import app.tramio.core.network.Pattern
+import app.tramio.core.network.Service
 import app.tramio.core.recognise.Guess
 import app.tramio.core.recognise.Option
 import app.tramio.core.recognise.Certainty
@@ -20,14 +21,16 @@ import app.tramio.core.ride.Cue
 import app.tramio.core.ride.Amount
 import app.tramio.core.ride.Programme
 import app.tramio.core.ride.Ride
+import app.tramio.core.ride.RideEnd
 import app.tramio.core.ride.RideState
 import app.tramio.core.ride.Side
 import app.tramio.core.ride.Slot
 import app.tramio.core.ride.Taste
 import app.tramio.core.story.Language
+import app.tramio.core.story.Story
+import app.tramio.core.story.StoryLibrary
 import app.tramio.core.story.Topic
 import app.tramio.core.story.Video
-import app.tramio.core.story.StoryLibrary
 import app.tramio.platform.Card
 import app.tramio.platform.Clip
 import app.tramio.platform.LocationAccess
@@ -86,17 +89,24 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     var isDemo by mutableStateOf(false); private set
     /** The vehicle being ridden, if known. */
     var vehicle by mutableStateOf<Vehicle?>(null); private set
+    /** A story told without a ride, because the rider picked it on the map or from the list. */
+    var listening by mutableStateOf<Story?>(null); private set
+    /** The day on which each story was last told, by its id. */
+    var heard by mutableStateOf(
+        phone.read("heard").orEmpty().split('\n').filter { it.isNotEmpty() }.associate { it.substringBeforeLast(' ') to it.substringAfterLast(' ').toLong() },
+    ); private set
 
     lateinit var network: Network; private set
     lateinit var library: StoryLibrary; private set
     private lateinit var recogniser: Recogniser
     private var active: Ride? = null
     private var demo: Demo? = null
+    /** The ride that has just ended, for whoever ended it by mistake. */
+    private var last: Pair<Ride, Demo?>? = null
+    private var endedAt = 0L
     private var onScreen = false
     private var lastPoll = 0L
     private var lastSeen = 0L
-    private val heard = phone.read("heard").orEmpty().split('\n').filter { it.isNotEmpty() }
-        .associateTo(mutableMapOf()) { it.substringBeforeLast(' ') to it.substringAfterLast(' ').toLong() }
 
     fun start() {
         scope.launch {
@@ -128,6 +138,8 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     /** The screen came to the front or went away. */
     fun onScreen(on: Boolean) {
         onScreen = on
+        // The summary of this morning's ride is not what anybody opens the app for in the evening.
+        if (on && stage == Stage.ENDED && phone.now() - endedAt > STALE) again()
         if (stage != Stage.LOADING) watch()
     }
 
@@ -137,6 +149,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
             stage == Stage.LOOKING && onScreen && phone.access.value == LocationAccess.ALLOWED -> Watch.LOOKING
             else -> Watch.OFF
         },
+        speaking = listening != null,
     )
 
     fun choose(language: Language) {
@@ -276,6 +289,8 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     }
 
     private fun begin(pattern: Pattern, vehicle: Vehicle?, demo: Demo?) {
+        interrupt()
+        last = null
         this.demo = demo
         isDemo = demo != null
         this.vehicle = vehicle
@@ -301,11 +316,12 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         val side = when (cue.side) { Side.LEFT -> "left"; Side.RIGHT -> "right"; null -> null }
         phone.log("tell", "${cue.story.id} $l ${side ?: "around"}")
         showCard(cue)
-        phone.voice.play(listOfNotNull(side?.let { Clip("voice/$it-$l.m4a", library.sideSeconds[language]) }) + Clip("stories/${cue.story.id}/$l.m4a", cue.story.seconds[language]))
+        phone.voice.play(listOfNotNull(side?.let { Clip("voice/$it-$l.m4a", library.sideSeconds[language]) }) + recording(cue.story))
         remember(cue.story.id)
     }
 
     private fun spoken() {
+        listening?.let { phone.log("told", it.id); return silent() }
         val r = active ?: return
         phone.log("told", r.state.speaking?.story?.id.orEmpty())
         r.onSpoken(phone.now())
@@ -334,9 +350,45 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
 
     /** A film and a story at the same time are one too many. The rest of the ride goes on. */
     fun watch(film: Video) {
-        if (ride?.speaking != null) skip()
+        if (listening != null || ride?.speaking != null) skip()
         phone.open(film.url)
     }
+
+    /** The rider wants to hear this now, wherever it is: in the middle of a ride, or on the sofa. */
+    fun listen(story: Story) {
+        if (active != null) return tell(story.id)
+        phone.voice.stop()
+        listening = story
+        held = false
+        phone.log("listen", story.id)
+        watch()
+        phone.voice.show(Card(story.name[language], "Tramio", story.photo?.let { "stories/${it.file}" }, strings(language).stop))
+        phone.voice.play(listOf(recording(story)))
+        remember(story.id)
+    }
+
+    /** Ends a story that is told without a ride. */
+    fun hush() {
+        if (listening == null) return
+        phone.voice.stop()
+        silent()
+    }
+
+    /** The same for a ride that begins: it takes over the sound at once. */
+    private fun interrupt() {
+        if (listening == null) return
+        phone.voice.stop()
+        listening = null
+    }
+
+    private fun silent() {
+        listening = null
+        held = false
+        phone.voice.show(null)
+        watch()
+    }
+
+    private fun recording(story: Story) = Clip("stories/${story.id}/${language.name.lowercase()}.m4a", story.seconds[language])
 
     fun back() {
         val p = phone.voice.playback.value
@@ -355,7 +407,9 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         ride = r.state
     }
 
+    /** Ends whatever is going on: a ride, or a story told without one. */
     fun stopRide() {
+        hush()
         active?.let { it.stop(phone.now()); ride = it.state; finish() }
     }
 
@@ -363,6 +417,8 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         phone.log("end", ride?.ended?.name.orEmpty())
         phone.voice.stop()
         phone.voice.show(null)
+        last = active?.let { it to demo }
+        endedAt = phone.now()
         active = null
         // The position of a trial ride was made up.
         if (demo != null) here = null
@@ -372,8 +428,29 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         watch()
     }
 
+    /** At the terminus a ride is over. Any other end may have been a mistake. */
+    val canGoOn get() = stage == Stage.ENDED && last != null && ride?.ended != RideEnd.TERMINUS
+
+    /** Takes back the end of the ride. */
+    fun goOn() {
+        val (r, d) = last?.takeIf { canGoOn } ?: return
+        interrupt()
+        r.goOn(phone.now())
+        active = r
+        demo = d
+        last = null
+        ride = r.state
+        held = false
+        stage = Stage.RIDING
+        phone.log("goes-on-riding")
+        watch()
+        showCard()
+    }
+
     /** From the summary back to looking for a vehicle. */
     fun again() {
+        hush()
+        last = null
         recogniser.reset()
         offers = emptyList()
         certainty = Certainty.LOOKING
@@ -386,15 +463,22 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     }
 
     private fun remember(id: String) {
-        heard[id] = phone.now() / DAY
+        heard = heard + (id to phone.now() / DAY)
         phone.write("heard", heard.entries.joinToString("\n") { "${it.key} ${it.value}" })
     }
 
     val heardCount get() = heard.size
 
     fun forgetHeard() {
-        heard.clear()
+        heard = emptyMap()
         phone.write("heard", null)
+    }
+
+    /** The lines from which a story can be told, trams first, as they are numbered. */
+    fun linesPast(story: Story): List<Pair<String, Service>> {
+        val at = LatLon(story.place.lat, story.place.lon).toPoint()
+        return network.near(at).filter { (story.modes == null || it.mode in story.modes!!) && it.path.passes(at, story.reachM).isNotEmpty() }
+            .map { it.line to it.service }.distinct().sortedWith(compareBy({ it.second }, { it.first.length }, { it.first }))
     }
 
     private fun showCard(cue: Cue? = null) {
@@ -410,6 +494,8 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     private companion object {
         const val POLL = 8_000L
         const val DAY = 86_400_000L
+        /** How long the summary of a ride waits to be read. */
+        const val STALE = 30 * 60_000L
         /** The first seven topics, as an older version may have left them in the phone, and what became of them. */
         val FORMER = mapOf(
             "ARCHITECTURE" to listOf(Topic.TOWERS), "TRANSPORT" to listOf(Topic.RAILS, Topic.HOW), "PEOPLE" to listOf(Topic.NAMES),

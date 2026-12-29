@@ -36,7 +36,10 @@ data class Photo(
     val year: Int? = null,
     /** The point that must stay visible when the picture is cropped, from the top left, 0 to 1. */
     val focus: List<Double> = listOf(0.5, 0.5),
-)
+) {
+    /** The same cut to a small square, for pins and lists. Only the photo of the present has one. */
+    val thumb get() = file.substringBeforeLast('/') + "/thumb.webp"
+}
 
 /** What a story is about. A rider can choose among these. */
 @Serializable

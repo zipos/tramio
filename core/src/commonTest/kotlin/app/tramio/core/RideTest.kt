@@ -368,6 +368,65 @@ class RideTest {
         assertTrue(told.single().second in 2850.0..2999.0, "it begins at ${told.single().second} m")
     }
 
+    /** Ended by a slip of the finger: it goes on from where the vehicle is by then, and tells nothing twice. */
+    @Test fun anEndCanBeTakenBack() {
+        val r = rider()
+        while (r.t < 160) r.second()
+        assertEquals(listOf("a"), r.began.map { it.first.story.id })
+        r.ride.stop(NOON + 160_000)
+        assertEquals(RideEnd.STOPPED, r.ride.state.ended)
+        assertEquals(emptyList(), r.ride.state.upcoming)
+        r.speakingUntil = Double.MAX_VALUE
+        while (r.t < 200) r.second()
+        assertEquals(1, r.began.size, "a ride that is over tells nothing")
+        r.ride.goOn(NOON + 200_000)
+        assertNull(r.ride.state.ended)
+        assertEquals(listOf("b", "c"), r.ride.state.upcoming.map { it.story.id })
+        while (r.ride.state.ended == null && r.t < 900) r.second()
+        assertEquals(listOf("a", "b", "c"), r.began.map { it.first.story.id })
+        assertEquals(RideEnd.TERMINUS, r.ride.state.ended)
+    }
+
+    /** What made it look like the end counts no more, or it would end again in the same second. */
+    @Test fun aRideTakenForLeftGoesOnAndMayEndOnceMore() {
+        val r = rider()
+        while (r.t < 120) r.second()
+        var walked = 0.0
+        fun walk() { walked += 1.4; r.second(fix = Point(1200.0, 80 + walked), speed = 1.4) }
+        while (r.ride.state.ended == null && r.t < 600) walk()
+        assertEquals(RideEnd.LEFT_VEHICLE, r.ride.state.ended)
+        r.ride.goOn(NOON + (r.t * 1000).toLong())
+        repeat(120) { walk() }
+        assertNull(r.ride.state.ended)
+        // Driven on, back to the route and off again: now it is over.
+        repeat(5) { r.second(fix = Point(1300.0, 300.0), speed = 9.0) }
+        while (r.ride.state.ended == null && r.t < 1200) walk()
+        assertEquals(RideEnd.LEFT_VEHICLE, r.ride.state.ended)
+    }
+
+    @Test fun anyStoryCanBePickedAndSaysWhereToLookOnlyWhenItIsNear() {
+        val far = story("far", 2000.0, 4000.0)
+        val r = Rider(Ride(Sample.east, library(story("a", 1000.0, 40.0), story("b", 3000.0, -40.0), far), Language.PL), Sample.east)
+        while (r.t < 30) r.second()
+        assertEquals(listOf("a", "b"), r.ride.state.upcoming.map { it.story.id }, "the route does not pass the third")
+        // One that this line never comes near.
+        val aside = assertNotNull(r.ride.tell("far", NOON + 30_000))
+        assertNull(aside.side)
+        assertEquals("far", r.ride.state.speaking?.story?.id)
+        // One that is still two kilometres off, and the first is just ahead.
+        assertNull(assertNotNull(r.ride.tell("b", NOON + 31_000)).side)
+        while (assertNotNull(r.ride.state.along) < 800) r.second()
+        assertNotNull(assertNotNull(r.ride.tell("a", NOON + (r.t * 1000).toLong())).side)
+        assertEquals(listOf("far", "b"), r.ride.state.told.map { it.story.id })
+        assertNull(r.ride.tell("nothing", NOON))
+        // Its place is far behind or ahead, so a pause cannot make it stale.
+        r.ride.tell("far", NOON + (r.t * 1000).toLong())
+        while (r.t < 400) r.second()
+        assertFalse(r.ride.outlived())
+        r.ride.stop(NOON + 400_000)
+        assertNull(r.ride.tell("b", NOON + 400_000))
+    }
+
     @Test fun boardingHalfWay() {
         val r = rider()
         r.t = 250.0

@@ -103,13 +103,13 @@ class IosPhone : Phone {
         else open(UIApplicationOpenSettingsURLString)
     }
 
-    override fun watch(what: Watch) {
+    override fun watch(what: Watch, speaking: Boolean) {
         val allowed = access.value == LocationAccess.ALLOWED
         // With this on, a ride goes on in a pocket; iOS shows that the app uses the location.
         places.allowsBackgroundLocationUpdates = what == Watch.RIDING && allowed
         places.showsBackgroundLocationIndicator = true
         if (what != Watch.OFF && allowed) places.startUpdatingLocation() else places.stopUpdatingLocation()
-        voice.riding(what == Watch.RIDING)
+        voice.riding(what == Watch.RIDING || speaking)
         // Without positions iOS puts a locked app to sleep in the first silence, so a trial ride keeps the screen on.
         UIApplication.sharedApplication.idleTimerDisabled = what == Watch.RIDING && !allowed
     }

@@ -110,7 +110,7 @@ class IosVoice(private val root: String) : Voice {
         remote.skipBackwardCommand.addTargetWithHandler { seek((playback.value.seconds - 10).coerceAtLeast(0.0)); MPRemoteCommandHandlerStatusSuccess }
     }
 
-    /** A ride begins or ends. The session must be taken while the app is on the screen. */
+    /** A ride begins or ends, or a story told without one. The session must be taken while the app is on the screen. */
     fun riding(on: Boolean) {
         if (on == riding) return
         riding = on

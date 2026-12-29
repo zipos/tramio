@@ -54,7 +54,8 @@ class AndroidPhone(private val context: Context) : Phone {
 
     /** The activity on the screen, needed to ask for permissions. */
     var activity: Activity? = null
-    private var watching = Watch.OFF
+    var watching = Watch.OFF; private set
+    private var serving = false
     private var listeningTo: String? = null
 
     init {
@@ -108,13 +109,15 @@ class AndroidPhone(private val context: Context) : Phone {
         refresh()
     }
 
-    override fun watch(what: Watch) {
-        if (what == Watch.RIDING && watching != Watch.RIDING) {
-            if (Build.VERSION.SDK_INT >= 33 && !has(POST_NOTIFICATIONS)) activity?.requestPermissions(arrayOf(POST_NOTIFICATIONS), ASK_NOTIFICATIONS)
-            RideService.start(context)
-        }
-        if (what != Watch.RIDING && watching == Watch.RIDING) RideService.stop()
+    override fun watch(what: Watch, speaking: Boolean) {
+        val boarding = what == Watch.RIDING && watching != Watch.RIDING
+        val serve = what == Watch.RIDING || speaking
         watching = what
+        if (boarding && Build.VERSION.SDK_INT >= 33 && !has(POST_NOTIFICATIONS)) activity?.requestPermissions(arrayOf(POST_NOTIFICATIONS), ASK_NOTIFICATIONS)
+        // A ride needs more from the service than a story does, so it is started anew for one.
+        if (serve && !serving || boarding) RideService.start(context)
+        if (!serve && serving) RideService.stop()
+        serving = serve
         listen()
     }
 

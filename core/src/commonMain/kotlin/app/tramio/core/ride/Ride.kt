@@ -4,6 +4,7 @@ import app.tramio.core.Fix
 import app.tramio.core.geo.Point
 import app.tramio.core.network.Pattern
 import app.tramio.core.story.Language
+import app.tramio.core.story.Story
 import app.tramio.core.story.StoryLibrary
 import kotlin.math.floor
 
@@ -37,8 +38,8 @@ data class RideState(
  */
 class Ride(
     val pattern: Pattern,
-    library: StoryLibrary,
-    language: Language,
+    private val library: StoryLibrary,
+    private val language: Language,
     heard: Set<String> = emptySet(),
     taste: Taste = Taste(),
 ) {
@@ -99,12 +100,24 @@ class Ride(
     /** Seconds the voice still needs for the story it is telling. */
     private fun left(now: Long) = if (speaking == null) 0.0 else ((speakingUntil - (pausedAt ?: now)) / 1000.0).coerceAtLeast(0.0)
 
-    /** The rider picked a story from the list: tell it whatever the plan says. */
+    /** The rider picked a story, from the list or anywhere on the map: tell it whatever the plan says. */
     fun tell(storyId: String, now: Long): Cue? {
-        val cue = programme.cues.find { it.story.id == storyId } ?: return null
+        if (ended != null) return null
+        val planned = programme.cues.find { it.story.id == storyId }
+        val along = tracker.along
+        // "On your left" is only true just before the place.
+        val near = planned != null && along != null && planned.along - along in -20.0..NEARBY
+        val cue = if (near) planned!! else aside(planned, library.stories.find { it.id == storyId } ?: return null)
         speaking?.takeIf { it.story.id != storyId }?.let { told += it }
         begin(cue, now)
         return cue
+    }
+
+    /** A story told away from its place. It has no side, and it does not grow stale. */
+    private fun aside(planned: Cue?, story: Story): Cue {
+        val seconds = story.seconds[language]
+        return planned?.copy(side = null, seconds = seconds, latest = Double.MAX_VALUE)
+            ?: Cue(story, tracker.along ?: 0.0, null, 0.0, 0.0, Double.MAX_VALUE, Double.MAX_VALUE, 0.0, 0.0, seconds, 1.0)
     }
 
     /** No new story starts while paused; the ride itself goes on. */
@@ -122,6 +135,18 @@ class Ride(
     }
 
     fun stop(now: Long) = end(RideEnd.STOPPED, now)
+
+    /** It was not over yet: ended by a slip of the finger, or taken for left on a long detour. */
+    fun goOn(now: Long) {
+        if (ended == null) return
+        ended = null
+        pausedAt = null
+        // As if just boarded: what made it look finished must happen anew.
+        terminusSince = null
+        movedAt = null
+        drivenAt = 0
+        refresh(now)
+    }
 
     /** Seconds of a normal run that has got as far. Standing at a stop, they go on until the minute to leave. */
     private fun clock(along: Double, now: Long): Double {
@@ -257,6 +282,8 @@ class Ride(
         /** Milliseconds beside the route that may be a bad position and are not worth a word. */
         const val STRAY = 6_000L
         const val AT_TERMINUS = 45.0
+        /** Metres ahead within which a picked story still says where to look. */
+        const val NEARBY = 350.0
         const val LAST_MINUTE = 25_000L
     }
 }

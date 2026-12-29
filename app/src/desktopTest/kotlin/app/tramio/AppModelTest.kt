@@ -244,6 +244,127 @@ class AppModelTest {
         assertTrue(assertNotNull(model.ride).told.any { it.story.id == pick })
     }
 
+    @Test fun aStoryIsToldWithoutARide() = bench {
+        model.onScreen(true)
+        val story = model.library.stories.first { it.photo != null }
+        model.listen(story)
+        assertEquals(story, model.listening)
+        assertEquals(listOf("stories/${story.id}/pl.m4a"), phone.voice.played.single(), "without a side: nobody knows where it is")
+        assertEquals(story.name[Language.PL], assertNotNull(phone.voice.card).title)
+        assertTrue(phone.speaking, "it may not fall silent with the screen off")
+        assertEquals(Stage.LOOKING, model.stage)
+        assertTrue(story.id in model.heard)
+        repeat(3) { second() }
+        model.toggle()
+        assertTrue(model.held)
+        model.toggle()
+        assertFalse(model.held)
+        repeat(90) { second() }
+        assertNull(model.listening)
+        assertNull(phone.voice.card)
+        assertFalse(phone.speaking)
+    }
+
+    @Test fun whoStopsAStoryHearsNothingMoreOfIt() = bench {
+        val (a, b) = model.library.stories.take(2)
+        model.listen(a)
+        repeat(3) { second() }
+        model.listen(b)
+        assertEquals(b, model.listening)
+        assertEquals(2, phone.voice.played.size)
+        model.hush()
+        assertNull(model.listening)
+        assertFalse(phone.voice.playback.value.busy)
+        assertNull(phone.voice.card)
+        // The button of the notification says the same.
+        model.listen(a)
+        phone.voice.onStopRide()
+        assertNull(model.listening)
+        assertEquals(Stage.LOOKING, model.stage)
+        // And so does a film.
+        model.listen(a)
+        val film = model.library.stories.firstNotNullOf { it.video }
+        model.watch(film)
+        assertNull(model.listening)
+        assertEquals(listOf(film.url), phone.opened)
+    }
+
+    @Test fun aRideTakesTheSoundFromAStory() = bench {
+        val story = model.library.stories.first()
+        model.listen(story)
+        val p = route("13", "Kaw")
+        model.rehearse(p, 0.0)
+        assertNull(model.listening)
+        assertFalse(phone.voice.playback.value.busy)
+        assertEquals("13 → ${p.headsign}", assertNotNull(phone.voice.card).title)
+        // From here on a picked story belongs to the ride.
+        repeat(3) { second() }
+        model.listen(story)
+        assertNull(model.listening)
+        assertEquals(story.id, assertNotNull(model.ride).speaking?.story?.id)
+    }
+
+    @Test fun aRideEndedByMistakeGoesOn() = bench {
+        val p = route("716", "Piast")
+        model.begin(p)
+        drive(p, 0.0, 300)
+        val told = phone.voice.played.size
+        assertTrue(told > 0)
+        model.stopRide()
+        assertEquals(Watch.OFF, phone.watching)
+        assertTrue(model.canGoOn)
+        model.goOn()
+        assertEquals(Stage.RIDING, model.stage)
+        assertEquals(Watch.RIDING, phone.watching)
+        assertNull(assertNotNull(model.ride).ended)
+        assertNotNull(phone.voice.card)
+        drive(p, 300.0, 600)
+        assertTrue(phone.voice.played.size > told)
+        val ids = phone.voice.played.map { it.last() }
+        assertEquals(ids.size, ids.toSet().size, "nothing twice")
+        model.stopRide()
+        model.again()
+        assertFalse(model.canGoOn)
+        model.goOn()
+        assertEquals(Stage.LOOKING, model.stage)
+    }
+
+    @Test fun aTrialRideGoesOnFromWhereItWas() = bench {
+        val p = route("13", "Kaw")
+        model.rehearse(p, 0.0)
+        repeat(120) { second() }
+        val along = assertNotNull(model.ride?.along)
+        model.stopRide()
+        repeat(60) { second() }
+        model.goOn()
+        assertTrue(model.isDemo)
+        repeat(5) { second() }
+        assertTrue(assertNotNull(model.ride?.along) in along..along + 120, "${model.ride?.along} after $along")
+    }
+
+    @Test fun nobodyWantsTheSummaryOfThisMorningInTheEvening() = bench {
+        model.onScreen(true)
+        model.begin(route("716", "Piast"))
+        model.stopRide()
+        model.onScreen(false)
+        phone.clock += 10 * 60_000
+        model.onScreen(true)
+        assertEquals(Stage.ENDED, model.stage)
+        model.onScreen(false)
+        phone.clock += 30 * 60_000
+        model.onScreen(true)
+        assertEquals(Stage.LOOKING, model.stage)
+    }
+
+    @Test fun knowsTheLinesThatPassAPlace() = bench {
+        val p = route("716", "Piast")
+        val story = model.stories(p).first { it.story.modes == null }.story
+        val lines = model.linesPast(story)
+        assertTrue("716" in lines.map { it.first }, "$lines")
+        assertEquals(lines.size, lines.toSet().size)
+        assertEquals(lines.map { it.second }, lines.map { it.second }.sorted(), "trams first")
+    }
+
     @Test fun whatWasHeardMakesRoomForTheNew() = bench {
         val p = route("716", "Piast")
         val first = model.stories(p).map { it.story.id }
