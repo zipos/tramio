@@ -39,6 +39,7 @@ kotlin {
             implementation(libs.coroutines.android)
             implementation(libs.media3.exoplayer)
         }
+        val desktopTest by getting { dependencies { implementation(kotlin("test")) } }
         val desktopMain by getting {
             dependencies {
                 implementation(compose.desktop.currentOs)
@@ -62,4 +63,9 @@ tasks.register<JavaExec>("preview") {
     mainClass = "app.tramio.PreviewKt"
     workingDir = rootDir
     jvmArgs("--enable-native-access=ALL-UNNAMED", "-Djava.awt.headless=true")
+}
+
+tasks.named<Test>("desktopTest") {
+    dependsOn(":tools:assembleContent")
+    systemProperty("content", rootDir.resolve("build/content").path)
 }

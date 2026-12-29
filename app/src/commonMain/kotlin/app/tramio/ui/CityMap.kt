@@ -46,6 +46,7 @@ import app.tramio.platform.Phone
 import kotlin.time.Duration.Companion.milliseconds
 import org.maplibre.compose.MaplibreComposable
 import org.maplibre.compose.camera.CameraAnimation
+import org.maplibre.compose.camera.CameraConstraints
 import org.maplibre.compose.camera.CameraPosition
 import org.maplibre.compose.camera.CameraUpdate
 import org.maplibre.compose.camera.CubicBezier
@@ -61,6 +62,7 @@ import org.maplibre.compose.overlay.MapOverlayScope
 import org.maplibre.compose.source.GeoJsonData
 import org.maplibre.compose.source.rememberGeoJsonSource
 import org.maplibre.compose.style.BaseStyle
+import org.maplibre.spatialk.geojson.BoundingBox
 import org.maplibre.spatialk.geojson.Position
 
 /** Where the camera should look. */
@@ -116,6 +118,7 @@ fun CityMap(phone: Phone, scene: Scene, view: View, follow: Boolean, insets: Pad
         modifier,
         map,
         viewportInsets = insets,
+        cameraConstraints = Tiles,
         interactions = remember(onTouched) { MapInteractions { onGestureStart(onTouched) } },
         overlay = { Pins(scene, onStory, map.cameraPosition.bearing) { at -> Modifier.placedAt(at.toPosition()) } },
     )
@@ -132,6 +135,13 @@ internal fun RouteLayers(scene: Scene, line: Color, dark: Boolean) {
         LineLayer("route", whole) { color = const(line); width = const(6.5.dp); cap = const(LineCap.Round); join = const(LineJoin.Round) }
         LineLayer("route-done", done) { color = const(if (dark) Color(0xFF4A4B54) else Color(0xFFC9C7D1)); width = const(6.5.dp); cap = const(LineCap.Round); join = const(LineJoin.Round) }
     }
+}
+
+/** Where content/map has tiles. Beyond it there is only empty land. */
+private val Tiles = CameraConstraints {
+    minZoom = 9.0
+    maxZoom = 18.0
+    boundingBox = BoundingBox(west = 20.80, south = 52.08, east = 21.30, north = 52.38)
 }
 
 internal suspend fun mapStyle(phone: Phone, dark: Boolean): String {

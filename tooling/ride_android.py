@@ -27,6 +27,7 @@ PACKAGE = "app.tramio"
 SPEED_MPS = 11.0
 STOP_EVERY_M, STOP_SEC = 550, 10
 HOLD_SEC = 45
+RIDE_NOW = "I'm on it now"
 
 apk, out = Path(sys.argv[1]), Path(sys.argv[2])
 way = [tuple(map(float, row.split(","))) for row in Path(sys.argv[3]).read_text().split()]
@@ -210,17 +211,46 @@ def begin(vehicle: Vehicle) -> None:
     if check(find("Start", 200) is not None, "the app finds a line by itself, without a network"):
         time.sleep(1)
         screenshot("3-found")
-        texts = [n["text"] for n in nodes()]
-        check("716" in texts or "713" in texts, f"it is 716, or 713 on the same road ({[t for t in texts if t][:12]})")
-        tap("Start")
-    else:
-        tap("Choose a line")
-        time.sleep(2)
-        screenshot("3-lines")
-        finish()
+        texts = [n["text"] for n in nodes() if n["text"]]
+        say(f"it offers {texts[:14]}")
+        # Several lines share this road, and without live data only the timetable can say which one
+        # came. This bus is not in it, so another line may look likelier.
+        best = next((t for t in texts if re.fullmatch(r"[0-9NLE·-]{1,9}", t)), "")
+        if best in ("716", "713"):
+            tap("Start")
+        elif "716" in texts or "713" in texts:
+            tap("716|713")
+        else:
+            choose()
     tap_until_gone("com.android.permissioncontroller:id/permission_allow_button", 15, optional=True)
     check(wait_for("ride", mark, 20) is not None, "the ride begins")
     check(wait_for("service", mark, 20) is not None, "the ride service runs")
+
+
+def choose() -> None:
+    """The way for riders who know better."""
+    say("Choosing the line by hand")
+    tap("Choose a line")
+    time.sleep(2)
+    tap("Line number")
+    adb("shell", "input", "text", "716")
+    time.sleep(1)
+    adb("shell", "input", "keyevent", "KEYCODE_BACK")  # the keyboard
+    time.sleep(1)
+    texts = [n for n in nodes() if n.get("text") == "716" and n.get("class") != "android.widget.EditText"]
+    check(bool(texts), "716 is in the list")
+    x1, y1, x2, y2 = map(int, re.findall(r"\d+", texts[-1]["bounds"]))
+    adb("shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
+    time.sleep(2)
+    screenshot("3-directions")
+    for card in [n for n in nodes() if "Piast" in n.get("text", "")]:
+        y = int(re.findall(r"\d+", card["bounds"])[1])
+        button = next((n for n in nodes() if n.get("text") == RIDE_NOW and int(re.findall(r"\d+", n["bounds"])[1]) > y), None)
+        if button:
+            x1, y1, x2, y2 = map(int, re.findall(r"\d+", button["bounds"]))
+            adb("shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
+            return
+    check(False, "the direction to Piastow can be picked")
 
 
 def ride(vehicle: Vehicle) -> None:
@@ -336,7 +366,7 @@ def look_around() -> None:
         tap("13")
         time.sleep(2)
         screenshot("10-directions")
-        tap("Trial ride")
+        tap("Try it at home")
         check(wait_for("tell", mark, 40) is not None, "a trial ride tells the first story")
         time.sleep(6)
         screenshot("11-tram")

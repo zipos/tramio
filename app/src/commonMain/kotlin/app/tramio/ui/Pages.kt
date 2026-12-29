@@ -90,6 +90,7 @@ private fun Search(query: String, onChange: (String) -> Unit) = Row(
     Icon(Icons.Search, Tramio.colors.soft, 18.dp)
     Box(Modifier.weight(1f)) {
         if (query.isEmpty()) Text(Tramio.text.searchLine, color = Tramio.colors.faint)
+        @Suppress("DEPRECATION")
         BasicTextField(query, onChange, Modifier.fillMaxWidth(), textStyle = Tramio.type.body.copy(color = Tramio.colors.ink), singleLine = true, cursorBrush = SolidColor(Tramio.colors.me), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, imeAction = ImeAction.Search))
     }
 }
@@ -100,7 +101,9 @@ private fun Directions(model: AppModel, line: String, mode: Mode, top: Dp, botto
     val ways = remember(line) {
         model.network.line(line).groupBy { it.headsign }.values
             .map { same -> same.maxBy { p -> p.starts.values.maxOfOrNull { it.size } ?: 0 } }
-            .sortedByDescending { p -> p.starts.values.maxOfOrNull { it.size } ?: 0 }.take(6)
+            .sortedByDescending { p -> p.starts.values.maxOfOrNull { it.size } ?: 0 }
+            // Runs to the depot are for the vehicle, not for a rider choosing a direction.
+            .let { all -> all.filterNot { it.headsign.startsWith("Zjazd") }.ifEmpty { all } }.take(6)
     }
     PageHead(if (mode == Mode.TRAM) "Tramwaj $line".takeIf { model.language == Language.PL } ?: "Tram $line" else "Autobus $line".takeIf { model.language == Language.PL } ?: "Bus $line", top, back, onClose)
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = Edge, end = Edge, top = 4.dp, bottom = bottom + 30.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {

@@ -1,129 +1,73 @@
-<div align="center">
+# Tramio 2
 
-# 🚋 Tramio
+An app for riding Warsaw's trams and buses. It works out which one you are on, and tells short stories about what is outside the window, in Polish or English, also with the phone locked in a pocket.
 
-### Your bus is the tour bus.
+This is a rewrite from first principles in Kotlin, for Android and iOS. It is a private project for its author and friends: there is no release, and before there is one its author has to talk to the people behind the live data (see [Data and licences](#data-and-licences)).
 
-**A few-złoty transit ticket. A 150 PLN sightseeing bus. Same streets.**<br>
-Tramio turns ordinary city buses and trams into GPS-narrated audio tours, fully offline.
+## How it thinks
 
-[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
-![Expo SDK 57](https://img.shields.io/badge/Expo-SDK%2057-000020?logo=expo)
-![React Native 0.86](https://img.shields.io/badge/React%20Native-0.86-61dafb?logo=react)
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
-![Offline first](https://img.shields.io/badge/offline-first-2ea44f)
+The old app had a fixed list of rides, each a list of circles on a map that triggered recordings. This one has no rides and no circles.
 
-[Architecture wiki](docs/wiki/Home.md) · [Engineering handoff](HANDOFF.md) · [Authoring guide](packages/authoring/AUTHORING.md)
+1. **The city is a list of lines.** `tools` turns the public timetable (GTFS) into one 1.4 MB file: every way every line runs, as a path on a flat plane in metres, with the time a normal run needs to each stop.
+2. **Which vehicle are you in?** Two kinds of evidence are weighed as probabilities. Company: the city publishes where every tram and bus is, and only yours keeps being where you are at the same second. The road: without a network, the shape of your way and the timetable leave a few lines that would have taken you there. The app says "You are on" only when nothing else fits; you confirm with one tap.
+3. **What can be told, and when?** Stories belong to places, not to lines. A route turns the city into one dimension, the timetable turns metres into seconds, and choosing stories becomes a scheduling problem: each has a span in which it makes sense, a length and a worth, and only one can be told at a time. The best line-up is found exactly, and again when the ride drifts from the plan. The side of the street follows from geometry, so "On your left" is right in both directions.
+4. **Where are you now?** One number: metres along the route. Without GPS it goes on by the timetable for a while.
 
-</div>
+All of this is `core`: plain Kotlin without a screen, a clock or a sound. Positions and time go in, "tell this now" comes out, so a ride of an hour is a test of a few milliseconds.
 
----
+## Where things are
 
-You board a real city route, start a tour, lock the phone, and narration plays as you pass landmarks. Seven Warsaw rides ship inside the app in Polish and English, with recordings, map and timetable geometry, so nothing needs a network.
+| Folder       | What                                                                                                                                                                  |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `core`       | Geometry, the network, the recogniser, the programme, the ride. Multiplatform, no dependencies on a platform.                                                          |
+| `app`        | The model and the whole interface in Compose Multiplatform. `androidMain` and `iosMain` hold what a phone has to do itself: positions, sound, the lock screen.         |
+| `androidApp` | The Android package: manifest, icon, content.                                                                                                                         |
+| `iosApp`     | The iOS project (made by xcodegen) and its ride in the simulator.                                                                                                     |
+| `tools`      | Runs on a laptop: imports the timetable, assembles the content, simulates rides all over the city.                                                                     |
+| `content`    | The network, the stories (text with sources, recordings, photos) and the [offline map](content/map/README.md).                                                         |
+| `tooling`    | Recording the stories, and a ride on an Android emulator.                                                                                                             |
 
-> Spec-driven portfolio MVP (Expo bare / React Native). Strong copyleft: **[AGPL-3.0-or-later](LICENSE)** — not for closed-source products. Engineering depth lives in [HANDOFF.md](HANDOFF.md).
+## Working on it
 
-## Why this is interesting
-
-Most “tour apps” are map pins plus a media player. Tramio is a **ride-time control system**:
-
-- **Pure Tour Engine** — geofence pipeline, priority, dwell, focus loss/regain, and audio commands as a testable reducer (no React Native in the core).
-- **Offline-first** — MapLibre GL Native with local vector tiles; no Google Maps / Mapbox commercial tile dependency for the tour map.
-- **Signed content** — route bundles verified with Ed25519 before load; authoring validator with review gates and `--strict` fact-check rules.
-- **Sourced narration** — every claim in the built-in tours carries a source, and a checker rejects a "left" that is really on the right ([content/](content/README.md)).
-- **Rides without a bus** — every tour is simulated against its real timetable in the tests, and an emulator rides a whole line with the screen off after each APK build.
-- **Monorepo boundaries** — engine, storage, clients, map, UI, backend, and authoring are separate packages with clear ownership.
-
-## How it fits together
-
-```text
-  Signed Content Packs          Catalog / Entitlement API (Fastify)
-           │                              │
-           ▼                              ▼
-     Storage Manager  ◄──────────  HTTP clients (signature verify)
-     (SQLite, packs, LRU)
-           │
-           ▼
-  GPS · timers · focus · audio done
-           │
-           ▼
-     ┌─────────────────┐
-     │   Tour Engine   │  pure reducer → commands
-     └────────┬────────┘
-              │
-              ▼
-     UI · TTS / audio · OfflineMap (MapLibre)
-```
-
-**Content** is authored as route bundles (`manifest`, route geometry, POIs, narratives, optional audio/tiles), validated, signed, and installed as offline packs. **Runtime** feeds location and lifecycle events into the engine; the engine emits play/stop/location-mode commands. **Native turbo modules** for location/audio/TTS exist under `packages/native/` but are not the default wired path yet — the Expo modules + UI wiring layer drive the current demo.
-
-## Repo topology
-
-Root = Expo bare app (`App.tsx`, `app.config.ts`). `ios/` and `android/` are **generated** by `expo prebuild` (not committed).
-
-| Package                   | Role                                                                         |
-| ------------------------- | ---------------------------------------------------------------------------- |
-| `packages/engine`         | Pure tour state machine, geofence pipeline, priority, audio source selection |
-| `packages/storage`        | Pack download, integrity, SQLite, GTFS helpers, LRU budget                   |
-| `packages/clients`        | Catalog + entitlement HTTP clients, public-key pin                           |
-| `packages/crypto-service` | Ed25519 helpers for catalog verification                                     |
-| `packages/backend`        | Self-hosted Fastify catalog / entitlement / moderation stubs                 |
-| `packages/authoring`      | Content_Bundle schema validator + `bundle-validate` CLI                      |
-| `packages/map`            | Offline MapLibre map (`OfflineMap`)                                          |
-| `packages/ui`             | Screens + tour runtime wiring                                                |
-| `packages/capability`     | OS capability matrix, probes, translators                                    |
-| `packages/native`         | Custom turbo modules (Location / Audio / TTS) — built, not default-linked    |
-| `packages/simulator`      | Deterministic ride simulator + readiness reports                             |
-| `packages/branding`       | Display name, scheme, bundle IDs                                             |
-
-Specs and design notes: [`.kiro/specs/urban-narrative-mvp/`](.kiro/specs/urban-narrative-mvp/). Day-to-day engineering context: [HANDOFF.md](HANDOFF.md).
-
-## Built-in rides
-
-| Line          | Ride                                     |
-| ------------- | ---------------------------------------- |
-| Bus 713 · 716 | Cm. Wolski ↔ Karolin (both directions)  |
-| Tram 13       | Cm. Wolski → Kawęczyńska-Bazylika        |
-| Tram 11       | Cm. Wolski → Sielce                      |
-| Bus 180       | Wilanów ↔ PKP Powązki (both directions) |
-| Bus 175       | Lotnisko Chopina → Pl. Piłsudskiego      |
-
-## Status (honest)
-
-Android works end to end: pick a ride, lock the phone, listen. That has been tested in emulators with Android 16 and 17, not yet on a real bus. iOS builds from the same code but has not been tested, and shows a sketch instead of the map.
-
-The recordings use an open-source synthetic voice; [switching to ElevenLabs](tooling/voice/README.md) is one command. The texts are checked against sources but not yet signed off by a person. Some engine modes (dead reckoning, deviation, standby scheduling) are stubs, and the custom turbo modules are not the live path.
-
-## Quick start
+You need a JDK 25. Android builds need the Android SDK, iOS builds a Mac with Xcode and xcodegen.
 
 ```sh
-npm install
-npx expo prebuild              # generate ios/ + android/
-npm run ios                    # or: npm run android
+./gradlew :core:jvmTest :tools:test :app:desktopTest   # all tests, half a minute
+./gradlew :tools:run --args="ride 716"                 # what line 716 tells, and when
+./gradlew :tools:run --args="simulate 300"             # how fast and how well vehicles are recognised
+./gradlew :app:preview --args="build/preview"          # every screen as a picture, without a phone
+
+./gradlew :androidApp:assembleRelease -Pabi=arm64-v8a
+cd iosApp && xcodegen generate && open Tramio.xcodeproj
 ```
 
-**Needs:** Node 20+, Expo SDK 57 (RN 0.86), Xcode / Android Studio as usual for device builds.
+Every push to `kotlin` runs the tests, builds both apps, rides bus 716 on two Android emulators with the screen off, a phone call and a press on the headphones' button, and rides tram 13 in the iPhone simulator. The APKs and the screenshots are kept with each [run](https://github.com/zipos/tramio/actions).
 
-Useful:
+### A new timetable
+
+The network file covers about a month and says until when. Rides keep working after that, but offline recognition gets worse and diversions go out of date.
 
 ```sh
-npm test
-npm run simulate:180
-npm run validate:packs
-npm run backend:dev
+curl -Lo warsaw.zip https://mkuran.pl/gtfs/warsaw.zip
+./gradlew :tools:run --args="network warsaw.zip" && ./gradlew :tools:test
 ```
 
-Content authoring, permissions, and EAS profiles: see [HANDOFF.md](HANDOFF.md) and [`packages/authoring/AUTHORING.md`](packages/authoring/AUTHORING.md).
+### A new story
 
-## License
+One folder in `content/stories`: `story.json` with the place, how far away it can be told (`reachM`), whether a rider can find it by "on your left" (`pointsAt`), both texts and a source for every claim. A text must be true for any line that passes, in either direction. `{1944|nineteen forty-four}` shows the first half and speaks the second. Then:
 
-**GNU Affero General Public License v3.0 or later** — [LICENSE](LICENSE), [NOTICE](NOTICE).
+```sh
+uv run --with supertonic --with soundfile tooling/record.py   # records what changed, listens back
+./gradlew :tools:test                                         # refuses texts and recordings that differ
+```
 
-**Plain language:**
+Photos sit next to it as `photo.webp` and `then.webp` (an old one), described in `photo.json` with author, licence and source. Only free licences.
 
-- You may use, study, modify, and redistribute this code under AGPL.
-- If you **distribute** a binary or fork, or run a **modified network service** users interact with, you must make the corresponding source available under AGPL-compatible terms.
-- **Proprietary / closed-source products cannot incorporate this codebase** without a separate license from the copyright holder.
-- Private local experimentation without redistribution is generally fine; read the full license for your case.
+**The voice is synthetic**, and the app says so. The facts were checked against the sources named in each file by a machine, not by a person.
 
-This is **not** MIT/Apache. Not legal advice. For commercial closed-source licensing, contact the copyright holder.
+## Data and licences
+
+Code: [AGPL-3.0-or-later](LICENSE). Everything else is in [NOTICE](NOTICE). Two duties to keep in mind when changing the interface:
+
+- Live positions come from [zbiorkom.live](https://zbiorkom.live). [Its terms](https://api.zbiorkom.live/api6-open/license) ask for "Data: zbiorkom.live" with a link, visible the whole time next to the data, no advertising or paywall beside it, and permission for anything commercial or advertised. The app asks only while it looks for your line, and only for a square of town a few kilometres wide.
+- "© OpenStreetMap" stays on the map.

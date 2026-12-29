@@ -316,6 +316,8 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         phone.voice.stop()
         phone.voice.show(null)
         active = null
+        // The position of a trial ride was made up.
+        if (demo != null) here = null
         demo = null
         held = false
         stage = Stage.ENDED

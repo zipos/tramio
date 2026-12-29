@@ -2,8 +2,8 @@
 
 ## Supported versions
 
-This repository is an engineering portfolio / MVP demo. Security fixes are
-applied on a best-effort basis on the `main` branch.
+This is a private project without releases. Security fixes are applied on a
+best-effort basis.
 
 ## Reporting a vulnerability
 
@@ -23,4 +23,6 @@ We aim to acknowledge reports within 7 days.
 ## Secrets
 
 Do not commit API keys, signing keys, `.env` files, keystores, or provisioning
-profiles. Report accidental exposure immediately so credentials can be rotated.
+profiles. The one keystore here, `androidApp/debug.keystore`, is a debug key with
+a public password: it lets one test build replace another and proves nothing.
+Report accidental exposure immediately so credentials can be rotated.

@@ -91,22 +91,23 @@ fun Riding(model: AppModel, ride: RideState, sheet: SheetState, measured: Modifi
                 .then(if (open < 0.5f) Modifier.press { onDetent(Detent.FIT) } else Modifier),
         ) {
             Crossfade(cue.story, animationSpec = tween(500)) { Picture(it.photo, tint, Modifier.fillMaxSize()) }
-            if (pictured && open > 0.6f) Row(Modifier.align(Alignment.BottomStart).padding(12.dp).alpha((open - 0.6f) / 0.4f), Arrangement.spacedBy(6.dp)) { Tag(cue, ride) }
+            if (pictured && open > 0.6f) Row(Modifier.align(Alignment.BottomStart).padding(12.dp).alpha((open - 0.6f) / 0.4f), Arrangement.spacedBy(6.dp)) { Tag(cue, ride, null) }
         }
     }
     if (open < 0.6f) MiniRow(model, ride, cue, playback, (1 - open / 0.6f).coerceIn(0f, 1f), onDetent)
 }
 
-/** On the picture: where to look, or how soon. */
+/** Where to look, or how soon. On a picture it needs a ground of its own, so [tint] is null there. */
 @Composable
-private fun Tag(cue: Cue, ride: RideState) {
+private fun Tag(cue: Cue, ride: RideState, tint: Color?) {
     val t = Tramio.text
     val speaking = ride.speaking != null
     val text = if (speaking) t.side(cue.side) else t.inMinutes(minutesTo(ride, ride.upcoming.first()))
-    if (text != null) Pill(color = Color(0xCC101014), padding = PaddingValues(horizontal = 12.dp, vertical = 7.dp)) {
-        if (speaking && cue.side == Side.LEFT) Icon(Icons.ArrowLeft, Color.White, 14.dp)
-        Text(text, Tramio.type.label, Color.White)
-        if (speaking && cue.side == Side.RIGHT) Icon(Icons.ArrowRight, Color.White, 14.dp)
+    val ink = tint ?: Color.White
+    if (text != null) Pill(color = tint?.copy(alpha = 0.13f) ?: Color(0xCC101014), padding = PaddingValues(horizontal = 12.dp, vertical = 7.dp)) {
+        if (speaking && cue.side == Side.LEFT) Icon(Icons.ArrowLeft, ink, 14.dp)
+        Text(text, Tramio.type.label, ink)
+        if (speaking && cue.side == Side.RIGHT) Icon(Icons.ArrowRight, ink, 14.dp)
     }
 }
 
@@ -134,7 +135,7 @@ private fun Now(model: AppModel, ride: RideState, cue: Cue?, playback: Playback,
             }
         }
     }
-    if (cue != null && !pictured) Row(Modifier.padding(start = Edge, top = 12.dp)) { Tag(cue, ride) }
+    if (cue != null && !pictured) Row(Modifier.padding(start = Edge, top = 12.dp)) { Tag(cue, ride, tint) }
     if (speaking || playback.busy) {
         Progress(playback, tint, Modifier.padding(start = Edge + 2.dp, end = Edge + 2.dp, top = 16.dp))
     }
