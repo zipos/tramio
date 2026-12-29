@@ -19,6 +19,8 @@ Tramio turns ordinary city buses and trams into GPS-narrated audio tours, fully 
 
 ---
 
+> **This is the first version of Tramio**, in Expo and React Native, finished on 29 December 2026 and kept as it was. The app lives on in Kotlin, for Android and iPhone, on [`main`](https://github.com/zipos/tramio).
+
 You board a real city route, start a tour, lock the phone, and narration plays as you pass landmarks. Seven Warsaw rides ship inside the app in Polish and English, with recordings, map and timetable geometry, so nothing needs a network.
 
 > Spec-driven portfolio MVP (Expo bare / React Native). Strong copyleft: **[AGPL-3.0-or-later](LICENSE)** — not for closed-source products. Engineering depth lives in [HANDOFF.md](HANDOFF.md).
