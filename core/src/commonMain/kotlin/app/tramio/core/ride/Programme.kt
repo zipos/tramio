@@ -73,6 +73,8 @@ class Programme(
         .map { (_, same) -> same.maxWith(compareBy({ it.story.id !in heard }, { !(pinched && it.past) }, { it.story.priority }, { it.story.id })) }
         .sortedBy { it.ideal }
 
+    val passes: Set<String> = cues.map { it.story.id }.toSet()
+
     /** Seconds of silence after a story: time to look out of the window. */
     val silence get() = taste.amount.silence
 

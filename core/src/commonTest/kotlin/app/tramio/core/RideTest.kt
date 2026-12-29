@@ -12,6 +12,7 @@ import app.tramio.core.ride.RideEnd
 import app.tramio.core.ride.Taste
 import app.tramio.core.story.Language
 import app.tramio.core.story.Story
+import app.tramio.core.story.Topic
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -413,6 +414,74 @@ class RideTest {
         r.ride.goOn(NOON + (r.t * 1000).toLong())
         while (r.ride.state.ended == null && r.t < 900) r.second()
         assertEquals(listOf("a", "b", "c"), r.began.map { it.first.story.id })
+        assertEquals(listOf("a", "b", "c"), r.ride.state.told.map { it.story.id }, "what was heard in part is still among those told")
+    }
+
+    /** Minutes later the last known position says nothing about where the vehicle is by now. */
+    @Test fun goneOnWithLaterItWaitsForAPosition() {
+        val r = rider()
+        while (r.t < 270) r.second()
+        assertEquals(listOf("a"), r.began.map { it.first.story.id }, "the next one is near")
+        r.ride.stop(NOON + 270_000)
+        r.t = 460.0
+        r.ride.goOn(NOON + 460_000)
+        repeat(20) { r.second(fix = null) }
+        assertEquals(1, r.began.size, "nothing is told by guesswork")
+        while (r.ride.state.ended == null && r.t < 900) r.second()
+        assertEquals(listOf("a", "c"), r.began.map { it.first.story.id })
+    }
+
+    @Test fun aStoryHeardTwiceIsStillOneStory() {
+        val r = rider()
+        fun now() = NOON + (r.t * 1000).toLong()
+        fun told() = r.ride.state.told.map { it.story.id }
+        while (r.t < 30) r.second()
+        // Before its place: skipped, and asked for again.
+        r.ride.tell("b", now()); r.ride.onSpoken(now())
+        assertEquals(listOf("b"), told())
+        r.ride.tell("b", now())
+        assertEquals(emptyList(), told(), "it is being told, not told")
+        r.ride.tell("c", now())
+        assertEquals(listOf("b"), told())
+        r.ride.onSpoken(now())
+        // Long after its place, and the ride ends in the middle of it.
+        while (r.t < 400) r.second()
+        r.ride.tell("b", now())
+        r.ride.stop(now())
+        assertEquals(told().distinct(), told())
+        assertEquals("b", told().last())
+    }
+
+    @Test fun otherTopicsCountFromNowOn() {
+        val walls = story("a", 1000.0, 40.0)
+        val past = story("b", 3000.0, -40.0).copy(topics = listOf(Topic.HISTORY))
+        val without = Taste(topics = Topic.entries.toSet() - Topic.HISTORY)
+        val r = Rider(Ride(Sample.east, library(walls, past, story("c", 5000.0, 40.0)), Language.PL, taste = without), Sample.east)
+        while (r.t < 160) r.second()
+        assertEquals(listOf("c"), r.ride.state.upcoming.map { it.story.id })
+        r.ride.retune(Language.PL, Taste(), NOON + (r.t * 1000).toLong())
+        assertEquals(listOf("b", "c"), r.ride.state.upcoming.map { it.story.id })
+        assertTrue("b" in r.ride.passes)
+        while (r.ride.state.ended == null && r.t < 900) r.second()
+        assertEquals(listOf("a", "b", "c"), r.ride.state.told.map { it.story.id })
+    }
+
+    /** Off the vehicle, walking, and listening to the story of a place in front of them. */
+    @Test fun nobodyIsCutOffInTheMiddleOfASentence() {
+        for (held in listOf(false, true)) {
+            val r = rider()
+            while (r.t < 120) r.second()
+            var walked = 0.0
+            fun walk() { walked += 1.4; r.second(fix = Point(1200.0, 80 + walked), speed = 1.4) }
+            while (r.t < 200) walk()
+            r.ride.tell("c", NOON + (r.t * 1000).toLong())
+            if (held) r.ride.pause(true, NOON + (r.t * 1000).toLong())
+            repeat(60) { walk() }
+            assertEquals(if (held) RideEnd.LEFT_VEHICLE else null, r.ride.state.ended)
+            r.ride.onSpoken(NOON + (r.t * 1000).toLong())
+            walk()
+            assertEquals(RideEnd.LEFT_VEHICLE, r.ride.state.ended)
+        }
     }
 
     /** What made it look like the end counts no more, or it would end again in the same second. */

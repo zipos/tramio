@@ -39,11 +39,11 @@ data class RideState(
 class Ride(
     val pattern: Pattern,
     private val library: StoryLibrary,
-    private val language: Language,
-    heard: Set<String> = emptySet(),
+    private var language: Language,
+    private val heard: Set<String> = emptySet(),
     taste: Taste = Taste(),
 ) {
-    private val programme = Programme(pattern, library, language, heard, taste)
+    private var programme = Programme(pattern, library, language, heard, taste)
     private val tracker = Tracker(pattern)
     private val done = mutableSetOf<String>()
     private val told = mutableListOf<Cue>()
@@ -59,6 +59,8 @@ class Ride(
     private var ended: RideEnd? = null
     /** The story that broke off when the ride ended. */
     private var cut: Cue? = null
+    /** When the ride was gone on with, as long as nobody knows where it has got to meanwhile. */
+    private var backAt: Long? = null
     private var terminusSince: Long? = null
     private var movedAt: Long? = null
     private var movedTo: Point? = null
@@ -72,7 +74,14 @@ class Ride(
         private set
 
     /** Every story this ride passes, told or not, by its id. The same from the first stop to the last. */
-    val passes: Set<String> = programme.cues.map { it.story.id }.toSet()
+    val passes: Set<String> get() = programme.passes
+
+    /** The rider wants to hear about other things, or in another language. What has been told stays told. */
+    fun retune(language: Language, taste: Taste, now: Long) {
+        this.language = language
+        programme = Programme(pattern, library, language, heard, taste)
+        refresh(now)
+    }
 
     /** Returns the story to start now, if there is one. */
     fun onFix(fix: Fix, now: Long = fix.time): Cue? {
@@ -146,18 +155,22 @@ class Ride(
         if (ended == null) return
         ended = null
         pausedAt = null
-        // What broke off begins again, unless its place has gone by meanwhile.
-        cut?.let { broken ->
-            val along = tracker.along
-            val again = done - broken.story.group
-            if (along != null && programme.plan(clock(along, now), again).any { it.story.id == broken.story.id }) { done -= broken.story.group; told -= broken }
-        }
-        cut = null
         // As if just boarded: what made it look finished must happen anew.
         terminusSince = null
         movedAt = null
         drivenAt = 0
+        if (now - tracker.lastFix < STILL_THERE) mend(now) else backAt = now
         refresh(now)
+    }
+
+    /** What broke off begins again, unless its place has gone by meanwhile. */
+    private fun mend(now: Long) {
+        backAt = null
+        val broken = cut ?: return
+        cut = null
+        val along = tracker.along ?: return
+        val again = done - broken.story.group
+        if (programme.plan(clock(along, now), again).any { it.story.id == broken.story.id }) { done -= broken.story.group; told -= broken }
     }
 
     /** Seconds of a normal run that has got as far. Standing at a stop, they go on until the minute to leave. */
@@ -169,9 +182,10 @@ class Ride(
 
     private fun step(now: Long): Cue? {
         val along = tracker.along
+        backAt?.let { if (tracker.lastFix > it) mend(now) }
         checkEnd(now, along)
         val time = along?.let { clock(it, now) } ?: 0.0
-        if (ended == null && along != null && tracker.awaySince == null && speaking == null && pausedAt == null && quiet(now, time) <= 0) {
+        if (ended == null && backAt == null && along != null && tracker.awaySince == null && speaking == null && pausedAt == null && quiet(now, time) <= 0) {
             val first = programme.plan(time, done).firstOrNull()
             if (first != null && due(first, along, time, now)) {
                 begin(first.cue, now)
@@ -211,6 +225,9 @@ class Ride(
     private fun quiet(now: Long, time: Double) = maxOf((breathUntil - now) / 1000.0, minOf((quietUntil - now) / 1000.0, quietTo - time), 0.0)
 
     private fun begin(cue: Cue, now: Long) {
+        // The rider may hear a story again. It still was only one.
+        told.removeAll { it.story.id == cue.story.id }
+        if (cut?.story?.id == cue.story.id) cut = null
         speaking = cue
         speakingUntil = now + (cue.seconds * 1000).toLong()
         done += cue.story.group
@@ -219,14 +236,16 @@ class Ride(
 
     private fun checkEnd(now: Long, along: Double?) {
         val away = tracker.awaySince
+        // Nobody is cut off in the middle of a sentence, unless they have put it on hold.
+        val busy = speaking != null && pausedAt == null
         // Beside the route and no longer driving. A detour is driven, and before boarding nothing is.
-        if (away != null && drivenAt > 0 && now - maxOf(away, drivenAt) > GOT_OFF) return end(RideEnd.LEFT_VEHICLE, now)
+        if (!busy && away != null && drivenAt > 0 && now - maxOf(away, drivenAt) > GOT_OFF) return end(RideEnd.LEFT_VEHICLE, now)
         // Got off beside the route, or location is switched off: no use listening for hours.
         // Real positions count, not `along`, which the timetable moves on when there are none.
         val moved = movedAt
         val at = tracker.lastAt
         if (moved == null || at != null && (movedTo?.distanceTo(at) ?: 1e9) > 150) { movedAt = now; movedTo = at }
-        else if (now - moved > STANDSTILL) return end(RideEnd.LEFT_VEHICLE, now)
+        else if (!busy && now - moved > STANDSTILL) return end(RideEnd.LEFT_VEHICLE, now)
         if (along != null && atTerminus(along)) {
             val since = terminusSince ?: now.also { terminusSince = it }
             if (speaking == null && now - since > LAST_MINUTE) end(RideEnd.TERMINUS, now)
@@ -290,6 +309,8 @@ class Ride(
         /** A story that stops with more than this many seconds to go was not heard to its end. */
         const val CUT_SHORT = 3.0
         const val DRIVEN = 4.0
+        /** Milliseconds after a position in which the vehicle is still as good as there. */
+        const val STILL_THERE = 8_000L
         const val GOT_OFF = 90_000L
         const val STANDSTILL = 30 * 60_000L
         /** Milliseconds beside the route that may be a bad position and are not worth a word. */
