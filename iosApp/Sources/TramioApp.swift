@@ -5,7 +5,7 @@ import TramioKit
 struct TramioApp: App {
     @Environment(\.scenePhase) private var phase
 
-    var body: some Scene {
+    var body: some SwiftUI.Scene {
         WindowGroup {
             Screen().ignoresSafeArea()
         }

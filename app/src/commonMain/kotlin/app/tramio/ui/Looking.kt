@@ -129,8 +129,10 @@ private fun Found(model: AppModel, offer: Offer, onLines: () -> Unit) = Column(M
     if (offer.stories.isNotEmpty()) Row(
         Modifier.padding(start = Side, end = Side, top = 20.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy((-14).dp)) {
-            offer.stories.sortedByDescending { it.story.photo != null }.take(4).forEachIndexed { i, s ->
+        // Only real photos: a row of empty tiles promises nothing.
+        val photos = offer.stories.filter { it.story.photo != null }.take(4)
+        if (photos.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy((-14).dp)) {
+            photos.forEachIndexed { i, s ->
                 Box(Modifier.rotate(if (i % 2 == 0) -3f else 3f).shadow(6.dp, Smooth(15.dp)).then(Modifier.clip(Smooth(15.dp)))) {
                     androidx.compose.foundation.layout.Box(Modifier.clip(Smooth(15.dp))) { Thumb(s.story.photo, c.of(p.mode), 58.dp) }
                 }
