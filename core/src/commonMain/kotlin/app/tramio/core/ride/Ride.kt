@@ -15,6 +15,8 @@ data class RideState(
     val pattern: Pattern,
     /** Metres along the route, null until the first position. */
     val along: Double? = null,
+    /** Seconds of a normal run that has got this far: what the times of the plan are counted in. */
+    val clock: Double = 0.0,
     val guessing: Boolean = false,
     val offRoute: Boolean = false,
     val next: StopAhead? = null,
@@ -58,6 +60,9 @@ class Ride(
     private var movedTo: Point? = null
     /** When the phone last moved faster than anybody walks. */
     private var drivenAt = 0L
+    /** The stop it is at, and since when. */
+    private var stop: Int? = null
+    private var stopSince = 0L
 
     var state = RideState(pattern, secondsLeft = pattern.seconds, upcoming = programme.plan())
         private set
@@ -83,7 +88,7 @@ class Ride(
         speaking = null
         quietUntil = now + (quiet * 1000).toLong()
         breathUntil = now + (BREATH * 1000).toLong()
-        quietTo = (tracker.along?.let(pattern::timeAt) ?: Double.MAX_VALUE) + quiet
+        quietTo = (tracker.along?.let { clock(it, now) } ?: Double.MAX_VALUE) + quiet
         refresh(now)
     }
 
@@ -112,24 +117,54 @@ class Ride(
     fun outlived(): Boolean {
         val cue = speaking ?: return false
         val along = tracker.along ?: return false
-        return pattern.timeAt(along) > cue.latest + if (cue.side != null) 20 else 60
+        return pattern.timeAt(along) > maxOf(cue.latest, cue.level) + if (cue.side != null) 22 else 75
     }
 
     fun stop(now: Long) = end(RideEnd.STOPPED, now)
 
+    /** Seconds of a normal run that has got as far. Standing at a stop, they go on until the minute to leave. */
+    private fun clock(along: Double, now: Long): Double {
+        val at = pattern.stopAt(along, AT_STOP)
+        if (at != stop) { stop = at; stopSince = now }
+        return if (at == null) pattern.timeAt(along) else (pattern.comesAt(at) + (now - stopSince) / 1000.0).coerceAtMost(pattern.stopSeconds[at])
+    }
+
     private fun step(now: Long): Cue? {
         val along = tracker.along
         checkEnd(now, along)
-        if (ended == null && along != null && tracker.awaySince == null && speaking == null && pausedAt == null && quiet(now, pattern.timeAt(along)) <= 0) {
-            val time = pattern.timeAt(along)
+        val time = along?.let { clock(it, now) } ?: 0.0
+        if (ended == null && along != null && tracker.awaySince == null && speaking == null && pausedAt == null && quiet(now, time) <= 0) {
             val first = programme.plan(time, done).firstOrNull()
-            if (first != null && first.start <= time + START_EARLY) {
+            if (first != null && due(first, along, time, now)) {
                 begin(first.cue, now)
                 return first.cue
             }
         }
         refresh(now)
         return null
+    }
+
+    /**
+     * The plan says which story comes next, and it goes by a normal run. When to begin is for the
+     * vehicle to say: it may be twice as fast, or stand at a red light in front of the place.
+     */
+    private fun due(slot: Slot, along: Double, time: Double, now: Long): Boolean {
+        val cue = slot.cue
+        if (time < cue.earliest - START_EARLY) return false
+        val left = toGo(cue, along, time, now)
+        // Moved ahead of its best moment, because there is more to tell right after it.
+        val pressed = slot.start < cue.ideal - START_EARLY && slot.start <= time + START_EARLY
+        return left <= if (pressed) cue.most else cue.lead
+    }
+
+    /** Real seconds until the vehicle is level with the place. */
+    private fun toGo(cue: Cue, along: Double, time: Double, now: Long): Double {
+        val metres = cue.along - along
+        if (metres <= 0) return 0.0
+        if (tracker.isGuessing(now)) return cue.level - time
+        // It will not stay as slow as it is while it pulls away. And if it stands, nobody knows for how long.
+        val pace = if (tracker.speed < STANDS) CRAWL else 0.75 * tracker.speed + 0.25 * pattern.cruiseAt(along)
+        return metres / pace + STOPS * pattern.stopsBetween(along + 20, cue.along - 10)
     }
 
     /** Seconds of silence still to come. The plan counts by the timetable, and a fast tram must not lose what it promised. */
@@ -173,12 +208,13 @@ class Ride(
 
     private fun refresh(now: Long) {
         val along = tracker.along
-        val time = along?.let(pattern::timeAt) ?: 0.0
+        val time = along?.let { clock(it, now) } ?: 0.0
         // What is told next has to wait for the end of this story, and for the silence after it.
         val busy = time + if (speaking != null) left(now) + programme.silence else quiet(now, time)
         state = RideState(
             pattern = pattern,
             along = along,
+            clock = time,
             guessing = tracker.isGuessing(now),
             offRoute = tracker.awaySince?.let { now - it > STRAY } == true,
             next = along?.let { nextStop(it, time) },
@@ -199,6 +235,13 @@ class Ride(
     private companion object {
         /** Seconds: the plan counts in whole ones, so what is due now may be up to one ahead. */
         const val START_EARLY = 1.0
+        /** Metres a second below which it is as good as standing, and what to reckon with then. */
+        const val STANDS = 1.2
+        const val CRAWL = 2.0
+        /** Seconds that a stop costs, with braking and pulling away. */
+        const val STOPS = 14.0
+        /** Metres from a stop within which it is at the stop. */
+        const val AT_STOP = 20.0
         /** Seconds. */
         val BREATH = Amount.ALL.silence
         /** A story that stops with more than this many seconds to go was not heard to its end. */

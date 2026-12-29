@@ -36,7 +36,7 @@ class Pattern(
     val stops: List<Stop>,
     /** Metres along [path] of each stop. */
     val stopAlong: DoubleArray,
-    /** Seconds after the first stop at which a normal run reaches each stop. */
+    /** Seconds after the first stop at which a normal run leaves each stop. */
     val stopSeconds: DoubleArray,
     val path: Path,
     /** Minutes after midnight at which runs start, by service. */
@@ -45,28 +45,71 @@ class Pattern(
     val length get() = path.length
     val seconds get() = stopSeconds.last()
 
-    /** Normal running time from the first stop to a point on the path. */
-    fun timeAt(along: Double): Double = interpolate(stopAlong, stopSeconds, along)
+    /**
+     * Seconds a normal run stands at a stop before the minute it leaves. The timetable does not say, but
+     * whoever leaves it out takes a bus for half as fast as it is.
+     */
+    private fun stand(i: Int) = if (i == 0 || i == stops.size - 1) 0.0 else minOf(STAND, 0.3 * (stopSeconds[i] - stopSeconds[i - 1]))
+
+    /** Normal running time from the first stop to a point on the path; at a stop, to getting there. */
+    fun timeAt(along: Double): Double {
+        if (along <= stopAlong.first()) return stopSeconds.first()
+        if (along >= stopAlong.last()) return stopSeconds.last()
+        val i = hop(stopAlong, along)
+        val there = stopSeconds[i + 1] - stand(i + 1)
+        val metres = stopAlong[i + 1] - stopAlong[i]
+        return if (metres <= 0) there else stopSeconds[i] + (there - stopSeconds[i]) * (along - stopAlong[i]) / metres
+    }
 
     /** Where a normal run is after so many seconds. */
-    fun alongAt(seconds: Double): Double = interpolate(stopSeconds, stopAlong, seconds)
+    fun alongAt(seconds: Double): Double {
+        if (seconds <= stopSeconds.first()) return stopAlong.first()
+        if (seconds >= stopSeconds.last()) return stopAlong.last()
+        val i = hop(stopSeconds, seconds)
+        val driving = stopSeconds[i + 1] - stand(i + 1) - stopSeconds[i]
+        val part = if (driving <= 0) 1.0 else ((seconds - stopSeconds[i]) / driving).coerceAtMost(1.0)
+        return stopAlong[i] + (stopAlong[i + 1] - stopAlong[i]) * part
+    }
 
-    private fun interpolate(from: DoubleArray, to: DoubleArray, value: Double): Double {
-        if (value <= from.first()) return to.first()
-        if (value >= from.last()) return to.last()
+    /** Metres a second between the stops here, with the usual red lights. */
+    fun paceAt(along: Double): Double {
+        val i = hop(stopAlong, along)
+        val driving = stopSeconds[i + 1] - stand(i + 1) - stopSeconds[i]
+        return if (driving <= 0) TOP else (stopAlong[i + 1] - stopAlong[i]) / driving
+    }
+
+    /** Metres a second it drives here when nothing holds it up. */
+    fun cruiseAt(along: Double): Double = maxOf(if (mode == Mode.TRAM) 11.0 else 12.0, paceAt(along) * 1.15).coerceAtMost(TOP)
+
+    /** The stop at most [metres] away, or null. */
+    fun stopAt(along: Double, metres: Double): Int? = stopAlong.indices.minByOrNull { kotlin.math.abs(stopAlong[it] - along) }?.takeIf { kotlin.math.abs(stopAlong[it] - along) <= metres }
+
+    /** When a normal run gets to a stop. */
+    fun comesAt(stop: Int): Double = stopSeconds[stop] - stand(stop)
+
+    /** Stops it calls at between two points of the path. */
+    fun stopsBetween(from: Double, to: Double): Int = stopAlong.count { it > from && it < to }
+
+    /** The last stop before [value], short of the terminus. */
+    private fun hop(from: DoubleArray, value: Double): Int {
         var low = 0
         var high = from.size - 2
         while (low < high) {
             val mid = (low + high + 1) / 2
-            if (from[mid] <= value) low = mid else high = mid - 1
+            if (from[mid] < value) low = mid else high = mid - 1
         }
-        val step = from[low + 1] - from[low]
-        return if (step <= 0) to[low + 1] else to[low] + (to[low + 1] - to[low]) * (value - from[low]) / step
+        return low
     }
 
     val service = Service.of(line, mode)
 
     override fun toString() = "$line→$headsign#$id"
+
+    private companion object {
+        const val STAND = 16.0
+        /** Metres a second, on the fastest road a bus takes. */
+        const val TOP = 20.0
+    }
 }
 
 /** The city's trams and buses as published for a range of days. */

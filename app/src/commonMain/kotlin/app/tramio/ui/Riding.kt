@@ -132,10 +132,7 @@ private fun Tag(cue: Cue, ride: RideState, tint: Color?) {
     }
 }
 
-private fun minutesTo(ride: RideState, slot: Slot): Int {
-    val now = ride.along?.let(ride.pattern::timeAt) ?: 0.0
-    return ((slot.start - now) / 60).roundToInt()
-}
+private fun minutesTo(ride: RideState, slot: Slot): Int = ((slot.start - ride.clock) / 60).roundToInt()
 
 @Composable
 private fun Now(model: AppModel, ride: RideState, cue: Cue?, playback: Playback, pictured: Boolean) {

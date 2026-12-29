@@ -24,7 +24,8 @@ fun main(args: Array<String>) {
         "content" -> Content.assemble(File("content"), File("docs/licences"), File(args[1]))
         "waypoints" -> waypoints(args[1], args[2])
         "ride" -> plan(args[1], args.getOrElse(2) { "" })
-        else -> println("usage: network <warsaw-gtfs.zip> | content <folder> | simulate [rides] | ride <line> [headsign]")
+        "timing" -> timing(args.getOrNull(1)?.let(::File))
+        else -> println("usage: network <warsaw-gtfs.zip> | content <folder> | simulate [rides] | ride <line> [headsign] | timing [positions.jsonl]")
     }
 }
 
@@ -48,6 +49,17 @@ private fun plan(line: String, headsign: String) {
             println("  %5.0f m %5.0f s  %-6s %-28s %s".format(c.along, p.timeAt(c.along), c.side ?: "", c.story.id, s?.let { "from %.0f to %.0f".format(it.start, it.end) } ?: "left out"))
         }
     }
+}
+
+/** How early or late the voice is, on pretended rides over the whole city or on recorded ones. */
+private fun timing(positions: File?) {
+    val network = loadNetwork()
+    val library = Library.read(File("content/stories"))
+    val drives = if (positions != null) Timing.recorded(network, positions) else Timing.pretended(network)
+    val hits = Timing.measure(network, library, drives)
+    Timing.report(if (positions != null) "recorded" else "pretended", hits, drives.size)
+    Timing.worst(hits)
+    Timing.soonest(hits)
 }
 
 /** A line as "lat,lon" rows, for a simulator or an emulator that moves along it. */

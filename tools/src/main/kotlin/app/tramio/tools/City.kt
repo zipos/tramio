@@ -5,6 +5,7 @@ import app.tramio.core.WarsawTime
 import app.tramio.core.geo.Point
 import app.tramio.core.live.Call
 import app.tramio.core.live.Vehicle
+import app.tramio.core.network.Mode
 import app.tramio.core.network.Network
 import app.tramio.core.network.Pattern
 import kotlin.math.PI
@@ -19,33 +20,61 @@ class City(private val network: Network, day: Int, private val random: Random) {
     inner class Run(val pattern: Pattern, start: Double, val name: String) {
         val begins = start
         private val pace = 0.85 + random.nextDouble() * 0.35
-        private val dwell = DoubleArray(pattern.stops.size) { 8 + random.nextDouble() * 22 }
         private val phase = random.nextDouble() * 12
-        /** Seconds at which the run reaches and leaves each stop. */
-        private val arrive = DoubleArray(pattern.stops.size)
-        private val leave = DoubleArray(pattern.stops.size)
+        /** What it drives where the road is free, in metres a second. */
+        private val top = if (pattern.mode == Mode.TRAM) 10.5 + random.nextDouble() * 3 else 11.5 + random.nextDouble() * 3.5
+        /** From standstill to standstill: seconds of leaving and arriving, metres of the same. */
+        private val from = mutableListOf<Double>()
+        private val to = mutableListOf<Double>()
+        private val at = mutableListOf<Double>()
+        private val until = mutableListOf<Double>()
+        private val fast = mutableListOf<Double>()
+
+        /**
+         * It stands at the stop, pulls away, drives as fast as the road allows and brakes. What the timetable
+         * leaves over is spent at red lights. So it is much faster than its average, or it does not move at all.
+         */
         init {
-            var t = begins
-            for (i in pattern.stops.indices) {
-                if (i > 0) t += ((pattern.stopSeconds[i] - pattern.stopSeconds[i - 1]) * pace - 14).coerceAtLeast((pattern.stopAlong[i] - pattern.stopAlong[i - 1]) / 15)
-                arrive[i] = t
-                t += dwell[i]
-                leave[i] = t
+            var t = begins + 8 + random.nextDouble() * 22
+            for (i in 1 until pattern.stops.size) {
+                val a = pattern.stopAlong[i - 1]
+                val b = pattern.stopAlong[i]
+                val hop = (pattern.stopSeconds[i] - pattern.stopSeconds[i - 1]) * pace
+                val dwell = if (i == pattern.stops.size - 1) 0.0 else 8 + random.nextDouble() * 22
+                val v = maxOf(top, (b - a) / (hop - dwell).coerceAtLeast(1.0) * 1.15).coerceAtMost(19.0)
+                val spare = hop - dwell - seconds(b - a, v)
+                val lights = (if (spare < 14) 0 else 1 + (spare / 55).toInt() + random.nextInt(2)).coerceAtMost(((b - a) / 120).toInt())
+                val places = List(lights) { a + (b - a) * (0.12 + 0.83 * random.nextDouble()) }.sorted() + b
+                val driving = (listOf(a) + places).zipWithNext { x, y -> seconds(y - x, v) }.sum()
+                val share = List(lights) { 0.3 + random.nextDouble() }
+                val wait = (hop - dwell - driving).coerceAtLeast(0.0)
+                var x = a
+                for ((k, y) in places.withIndex()) {
+                    from += t; at += x; until += y; fast += v
+                    t += seconds(y - x, v)
+                    to += t
+                    if (k < lights) t += wait * share[k] / share.sum()
+                    x = y
+                }
+                t += dwell
             }
         }
-        val ends get() = leave.last()
+
+        private fun seconds(metres: Double, v: Double) = if (metres > v * v / PULL) metres / v + v / PULL else 2 * sqrt(metres / PULL)
+
+        val ends get() = to.last() + 20
         fun alongAt(t: Double): Double {
-            for (i in pattern.stops.indices) {
-                if (t < arrive[i]) {
-                    if (i == 0) return pattern.stopAlong[0]
-                    val f = (t - leave[i - 1]) / (arrive[i] - leave[i - 1])
-                    // Pull away and brake.
-                    val eased = f * f * (3 - 2 * f)
-                    return pattern.stopAlong[i - 1] + (pattern.stopAlong[i] - pattern.stopAlong[i - 1]) * eased
-                }
-                if (t <= leave[i]) return pattern.stopAlong[i]
-            }
-            return pattern.stopAlong.last()
+            if (t <= from[0]) return at[0]
+            var i = from.binarySearch(t)
+            if (i < 0) i = -i - 2
+            if (t >= to[i]) return until[i]
+            val metres = until[i] - at[i]
+            // Braking is pulling away run backwards.
+            val half = (to[i] - from[i]) / 2
+            val s = if (t - from[i] < half) t - from[i] else to[i] - t
+            val v = minOf(fast[i], sqrt(metres * PULL))
+            val done = if (s < v / PULL) PULL * s * s / 2 else v * s - v * v / PULL / 2
+            return if (t - from[i] < half) at[i] + done else until[i] - done
         }
         /** Last position the vehicle sent before [t]: it reports every 12 seconds or so. */
         fun seen(t: Double, day: Int): Vehicle? {
@@ -88,6 +117,9 @@ class City(private val network: Network, day: Int, private val random: Random) {
     }
 
     companion object {
+        /** How briskly it pulls away and brakes, in metres a second squared. */
+        private const val PULL = 1.0
+
         /** Milliseconds since 1970 for a second of a Warsaw day. */
         fun millis(day: Int, second: Double): Long {
             var ms = day * 86_400_000L - 3_600_000L + (second * 1000).toLong()

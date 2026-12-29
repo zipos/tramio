@@ -25,6 +25,11 @@ data class Cue(
     val earliest: Double,
     val ideal: Double,
     val latest: Double,
+    /** When it is level with the place. */
+    val level: Double,
+    /** How many real seconds before that the voice had best begin, and how many at most. */
+    val lead: Double,
+    val most: Double,
     /** Spoken length including "On your right." */
     val seconds: Double,
 )
@@ -42,6 +47,9 @@ data class Slot(val cue: Cue, val start: Double) {
  * line into time, and choosing stories becomes a small scheduling problem: each has a span in which
  * it makes sense, a length and a worth, only one can be told at a time, and there must be silence in
  * between. The best selection is found exactly, and found again whenever the ride drifts from plan.
+ *
+ * A place that is already behind the rider is not told any more. Where places crowd, that leaves some
+ * of them out, and the others are told where they stand.
  */
 class Programme(
     private val pattern: Pattern,
@@ -76,32 +84,54 @@ class Programme(
         val pass = pattern.path.passes(place, story.reachM)
             .filter { pass -> story.heading?.let { abs(turn(it.deg, pattern.path.headingAt(pass.along))) <= it.tolerance } ?: true }
             .minByOrNull { it.distance } ?: return null
-        if (story.along != null && !runsAlong(story.along)) return null
+        val street = story.along?.let { runsAlong(it) ?: return null }
 
-        val level = pattern.timeAt(pass.along)
-        val side = if (story.pointsAt) sideOf(pass.along, level, place) else null
+        val along = pass.along
+        val level = pattern.timeAt(along)
+        val side = if (story.pointsAt) sideOf(along, level, place) else null
         val seconds = story.seconds[language] + if (side != null) library.sideSeconds[language] else 0.0
-        val (before, ideal, after) = when { story.here -> HERE; story.pointsAt -> POINTED; else -> AROUND }
+        val (before, lead) = when { story.here -> HERE; story.pointsAt -> POINTED; else -> AROUND }
         // Something seen from afar stays in view longer than a house front.
         val slack = if (story.pointsAt) (story.reachM / 150).coerceIn(1.0, 3.0) else 1.0
+        // Between the stops it drives faster than the timetable has it, or it waits at a red light.
+        val brisk = (pattern.cruiseAt(along) / pattern.paceAt(along)).coerceIn(1.0, 2.0)
+        // The place should come up while the voice still speaks of it.
+        val most = minOf(before * slack, maxOf(lead + 2, seconds - 3))
+        var from = level - brisk * most
+        var until = when {
+            story.here -> along + story.reachM
+            // By the time the voice says what it is, something close by has gone past the window.
+            story.pointsAt -> along + pass.distance * 0.25 - 10
+            else -> along + minOf(story.reachM * 0.3, 60.0)
+        }
+        if (side != null) from = maxOf(from, pattern.timeAt(along - maxOf(IN_SIGHT, pass.distance * 2.1)))
+        // What is true of a whole street can be told anywhere on it.
+        if (street != null && side == null) {
+            from = minOf(from, pattern.timeAt(maxOf(street.start, along - FAR)) - lead)
+            until = maxOf(until, minOf(street.endInclusive - 80, along + FAR))
+        }
         // The first and last stretch: a story may start at once, and must fit before the terminus.
         val last = (pattern.seconds - LAST_WORD).coerceAtLeast(0.0)
+        val latest = pattern.timeAt(until).coerceIn(0.0, last)
         return Cue(
-            story, pass.along, side,
-            earliest = (level - before * slack).coerceIn(0.0, last),
-            ideal = (level - ideal).coerceIn(0.0, last),
-            latest = (level + after * slack).coerceIn(0.0, last),
+            story, along, side,
+            earliest = from.coerceIn(0.0, latest),
+            ideal = (level - lead * brisk).coerceIn(from.coerceIn(0.0, latest), latest),
+            latest = latest,
+            level = level,
+            lead = lead,
+            most = most,
             seconds = seconds,
         )
     }
 
-    /** True if the route follows the given street, in either direction, rather than crossing it. */
-    private fun runsAlong(street: List<List<Double>>): Boolean {
+    /** The part of the route that follows the given street, in either direction, or null if it only crosses it. */
+    private fun runsAlong(street: List<List<Double>>): ClosedFloatingPointRange<Double>? {
         val points = street.map { (lat, lon) -> LatLon(lat, lon).toPoint() }
-        val hits = points.map { p -> pattern.path.passes(p, STREET_WIDTH).minByOrNull { it.distance } ?: return false }
-        val onRoute = abs(hits.last().along - hits.first().along)
+        val hits = points.map { p -> pattern.path.passes(p, STREET_WIDTH).minByOrNull { it.distance }?.along ?: return null }
+        val onRoute = abs(hits.last() - hits.first())
         val onStreet = points.zipWithNext { a, b -> a.distanceTo(b) }.sum()
-        return onStreet < 1 || onRoute in onStreet * 0.7..onStreet * 1.5
+        return if (onStreet < 1 || onRoute in onStreet * 0.7..onStreet * 1.5) hits.min()..hits.max() else null
     }
 
     private fun sideOf(along: Double, level: Double, place: Point): Side? {
@@ -109,7 +139,7 @@ class Programme(
         val lateral = lateral(along, heading, place)
         if (abs(lateral) < ON_THE_ROAD) return null
         // Said a little earlier than level: if the road bends in between, left may still be right.
-        val said = pattern.alongAt((level - POINTED.second).coerceAtLeast(0.0))
+        val said = (along - POINTED.second * pattern.cruiseAt(along)).coerceAtLeast(0.0)
         if (abs(turn(pattern.path.headingAt(said), heading)) > BEND) {
             val then = turn(pattern.path.headingAt(said), pattern.path.at(said).headingTo(place))
             if (then * lateral < 0) return null
@@ -175,19 +205,27 @@ class Programme(
     private val Cue.steps get() = ceil(seconds + silence).toInt()
 
     private fun worth(cue: Cue, start: Double): Double {
-        val span = if (start < cue.ideal) cue.ideal - cue.earliest else cue.latest - cue.ideal
+        val early = start < cue.ideal
+        val span = if (early) cue.ideal - cue.earliest else cue.latest - cue.ideal
         val off = if (span > 0) abs(start - cue.ideal) / span else 0.0
         val fresh = if (cue.story.id in heard) HEARD_BEFORE else 1.0
-        return (10 + cue.story.priority) * fresh * (variety[cue.story.id] ?: 1.0) * (1 - 0.4 * off * off)
+        return (10 + cue.story.priority) * fresh * (variety[cue.story.id] ?: 1.0) * (1 - (if (early) 0.3 else 0.5) * off * off) +
+            // Of two plans as good as each other, the one that begins sooner.
+            SOONER * (1 - cue.ideal / pattern.seconds)
     }
 
     companion object {
-        /** Seconds before being level: at most, ideally; and after it at most. */
-        private val POINTED = Triple(26.0, 11.0, 3.0)
-        private val AROUND = Triple(30.0, 6.0, 45.0)
-        private val HERE = Triple(9.0, 4.0, 9.0)
+        /** Real seconds before being level: at most, and ideally. */
+        private val POINTED = 26.0 to 10.0
+        private val AROUND = 26.0 to 8.0
+        private val HERE = 9.0 to 4.0
+        /** Metres ahead at which a house can be told from its neighbours. */
+        private const val IN_SIGHT = 150.0
+        /** Metres from its place at which a story about a street is still about this part of it. */
+        private const val FAR = 350.0
         /** How much less every further story of the same strand is worth. */
         private const val AGAIN = 0.2
+        private const val SOONER = 0.5
         /** Strands that a rider hears as one. */
         private fun family(strand: String) = when (strand) { "occupation", "uprising-1944" -> "war"; "ghetto", "jewish-warsaw" -> "jewish"; else -> strand }
         /** No story starts in the last seconds before the terminus. */

@@ -11,6 +11,7 @@ import app.tramio.core.ride.Ride
 import app.tramio.core.ride.RideEnd
 import app.tramio.core.ride.Taste
 import app.tramio.core.story.Language
+import app.tramio.core.story.Story
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -303,6 +304,59 @@ class RideTest {
         val seen = mutableSetOf<List<String>>()
         repeat(18) { r.second(); seen += r.ride.state.upcoming.map { it.story.id } }
         assertEquals(1, seen.size, "$seen")
+    }
+
+    /** Drives by a list of speeds, a second each, and tells where the vehicle was when each story began. */
+    private fun drive(vararg stories: Story, from: Double = 0.0, speed: (Double, Int) -> Double): List<Pair<Cue, Double>> {
+        val r = Rider(Ride(Sample.east, library(*stories), Language.PL), Sample.east)
+        var along = from
+        val where = mutableListOf<Pair<Cue, Double>>()
+        while (r.ride.state.ended == null && r.t < 900 && along < Sample.east.length) {
+            val v = speed(along, r.t.toInt())
+            along += v
+            r.second(fix = Sample.east.path.at(along), speed = v, heading = if (v > 1) 90.0 else null)
+            if (r.began.size > where.size) where += r.began.last().first to along
+        }
+        return where
+    }
+
+    /**
+     * Bus 716, Połczyńska, 29 December 2026: a school, repair shops and a district within 400 m, stories
+     * of half a minute, and a bus that drives half as fast again as the timetable. The shops came up when
+     * they were out of sight.
+     */
+    @Test fun ofThreePlacesInARowNoneIsToldWhenItIsBehind() {
+        for (v in listOf(8.0, 10.0, 12.0, 14.0, 16.0)) {
+            val told = drive(
+                story("school", 2079.0, 25.0, seconds = 28.0), story("shops", 2336.0, 5.0, seconds = 26.0, pointsAt = false, reach = 80.0),
+                story("district", 2471.0, 60.0, seconds = 31.0, pointsAt = false, reach = 200.0), story("later", 4000.0, 30.0),
+            ) { _, _ -> v }
+            assertTrue(told.size >= 2 && told.last().first.story.id == "later", "at $v m/s only ${told.map { it.first.story.id }}")
+            for ((cue, at) in told) assertTrue(at <= cue.along + if (cue.story.pointsAt) 0.0 else 60.0, "at $v m/s ${cue.story.id} is told ${(at - cue.along).toInt()} m after its place")
+        }
+    }
+
+    @Test fun howFastItGoesDecidesHowFarAheadTheVoiceBegins() {
+        for (v in listOf(5.0, 10.0, 15.0, 19.0)) {
+            val (cue, at) = drive(story("house", 3200.0, 25.0)) { _, _ -> v }.single()
+            val seconds = (cue.along - at) / v
+            assertTrue(seconds in 6.0..17.0, "at $v m/s it begins ${seconds.toInt()} s before the house")
+        }
+    }
+
+    @Test fun atARedLightItWaitsForTheVehicleToMove() {
+        var stood = 0
+        val told = drive(story("house", 3200.0, 25.0, seconds = 15.0)) { along, _ -> if (along > 3040 && stood < 70) { stood++; 0.0 } else 9.0 }
+        val at = told.single().second
+        assertEquals(70, stood)
+        assertTrue(at in 3041.0..3190.0, "it begins at $at m")
+    }
+
+    @Test fun besideAStopItSpeaksWhileTheVehicleStandsThere() {
+        // The stop is at 3000 m, the house 10 m on. It brakes, stands for half a minute and goes on.
+        var stood = 0
+        val told = drive(story("house", 3010.0, 25.0)) { along, _ -> if (along >= 2995 && stood < 30) { stood++; 0.0 } else if (along in 2900.0..2995.0) 5.0 else 10.0 }
+        assertTrue(told.single().second in 2850.0..2999.0, "it begins at ${told.single().second} m")
     }
 
     @Test fun boardingHalfWay() {

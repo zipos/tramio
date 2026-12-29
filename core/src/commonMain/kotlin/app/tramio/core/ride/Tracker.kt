@@ -91,7 +91,7 @@ class Tracker(private val pattern: Pattern) {
         val gap = (fix.time - lastFix) / 1000.0
         if (lastFix != 0L && gap > 0) {
             val v = fix.speed ?: ((s - fixAlong) / gap).coerceIn(0.0, TOP_SPEED)
-            speed += (v - speed) * (gap / 6.0).coerceAtMost(1.0)
+            speed += (v - speed) * (gap / 2.5).coerceAtMost(1.0)
         } else speed = fix.speed ?: 0.0
         // Standing still, positions wander a few metres back and forth; the vehicle does not.
         fixAlong = if (s < fixAlong && fixAlong - s < BACK && lastFix != 0L) fixAlong else s

@@ -56,12 +56,14 @@ class ProgrammeTest {
 
     @Test fun aStoryOfThisVerySpotWaitsForTheSpot() {
         val river = plan(story("river", 3000.0, 0.0, pointsAt = false, here = true)).plan().single()
-        assertTrue(river.start in 291.0..309.0, "at ${river.start}, the river is at 300")
+        val at = Sample.east.alongAt(river.start)
+        assertTrue(at in 2900.0..3100.0, "at $at m, the river is at 3000")
     }
 
     @Test fun pointedStoriesStartBeforeThePlace() {
         val s = plan(story("house", 3000.0, 30.0)).plan().single()
-        assertTrue(s.start < 300 && s.start > 270, "at ${s.start}, the house is at 300")
+        val at = Sample.east.alongAt(s.start)
+        assertTrue(at in 2840.0..2960.0, "at $at m, the house is at 3000")
     }
 
     private fun valid(slots: List<Slot>) {

@@ -50,7 +50,8 @@ class AllRidesTest {
                     if (until != Double.MAX_VALUE) problems += "${run.pattern}: ${cue.story.id} cuts in"
                     if (!seen.add(cue.story.group)) problems += "${run.pattern}: ${cue.story.group} twice"
                     val real = run.pattern.timeAt(at)
-                    val slack = if (t in gap - 5..gap + 75) 90 else 25
+                    // Without positions it can only guess.
+                    val slack = if (t in gap - 5..gap + 75) 110 else 12
                     if (real < cue.earliest - slack || real > cue.latest + slack) problems += "${run.pattern}: ${cue.story.id} told %.0f s away".format(if (real < cue.earliest) real - cue.earliest else real - cue.latest)
                     told.incrementAndGet()
                     until = t + if (random.nextInt(9) == 0) 3.0 else cue.seconds
@@ -62,6 +63,18 @@ class AllRidesTest {
         println("${runs.size} routes, ${told.get()} stories told of ${planned.get()} planned")
         assertEquals("", problems.take(25).joinToString("\n") + if (problems.size > 25) "\n… ${problems.size}" else "")
         assertTrue(told.get() > planned.get() * 0.85)
+    }
+
+    /** By the clock on the wall: buses stand at stops and at red lights, and in between they are fast. */
+    @Test fun theVoiceKeepsToItsPlaces() {
+        val drives = Timing.pretended(network, seed = 3)
+        val hits = Timing.measure(network, library, drives)
+        Timing.report("pretended", hits, drives.size)
+        fun share(what: (Timing.Hit) -> Boolean) = hits.count(what).toDouble() / hits.size
+        assertEquals("", hits.filter { it.late }.joinToString("\n") { "${it.route}: ${it.cue.story.id} ${-it.metres.toInt()} m after its place" })
+        assertTrue(share { it.metres < 0 } < 0.04, "one in ${1 / share { it.metres < 0 }} begins after its place")
+        assertTrue(share { it.early } < 0.08, "one in ${1 / share { it.early }} is over well before its place")
+        assertTrue(hits.map { it.seconds }.sorted()[hits.size / 2] in 6.0..14.0)
     }
 
     @Test fun theVehicleIsRecognised() {
