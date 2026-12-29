@@ -4,6 +4,8 @@ import app.tramio.core.story.Photo
 import app.tramio.core.story.Seconds
 import app.tramio.core.story.Story
 import app.tramio.core.story.StoryLibrary
+import app.tramio.core.story.Topic
+import app.tramio.core.story.Wiki
 import app.tramio.core.story.Words
 import app.tramio.core.story.Heading
 import app.tramio.core.story.Place
@@ -40,6 +42,9 @@ object Library {
             reachM = s.getValue("reachM").jsonPrimitive.double,
             priority = s.getValue("priority").jsonPrimitive.int,
             memorial = s["tone"]?.jsonPrimitive?.content == "memorial",
+            topics = s["topics"]?.jsonArray?.map { json.decodeFromJsonElement<Topic>(it) }.orEmpty(),
+            strand = s["strand"]?.jsonPrimitive?.contentOrNull,
+            wiki = s["wiki"]?.let { json.decodeFromJsonElement<Wiki>(it) },
             text = Words(shown(text.pl), shown(text.en)),
             seconds = Seconds(length("pl"), length("en")),
             along = s["along"]?.takeIf { it !is JsonNull }?.let { json.decodeFromJsonElement(it) },

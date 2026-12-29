@@ -37,8 +37,9 @@ class Ride(
     library: StoryLibrary,
     language: Language,
     heard: Set<String> = emptySet(),
+    taste: Taste = Taste(),
 ) {
-    private val programme = Programme(pattern, library, language, heard)
+    private val programme = Programme(pattern, library, language, heard, taste)
     private val tracker = Tracker(pattern)
     private val done = mutableSetOf<String>()
     private val told = mutableListOf<Cue>()
@@ -73,7 +74,7 @@ class Ride(
     fun onSpoken(now: Long) {
         speaking?.let { told += it }
         speaking = null
-        quietUntil = now + (Programme.SILENCE * 1000).toLong()
+        quietUntil = now + (programme.silence * 1000).toLong()
         refresh(now)
     }
 
@@ -150,7 +151,8 @@ class Ride(
     private fun refresh(now: Long) {
         val along = tracker.along
         val time = along?.let(pattern::timeAt) ?: 0.0
-        val busy = speaking?.let { time + it.seconds + Programme.SILENCE } ?: time
+        // What is told next has to wait for the end of this story, and for the silence after it.
+        val busy = speaking?.let { time + it.seconds + programme.silence } ?: (time + (quietUntil - now).coerceAtLeast(0) / 1000.0)
         state = RideState(
             pattern = pattern,
             along = along,

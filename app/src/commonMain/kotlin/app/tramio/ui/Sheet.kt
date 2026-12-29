@@ -1,6 +1,7 @@
 package app.tramio.ui
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
@@ -10,7 +11,6 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -51,7 +51,7 @@ enum class Detent {
 
 /** How high the sheet stands, in pixels, and where it may rest. */
 @Stable
-class SheetState(initial: Detent = Detent.FIT) {
+class SheetState(private val spring: AnimationSpec<Float>, initial: Detent = Detent.FIT) {
     internal val height = Animatable(0f)
     internal var stops by mutableStateOf<Map<Detent, Float>>(emptyMap())
     var detent by mutableStateOf(initial)
@@ -69,7 +69,7 @@ class SheetState(initial: Detent = Detent.FIT) {
 
     suspend fun to(d: Detent, velocity: Float = 0f) {
         detent = d
-        height.animateTo(stop(d), Motion.settle(), velocity)
+        height.animateTo(stop(d), spring, velocity)
     }
 
     internal suspend fun drag(by: Float) {
@@ -164,8 +164,8 @@ fun Sheet(
             .fillMaxWidth()
             .height(whole)
             .offset { IntOffset(0, (whole.toPx() - state.height.value).roundToInt()) }
-            .shadow(28.dp, Smooth(34.dp, 0.dp), clip = false, ambientColor = Color(0x33000000), spotColor = Color(0x40000000))
-            .clip(Smooth(34.dp, 0.dp))
+            .shadow(28.dp, Tramio.look.sheetShape, clip = false, ambientColor = Color(0x33000000), spotColor = Color(0x40000000))
+            .clip(Tramio.look.sheetShape)
             .background(Tramio.colors.sheet)
             .nestedScroll(nested)
             .draggable(
@@ -181,7 +181,7 @@ fun Sheet(
             Box(Modifier.align(Alignment.TopCenter).press(if (up) Tramio.text.unfold else Tramio.text.fold) {
                 scope.launch { state.to(if (state.detent == Detent.FIT && Detent.TALL in state.stops) Detent.TALL else Detent.FIT) }
             }.size(110.dp, 20.dp), Alignment.TopCenter) {
-                Box(Modifier.padding(top = 7.dp).size(38.dp, 5.dp).background(Tramio.colors.ink.copy(alpha = 0.16f), Smooth(3.dp)))
+                Tramio.look.Handle(Modifier)
             }
         }
     }

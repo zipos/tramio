@@ -5,6 +5,8 @@ compose = "1.13.0"
 coroutines = "1.11.0"
 serialization = "1.13.0"
 maplibre = "0.22.0"
+material3 = "1.13.0"
+materialkolor = "6.1.0"
 media3 = "1.11.2"
 activity = "1.13.1"
 okio = "3.19.0"
@@ -19,6 +21,8 @@ compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.re
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose" }
 compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose" }
 compose-backhandler = { module = "org.jetbrains.compose.ui:ui-backhandler", version.ref = "compose" }
+compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "material3" }
+materialkolor = { module = "com.materialkolor:material-color-utilities", version.ref = "materialkolor" }
 compose-animation = { module = "org.jetbrains.compose.animation:animation", version.ref = "compose" }
 compose-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose" }
 maplibre-compose = { module = "org.maplibre.compose:maplibre-compose", version.ref = "maplibre" }

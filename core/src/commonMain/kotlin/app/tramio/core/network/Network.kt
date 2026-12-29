@@ -5,6 +5,22 @@ import app.tramio.core.geo.Point
 
 enum class Mode { TRAM, BUS }
 
+/** What sort of line it is. Warsaw writes that in the number, and paints each sort in its own colour. */
+enum class Service(val mode: Mode) {
+    TRAM(Mode.TRAM), REGULAR(Mode.BUS), FAST(Mode.BUS), SUBURBAN(Mode.BUS), LOCAL(Mode.BUS), NIGHT(Mode.BUS);
+
+    companion object {
+        fun of(line: String, mode: Mode) = when {
+            mode == Mode.TRAM -> TRAM
+            line.startsWith("N") -> NIGHT
+            line.startsWith("L") -> LOCAL
+            line.startsWith("E") || line.length == 3 && line[0] in "45" -> FAST
+            line.length == 3 && line[0] in "78" -> SUBURBAN
+            else -> REGULAR
+        }
+    }
+}
+
 /** A platform or a post, not a pair of them: the two sides of a street are two stops. */
 class Stop(val id: String, val name: String, val at: Point)
 
@@ -47,6 +63,8 @@ class Pattern(
         val step = from[low + 1] - from[low]
         return if (step <= 0) to[low + 1] else to[low] + (to[low + 1] - to[low]) * (value - from[low]) / step
     }
+
+    val service = Service.of(line, mode)
 
     override fun toString() = "$line→$headsign#$id"
 }

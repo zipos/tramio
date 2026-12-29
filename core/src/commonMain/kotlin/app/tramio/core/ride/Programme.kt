@@ -48,13 +48,27 @@ class Programme(
     private val library: StoryLibrary,
     private val language: Language,
     private val heard: Set<String> = emptySet(),
+    private val taste: Taste = Taste(),
 ) {
     /** Everything this route passes, in the order it passes it. One story per subject. */
     val cues: List<Cue> = library.stories
+        .filter(taste::wants)
         .mapNotNull(::cueFor)
         .groupBy { it.story.group }
         .map { (_, same) -> same.maxWith(compareBy({ it.story.id !in heard }, { it.story.priority }, { it.story.id })) }
         .sortedBy { it.ideal }
+
+    /** Seconds of silence after a story: time to look out of the window. */
+    val silence get() = taste.amount.silence
+
+    /**
+     * What each story is worth among those of its strand, 1 for the best of them. Warsaw has enough
+     * war memorials to fill any ride with nothing else, and each of them is worth telling. So the
+     * further ones of the same strand have to stand back for something different.
+     */
+    private val variety: Map<String, Double> = cues.filter { it.story.strand != null }.groupBy { family(it.story.strand!!) }.values.flatMap { same ->
+        same.sortedWith(compareBy({ it.story.id in heard }, { -it.story.priority }, { it.story.id })).mapIndexed { i, cue -> cue.story.id to 1 / (1 + AGAIN * i) }
+    }.toMap()
 
     private fun cueFor(story: Story): Cue? {
         if (story.modes != null && pattern.mode !in story.modes) return null
@@ -158,13 +172,13 @@ class Programme(
         return out
     }
 
-    private val Cue.steps get() = ceil(seconds + SILENCE).toInt()
+    private val Cue.steps get() = ceil(seconds + silence).toInt()
 
     private fun worth(cue: Cue, start: Double): Double {
         val span = if (start < cue.ideal) cue.ideal - cue.earliest else cue.latest - cue.ideal
         val off = if (span > 0) abs(start - cue.ideal) / span else 0.0
         val fresh = if (cue.story.id in heard) HEARD_BEFORE else 1.0
-        return (10 + cue.story.priority) * fresh * (1 - 0.4 * off * off)
+        return (10 + cue.story.priority) * fresh * (variety[cue.story.id] ?: 1.0) * (1 - 0.4 * off * off)
     }
 
     companion object {
@@ -172,8 +186,10 @@ class Programme(
         private val POINTED = Triple(26.0, 11.0, 3.0)
         private val AROUND = Triple(30.0, 6.0, 45.0)
         private val HERE = Triple(9.0, 4.0, 9.0)
-        /** Silence after a story: time to look out of the window. */
-        const val SILENCE = 7.0
+        /** How much less every further story of the same strand is worth. */
+        private const val AGAIN = 0.2
+        /** Strands that a rider hears as one. */
+        private fun family(strand: String) = when (strand) { "occupation", "uprising-1944" -> "war"; "ghetto", "jewish-warsaw" -> "jewish"; else -> strand }
         /** No story starts in the last seconds before the terminus. */
         private const val LAST_WORD = 12.0
         private const val HEARD_BEFORE = 0.3

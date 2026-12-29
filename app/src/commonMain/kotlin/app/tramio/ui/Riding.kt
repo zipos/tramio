@@ -7,7 +7,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -15,7 +14,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -24,9 +22,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -36,15 +33,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
+import app.tramio.core.network.Service
 import app.tramio.core.ride.Cue
 import app.tramio.core.ride.RideState
 import app.tramio.core.ride.Side
 import app.tramio.core.ride.Slot
 import app.tramio.core.story.Photo
+import app.tramio.core.story.Story
+import app.tramio.core.story.link
 import app.tramio.model.AppModel
 import app.tramio.platform.Playback
 import kotlin.math.roundToInt
@@ -53,8 +54,8 @@ private val Edge = 20.dp
 
 @Composable
 fun Riding(model: AppModel, ride: RideState, sheet: SheetState, measured: Modifier, screen: Dp, bottom: Dp, onDetent: (Detent) -> Unit) = BoxWithConstraints(Modifier.fillMaxSize()) {
-    val c = Tramio.colors
-    val tint = c.of(ride.pattern.mode)
+    val service = ride.pattern.service
+    val tint = Tramio.colors.of(service).ink
     val playback by model.phone.voice.playback.collectAsState()
     val cue = ride.speaking ?: ride.upcoming.firstOrNull()?.cue
     val open = sheet.progress(Detent.MINI, Detent.FIT)
@@ -64,26 +65,31 @@ fun Riding(model: AppModel, ride: RideState, sheet: SheetState, measured: Modifi
 
     LazyColumn(Modifier.fillMaxSize().alpha(((open - 0.35f) / 0.65f).coerceIn(0f, 1f)), list, userScrollEnabled = sheet.detent == Detent.TALL || Detent.TALL !in sheet.stops, contentPadding = PaddingValues(bottom = bottom + 90.dp)) {
         item(key = "now") {
-            Column(measured.fillMaxWidth().padding(top = if (pictured) 24.dp + hero else 8.dp, bottom = bottom + 14.dp)) {
-                Now(model, ride, cue, playback, tint, pictured)
+            // Low, the sheet ends under this. Pulled up, the text follows at once.
+            Column(Modifier.closing(bottom + 14.dp) { sheet.progress(Detent.FIT, Detent.TALL) }.then(measured).fillMaxWidth().padding(top = if (pictured) 24.dp + hero else 8.dp, bottom = bottom + 14.dp)) {
+                Now(model, ride, cue, playback, pictured)
             }
         }
         ride.speaking?.let { s ->
             item(key = "text") {
                 Text(s.story.text[model.language], Tramio.type.reading, modifier = Modifier.padding(start = Edge + 2.dp, end = Edge + 2.dp, top = 8.dp))
                 s.story.photo?.let { PhotoCredit(it, model) }
+                Wikipedia(s.story, model)
             }
             s.story.then?.let { old -> item(key = "then") { OldPhoto(old, tint, model) } }
         }
-        item(key = "end") { QuietButton(Tramio.text.endRide, Modifier.fillMaxWidth().padding(start = Edge, end = Edge, top = 24.dp)) { model.stopRide() } }
+        item(key = "end") { Tramio.look.MainButton(Tramio.text.endRide, Purpose.ASIDE, null, null, Modifier.fillMaxWidth().padding(start = Edge, end = Edge, top = 24.dp)) { model.stopRide() } }
         val coming = if (ride.speaking == null) ride.upcoming.drop(1) else ride.upcoming
         if (coming.isNotEmpty()) {
             item(key = "coming") { Section(Tramio.text.comingUp) }
-            items(coming, key = { "u" + it.story.id }) { slot -> StoryRow(slot, ride, model, tint) }
+            itemsIndexed(coming, key = { _, it -> "u" + it.story.id }) { i, slot ->
+                val detail = listOfNotNull(Tramio.text.inMinutes(minutesTo(ride, slot)), Tramio.text.side(slot.cue.side)?.lowercase()).joinToString("  ·  ")
+                Tramio.look.StoryRow(slot.story.photo, slot.story.name[model.language], detail, RowEnd.PLAY, service, Place(i, coming.size)) { model.tell(slot.story.id) }
+            }
         }
         if (ride.told.isNotEmpty()) {
             item(key = "told") { Section(Tramio.text.told) }
-            items(ride.told.reversed(), key = { "t" + it.story.id }) { told -> ToldRow(told, model, tint) }
+            itemsIndexed(ride.told.reversed(), key = { _, it -> "t" + it.story.id }) { i, told -> ToldRow(told, model, service, Place(i, ride.told.size)) }
         }
     }
 
@@ -94,7 +100,7 @@ fun Riding(model: AppModel, ride: RideState, sheet: SheetState, measured: Modifi
             Modifier.offset { IntOffset(0, if (list.firstVisibleItemIndex == 0) -list.firstVisibleItemScrollOffset else -10_000) }
                 .offset(lerp(14.dp, Edge, open), lerp(15.dp, 24.dp, open)).size(lerp(52.dp, if (pictured) maxWidth - Edge * 2 else 52.dp, open), lerp(52.dp, if (pictured) hero else 52.dp, open))
                 .alpha(if (pictured) 1f else (1 - open * 2.5f).coerceAtLeast(0f))
-                .clip(Smooth(lerp(13.dp, 24.dp, open)))
+                .clip(if (open == 0f) Tramio.look.thumb else Smooth(lerp(13.dp, Tramio.look.heroCorner, open)))
                 .then(if (open < 0.5f) Modifier.press(cue.story.name[model.language]) { onDetent(Detent.FIT) } else Modifier),
         ) {
             Crossfade(cue.story, animationSpec = tween(500)) { Picture(it.photo, tint, Modifier.fillMaxSize()) }
@@ -104,17 +110,24 @@ fun Riding(model: AppModel, ride: RideState, sheet: SheetState, measured: Modifi
     if (open < 0.6f) MiniRow(model, ride, cue, playback, (1 - open / 0.6f).coerceIn(0f, 1f), onDetent)
 }
 
+/** Low, a part ends with [extra] room under it, which goes as [gone] nears 1. What is measured inside keeps its full height. */
+private fun Modifier.closing(extra: Dp, gone: () -> Float) = layout { m, c ->
+    val p = m.measure(c)
+    layout(p.width, (p.height - extra.toPx() * gone()).roundToInt().coerceAtLeast(0)) { p.place(0, 0) }
+}
+
 /** Where to look, or how soon. On a picture it needs a ground of its own, so [tint] is null there. */
 @Composable
 private fun Tag(cue: Cue, ride: RideState, tint: Color?) {
     val t = Tramio.text
+    val c = Tramio.colors
     val speaking = ride.speaking != null
     val text = if (speaking) t.side(cue.side) else t.inMinutes(minutesTo(ride, ride.upcoming.first()))
-    val ink = tint ?: Color.White
-    if (text != null) Pill(color = tint?.copy(alpha = 0.13f) ?: Color(0xCC101014), padding = PaddingValues(horizontal = 12.dp, vertical = 7.dp)) {
-        if (speaking && cue.side == Side.LEFT) Icon(Icons.ArrowLeft, ink, 14.dp)
+    val ink = tint ?: c.onTag
+    if (text != null) Pill(color = tint?.copy(alpha = 0.13f) ?: c.tag, padding = PaddingValues(horizontal = 12.dp, vertical = 7.dp)) {
+        if (speaking && cue.side == Side.LEFT) Icon(Tramio.icons.left, ink, 14.dp)
         Text(text, Tramio.type.label, ink)
-        if (speaking && cue.side == Side.RIGHT) Icon(Icons.ArrowRight, ink, 14.dp)
+        if (speaking && cue.side == Side.RIGHT) Icon(Tramio.icons.right, ink, 14.dp)
     }
 }
 
@@ -124,15 +137,17 @@ private fun minutesTo(ride: RideState, slot: Slot): Int {
 }
 
 @Composable
-private fun Now(model: AppModel, ride: RideState, cue: Cue?, playback: Playback, tint: Color, pictured: Boolean) {
+private fun Now(model: AppModel, ride: RideState, cue: Cue?, playback: Playback, pictured: Boolean) {
     val t = Tramio.text
     val c = Tramio.colors
+    val service = ride.pattern.service
+    val tint = c.of(service).ink
     val speaking = ride.speaking != null
     Column(Modifier.padding(start = Edge + 2.dp, end = Edge + 2.dp, top = 16.dp)) {
         AnimatedContent(cue, transitionSpec = { fadeIn(tween(400)) togetherWith fadeOut(tween(200)) }, contentKey = { it?.story?.id to speaking }) { shown ->
             Column(Modifier.fillMaxWidth()) {
                 Text(
-                    when { speaking -> t.storyOf(ride.told.size + 1, ride.told.size + 1 + ride.upcoming.size); shown != null -> t.nextStory; ride.told.isNotEmpty() -> t.silence; else -> t.noStories },
+                    when { speaking -> listOfNotNull(t.storyOf(ride.told.size + 1, ride.told.size + 1 + ride.upcoming.size), shown?.story?.topics?.firstOrNull()?.let(t.topic)).joinToString("  ·  "); shown != null -> t.nextStory; ride.told.isNotEmpty() -> t.silence; else -> t.noStories },
                     Tramio.type.label, if (speaking) tint else c.soft, lines = 1,
                 )
                 Text(
@@ -143,23 +158,17 @@ private fun Now(model: AppModel, ride: RideState, cue: Cue?, playback: Playback,
         }
     }
     if (cue != null && !pictured) Row(Modifier.padding(start = Edge, top = 12.dp)) { Tag(cue, ride, tint) }
-    if (speaking || playback.busy) {
-        Progress(playback, tint, Modifier.padding(start = Edge + 2.dp, end = Edge + 2.dp, top = 16.dp))
+    if (speaking || playback.busy) Row(Modifier.padding(start = Edge + 2.dp, end = Edge + 2.dp, top = 16.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
+        val told by animateFloatAsState(if (playback.length > 0) (playback.seconds / playback.length).toFloat().coerceIn(0f, 1f) else 0f, tween(260))
+        Tramio.look.Track(told, playback.playing, service, Modifier.weight(1f))
+        Text(clock(playback.length - playback.seconds), Tramio.type.small.copy(fontFeatureSettings = "tnum"), c.soft)
     }
-    if (cue != null) Row(Modifier.fillMaxWidth().padding(top = 12.dp), Arrangement.spacedBy(26.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
-        RoundButton(Icons.Back, t.back, size = 50.dp, color = c.fill, raised = false, tint = if (speaking) c.ink else c.faint) { if (speaking) model.back() }
-        RoundButton(if (model.held) Icons.Play else Icons.Pause, if (model.held) t.resume else t.pause, size = 70.dp, color = tint, tint = if (c.dark) Color(0xFF141418) else Color.White, raised = false) { model.toggle() }
-        RoundButton(Icons.Skip, t.nextStory, size = 50.dp, color = c.fill, raised = false) {
-            if (speaking) model.skip() else ride.upcoming.firstOrNull()?.let { model.tell(it.story.id) }
-        }
-    }
-}
-
-@Composable
-private fun Progress(p: Playback, tint: Color, modifier: Modifier) = Row(modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
-    val f by animateFloatAsState(if (p.length > 0) (p.seconds / p.length).toFloat().coerceIn(0f, 1f) else 0f, tween(260))
-    Box(Modifier.weight(1f).height(6.dp).clip(CircleShape).background(Tramio.colors.fill)) { Box(Modifier.fillMaxHeight().fillMaxWidth(f).background(tint, CircleShape)) }
-    Text(clock(p.length - p.seconds), Tramio.type.small.copy(fontFeatureSettings = "tnum"), Tramio.colors.soft)
+    if (cue != null) Tramio.look.Player(
+        model.held, speaking, service, Modifier.padding(top = 12.dp),
+        onBack = { if (speaking) model.back() },
+        onToggle = { model.toggle() },
+        onSkip = { if (speaking) model.skip() else ride.upcoming.firstOrNull()?.let { model.tell(it.story.id) } },
+    )
 }
 
 private fun clock(seconds: Double): String { val s = seconds.coerceAtLeast(0.0).roundToInt(); return "${s / 60}:${(s % 60).toString().padStart(2, '0')}" }
@@ -175,31 +184,23 @@ private fun MiniRow(model: AppModel, ride: RideState, cue: Cue?, playback: Playb
         else ride.upcoming.firstOrNull()?.let { "${t.nextStory}  ·  ${t.inMinutes(minutesTo(ride, it))}" } ?: t.lastStory
         Text(line, Tramio.type.label, Tramio.colors.soft, lines = 1)
     }
-    if (cue != null) RoundButton(if (model.held) Icons.Play else Icons.Pause, if (model.held) t.resume else t.pause, size = 46.dp, color = Tramio.colors.fill, raised = false) { model.toggle() }
+    if (cue != null) Tramio.look.SmallToggle(model.held, ride.pattern.service) { model.toggle() }
 }
 
 @Composable
 internal fun Section(title: String) = Text(title, Tramio.type.heading, modifier = Modifier.padding(start = Edge + 2.dp, end = Edge, top = 28.dp, bottom = 8.dp))
 
 @Composable
-private fun StoryRow(slot: Slot, ride: RideState, model: AppModel, tint: Color) = Row(
-    Modifier.fillMaxWidth().press { model.tell(slot.story.id) }.padding(horizontal = Edge, vertical = 7.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
-) {
-    Thumb(slot.story.photo, tint)
-    Column(Modifier.weight(1f)) {
-        Text(slot.story.name[model.language], Tramio.type.strong, lines = 1)
-        Text(listOfNotNull(Tramio.text.inMinutes(minutesTo(ride, slot)), Tramio.text.side(slot.cue.side)?.lowercase()).joinToString("  ·  "), Tramio.type.label, Tramio.colors.soft, lines = 1)
-    }
-    Icon(Icons.Play, Tramio.colors.faint, 16.dp)
+internal fun ToldRow(cue: Cue, model: AppModel, service: Service, place: Place) {
+    val article = cue.story.wiki?.link(model.language)
+    Tramio.look.StoryRow(cue.story.photo, cue.story.name[model.language], null, if (article != null) RowEnd.READ else RowEnd.DONE, service, place, article?.let { { model.phone.open(it.url) } })
 }
 
+/** For whoever wants to know more than fits between two stops. */
 @Composable
-internal fun ToldRow(cue: Cue, model: AppModel, tint: Color) = Row(
-    Modifier.fillMaxWidth().padding(horizontal = Edge, vertical = 7.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
-) {
-    Thumb(cue.story.photo, tint)
-    Text(cue.story.name[model.language], Tramio.type.strong, modifier = Modifier.weight(1f), lines = 2)
-    Icon(Icons.Check, tint, 16.dp)
+private fun Wikipedia(story: Story, model: AppModel) {
+    val article = story.wiki?.link(model.language) ?: return
+    Tramio.look.OutLink(if (article.language == model.language) Tramio.text.wikipedia else Tramio.text.wikipediaOther, Modifier.padding(start = Edge, top = 14.dp)) { model.phone.open(article.url) }
 }
 
 @Composable
@@ -210,7 +211,7 @@ private fun PhotoCredit(p: Photo, model: AppModel) = Text(
 
 @Composable
 private fun OldPhoto(p: Photo, tint: Color, model: AppModel) = Column(Modifier.padding(horizontal = Edge, vertical = 18.dp)) {
-    BoxWithConstraints { Picture(p, tint, Modifier.fillMaxWidth().height(maxWidth * 0.66f).clip(Smooth(24.dp))) }
+    BoxWithConstraints { Picture(p, tint, Modifier.fillMaxWidth().height(maxWidth * 0.66f).clip(Smooth(Tramio.look.heroCorner))) }
     PhotoCredit(p, model)
 }
 
@@ -224,18 +225,19 @@ private fun listFor(sheet: SheetState): LazyListState {
 
 @Composable
 fun Ended(model: AppModel, ride: RideState, sheet: SheetState, measured: Modifier, bottom: Dp) = LazyColumn(Modifier.fillMaxSize(), listFor(sheet), contentPadding = PaddingValues(bottom = bottom + 90.dp)) {
+    val service = ride.pattern.service
     item {
         Column(measured.fillMaxWidth().padding(start = 22.dp, end = 22.dp, top = 30.dp, bottom = bottom + 16.dp)) {
             val t = Tramio.text
             Text(t.ended, Tramio.type.large)
             Text(if (ride.told.isEmpty()) t.endedNone else t.endedTold(ride.told.size), Tramio.type.body, Tramio.colors.soft, Modifier.padding(top = 6.dp))
             if (ride.told.isNotEmpty()) Row(Modifier.padding(top = 18.dp), Arrangement.spacedBy(8.dp)) {
-                ride.told.takeLast(5).forEach { Thumb(it.story.photo, Tramio.colors.of(ride.pattern.mode), 56.dp) }
+                ride.told.takeLast(5).forEach { Thumb(it.story.photo, Tramio.colors.of(service).ink, 56.dp) }
             }
-            BigButton(t.again, Tramio.colors.ink, Tramio.colors.sheet, modifier = Modifier.fillMaxWidth().padding(top = 24.dp)) { model.again() }
+            Tramio.look.MainButton(t.again, Purpose.DONE, null, null, Modifier.fillMaxWidth().padding(top = 24.dp)) { model.again() }
         }
     }
     if (ride.told.isNotEmpty()) item { Section(Tramio.text.told) }
-    items(ride.told, key = { it.story.id }) { ToldRow(it, model, Tramio.colors.of(ride.pattern.mode)) }
+    itemsIndexed(ride.told, key = { _, it -> it.story.id }) { i, it -> ToldRow(it, model, service, Place(i, ride.told.size)) }
     item { Spacer(Modifier.height(20.dp)) }
 }

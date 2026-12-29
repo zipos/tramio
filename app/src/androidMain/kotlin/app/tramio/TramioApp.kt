@@ -1,13 +1,30 @@
 package app.tramio
 
 import android.app.Application
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.material3.expressiveLightColorScheme
+import androidx.compose.ui.platform.LocalContext
 import app.tramio.model.AppModel
+import app.tramio.ui.MaterialLook
 import app.tramio.ui.Root
 import kotlinx.coroutines.MainScope
+
+/** The colours of the wallpaper. Before Android 12 there are none, and Material's own have to do. */
+private val AndroidLook = MaterialLook { dark ->
+    val context = LocalContext.current
+    when {
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.S -> if (dark) darkColorScheme() else expressiveLightColorScheme()
+        dark -> dynamicDarkColorScheme(context)
+        else -> dynamicLightColorScheme(context)
+    }
+}
 
 /** Holds the one ride there can be. It outlives the screen. */
 class TramioApp : Application() {
@@ -22,7 +39,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         app.phone.activity = this
-        setContent { Root(app.model) }
+        setContent { Root(app.model, AndroidLook) }
     }
 
     override fun onStart() {

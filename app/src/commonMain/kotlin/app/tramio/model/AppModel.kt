@@ -17,12 +17,15 @@ import app.tramio.core.recognise.Option
 import app.tramio.core.recognise.Certainty
 import app.tramio.core.recognise.Recogniser
 import app.tramio.core.ride.Cue
+import app.tramio.core.ride.Amount
 import app.tramio.core.ride.Programme
 import app.tramio.core.ride.Ride
 import app.tramio.core.ride.RideState
 import app.tramio.core.ride.Side
 import app.tramio.core.ride.Slot
+import app.tramio.core.ride.Taste
 import app.tramio.core.story.Language
+import app.tramio.core.story.Topic
 import app.tramio.core.story.StoryLibrary
 import app.tramio.platform.Card
 import app.tramio.platform.Clip
@@ -62,6 +65,13 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     var stage by mutableStateOf(Stage.LOADING); private set
     var language by mutableStateOf(phone.read("language")?.let { code -> Language.entries.find { it.name == code } } ?: phone.language); private set
     var here by mutableStateOf<Fix?>(null); private set
+    /** What the rider wants to hear. Kept as what they do not, so that a new topic is heard by all. */
+    var taste by mutableStateOf(
+        Taste(
+            Topic.entries.toSet() - phone.read("topics-off").orEmpty().split(' ').mapNotNull { name -> Topic.entries.find { it.name == name } }.toSet(),
+            phone.read("amount")?.let { name -> Amount.entries.find { it.name == name } } ?: Amount.ALL,
+        ),
+    ); private set
 
     /** Trams and buses around, from the city's live data. Empty without a network. */
     var vehicles by mutableStateOf<List<Vehicle>>(emptyList()); private set
@@ -133,6 +143,15 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         phone.write("language", language.name)
         refreshOffers()
     }
+
+    fun choose(taste: Taste) {
+        this.taste = taste
+        phone.write("topics-off", (Topic.entries - taste.topics).joinToString(" ") { it.name })
+        phone.write("amount", taste.amount.name)
+        refreshOffers()
+    }
+
+    fun storiesAbout(topic: Topic) = library.stories.filter { topic in it.topics }.distinctBy { it.group }.size
 
     internal fun onFix(fix: Fix) {
         if (demo != null) return
@@ -211,12 +230,12 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
 
     private fun offer(o: Option) = Offer(o, stories(o.pattern, o.along), o.vehicle != null)
 
-    private var programmes = LinkedHashMap<Triple<Int, Language, Int>, Programme>()
+    private var programmes = LinkedHashMap<List<Any>, Programme>()
 
     /** What a route has to tell from a point on. */
     fun stories(pattern: Pattern, along: Double = 0.0): List<Slot> {
-        val key = Triple(pattern.id, language, heard.size)
-        val p = programmes.getOrPut(key) { Programme(pattern, library, language, heardLately()) }
+        val key = listOf(pattern.id, language, heard.size, taste)
+        val p = programmes.getOrPut(key) { Programme(pattern, library, language, heardLately(), taste) }
         while (programmes.size > 24) programmes.remove(programmes.keys.first())
         return p.plan(pattern.timeAt(along))
     }
@@ -251,7 +270,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         isDemo = demo != null
         this.vehicle = vehicle
         held = false
-        val r = Ride(pattern, library, language, heardLately())
+        val r = Ride(pattern, library, language, heardLately(), taste)
         active = r
         ride = r.state
         stage = Stage.RIDING

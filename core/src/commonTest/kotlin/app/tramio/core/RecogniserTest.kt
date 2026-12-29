@@ -7,6 +7,7 @@ import app.tramio.core.live.Zbiorkom
 import app.tramio.core.geo.Point
 import app.tramio.core.network.Mode
 import app.tramio.core.network.NetworkFile
+import app.tramio.core.network.Service
 import app.tramio.core.network.Pattern
 import app.tramio.core.recognise.Certainty
 import app.tramio.core.recognise.Guess
@@ -131,6 +132,15 @@ class RecogniserTest {
         assertEquals(listOf(Mode.BUS, Mode.TRAM), found.map { it.mode })
         assertEquals(125, found[0].delaySeconds)
         assertEquals(Call(4, "Fort Wola"), found[0].calls.single())
+    }
+
+    @Test fun theNumberSaysWhatSortOfLineItIs() {
+        val sorts = mapOf(
+            Service.REGULAR to "102 175 262 331 900", Service.FAST to "401 414 500 527 E-1", Service.SUBURBAN to "702 716 755 809",
+            Service.LOCAL to "L-1 L10 L85", Service.NIGHT to "N01 N95",
+        )
+        for ((sort, lines) in sorts) for (line in lines.split(" ")) assertEquals(sort, Service.of(line, Mode.BUS), line)
+        for (line in listOf("1", "13", "76")) assertEquals(Service.TRAM, Service.of(line, Mode.TRAM))
     }
 
     @Test fun askingForVehiclesTellsOnlyThePartOfTown() {

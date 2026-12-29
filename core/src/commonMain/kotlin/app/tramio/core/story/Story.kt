@@ -38,6 +38,37 @@ data class Photo(
     val focus: List<Double> = listOf(0.5, 0.5),
 )
 
+/** What a story is about. A rider can choose among these. */
+@Serializable
+enum class Topic {
+    @SerialName("architecture") ARCHITECTURE,
+    @SerialName("transport") TRANSPORT,
+    @SerialName("history") HISTORY,
+    @SerialName("people") PEOPLE,
+    @SerialName("culture") CULTURE,
+    @SerialName("nature") NATURE,
+    @SerialName("city") CITY,
+}
+
+/** Titles of the Wikipedia articles to go on reading in. Not every subject has one in both languages. */
+@Serializable
+data class Wiki(val pl: String? = null, val en: String? = null)
+
+class Article(val language: Language, val url: String)
+
+/** The article in the rider's language, or else in the other one. */
+fun Wiki.link(language: Language): Article? {
+    fun article(l: Language) = (if (l == Language.PL) pl else en)?.let { Article(l, "https://${l.name.lowercase()}.wikipedia.org/wiki/${escaped(it.replace(' ', '_'))}") }
+    return article(language) ?: article(if (language == Language.PL) Language.EN else Language.PL)
+}
+
+private fun escaped(title: String) = buildString {
+    for (b in title.encodeToByteArray()) {
+        val c = b.toInt().toChar()
+        if (b > 0 && (c.isLetterOrDigit() || c in "-_.~()!*,:;@")) append(c) else append('%').append((b.toInt() and 0xFF).toString(16).uppercase().padStart(2, '0'))
+    }
+}
+
 /** Something worth hearing at a place, on whatever line you happen to pass it. */
 @Serializable
 data class Story(
@@ -55,6 +86,11 @@ data class Story(
     /** 0 to 100. */
     val priority: Int,
     val memorial: Boolean = false,
+    /** One or two, the main one first. */
+    val topics: List<Topic> = emptyList(),
+    /** The strand of the city's past it belongs to, if any: no ride should tell only one of them. */
+    val strand: String? = null,
+    val wiki: Wiki? = null,
     val text: Words,
     val seconds: Seconds,
     /** Points on a street the vehicle has to run along, `[lat, lon]`. */

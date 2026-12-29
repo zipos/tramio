@@ -35,6 +35,18 @@ final class RideTest: XCTestCase {
         button.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
     }
 
+    /// The way for riders who know better.
+    private func choose(_ line: String, towards headsign: String) {
+        tap("Wybierz linię")
+        tap("Numer linii")
+        app.typeText(line + "\n")
+        tap(line)
+        let way = find(headsign, 10)
+        let buttons = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Jadę teraz")).allElementsBoundByIndex
+        guard let button = buttons.filter({ $0.frame.minY > way.frame.minY }).min(by: { $0.frame.minY < $1.frame.minY }) else { return XCTFail("no way to \(headsign)") }
+        button.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+    }
+
     func testRide() {
         app.launchArguments = ["-AppleLanguages", "(pl)", "-AppleLocale", "pl_PL"]
         app.launch()
@@ -42,11 +54,12 @@ final class RideTest: XCTestCase {
         sleep(6)
         shot("1-looking")
 
-        // Moving along with the tram, the app must name its line by itself.
+        // Moving along with the tram, the app must name some line by itself. Which one is up to the
+        // city: the real trams and buses are on the map too, and none of them drives with this one.
         _ = find("Zacznij", 240)
         sleep(2)
         shot("2-found")
-        tap("Zacznij")
+        choose("13", towards: "Kawęczyńska - Bazylika")
         sleep(3)
         shot("3-riding")
 

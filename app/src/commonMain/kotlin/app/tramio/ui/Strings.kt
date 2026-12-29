@@ -1,7 +1,9 @@
 package app.tramio.ui
 
+import app.tramio.core.ride.Amount
 import app.tramio.core.ride.Side
 import app.tramio.core.story.Language
+import app.tramio.core.story.Topic
 
 /** Every word on the screen. Written twice, not translated word for word. */
 class Strings(
@@ -55,8 +57,24 @@ class Strings(
     val endedNone: String,
     val again: String,
     val settings: String,
+    val whatToTell: String,
+    val everything: String,
+    val someTopics: (Int, Int) -> String,
+    val topics: String,
+    val topic: (Topic) -> String,
+    val mixed: String,
+    val howMuch: String,
+    val amount: (Amount) -> String,
+    val silenceAfter: (Amount) -> String,
+    val noneOfYours: String,
+    val wikipedia: String,
+    val wikipediaOther: String,
     val language: String,
     val done: String,
+    val goBack: String,
+    val clear: String,
+    val tram: (String) -> String,
+    val bus: (String) -> String,
     val heard: (Int) -> String,
     val forget: String,
     val voiceNote: (String) -> String,
@@ -134,8 +152,27 @@ private val PL = Strings(
     endedNone = "Tym razem bez opowieści.",
     again = "Gotowe",
     settings = "Ustawienia",
+    whatToTell = "Co opowiadać",
+    everything = "Wszystko, ile się zmieści",
+    someTopics = { n, all -> "$n z $all tematów" },
+    topics = "Tematy",
+    topic = { when (it) {
+        Topic.ARCHITECTURE -> "Architektura"; Topic.TRANSPORT -> "Transport i infrastruktura"; Topic.HISTORY -> "Historia"; Topic.PEOPLE -> "Ludzie"
+        Topic.CULTURE -> "Kultura"; Topic.NATURE -> "Przyroda"; Topic.CITY -> "Życie miasta"
+    } },
+    mixed = "Tramio miesza wątki, żeby żaden rozdział historii miasta nie zagłuszył pozostałych.",
+    howMuch = "Jak często",
+    amount = { when (it) { Amount.FEW -> "Tylko najlepsze"; Amount.SOME -> "Od czasu do czasu"; Amount.MANY -> "Często"; Amount.ALL -> "Ile się zmieści" } },
+    silenceAfter = { when (it) { Amount.FEW -> "Po opowieści około pięciu minut ciszy."; Amount.SOME -> "Po opowieści około dwóch minut ciszy."; Amount.MANY -> "Po opowieści trochę ciszy."; Amount.ALL -> "Po opowieści tylko chwila oddechu." } },
+    noneOfYours = "Na tej trasie nie ma opowieści na wybrane tematy. Zmienisz je w ustawieniach.",
+    wikipedia = "Więcej w Wikipedii",
+    wikipediaOther = "Więcej w Wikipedii (po angielsku)",
     language = "Język",
     done = "Gotowe",
+    goBack = "Wróć",
+    clear = "Wyczyść",
+    tram = { n -> "Tramwaj $n" },
+    bus = { n -> "Autobus $n" },
     heard = { n -> if (n == 0) "Wszystkie opowieści są jeszcze przed Tobą." else "${polish(n, "Znasz jedną opowieść", "Znasz $n opowieści", "Znasz $n opowieści")}. Nowe mają pierwszeństwo." },
     forget = "Zapomnij wysłuchane",
     voiceNote = { v -> "Teksty czyta głos syntetyczny ($v)." },
@@ -205,8 +242,27 @@ private val EN = Strings(
     endedNone = "No stories this time.",
     again = "Done",
     settings = "Settings",
+    whatToTell = "What to tell",
+    everything = "Everything, as much as fits",
+    someTopics = { n, all -> "$n of $all topics" },
+    topics = "Topics",
+    topic = { when (it) {
+        Topic.ARCHITECTURE -> "Architecture"; Topic.TRANSPORT -> "Transport and infrastructure"; Topic.HISTORY -> "History"; Topic.PEOPLE -> "People"
+        Topic.CULTURE -> "Culture"; Topic.NATURE -> "Nature"; Topic.CITY -> "City life"
+    } },
+    mixed = "Tramio mixes its subjects, so that no chapter of the city's past drowns out the others.",
+    howMuch = "How often",
+    amount = { when (it) { Amount.FEW -> "Only the best"; Amount.SOME -> "Now and then"; Amount.MANY -> "Often"; Amount.ALL -> "As many as fit" } },
+    silenceAfter = { when (it) { Amount.FEW -> "About five minutes of silence after a story."; Amount.SOME -> "About two minutes of silence after a story."; Amount.MANY -> "A little silence after a story."; Amount.ALL -> "Just a breath after a story." } },
+    noneOfYours = "Nothing on this route is about the topics you chose. You can change them in the settings.",
+    wikipedia = "More on Wikipedia",
+    wikipediaOther = "More on Wikipedia (in Polish)",
     language = "Language",
     done = "Done",
+    goBack = "Back",
+    clear = "Clear",
+    tram = { n -> "Tram $n" },
+    bus = { n -> "Bus $n" },
     heard = { n -> if (n == 0) "You have not heard any stories yet" else (if (n == 1) "You know one story." else "You know $n stories.") + " New ones come first." },
     forget = "Forget what I have heard",
     voiceNote = { v -> "The stories are read by a synthetic voice ($v)." },

@@ -4,8 +4,11 @@ import app.tramio.core.Fix
 import app.tramio.core.geo.Point
 import app.tramio.core.geo.toLatLon
 import app.tramio.core.network.Pattern
+import app.tramio.core.ride.Amount
+import app.tramio.core.ride.Taste
 import app.tramio.core.recognise.Certainty
 import app.tramio.core.story.Language
+import app.tramio.core.story.Topic
 import app.tramio.model.AppModel
 import app.tramio.model.Stage
 import app.tramio.platform.Answer
@@ -248,6 +251,18 @@ class AppModelTest {
         assertTrue(phone.notes.getValue("heard").isNotEmpty())
         model.forgetHeard()
         assertEquals(first, model.stories(p).map { it.story.id })
+    }
+
+    @Test fun tellsOnlyWhatTheRiderHasChosen() = bench {
+        val p = route("180", "Wilanów")
+        val all = model.stories(p).size
+        model.choose(Taste(setOf(Topic.NATURE), Amount.ALL))
+        val some = model.stories(p)
+        assertTrue(some.isNotEmpty() && some.size < all / 2 && some.all { Topic.NATURE in it.story.topics }, "${some.map { it.story.id }}")
+        model.choose(Taste(amount = Amount.FEW))
+        assertTrue(model.stories(p).size < all / 2)
+        // The next time the app is opened it still knows.
+        assertEquals(Taste(amount = Amount.FEW), AppModel(phone, CoroutineScope(Dispatchers.Default)).taste)
     }
 
     @Test fun speaksTheChosenLanguage() = bench {

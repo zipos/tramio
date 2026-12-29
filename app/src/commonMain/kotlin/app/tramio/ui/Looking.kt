@@ -1,46 +1,33 @@
 package app.tramio.ui
 
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.LinearOutSlowInEasing
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
-import app.tramio.core.live.Vehicle
 import app.tramio.core.recognise.Certainty
 import app.tramio.core.recognise.Option
+import app.tramio.core.story.Topic
 import app.tramio.model.AppModel
 import app.tramio.model.Offer
 import app.tramio.platform.LocationAccess
@@ -55,9 +42,9 @@ fun Welcome(model: AppModel, modifier: Modifier, onLines: () -> Unit) = Column(m
     Spacer(Modifier.height(12.dp))
     Text(t.welcomeBody, Tramio.type.body, Tramio.colors.soft)
     Spacer(Modifier.height(24.dp))
-    BigButton(t.allowLocation, Tramio.colors.me, modifier = Modifier.fillMaxWidth()) { model.phone.askForLocation() }
+    Tramio.look.MainButton(t.allowLocation, Purpose.ALLOW, null, null, Modifier.fillMaxWidth()) { model.phone.askForLocation() }
     Spacer(Modifier.height(10.dp))
-    QuietButton(t.lookAround, Modifier.fillMaxWidth(), onLines)
+    Tramio.look.MainButton(t.lookAround, Purpose.ASIDE, null, null, Modifier.fillMaxWidth(), onLines)
     Spacer(Modifier.height(14.dp))
     Text(t.allowNote, Tramio.type.label, Tramio.colors.soft, Modifier.align(Alignment.CenterHorizontally))
 }
@@ -75,7 +62,7 @@ private fun Searching(model: AppModel, onLines: () -> Unit) = Column(Modifier.ve
     val t = Tramio.text
     val off = model.phone.access.value == LocationAccess.SWITCHED_OFF
     Row(Modifier.padding(horizontal = Side), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
-        Radar(!off)
+        Tramio.look.Searching(!off)
         Column(Modifier.weight(1f)) {
             Text(if (off) t.switchedOff else t.looking, Tramio.type.heading)
             Text(
@@ -89,32 +76,10 @@ private fun Searching(model: AppModel, onLines: () -> Unit) = Column(Modifier.ve
     if (near.isNotEmpty()) {
         Text(t.around, Tramio.type.label, Tramio.colors.soft, Modifier.padding(start = Side, top = 20.dp, bottom = 9.dp))
         Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = Side), Arrangement.spacedBy(8.dp)) {
-            for ((v, _) in near) Nearby(v) { model.ride(v) }
+            for ((v, _) in near) Tramio.look.LineChip(v.line, v.service, v.headsign.orEmpty(), small = false) { model.ride(v) }
         }
     }
-    QuietButton(t.chooseLine, Modifier.fillMaxWidth().padding(start = Side, end = Side, top = 20.dp), onLines)
-}
-
-@Composable
-private fun Nearby(v: Vehicle, onClick: () -> Unit) = Pill(Modifier.press(onClick = onClick), padding = androidx.compose.foundation.layout.PaddingValues(start = 6.dp, end = 13.dp, top = 6.dp, bottom = 6.dp)) {
-    Badge(v.line, v.mode, size = BadgeSize.NORMAL)
-    Text(v.headsign.orEmpty(), Tramio.type.label, lines = 1)
-}
-
-/** Rings that go out and come back with nothing: looking, without a spinner. */
-@Composable
-private fun Radar(on: Boolean) {
-    val c = Tramio.colors.me
-    val phase by rememberInfiniteTransition().animateFloat(0f, 1f, infiniteRepeatable(tween(2400, easing = LinearOutSlowInEasing)))
-    Box(Modifier.size(52.dp), Alignment.Center) {
-        if (on) Canvas(Modifier.fillMaxSize()) {
-            for (i in 0..1) {
-                val p = (phase + i * 0.5f) % 1f
-                drawCircle(c.copy(alpha = 0.32f * (1 - p)), size.minDimension / 2 * (0.3f + 0.7f * p))
-            }
-        }
-        Canvas(Modifier.size(17.dp)) { drawCircle(Color.White); drawCircle(if (on) c else Color(0xFFB0B0B8), size.minDimension / 2 * 0.76f) }
-    }
+    Tramio.look.MainButton(t.chooseLine, Purpose.ASIDE, null, null, Modifier.fillMaxWidth().padding(start = Side, end = Side, top = 20.dp), onLines)
 }
 
 @Composable
@@ -126,7 +91,7 @@ private fun Found(model: AppModel, offer: Offer, onLines: () -> Unit) = Column(M
     // Read aloud by a screen reader as soon as the line is known.
     Text(how, Tramio.type.label, c.soft, Modifier.padding(horizontal = Side).semantics { liveRegion = LiveRegionMode.Polite; contentDescription = "$how ${p.line}, ${p.headsign}" })
     Row(Modifier.padding(start = Side, end = Side, top = 10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
-        Badge(p.line, p.mode, size = BadgeSize.LARGE)
+        Badge(p.line, p.service, size = BadgeSize.LARGE)
         Column(Modifier.weight(1f)) {
             Text(p.headsign, Tramio.type.heading, lines = 1)
             Text(details(offer), Tramio.type.label, c.soft, lines = 1)
@@ -137,27 +102,18 @@ private fun Found(model: AppModel, offer: Offer, onLines: () -> Unit) = Column(M
     ) {
         // Only real photos: a row of empty tiles promises nothing.
         val photos = offer.stories.filter { it.story.photo != null }.take(if (LocalDensity.current.fontScale > 1.3f) 2 else 4)
-        if (photos.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy((-14).dp)) {
-            photos.forEachIndexed { i, s ->
-                Box(Modifier.rotate(if (i % 2 == 0) -3f else 3f).shadow(6.dp, Smooth(15.dp)).then(Modifier.clip(Smooth(15.dp)))) {
-                    androidx.compose.foundation.layout.Box(Modifier.clip(Smooth(15.dp))) { Thumb(s.story.photo, c.of(p.mode), 58.dp) }
-                }
-            }
-        }
+        if (photos.isNotEmpty()) Tramio.look.Photos(photos.map { it.story.photo }, p.service, 58.dp)
         Column(Modifier.weight(1f)) {
             Text(t.stories(offer.stories.size), Tramio.type.strong)
             Text(offer.stories.take(3).joinToString(", ") { it.story.name[model.language] }, Tramio.type.label, c.soft, lines = 2)
         }
-    } else Text(t.noStoriesBody, Tramio.type.body, c.soft, Modifier.padding(start = Side, end = Side, top = 16.dp))
-    BigButton(t.start, c.of(p.mode), if (c.dark) Color(0xFF141418) else Color.White, Icons.Play, Modifier.fillMaxWidth().padding(start = Side, end = Side, top = 22.dp)) { model.begin(offer) }
+    } else Text(if (model.taste.topics.size < Topic.entries.size) t.noneOfYours else t.noStoriesBody, Tramio.type.body, c.soft, Modifier.padding(start = Side, end = Side, top = 16.dp))
+    Tramio.look.MainButton(t.start, Purpose.GO, p.service, Tramio.icons.play, Modifier.fillMaxWidth().padding(start = Side, end = Side, top = 22.dp)) { model.begin(offer) }
     // All in sight: whoever is on another line must not have to find out that a row scrolls.
     FlowRow(Modifier.fillMaxWidth().padding(start = Side, end = Side, top = 14.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
         Text(t.notThis, Tramio.type.label, c.soft, Modifier.padding(end = 2.dp))
-        for (o in model.offers.drop(1).take(3)) Pill(Modifier.press { model.begin(o) }, padding = androidx.compose.foundation.layout.PaddingValues(start = 5.dp, end = 12.dp, top = 5.dp, bottom = 5.dp)) {
-            Badge(o.pattern.line, o.pattern.mode, size = BadgeSize.SMALL)
-            Text(o.pattern.headsign, Tramio.type.label, lines = 1)
-        }
-        Pill(Modifier.press(onClick = onLines)) { Text(t.chooseLine, Tramio.type.label) }
+        for (o in model.offers.drop(1).take(3)) Tramio.look.LineChip(o.pattern.line, o.pattern.service, o.pattern.headsign, small = true) { model.begin(o) }
+        Tramio.look.TextChip(t.chooseLine, onLines)
     }
 }
 

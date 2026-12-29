@@ -1,7 +1,5 @@
 package app.tramio.ui
 
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
@@ -15,117 +13,92 @@ import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import app.tramio.core.network.Mode
+import app.tramio.core.network.Service
 import app.tramio.core.story.Language
-import app.tramio.res.Res
-import app.tramio.res.display_bold
-import app.tramio.res.display_semibold
-import app.tramio.res.inter_medium
-import app.tramio.res.inter_regular
-import app.tramio.res.inter_semibold
 import kotlin.math.min
-import org.jetbrains.compose.resources.Font
 
 class Palette(
     val dark: Boolean,
-    /** The sheet and everything floating over the map. */
+    /** The sheet, and what floats over the map. */
     val sheet: Color,
-    /** A group or a control lying on the sheet. */
+    /** The ground of a whole screen, and the cards on it. */
+    val page: Color,
+    val card: Color,
+    /** A control lying on the sheet. */
     val fill: Color,
-    val hairline: Color,
     val ink: Color,
     val soft: Color,
     val faint: Color,
-    val tram: Color,
-    val bus: Color,
     val me: Color,
-    val warn: Color,
+    /** A few words on a photo. */
+    val tag: Color,
+    val onTag: Color,
 ) {
-    /** The colour of a vehicle, and of a ride on it. */
-    fun of(mode: Mode) = if (mode == Mode.TRAM) tram else bus
+    fun of(service: Service) = (if (dark) NightSigns else DaySigns).getValue(service)
 }
 
-private val Light = Palette(
-    dark = false,
-    sheet = Color(0xFFFCFCFD),
-    fill = Color(0xFFF0F0F4),
-    hairline = Color(0x14000000),
-    ink = Color(0xFF101014),
-    soft = Color(0xFF66666F),
-    faint = Color(0xFFA0A0AA),
-    tram = Color(0xFFDB2B39),
-    bus = Color(0xFF6B3FD4),
-    me = Color(0xFF0A7AFF),
-    warn = Color(0xFFB45309),
+/** The colour of a line, on its vehicles and on a ride with it. */
+class Livery(
+    /** A plate with the number, and what is written on it. */
+    val sign: Color,
+    val on: Color = Color.White,
+    /** Letters and thin lines on the sheet. */
+    val ink: Color = sign,
 )
 
-private val Dark = Palette(
-    dark = true,
-    sheet = Color(0xFF1B1C20),
-    fill = Color(0xFF2A2B31),
-    hairline = Color(0x1FFFFFFF),
-    ink = Color(0xFFF5F5F7),
-    soft = Color(0xFFA3A3AD),
-    faint = Color(0xFF6D6D77),
-    tram = Color(0xFFFF5A5F),
-    bus = Color(0xFF9B7BFF),
-    me = Color(0xFF3B95FF),
-    warn = Color(0xFFFBBF60),
+/** The city's own colours, as in its timetable data. */
+private val DaySigns = mapOf(
+    Service.TRAM to Livery(Color(0xFFB60000)), Service.FAST to Livery(Color(0xFFB60000)), Service.REGULAR to Livery(Color(0xFF880077)),
+    Service.SUBURBAN to Livery(Color(0xFF006800)), Service.LOCAL to Livery(Color(0xFF000088)), Service.NIGHT to Livery(Color(0xFF000000)),
 )
 
-class Type(text: FontFamily, display: FontFamily) {
-    private fun style(family: FontFamily, weight: FontWeight, size: Int, line: Int, tracking: Double) = TextStyle(
-        fontFamily = family, fontWeight = weight, fontSize = size.sp, lineHeight = line.sp, letterSpacing = tracking.sp,
-        lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
-    )
-    val large = style(display, FontWeight.Bold, 34, 40, -0.6)
-    val title = style(display, FontWeight.Bold, 26, 31, -0.4)
-    val heading = style(display, FontWeight.SemiBold, 20, 25, -0.2)
-    val strong = style(text, FontWeight.SemiBold, 16, 22, -0.2)
-    val body = style(text, FontWeight.Normal, 16, 24, -0.15)
-    val reading = style(text, FontWeight.Normal, 18, 28, -0.2)
-    val label = style(text, FontWeight.Medium, 14, 19, -0.05)
-    val small = style(text, FontWeight.Medium, 12, 16, 0.0)
-}
+/** The same ones in the dark theme: as bright as white letters allow, and brighter where they are the letters. */
+private val NightSigns = mapOf(
+    Service.TRAM to Livery(Color(0xFFD22F26), ink = Color(0xFFFF8374)), Service.FAST to Livery(Color(0xFFD22F26), ink = Color(0xFFFF8374)),
+    Service.REGULAR to Livery(Color(0xFFAE3A9A), ink = Color(0xFFEB85D6)), Service.SUBURBAN to Livery(Color(0xFF1D811A), ink = Color(0xFF6CCB65)),
+    Service.LOCAL to Livery(Color(0xFF3D62D6), ink = Color(0xFF8EB2FF)), Service.NIGHT to Livery(Color(0xFFF1F1F4), Color(0xFF101014)),
+)
 
-private val LocalPalette = staticCompositionLocalOf { Light }
+class Type(
+    val large: TextStyle,
+    val title: TextStyle,
+    val heading: TextStyle,
+    val strong: TextStyle,
+    val body: TextStyle,
+    /** The text of a story: longer, and read in a moving bus. */
+    val reading: TextStyle,
+    val label: TextStyle,
+    val small: TextStyle,
+)
+
+private val LocalPalette = staticCompositionLocalOf<Palette> { error("no theme") }
 private val LocalType = staticCompositionLocalOf<Type> { error("no theme") }
 private val LocalStrings = staticCompositionLocalOf { strings(Language.PL) }
+private val LocalLook = staticCompositionLocalOf<Look> { AppleLook }
 private val LocalLanguage = staticCompositionLocalOf { Language.PL }
 
 object Tramio {
     val colors: Palette @Composable @ReadOnlyComposable get() = LocalPalette.current
     val type: Type @Composable @ReadOnlyComposable get() = LocalType.current
     val text: Strings @Composable @ReadOnlyComposable get() = LocalStrings.current
+    val look: Look @Composable @ReadOnlyComposable get() = LocalLook.current
+    val icons: IconSet @Composable @ReadOnlyComposable get() = LocalLook.current.icons
     val language: Language @Composable @ReadOnlyComposable get() = LocalLanguage.current
 }
 
 @Composable
-fun TramioTheme(language: Language, dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
-    val text = FontFamily(
-        Font(Res.font.inter_regular, FontWeight.Normal),
-        Font(Res.font.inter_medium, FontWeight.Medium),
-        Font(Res.font.inter_semibold, FontWeight.SemiBold),
-    )
-    val display = FontFamily(Font(Res.font.display_semibold, FontWeight.SemiBold), Font(Res.font.display_bold, FontWeight.Bold))
-    CompositionLocalProvider(
-        LocalPalette provides if (dark) Dark else Light,
-        LocalType provides Type(text, display),
-        LocalStrings provides strings(language),
-        LocalLanguage provides language,
-        content = content,
-    )
-}
+fun TramioTheme(language: Language, look: Look, dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) =
+    CompositionLocalProvider(LocalLook provides look, LocalStrings provides strings(language), LocalLanguage provides language) { look.Theme(dark, content) }
+
+/** For a [Look] to hand out its colours and letters. */
+@Composable
+internal fun Furnish(palette: Palette, type: Type, content: @Composable () -> Unit) =
+    CompositionLocalProvider(LocalPalette provides palette, LocalType provides type, content = content)
 
 @Composable
 fun Text(
@@ -167,9 +140,4 @@ class Smooth(private val top: Dp, private val bottom: Dp = top) : Shape {
         const val REACH = 1.28f
         const val PULL = 0.32f
     }
-}
-
-object Motion {
-    fun <T> settle() = spring<T>(dampingRatio = 0.86f, stiffness = 380f)
-    fun <T> gentle() = spring<T>(dampingRatio = 1f, stiffness = Spring.StiffnessLow)
 }

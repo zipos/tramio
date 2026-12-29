@@ -4,11 +4,16 @@ import app.tramio.core.Sample.library
 import app.tramio.core.Sample.story
 import app.tramio.core.geo.Point
 import app.tramio.core.network.Mode
+import app.tramio.core.ride.Amount
 import app.tramio.core.ride.Programme
 import app.tramio.core.ride.Side
 import app.tramio.core.ride.Slot
+import app.tramio.core.ride.Taste
 import app.tramio.core.story.Language
 import app.tramio.core.story.Story
+import app.tramio.core.story.Topic
+import app.tramio.core.story.Wiki
+import app.tramio.core.story.link
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -61,7 +66,7 @@ class ProgrammeTest {
 
     private fun valid(slots: List<Slot>) {
         for (s in slots) assertTrue(s.start >= s.cue.earliest - 1 && s.start <= s.cue.latest + 1, "${s.story.id} at ${s.start}, window ${s.cue.earliest}..${s.cue.latest}")
-        for ((a, b) in slots.zipWithNext()) assertTrue(b.start >= a.end + Programme.SILENCE - 1, "${b.story.id} cuts into ${a.story.id}")
+        for ((a, b) in slots.zipWithNext()) assertTrue(b.start >= a.end + 7 - 1, "${b.story.id} cuts into ${a.story.id}")
         assertEquals(slots.size, slots.map { it.story.group }.toSet().size)
     }
 
@@ -83,7 +88,7 @@ class ProgrammeTest {
                 for ((i, c) in cues.withIndex()) if (mask shr i and 1 == 1) {
                     t = maxOf(t, c.earliest)
                     if (t > c.latest) { fits = false; break }
-                    t += c.seconds + Programme.SILENCE + 1
+                    t += c.seconds + 7 + 1
                     worth += 10 + c.story.priority
                 }
                 if (fits) best = maxOf(best, worth)
@@ -104,5 +109,48 @@ class ProgrammeTest {
         }
         val first = assertNotNull(p.plan().firstOrNull())
         assertTrue(p.plan(done = setOf(first.story.group)).none { it.story.id == first.story.id })
+    }
+
+    private fun tasteful(taste: Taste, vararg s: Story) = Programme(Sample.east, library(*s), Language.PL, taste = taste)
+
+    @Test fun onlyChosenTopicsAreTold() {
+        val stories = arrayOf(
+            story("tower", 1000.0, 30.0, topics = listOf(Topic.ARCHITECTURE)),
+            story("battle", 2000.0, 30.0, topics = listOf(Topic.HISTORY)),
+            story("station", 3000.0, 30.0, topics = listOf(Topic.TRANSPORT, Topic.ARCHITECTURE)),
+            story("untold", 4000.0, 30.0),
+        )
+        assertEquals(listOf("tower", "station", "untold"), tasteful(Taste(setOf(Topic.ARCHITECTURE)), *stories).cues.map { it.story.id })
+        assertEquals(4, tasteful(Taste(), *stories).cues.size)
+    }
+
+    @Test fun whoWantsFewerStoriesHearsTheBest() {
+        val stories = (1..9).map { story("s$it", it * 500.0, 30.0, priority = if (it == 5) 90 else 40) }.toTypedArray()
+        val told = Amount.entries.associateWith { a -> tasteful(Taste(amount = a), *stories).plan() }
+        for ((a, b) in Amount.entries.zipWithNext()) assertTrue(told.getValue(a).size <= told.getValue(b).size, "$a tells more than $b")
+        assertTrue(told.getValue(Amount.FEW).size < told.getValue(Amount.ALL).size)
+        for ((amount, slots) in told) {
+            assertTrue(slots.any { it.story.id == "s5" }, "$amount leaves out the best one")
+            for ((a, b) in slots.zipWithNext()) assertTrue(b.start >= a.end + amount.silence - 1, "$amount: ${b.story.id} comes too soon")
+        }
+    }
+
+    /** Pairs of places side by side, so that only one of each pair can be told. */
+    @Test fun noChapterOfThePastDrownsOutTheOthers() {
+        val pairs = (1..5).flatMap { listOf(story("war$it", it * 900.0, 30.0, seconds = 80.0, priority = 80 - it, strand = if (it % 2 == 0) "occupation" else "uprising-1944"), story("other$it", it * 900.0, 30.0, seconds = 80.0, priority = 60, topics = listOf(Topic.CITY))) }
+        val told = plan(*pairs.toTypedArray()).plan().map { it.story.id }
+        assertEquals(5, told.size)
+        assertTrue("war1" in told, "the best of them is still told: $told")
+        assertTrue(told.count { it.startsWith("war") } in 1..3 && told.count { it.startsWith("other") } >= 2, "$told")
+        // With nothing else on the road, all of them are told.
+        assertEquals(5, plan(*pairs.filter { it.strand != null }.toTypedArray()).plan().size)
+    }
+
+    @Test fun articlesOpenInTheLanguageOfTheRiderIfThereIsOne() {
+        val both = Wiki("Łazienki Królewskie", "Łazienki Park")
+        assertEquals("https://pl.wikipedia.org/wiki/%C5%81azienki_Kr%C3%B3lewskie", both.link(Language.PL)?.url)
+        assertEquals("https://en.wikipedia.org/wiki/%C5%81azienki_Park", both.link(Language.EN)?.url)
+        assertEquals(Language.PL, Wiki(pl = "Jamnik (blok)").link(Language.EN)?.language)
+        assertNull(Wiki().link(Language.PL))
     }
 }

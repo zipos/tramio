@@ -40,7 +40,7 @@ import app.tramio.core.geo.Point
 import app.tramio.core.geo.toLatLon
 import app.tramio.core.geo.toPoint
 import app.tramio.core.live.Vehicle
-import app.tramio.core.network.Mode
+import app.tramio.core.network.Service
 import app.tramio.core.network.Pattern
 import app.tramio.core.story.Story
 import app.tramio.platform.Phone
@@ -104,7 +104,7 @@ fun CityMap(phone: Phone, scene: Scene, view: View, follow: Boolean, insets: Pad
         Box(modifier.fillMaxSize().background(if (dark) Color(0xFF17191E) else Color(0xFFF4F2EC)))
         return
     }
-    val line = scene.route?.let { Tramio.colors.of(it.mode) } ?: Color.Transparent
+    val line = scene.route?.let { Tramio.colors.of(it.service).sign } ?: Color.Transparent
     val map = rememberMapState(
         baseStyle = BaseStyle.Json(json),
         initialCameraPosition = CameraPosition(view.at.toPosition(), view.zoom, view.bearing, view.pitch),
@@ -180,9 +180,9 @@ internal fun Pins(scene: Scene, onStory: ((Story) -> Unit)?, bearing: Double, pl
     val c = Tramio.colors
     for (v in scene.vehicles) key(v.id) {
         val at = gliding(v.at)
-        Box(place(at)) { VehiclePin(v.line, v.mode, v.id == scene.mine) }
+        Box(place(at)) { VehiclePin(v.line, v.service, v.id == scene.mine) }
     }
-    val tint = c.of(scene.route?.mode ?: Mode.BUS)
+    val tint = c.of(scene.route?.service ?: Service.REGULAR).sign
     for (s in scene.stories) key(s.id) {
         val at = remember(s) { LatLon(s.place.lat, s.place.lon).toPoint() }
         val current = s.id == scene.current?.id
@@ -202,21 +202,23 @@ private fun gliding(at: Point, millis: Int = 1800): Point {
 }
 
 @Composable
-private fun VehiclePin(line: String, mode: Mode, mine: Boolean) {
+private fun VehiclePin(line: String, service: Service, mine: Boolean) {
     val c = Tramio.colors
     Box(
         Modifier.shadow(if (mine) 10.dp else 3.dp, CircleShape).background(c.sheet, CircleShape).padding(if (mine) 2.5.dp else 1.5.dp)
-            .background(c.of(mode), CircleShape).padding(horizontal = if (mine) 10.dp else 7.dp, vertical = if (mine) 5.dp else 2.5.dp),
-    ) { Text(line, if (mine) Tramio.type.strong else Tramio.type.small, Color.White, lines = 1) }
+            .background(c.of(service).sign, CircleShape).padding(horizontal = if (mine) 10.dp else 7.dp, vertical = if (mine) 5.dp else 2.5.dp),
+    ) { Text(line, if (mine) Tramio.type.strong else Tramio.type.small, c.of(service).on, lines = 1) }
 }
 
 @Composable
 private fun StoryPin(story: Story, tint: Color, current: Boolean, onClick: (() -> Unit)?) {
     val size: Dp = if (current) 58.dp else 34.dp
+    val shape = Tramio.look.pin(current)
+    // The shadow of a circle whatever the shape: that of a scalloped edge is slow to draw, every frame anew.
     Box(
         (if (onClick != null) Modifier.press(story.name[Tramio.language], onClick = onClick) else Modifier).shadow(if (current) 14.dp else 5.dp, CircleShape)
-            .background(if (current) tint else Tramio.colors.sheet, CircleShape).padding(if (current) 3.5.dp else 2.5.dp),
-    ) { Picture(story.photo, tint, Modifier.size(size - 6.dp).clip(CircleShape)) }
+            .background(if (current) tint else Tramio.colors.sheet, shape).padding(if (current) 3.5.dp else 2.5.dp),
+    ) { Picture(story.photo, tint, Modifier.size(size - 6.dp).clip(shape)) }
 }
 
 @Composable

@@ -5,6 +5,7 @@ import app.tramio.core.geo.Point
 import app.tramio.core.geo.toLatLon
 import app.tramio.core.geo.toPoint
 import app.tramio.core.network.Mode
+import app.tramio.core.network.Service
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlin.math.ceil
@@ -28,7 +29,9 @@ data class Vehicle(
     val calls: List<Call>,
     /** The number painted on the vehicle. */
     val number: String,
-)
+) {
+    val service get() = Service.of(line, mode)
+}
 
 /**
  * Reads `positions/{bbox}` of the zbiorkom.live open API. Its licence asks for "Data: zbiorkom.live"

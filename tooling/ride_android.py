@@ -119,9 +119,17 @@ def tap(pattern: str, timeout: float = 20, optional: bool = False) -> bool:
             screenshot(f"missing-{re.sub(r'[^a-z0-9]+', '-', pattern.lower())[:40]}")
             check(False, f"could not find {pattern!r} on the screen")
         return False
+    press(node)
+    return True
+
+
+def press(node: dict) -> None:
     x1, y1, x2, y2 = map(int, re.findall(r"\d+", node["bounds"]))
     adb("shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
-    return True
+
+
+def top(node: dict) -> int:
+    return int(re.findall(r"\d+", node["bounds"])[1])
 
 
 def tap_until_gone(pattern: str, timeout: float = 20, optional: bool = False) -> None:
@@ -214,7 +222,11 @@ def begin(vehicle: Vehicle) -> None:
     if check(find("Start", 200) is not None, "the app finds a line by itself, without a network"):
         time.sleep(1)
         screenshot("3-found")
-        texts = [n["text"] for n in nodes() if n["text"]]
+        # What is offered, without the numbers of the vehicles on the map above it.
+        screen = [n for n in nodes() if n["text"]]
+        sheet = min((top(n) for n in screen if re.fullmatch("You seem to be on|You are on", n["text"])), default=0)
+        offered = [n for n in screen if top(n) >= sheet]
+        texts = [n["text"] for n in offered]
         say(f"it offers {texts[:14]}")
         # Several lines share this road, and without live data only the timetable can say which one
         # came. This bus is not in it, so another line may look likelier.
@@ -222,7 +234,7 @@ def begin(vehicle: Vehicle) -> None:
         if best == "716":
             tap("Start")
         elif "716" in texts:
-            tap("716")
+            press(next(n for n in offered if n["text"] == "716"))
         else:
             choose()
     tap_until_gone("com.android.permissioncontroller:id/permission_allow_button", 15, optional=True)
@@ -242,16 +254,13 @@ def choose() -> None:
     time.sleep(1)
     texts = [n for n in nodes() if n.get("text") == "716" and n.get("class") != "android.widget.EditText"]
     check(bool(texts), "716 is in the list")
-    x1, y1, x2, y2 = map(int, re.findall(r"\d+", texts[-1]["bounds"]))
-    adb("shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
+    press(texts[-1])
     time.sleep(2)
     screenshot("3-directions")
     for card in [n for n in nodes() if "Piast" in n.get("text", "")]:
-        y = int(re.findall(r"\d+", card["bounds"])[1])
-        button = next((n for n in nodes() if n.get("text") == RIDE_NOW and int(re.findall(r"\d+", n["bounds"])[1]) > y), None)
+        button = next((n for n in nodes() if n.get("text") == RIDE_NOW and top(n) > top(card)), None)
         if button:
-            x1, y1, x2, y2 = map(int, re.findall(r"\d+", button["bounds"]))
-            adb("shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
+            press(button)
             return
     check(False, "the direction to Piastow can be picked")
 
@@ -292,7 +301,8 @@ def ride(vehicle: Vehicle) -> None:
             screenshot("4-story")
             adb("shell", "input", "swipe", "540", "1760", "540", "500", "300")
             time.sleep(2)
-            check(find("Coming up", 5) is not None, "the sheet pulls up to the text and what comes next")
+            # The handle now offers to put it away. What comes next is further down, under the photo.
+            check(find("Show less", 5) is not None, "the sheet pulls up to the text")
             screenshot("5-text")
             adb("shell", "input", "swipe", "540", "400", "540", "2200", "250")
             time.sleep(2)
@@ -384,13 +394,16 @@ def stop_if_crashed() -> None:
 
 
 def offline() -> bool:
-    """Without the city's live data: there is no such bus on the street today. Just after it
-    has started, a phone may ignore this, so it is asked until it has no network."""
-    for _ in range(20):
+    """Without the city's live data: there is no such bus on the street today. Just after it has
+    started, a phone may ignore this or connect once more, so it has to stay away for a while.
+    (Not in airplane mode: a call has to come in later.)"""
+    quiet = 0
+    for _ in range(40):
         adb("shell", "svc", "wifi", "disable")
         adb("shell", "svc", "data", "disable")
         time.sleep(2)
-        if "Active default network: none" in adb("shell", "dumpsys", "connectivity", timeout=40):
+        quiet = quiet + 1 if "Active default network: none" in adb("shell", "dumpsys", "connectivity", timeout=40) else 0
+        if quiet == 5:
             return True
     return False
 

@@ -8,6 +8,9 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.expressiveLightColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -32,13 +35,18 @@ import app.tramio.core.Fix
 import app.tramio.core.geo.Point
 import app.tramio.core.geo.toLatLon
 import app.tramio.core.network.Pattern
+import app.tramio.core.ride.Amount
+import app.tramio.core.ride.Taste
 import app.tramio.core.story.Language
+import app.tramio.core.story.Topic
 import app.tramio.model.AppModel
 import app.tramio.model.Stage
 import app.tramio.platform.Answer
 import app.tramio.platform.LocationAccess
+import app.tramio.ui.AppleLook
 import app.tramio.ui.LocalMapStandIn
 import app.tramio.ui.MapStandIn
+import app.tramio.ui.MaterialLook
 import app.tramio.ui.Root
 import app.tramio.ui.RouteLayers
 import app.tramio.ui.Scene
@@ -46,6 +54,10 @@ import app.tramio.ui.Tramio
 import app.tramio.ui.View
 import app.tramio.ui.mapStyle
 import app.tramio.ui.toPosition
+import com.materialkolor.dynamiccolor.ColorSpec
+import com.materialkolor.hct.Hct
+import com.materialkolor.scheme.SchemeTonalSpot
+import com.materialkolor.scheme.SchemeVibrant
 import java.io.File
 import kotlin.coroutines.ContinuationInterceptor
 import kotlin.math.PI
@@ -55,6 +67,7 @@ import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.math.tan
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
@@ -143,7 +156,7 @@ private val shots = listOf(
     Shot("small-many", small = true) { model.load(); drive(route("716", "Piastów"), 40.0, 45, live = false) },
     Shot("riding") { ride("716", "Piastów", 150) },
     Shot("riding-dark", dark = true) { ride("13", "Kawęczyńska", 420) },
-    Shot("riding-mini", press = { drag(720f, 880f) }) { ride("716", "Piastów", 150) },
+    Shot("riding-mini", press = { drag(560f, 880f) }) { ride("716", "Piastów", 150) },
     Shot("riding-tall", press = { drag(720f, 160f) }) { ride("716", "Piastów", 150) },
     Shot("riding-tall-scrolled", press = { drag(720f, 160f); drag(700f, 500f) }) { ride("180", "Wilanów", 700) },
     Shot("riding-tall-back", press = { drag(720f, 160f); drag(700f, 300f); tap(206f, 18f) }) { ride("180", "Wilanów", 700) },
@@ -162,6 +175,33 @@ private val shots = listOf(
     Shot("lines", press = { tap(206f, 880f) }) { model.load(); model.onScreen(true); model.tick() },
     Shot("directions", press = { tap(206f, 880f); tap(140f, 300f) }) { model.load(); model.onScreen(true); model.tick() },
     Shot("settings", press = { tap(376f, 40f) }) { model.load(); model.onScreen(true); model.tick() },
+    Shot("topics", press = { tap(376f, 40f); tap(200f, 140f) }) { model.load(); model.onScreen(true); model.tick(); model.choose(Taste(Topic.entries.toSet() - Topic.HISTORY - Topic.PEOPLE, Amount.MANY)) },
+    Shot("sources", press = { tap(376f, 40f); tap(200f, 466f) }) { model.load(); model.onScreen(true); model.tick() },
+)
+
+/** Android's schemes for a few wallpapers, made the way the phone makes them. */
+private fun wallpaper(seed: Long, vivid: Boolean = false) = MaterialLook { dark ->
+    remember(dark) {
+        val from = listOf(Hct.fromInt(seed.toInt()))
+        val s = if (vivid) SchemeVibrant(from, dark, 0.0, ColorSpec.SpecVersion.SPEC_2025) else SchemeTonalSpot(from, dark, 0.0, ColorSpec.SpecVersion.SPEC_2025)
+        (if (dark) darkColorScheme() else lightColorScheme()).copy(
+            primary = Color(s.primary), onPrimary = Color(s.onPrimary), primaryContainer = Color(s.primaryContainer), onPrimaryContainer = Color(s.onPrimaryContainer),
+            secondary = Color(s.secondary), onSecondary = Color(s.onSecondary), secondaryContainer = Color(s.secondaryContainer), onSecondaryContainer = Color(s.onSecondaryContainer),
+            tertiary = Color(s.tertiary), onTertiary = Color(s.onTertiary), tertiaryContainer = Color(s.tertiaryContainer), onTertiaryContainer = Color(s.onTertiaryContainer),
+            background = Color(s.background), onBackground = Color(s.onBackground), surface = Color(s.surface), onSurface = Color(s.onSurface), surfaceVariant = Color(s.surfaceVariant), onSurfaceVariant = Color(s.onSurfaceVariant),
+            error = Color(s.error), onError = Color(s.onError), errorContainer = Color(s.errorContainer), onErrorContainer = Color(s.onErrorContainer), outline = Color(s.outline), outlineVariant = Color(s.outlineVariant),
+            surfaceDim = Color(s.surfaceDim), surfaceBright = Color(s.surfaceBright), surfaceContainerLowest = Color(s.surfaceContainerLowest), surfaceContainerLow = Color(s.surfaceContainerLow),
+            surfaceContainer = Color(s.surfaceContainer), surfaceContainerHigh = Color(s.surfaceContainerHigh), surfaceContainerHighest = Color(s.surfaceContainerHighest),
+        )
+    }
+}
+
+private val looks = mapOf(
+    "apple" to AppleLook,
+    "android" to wallpaper(0xFF3A6EA5),
+    "android-forest" to wallpaper(0xFF4E7A3A),
+    "android-sunset" to wallpaper(0xFFD9622B, vivid = true),
+    "android-old" to MaterialLook { dark -> if (dark) darkColorScheme() else expressiveLightColorScheme() },
 )
 
 private suspend fun Stage3.ride(line: String, headsign: String, seconds: Int, quiet: Boolean = false) {
@@ -176,6 +216,7 @@ private suspend fun Stage3.ride(line: String, headsign: String, seconds: Int, qu
 fun main(args: Array<String>): Unit = runBlocking(MainUIDispatcher) {
     val out = File(args.getOrElse(0) { "build/preview" }).also { it.mkdirs() }
     val filter = args.getOrNull(1)?.let(::Regex)
+    val look = looks.getValue(args.getOrElse(2) { "apple" })
     val content = File("build/content")
     val maps = createMapRuntime { mainDispatcher = coroutineContext[ContinuationInterceptor] as CoroutineDispatcher }
     for (shot in shots.filter { filter == null || filter.containsMatchIn(it.name) }) {
@@ -184,7 +225,7 @@ fun main(args: Array<String>): Unit = runBlocking(MainUIDispatcher) {
         shot.setUp(bench)
         val still = Still(phone, maps)
         bench.scene = ImageComposeScene(((if (shot.small) 360 else WIDTH) * DENSITY).roundToInt(), ((if (shot.small) 640 else HEIGHT) * DENSITY).roundToInt(), Density(DENSITY, shot.font), coroutineContext) {
-            CompositionLocalProvider(LocalMapStandIn provides still) { Root(bench.model, shot.dark) }
+            CompositionLocalProvider(LocalMapStandIn provides still) { Root(bench.model, look, shot.dark) }
         }
         bench.settle()
         shot.press(bench)
@@ -212,20 +253,27 @@ private class Still(private val phone: LaptopPhone, private val maps: MapRuntime
         val shift = (insets.calculateTopPadding() - insets.calculateBottomPadding()).value / 2
         val tall = maxHeight.value + 2 * abs(shift)
         val dark = Tramio.colors.dark
-        val line = scene.route?.let { Tramio.colors.of(it.mode) } ?: Color.Transparent
+        val line = scene.route?.let { Tramio.colors.of(it.service).sign } ?: Color.Transparent
         var image by remember { mutableStateOf(kept?.second) }
         val density = LocalDensity.current
         val key = listOf(view, tall.roundToInt(), scene.route?.id, dark)
         LaunchedEffect(key) {
             drawing = true
             delay(120)
-            val shooter = maps.createSnapshotter(BaseStyle.Json(mapStyle(phone, dark))) { RouteLayers(scene, line, dark) }
-            image = shooter.capture(DpSize(maxWidth, tall.dp)) {
-                this.density = density
-                cameraPosition = CameraPosition(view.at.toPosition(), view.zoom, view.bearing, view.pitch)
+            // The map engine gives up now and then when several of these run side by side.
+            for (attempt in 1..4) {
+                val shooter = maps.createSnapshotter(BaseStyle.Json(mapStyle(phone, dark))) { RouteLayers(scene, line, dark) }
+                val taken = try {
+                    shooter.capture(DpSize(maxWidth, tall.dp)) {
+                        this.density = density
+                        cameraPosition = CameraPosition(view.at.toPosition(), view.zoom, view.bearing, view.pitch)
+                    }
+                } catch (e: CancellationException) { throw e } catch (e: Exception) { println("map, attempt $attempt: $e"); null }
+                shooter.close()
+                shooter.awaitClosed()
+                if (taken != null) { image = taken; break }
+                delay(300)
             }
-            shooter.close()
-            shooter.awaitClosed()
             drawing = false
         }
         val top = if (shift < 0) 2 * shift else 0f

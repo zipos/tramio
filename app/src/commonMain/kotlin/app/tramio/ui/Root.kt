@@ -8,6 +8,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -26,6 +27,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -57,11 +59,8 @@ import kotlinx.coroutines.launch
 private enum class Page { NONE, LINES, SETTINGS }
 
 @Composable
-fun Root(model: AppModel, dark: Boolean? = null) {
-    val content: @Composable () -> Unit = {
-        androidx.compose.runtime.CompositionLocalProvider(LocalPictures provides remember(model) { Pictures(model.phone::content) }) { Screen(model) }
-    }
-    if (dark == null) TramioTheme(model.language, content = content) else TramioTheme(model.language, dark, content)
+fun Root(model: AppModel, look: Look, dark: Boolean? = null) = TramioTheme(model.language, look, dark ?: isSystemInDarkTheme()) {
+    CompositionLocalProvider(LocalPictures provides remember(model) { Pictures(model.phone::content) }) { Screen(model) }
 }
 
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
@@ -75,7 +74,8 @@ private fun Screen(model: AppModel) = BoxWithConstraints(Modifier.fillMaxSize().
     val screen = maxHeight
     var page by remember { mutableStateOf(Page.NONE) }
     var follow by remember { mutableStateOf(true) }
-    val sheet = remember(model.stage) { SheetState() }
+    val look = Tramio.look
+    val sheet = remember(model.stage, look) { SheetState(look.spring()) }
     var fit by remember(model.stage) { mutableStateOf(0) }
     val fitHeight = with(density) { fit.toDp() }
     LaunchedEffect(model.stage) { follow = true }
@@ -93,13 +93,13 @@ private fun Screen(model: AppModel) = BoxWithConstraints(Modifier.fillMaxSize().
     )
 
     Column(Modifier.align(Alignment.TopCenter).padding(top = top + 8.dp, start = 14.dp, end = 14.dp).widthIn(max = 560.dp)) {
-        AnimatedVisibility(model.stage == Stage.RIDING, enter = slideInVertically(Motion.settle()) { -it * 2 } + fadeIn(), exit = slideOutVertically { -it * 2 } + fadeOut()) {
+        AnimatedVisibility(model.stage == Stage.RIDING, enter = slideInVertically(look.spring()) { -it * 2 } + fadeIn(), exit = slideOutVertically { -it * 2 } + fadeOut()) {
             model.ride?.let { RideBanner(it, model.isDemo) }
         }
         Row(Modifier.fillMaxWidth().padding(top = 10.dp), Arrangement.End) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                if (model.stage != Stage.RIDING && model.stage != Stage.LOADING) RoundButton(Icons.Settings, Tramio.text.settings) { page = Page.SETTINGS }
-                AnimatedVisibility(!follow && model.here != null, enter = fadeIn(), exit = fadeOut()) { RoundButton(Icons.Locate, Tramio.text.locate, tint = Tramio.colors.me) { follow = true } }
+                if (model.stage != Stage.RIDING && model.stage != Stage.LOADING) look.MapButton(look.icons.settings, Tramio.text.settings, false) { page = Page.SETTINGS }
+                AnimatedVisibility(!follow && model.here != null, enter = fadeIn(), exit = fadeOut()) { look.MapButton(look.icons.locate, Tramio.text.locate, true) { follow = true } }
             }
         }
     }
@@ -147,8 +147,8 @@ private fun Screen(model: AppModel) = BoxWithConstraints(Modifier.fillMaxSize().
 
 @Composable
 private fun Cover(shown: Boolean, content: @Composable () -> Unit) =
-    AnimatedVisibility(shown, enter = slideInVertically(Motion.settle()) { it } + fadeIn(), exit = slideOutVertically(Motion.settle()) { it } + fadeOut()) {
-        Box(Modifier.fillMaxSize().background(Tramio.colors.sheet)) { content() }
+    AnimatedVisibility(shown, enter = slideInVertically(Tramio.look.spring()) { it } + fadeIn(), exit = slideOutVertically(Tramio.look.spring()) { it } + fadeOut()) {
+        Box(Modifier.fillMaxSize().background(Tramio.colors.page)) { content() }
     }
 
 @Composable
@@ -161,10 +161,10 @@ private fun RideBanner(ride: RideState, demo: Boolean) {
     val t = Tramio.text
     val c = Tramio.colors
     Row(
-        Modifier.fillMaxWidth().shadow(18.dp, Smooth(24.dp), ambientColor = Color(0x22000000), spotColor = Color(0x33000000)).background(c.sheet, Smooth(24.dp)).padding(10.dp),
+        Modifier.fillMaxWidth().shadow(Tramio.look.floatingLift, Tramio.look.floating, ambientColor = Color(0x22000000), spotColor = Color(0x33000000)).background(c.sheet, Tramio.look.floating).padding(10.dp),
         Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
     ) {
-        Badge(ride.pattern.line, ride.pattern.mode, size = BadgeSize.LARGE)
+        Badge(ride.pattern.line, ride.pattern.service, size = BadgeSize.LARGE)
         Column(Modifier.weight(1f)) {
             val next = ride.next
             val headline = when {
@@ -182,10 +182,7 @@ private fun RideBanner(ride: RideState, demo: Boolean) {
             Text(headline, Tramio.type.strong, lines = 1)
             Text(if (demo) "${t.rehearsing}  ·  → ${ride.pattern.headsign}" else line, Tramio.type.label, c.soft, lines = if (ride.offRoute || ride.guessing) 2 else 1)
         }
-        if (!ride.offRoute) Column(Modifier.padding(end = 6.dp), horizontalAlignment = Alignment.End) {
-            Text("${(ride.secondsLeft / 60).roundToInt()}", Tramio.type.heading, lines = 1)
-            Text("min", Tramio.type.small, c.soft)
-        }
+        if (!ride.offRoute) Tramio.look.MinutesLeft((ride.secondsLeft / 60).roundToInt())
     }
 }
 

@@ -13,6 +13,8 @@ The old app had a fixed list of rides, each a list of circles on a map that trig
 3. **What can be told, and when?** Stories belong to places, not to lines. A route turns the city into one dimension, the timetable turns metres into seconds, and choosing stories becomes a scheduling problem: each has a span in which it makes sense, a length and a worth, and only one can be told at a time. The best line-up is found exactly, and again when the ride drifts from the plan. The side of the street follows from geometry, so "On your left" is right in both directions.
 4. **Where are you now?** One number: metres along the route. Without GPS it goes on by the timetable for a while.
 
+5. **What does this rider want to hear?** Every story has one or two topics, which can be switched off, and a slider sets how much silence there is between stories. Fewer stories are better ones, because the programme then has room only for those worth most. A story also belongs to a strand of the city's past or present, and each further one of the same strand is worth a little less: Warsaw has enough war memorials to fill any ride with nothing else.
+
 All of this is `core`: plain Kotlin without a screen, a clock or a sound. Positions and time go in, "tell this now" comes out, so a ride of an hour is a test of a few milliseconds.
 
 ## Where things are
@@ -36,12 +38,17 @@ You need a JDK 25. Android builds need the Android SDK, iOS builds a Mac with Xc
 ./gradlew :tools:run --args="ride 716"                 # what line 716 tells, and when
 ./gradlew :tools:run --args="simulate 300"             # how fast and how well vehicles are recognised
 ./gradlew :app:preview --args="build/preview"          # every screen as a picture, without a phone
+./gradlew :app:preview --args="build/preview riding android"   # some of them, in Android's look
 
 ./gradlew :androidApp:assembleRelease -Pabi=arm64-v8a
 cd iosApp && xcodegen generate && open Tramio.xcodeproj
 ```
 
 Every push to `kotlin` runs the tests, builds both apps, rides bus 716 on two Android emulators with the screen off, a phone call and a press on the headphones' button, and rides tram 13 in the iPhone simulator. The APKs and the screenshots are kept with each [run](https://github.com/zipos/tramio/actions).
+
+### Two looks
+
+The screens, their order and their words are the same on every phone. How they look, move and answer a finger is behind one interface, [`Look`](app/src/commonMain/kotlin/app/tramio/ui/Look.kt): `AppleLook` on an iPhone, `MaterialLook` (Material 3 Expressive, in the colours of the rider's wallpaper) on Android. Lines keep the city's own colours in both: trams, fast and express buses are red, ordinary buses purple, suburban ones green, local ones blue and night buses black.
 
 ### A new timetable
 
@@ -54,7 +61,7 @@ curl -Lo warsaw.zip https://mkuran.pl/gtfs/warsaw.zip
 
 ### A new story
 
-One folder in `content/stories`: `story.json` with the place, how far away it can be told (`reachM`), whether a rider can find it by "on your left" (`pointsAt`), both texts and a source for every claim. A text must be true for any line that passes, in either direction. `{1944|nineteen forty-four}` shows the first half and speaks the second. Then:
+One folder in `content/stories`: `story.json` with its topics and strand, the Wikipedia article for whoever wants to read on, the place, how far away it can be told (`reachM`), whether a rider can find it by "on your left" (`pointsAt`), both texts and a source for every claim. A text must be true for any line that passes, in either direction. `{1944|nineteen forty-four}` shows the first half and speaks the second. Then:
 
 ```sh
 uv run --with supertonic --with soundfile tooling/record.py   # records what changed, listens back

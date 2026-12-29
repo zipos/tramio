@@ -32,6 +32,7 @@ kotlin {
             implementation(libs.compose.ui)
             implementation(libs.compose.backhandler)
             implementation(libs.compose.animation)
+            implementation(libs.compose.material3)
             implementation(libs.compose.resources)
             implementation(libs.maplibre.compose)
         }
@@ -45,6 +46,7 @@ kotlin {
             dependencies {
                 implementation(compose.desktop.currentOs)
                 implementation(libs.coroutines.swing)
+                implementation(libs.materialkolor)
                 runtimeOnly("org.maplibre.compose:maplibre-compose-runtime-linux-arm64:${libs.versions.maplibre.get()}")
             }
         }
@@ -55,7 +57,7 @@ compose.resources {
     packageOfResClass = "app.tramio.res"
 }
 
-/** Draws every screen without a window: ./gradlew :app:preview --args="build/preview [name filter]" */
+/** Draws every screen without a window: ./gradlew :app:preview --args="build/preview [name filter] [apple|android|...]" */
 tasks.register<JavaExec>("preview") {
     group = "verification"
     val main = kotlin.jvm("desktop").compilations.getByName("main")

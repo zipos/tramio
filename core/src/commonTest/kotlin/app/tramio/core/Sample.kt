@@ -11,6 +11,7 @@ import app.tramio.core.story.Place
 import app.tramio.core.story.Seconds
 import app.tramio.core.story.Story
 import app.tramio.core.story.StoryLibrary
+import app.tramio.core.story.Topic
 import app.tramio.core.story.Words
 
 /** A small town with streets that a test can hold in its head. Speeds are 10 m/s, stops 500 m apart. */
@@ -42,10 +43,10 @@ object Sample {
     val beside = pattern(3, "3", "Beside", Point(0.0, -400.0), Point(6000.0, -400.0))
     val network = Network("test", listOf(east, west, north, beside).flatMap { it.stops }, listOf(east, west, north, beside), mapOf(City.day to intArrayOf(0)))
 
-    fun story(id: String, x: Double, y: Double, seconds: Double = 20.0, priority: Int = 50, group: String = id, pointsAt: Boolean = true, here: Boolean = false, reach: Double = 100.0, along: List<Point>? = null, modes: List<Mode>? = null) =
+    fun story(id: String, x: Double, y: Double, seconds: Double = 20.0, priority: Int = 50, group: String = id, pointsAt: Boolean = true, here: Boolean = false, reach: Double = 100.0, along: List<Point>? = null, modes: List<Mode>? = null, topics: List<Topic> = emptyList(), strand: String? = null) =
         Point(x, y).toLatLon().let { at ->
             Story(id, group, Words(id, id), Place(at.lat, at.lon), pointsAt, here, reach, priority, text = Words(id, id), seconds = Seconds(seconds, seconds),
-                along = along?.map { p -> p.toLatLon().let { listOf(it.lat, it.lon) } }, modes = modes)
+                along = along?.map { p -> p.toLatLon().let { listOf(it.lat, it.lon) } }, modes = modes, topics = topics, strand = strand)
         }
 
     fun library(vararg stories: Story) = StoryLibrary("nobody", stories.toList(), Seconds(1.0, 1.0))

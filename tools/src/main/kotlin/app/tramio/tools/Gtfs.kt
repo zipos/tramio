@@ -8,6 +8,7 @@ import app.tramio.core.geo.toPoint
 import app.tramio.core.network.Mode
 import app.tramio.core.network.Network
 import app.tramio.core.network.Pattern
+import app.tramio.core.network.Service
 import app.tramio.core.network.Stop
 import java.io.BufferedReader
 import java.io.File
@@ -22,6 +23,13 @@ class Gtfs(private val zip: ZipFile) {
         val shapes = HashMap<String, Int>()
         val seconds = DoubleArray(stops.size)
         val starts = HashMap<Int, MutableList<Int>>()
+    }
+
+    /** Lines that the city paints in another colour than the app does. */
+    fun paintedOtherwise(): List<String> {
+        val paint = mapOf(Service.TRAM to "B60000", Service.FAST to "B60000", Service.REGULAR to "880077", Service.SUBURBAN to "006800", Service.LOCAL to "000088", Service.NIGHT to "000000")
+        return rows("routes.txt") { r -> Triple(r["route_short_name"], r["route_type"], r["route_color"]) }
+            .filter { (line, type, colour) -> (type == "0" || type == "3") && paint[Service.of(line, if (type == "0") Mode.TRAM else Mode.BUS)] != colour }.map { it.first }
     }
 
     fun network(): Network {
@@ -213,6 +221,10 @@ class Gtfs(private val zip: ZipFile) {
     }
 
     companion object {
-        fun read(file: File): Network = ZipFile(file).use { Gtfs(it).network() }
+        fun read(file: File): Network = ZipFile(file).use { zip ->
+            val gtfs = Gtfs(zip)
+            gtfs.paintedOtherwise().ifEmpty { null }?.let { println("The city paints these lines in another colour: $it") }
+            gtfs.network()
+        }
     }
 }
