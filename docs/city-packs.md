@@ -17,7 +17,7 @@ It must not stand in the phone's own network, though. From Android 17 on, apps d
 |---|---|---|
 | Photos of the stories | 35.1 | pack |
 | Map tiles | 22.7 | pack |
-| Recordings in both languages | 40.0 | pack |
+| Recordings in both languages | 42.3 | pack |
 | Lines, stops and timetable | 1.5 | pack |
 | Texts and sources of the stories | 0.2 | pack |
 | Map letters and styles, "on the left", "on the right" | 1.7 | app |
@@ -47,7 +47,7 @@ The twelve topics are not Warsaw's. They stay in the app.
 - **First start:** the lines and the list of stories, 0.6 MB. Without a network the app says so and goes on by itself when there is one.
 - **Start of a ride:** all recordings of that route in the rider's language, those that come first at first. They have to be on the phone early, because a ride goes on in a pocket and through dead spots. A story whose recording has not come yet is not told, and another one takes its turn.
 - **The map** comes tile by tile from the server until the whole of it is on the phone. Photos come when they are first seen.
-- **The whole city:** 82 MB in one language. Over Wi-Fi it comes by itself, over mobile data only if the rider presses the button in the settings. There it can also be switched off and removed.
+- **The whole city:** 85 MB in one language. Over Wi-Fi it comes by itself, over mobile data only if the rider presses the button in the settings. There it can also be switched off and removed.
 - **A newer pack** is noticed when the app is opened, at most every three hours. Its lines and texts are fetched beside the old ones, and the app changes over at its next start, never during a ride.
 
 All of this is one class, [`Store`](../app/src/commonMain/kotlin/app/tramio/platform/Store.kt), with [its tests](../app/src/desktopTest/kotlin/app/tramio/StoreTest.kt). The list is not signed: https and the hashes say that a file is the server's, not that the server is honest.

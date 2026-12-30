@@ -67,6 +67,20 @@
       "seconds": 15.0,
       "text": "9f2b793c93ea9bc7",
       "label": "Chatterbox Multilingual V3, a woman, longer pauses"
+    },
+    {
+      "voice": "j",
+      "language": "pl",
+      "seconds": 15.6,
+      "text": "9f2b793c93ea9bc7",
+      "label": "VoxCPM2, a man, longer pauses"
+    },
+    {
+      "voice": "k",
+      "language": "pl",
+      "seconds": 17.4,
+      "text": "9f2b793c93ea9bc7",
+      "label": "VoxCPM2, a woman, longer pauses"
     }
   ]
 }
