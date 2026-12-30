@@ -49,6 +49,8 @@ jobs:
         env:
           KEYSTORE: ${{ secrets.TRAMIO_KEYSTORE_BASE64 }}
           TRAMIO_KEYSTORE_PASSWORD: ${{ secrets.TRAMIO_KEYSTORE_PASSWORD }}
+          # Where the app gets its city from. The one for the emulator asks the runner itself. A fork has no server, and its app carries the city.
+          SERVER: ${{ matrix.abi == 'x86_64' && 'http://10.0.2.2:8787/warsaw' || secrets.TRAMIO_SERVER }}
           BUILD: ${{ github.ref_type != 'tag' && format('-Pbuild={0}', github.run_number) || '' }}
         run: |
           # Always the key of the releases, so that any build installs over any other. A fork has none and signs with a debug key.
@@ -56,7 +58,7 @@ jobs:
             export TRAMIO_KEYSTORE="$RUNNER_TEMP/release.p12"
             base64 -d <<< "$KEYSTORE" > "$TRAMIO_KEYSTORE"
           fi
-          ./gradlew :androidApp:assembleRelease -Pabi=${{ matrix.abi }} $BUILD
+          ./gradlew :androidApp:assembleRelease -Pabi=${{ matrix.abi }} "-Pserver=$SERVER" $BUILD
       - name: Name the APK and say what it is
         run: |
           mkdir out
@@ -97,6 +99,10 @@ jobs:
           ./gradlew -q :tools:run --args="waypoints 716 Piast" > way.txt
           ./gradlew -q :tools:run --args="due 716 Piast" > due.txt
           wc -l way.txt due.txt
+          ./gradlew -q :tools:assemblePack
+          sudo cp -r build/pack /srv/tramio
+          sudo nginx -c "$PWD/tooling/nginx.conf"
+          curl -sSI http://localhost:8787/warsaw/pack-1.json
       - uses: actions/download-artifact@v4
         with: { name: apk-x86_64, path: apk }
       - name: Allow hardware acceleration
@@ -106,6 +112,8 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - name: Ride bus 716
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          PACK_LOG: /tmp/tramio-access.log
         with:
           api-level: 36
           system-image-api-level: ${{ matrix.android }}

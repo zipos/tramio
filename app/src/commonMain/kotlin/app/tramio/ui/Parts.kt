@@ -97,7 +97,8 @@ class Pictures(private val read: suspend (String) -> ByteArray) {
     }
 
     suspend fun load(file: String): ImageBitmap? = ready(file) ?: try {
-        withContext(Dispatchers.Default) { read("stories/$file").decodeToImageBitmap() }.also {
+        val bytes = read("stories/$file")
+        withContext(Dispatchers.Default) { bytes.decodeToImageBitmap() }.also {
             val (kept, most) = shelf(file)
             kept[file] = it
             while (kept.size > most) kept.remove(kept.keys.first())

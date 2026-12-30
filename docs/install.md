@@ -1,6 +1,6 @@
 # Installing Tramio
 
-These are test builds for the author and a few friends. The [releases page](https://github.com/zipos/tramio/releases) has one file for Android (`.apk`, 146 MB) and one for the iPhone (`.ipa`, 109 MB). Neither is in a store, so each phone needs a helper app that installs Tramio and looks for new versions.
+These are test builds for the author and a few friends. The [releases page](https://github.com/zipos/tramio/releases) has one file for Android (`.apk`, APKSIZE MB) and one for the iPhone (`.ipa`, 117 MB). Neither is in a store, so each phone needs a helper app that installs Tramio and looks for new versions.
 
 - [Android, with Obtainium](#android-with-obtainium): five minutes, updates by itself.
 - [iPhone, with AltStore](#iphone-with-altstore): needs a computer, and again every week. **AltStore's sign-in has been broken since 25 December 2026**, so use [iloader](#iphone-with-iloader-while-altstore-is-broken) until it is repaired.
@@ -8,6 +8,9 @@ These are test builds for the author and a few friends. The [releases page](http
 ## Android, with Obtainium
 
 Needs Android 10 or later and a 64-bit phone, which nearly every phone since 2017 is.
+
+> [!IMPORTANT]
+> **Since 0.4.0 the Android app is small because it carries no city.** It gets Warsaw from the author's own server, which for now only answers inside a private network. Outside of it the app stops at "The server does not answer". Take [0.3.0](https://github.com/zipos/tramio/releases/tag/v0.3.0) then, or [build it yourself](../README.md#quick-start): without `-Pserver` the city is inside.
 
 **Remove a Tramio from before 29 December 2026 first** (it was called "Tramio 2"). It was signed with another key, so Android refuses to put the new one over it. Its settings and the list of stories you have heard go with it.
 

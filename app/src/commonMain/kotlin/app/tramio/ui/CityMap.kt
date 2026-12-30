@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -63,7 +64,9 @@ import app.tramio.core.network.Pattern
 import app.tramio.core.network.Service
 import app.tramio.core.story.Story
 import app.tramio.model.SPOT
+import app.tramio.platform.Net
 import app.tramio.platform.Phone
+import app.tramio.platform.Store
 import kotlin.math.abs
 import kotlin.math.floor
 import kotlin.math.hypot
@@ -172,7 +175,7 @@ private class Fingers {
 
 /** [onLand]: a tap on nothing in particular. */
 @Composable
-fun CityMap(phone: Phone, scene: Scene, aim: Aim, clear: Clear, onTouched: () -> Unit, onPlace: (Story) -> Unit, onLand: () -> Unit, modifier: Modifier = Modifier) {
+fun CityMap(phone: Phone, store: Store, scene: Scene, aim: Aim, clear: Clear, onTouched: () -> Unit, onPlace: (Story) -> Unit, onLand: () -> Unit, modifier: Modifier = Modifier) {
     val candidates = remember(scene.places, scene.ours, scene.off) { scene.candidates }
     val spread = remember(candidates) { Scales.spread(candidates, candidates.count { it.id in scene.ours }) }
     fun pictured(scale: Int, seen: (Point) -> Boolean = { true }) = candidates.filterIndexed { i, s -> spread.shows(i, scale) && (!scene.few || s.id in scene.ours) && seen(s.at) }
@@ -188,9 +191,12 @@ fun CityMap(phone: Phone, scene: Scene, aim: Aim, clear: Clear, onTouched: () ->
         return
     }
     val dark = Tramio.colors.dark
-    val style by produceState<String?>(null, dark) {
+    // As long as single tiles come from the server, the engine does not notice by itself that they can be had again, or that the whole map has come.
+    val whole by remember(store) { derivedStateOf { store.has(MAP) } }
+    val net by phone.net.collectAsState()
+    val style by produceState<String?>(null, dark, whole, whole || net != Net.NONE) {
         // On a full phone the map cannot be unpacked. The ride and its stories need none.
-        value = try { mapStyle(phone, dark) } catch (e: CancellationException) { throw e } catch (e: Exception) { phone.log("map-error", e.toString()); null }
+        value = try { mapStyle(store, dark) } catch (e: CancellationException) { throw e } catch (e: Exception) { phone.log("map-error", e.toString()); null }
     }
     val json = style
     if (json == null) {
@@ -478,10 +484,12 @@ internal object Limits {
     }
 }
 
-internal suspend fun mapStyle(phone: Phone, dark: Boolean): String {
-    val tiles = phone.contentUrl("map/warsaw.pmtiles")
-    val fonts = phone.contentUrl("map/fonts")
-    return phone.content("map/style-${if (dark) "dark" else "light"}.json").decodeToString()
+private const val MAP = "map/warsaw.pmtiles"
+
+internal suspend fun mapStyle(store: Store, dark: Boolean): String {
+    val tiles = store.url(MAP)
+    val fonts = store.url("map/fonts")
+    return store.bytes("map/style-${if (dark) "dark" else "light"}.json").decodeToString()
         .replace("{{tiles}}", "pmtiles://$tiles").replace("{{glyphs}}", fonts)
 }
 

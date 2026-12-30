@@ -27,13 +27,14 @@ fun main(args: Array<String>) {
             Simulate.report("no network", Simulate.recognise(network, n, live = false))
         }
         "content" -> Content.assemble(File("content"), File("docs/licences"), File(args[1]))
+        "pack" -> Packing.pack("warsaw", File(args[1]), File(args[2]))
         "waypoints" -> waypoints(args[1], args[2])
         "due" -> due(args[1], args[2])
         "ride" -> plan(args[1], args.getOrElse(2) { "" })
         "timing" -> timing(args.getOrNull(1)?.let(::File))
         "mix" -> Riders(args.getOrNull(1)?.toInt() ?: 25).mix()
         "silence" -> Riders(args.getOrNull(1)?.toInt() ?: 25).silence()
-        else -> println("usage: network <warsaw-gtfs.zip> | content <folder> | simulate [rides] | ride <line> [headsign] | timing [positions.jsonl] | mix [minutes] | silence [minutes]")
+        else -> println("usage: network <warsaw-gtfs.zip> | content <folder> | pack <content> <folder> | simulate [rides] | ride <line> [headsign] | timing [positions.jsonl] | mix [minutes] | silence [minutes]")
     }
 }
 

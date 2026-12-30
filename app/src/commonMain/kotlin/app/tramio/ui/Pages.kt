@@ -1,6 +1,7 @@
 package app.tramio.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.lazy.LazyListScope
 import app.tramio.core.ride.Amount
@@ -160,6 +161,7 @@ private fun Menu(model: AppModel, top: Dp, bottom: Dp, open: (Inside) -> Unit, o
                     if (known > 0) Text(t.forget, Tramio.type.strong, Tramio.colors.me, Modifier.press { model.forgetHeard(); known = 0 }.padding(top = 10.dp))
                 }
             }
+            if (model.store.downloads) item { Tramio.look.Card(Place(2, 5)) { OnPhone(model) } }
             if (model.voices.size > 1) item {
                 Tramio.look.Card(Place(2, 5)) {
                     Text(t.voiceTest, Tramio.type.strong)
@@ -173,6 +175,25 @@ private fun Menu(model: AppModel, top: Dp, bottom: Dp, open: (Inside) -> Unit, o
             item { Tramio.look.Door(t.sources, null, Place(4, 5)) { open(Inside.SOURCES) } }
         }
     }
+}
+
+/** How much of the city has been downloaded, and whether the rest should be. */
+@Composable
+private fun ColumnScope.OnPhone(model: AppModel) {
+    val t = Tramio.text
+    val store = model.store
+    val (here, whole) = store.share(model.language).let { (a, b) -> a / 1_000_000 to b / 1_000_000 }
+    val done = here == whole
+    FlowRow(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Arrangement.spacedBy(4.dp), Alignment.CenterVertically) {
+        Text(t.onPhone, Tramio.type.strong)
+        Text(t.share(here, whole), Tramio.type.body, Tramio.colors.soft)
+    }
+    Text(if (done) t.allHere else if (store.auto) t.overWifiNote else t.asNeededNote, Tramio.type.label, Tramio.colors.soft, Modifier.padding(top = 4.dp, bottom = 10.dp))
+    Tramio.look.Switch(listOf(true to t.overWifi, false to t.asNeeded), store.auto) { model.fill(it) }
+    val action = Modifier.padding(top = 12.dp)
+    if (store.filling) Text(t.fetchingAll, Tramio.type.strong, Tramio.colors.soft, action)
+    else if (!done) Text(t.fetchNow, Tramio.type.strong, Tramio.colors.me, Modifier.press { model.fillNow() }.then(action))
+    else Text(t.removeDownloads, Tramio.type.strong, Tramio.colors.me, Modifier.press { model.clearCity() }.then(action))
 }
 
 /** What to tell about, and how much of it. */
@@ -231,7 +252,7 @@ private fun Sources(model: AppModel, top: Dp, bottom: Dp, back: () -> Unit, lice
 @Composable
 private fun Licences(model: AppModel, top: Dp, bottom: Dp, back: () -> Unit, onClose: () -> Unit) {
     var all by remember { mutableStateOf<List<List<String>>>(emptyList()) }
-    LaunchedEffect(model) { all = model.phone.content("licences.txt").decodeToString().split('\u000c').map { it.lines() } }
+    LaunchedEffect(model) { all = model.store.bytes("licences.txt").decodeToString().split('\u000c').map { it.lines() } }
     Tramio.look.Page(Tramio.text.licences, top, back, onClose) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = Edge + 2.dp, end = Edge, top = 4.dp, bottom = bottom + 30.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             for (one in all) {

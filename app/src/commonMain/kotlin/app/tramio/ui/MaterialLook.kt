@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -343,7 +344,10 @@ class MaterialLook(private val colours: @Composable (dark: Boolean) -> ColorSche
     @Composable
     override fun <T> Switch(options: List<Pair<T, String>>, chosen: T, onChoose: (T) -> Unit) = SingleChoiceSegmentedButtonRow {
         options.forEachIndexed { i, (option, name) ->
-            SegmentedButton(option == chosen, { onChoose(option) }, SegmentedButtonDefaults.itemShape(i, options.size), icon = {}) { Text(name, Tramio.type.label, LocalContentColor.current, lines = 1) }
+            SegmentedButton(option == chosen, { onChoose(option) }, SegmentedButtonDefaults.itemShape(i, options.size), icon = {}) {
+                // The row is as wide as its texts ask for, and by itself a text asks only for its longest word.
+                Text(name, Tramio.type.label, LocalContentColor.current, Modifier.width(IntrinsicSize.Max), lines = 1)
+            }
         }
     }
 }

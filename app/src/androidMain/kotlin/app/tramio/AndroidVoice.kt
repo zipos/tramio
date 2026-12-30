@@ -95,7 +95,7 @@ class AndroidVoice(private val context: Context) : Voice {
 
     override fun play(clips: List<Clip>) {
         this.clips = clips
-        player.setMediaItems(clips.map { MediaItem.fromUri("asset:///content/${it.file}") })
+        player.setMediaItems(clips.map { MediaItem.fromUri(if (it.file.startsWith("/")) "file://${it.file}" else "asset:///content/${it.file}") })
         player.prepare()
         waiting = false
         asking = false
@@ -218,7 +218,7 @@ class AndroidVoice(private val context: Context) : Voice {
     fun picture(c: Card): android.graphics.Bitmap? {
         val path = c.picture ?: return null
         drawn?.let { if (it.first == path) return it.second }
-        val bitmap = try { context.assets.open("content/$path").use { BitmapFactory.decodeStream(it) } } catch (_: java.io.IOException) { null }
+        val bitmap = try { (if (path.startsWith("/")) java.io.File(path).inputStream() else context.assets.open("content/$path")).use { BitmapFactory.decodeStream(it) } } catch (_: java.io.IOException) { null }
         drawn = path to bitmap
         return bitmap
     }

@@ -42,6 +42,9 @@ import app.tramio.model.AppModel
 import app.tramio.model.Stage
 import app.tramio.platform.Answer
 import app.tramio.platform.LocationAccess
+import app.tramio.platform.Net
+import app.tramio.platform.Source
+import app.tramio.platform.Store
 import app.tramio.ui.Aim
 import app.tramio.ui.AppleLook
 import app.tramio.ui.Clear
@@ -72,9 +75,12 @@ import kotlin.math.sin
 import kotlin.math.tan
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.yield
+import okio.FileSystem
+import okio.Path.Companion.toOkioPath
 import org.jetbrains.skia.EncodedImageFormat
 import org.jetbrains.skiko.MainUIDispatcher
 import org.maplibre.compose.camera.CameraPosition
@@ -87,7 +93,7 @@ private const val HEIGHT = 915
 private const val DENSITY = 2f
 
 /** One picture: how to get the app into a state, then what to press. */
-private class Shot(val name: String, val dark: Boolean = false, val language: Language = Language.PL, val small: Boolean = false, val wide: Int = if (small) 360 else WIDTH, val font: Float = if (small) 1.6f else 1f, val press: suspend Stage3.() -> Unit = {}, val setUp: suspend Stage3.() -> Unit)
+private class Shot(val name: String, val server: Boolean = false, val dark: Boolean = false, val language: Language = Language.PL, val small: Boolean = false, val wide: Int = if (small) 360 else WIDTH, val font: Float = if (small) 1.6f else 1f, val press: suspend Stage3.() -> Unit = {}, val setUp: suspend Stage3.() -> Unit)
 
 /** The app on the bench: a model, a phone wound by hand and a scene to draw. */
 private class Stage3(val phone: LaptopPhone, val model: AppModel) {
@@ -201,6 +207,11 @@ private val shots = listOf(
     Shot("lines", press = { tap(206f, 880f) }) { model.load(); model.onScreen(true); model.tick() },
     Shot("directions", press = { tap(206f, 880f); tap(140f, 300f) }) { model.load(); model.onScreen(true); model.tick() },
     Shot("lines-down", press = { tap(206f, 880f); repeat(4) { drag(800f, 180f) } }) { model.load(); model.onScreen(true); model.tick() },
+    // An app that carries no city, at its first start and later.
+    Shot("arriving", server = true) { LaptopServer(File("build/content")).also { it.serve(phone) }; phone.server = { awaitCancellation() }; model.start() },
+    Shot("no-server", server = true) { model.start() },
+    Shot("small-no-server", server = true, small = true) { model.start() },
+    Shot("settings-city", server = true, press = { tap(36f, 30f) }) { LaptopServer(File("build/content")).serve(phone); phone.net.value = Net.METERED; model.load(); model.onScreen(true); model.tick() },
     Shot("settings", press = { tap(36f, 30f) }) { model.load(); model.onScreen(true); model.tick() },
     Shot("topics", press = { tap(36f, 30f); tap(200f, 140f) }) { model.load(); model.onScreen(true); model.tick(); model.choose(Taste(Topic.entries.toSet() - Topic.HISTORY - Topic.WORK, Amount.MANY)) },
     Shot("topics-en", language = Language.EN, press = { tap(36f, 30f); tap(200f, 140f) }) { model.load(); model.onScreen(true); model.tick() },
@@ -256,10 +267,11 @@ fun main(args: Array<String>): Unit = runBlocking(MainUIDispatcher) {
     val content = File("build/content")
     val maps = createMapRuntime { mainDispatcher = coroutineContext[ContinuationInterceptor] as CoroutineDispatcher }
     for (shot in shots.filter { filter == null || filter.containsMatchIn(it.name) }) {
-        val phone = LaptopPhone(content, shot.language).apply { clock = 1798540200_000L } // Tuesday 29 December 2026, 11:30
+        val kept = File("build/preview-city").also { it.deleteRecursively() }
+        val phone = LaptopPhone(content, shot.language, if (shot.server) Source("https://example.org/warsaw", FileSystem.SYSTEM, kept.absoluteFile.toOkioPath()) else null).apply { clock = 1798540200_000L } // Tuesday 29 December 2026, 11:30
         val bench = Stage3(phone, AppModel(phone, this))
         shot.setUp(bench)
-        val still = Still(phone, maps)
+        val still = Still(phone, bench.model.store, maps)
         bench.scene = ImageComposeScene((shot.wide * DENSITY).roundToInt(), ((if (shot.small) 640 else HEIGHT) * DENSITY).roundToInt(), Density(DENSITY, shot.font), coroutineContext) {
             CompositionLocalProvider(LocalMapStandIn provides still) { Root(bench.model, look, shot.dark) }
         }
@@ -279,7 +291,7 @@ fun main(args: Array<String>): Unit = runBlocking(MainUIDispatcher) {
 }
 
 /** A still picture of the real map, with the pins put where the camera would show them. */
-private class Still(private val phone: LaptopPhone, private val maps: MapRuntime) : MapStandIn {
+private class Still(private val phone: LaptopPhone, private val store: Store, private val maps: MapRuntime) : MapStandIn {
     var drawing = true
     private var kept: ImageBitmap? = null
     /** No finger moves this map: it stays where it has been told to look last. */
@@ -300,7 +312,7 @@ private class Still(private val phone: LaptopPhone, private val maps: MapRuntime
             delay(120)
             // The map engine gives up now and then when several of these run side by side.
             for (attempt in 1..4) {
-                val shooter = maps.createSnapshotter(BaseStyle.Json(mapStyle(phone, dark))) { RouteLayers(scene, paint); PlaceLayers(scene, paint) {} }
+                val shooter = maps.createSnapshotter(BaseStyle.Json(mapStyle(store, dark))) { RouteLayers(scene, paint); PlaceLayers(scene, paint) {} }
                 val taken = try {
                     shooter.capture(DpSize(maxWidth, maxHeight)) {
                         this.density = density

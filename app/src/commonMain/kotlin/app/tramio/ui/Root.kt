@@ -68,7 +68,7 @@ fun Root(model: AppModel, look: Look, dark: Boolean? = null) {
 
 @Composable
 internal fun Screen(model: AppModel, layers: Layers, look: Look, dark: Boolean) = TramioTheme(model.language, look, dark) {
-    CompositionLocalProvider(LocalPictures provides remember(model) { Pictures(model.phone::content) }) { Everything(model, layers) }
+    CompositionLocalProvider(LocalPictures provides remember(model) { Pictures(model.store::bytes) }) { Everything(model, layers) }
 }
 
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
@@ -103,7 +103,7 @@ private fun Everything(model: AppModel, layers: Layers) = BoxWithConstraints(Mod
 
     val covered = with(density) { maxOf(minOf(base.rest, base.stop(Detent.FIT)), if (layers.isOpen) minOf(card.rest, card.stop(Detent.FIT)) else 0f).toDp() }
     val clear = Clear(top + if (riding) banner + 16.dp else 16.dp, covered)
-    CityMap(model.phone, scene(model, layers), aim(model, layers, clear, maxWidth, height), clear, layers::touched, { layers.open(it) }, layers::land)
+    CityMap(model.phone, model.store, scene(model, layers), aim(model, layers, clear, maxWidth, height), clear, layers::touched, { layers.open(it) }, layers::land)
 
     // Follows the sheets up to their cards. In front of a full one there is no map left to press buttons for.
     val high = { maxOf(minOf(base.pixels, base.stop(Detent.FIT)), minOf(card.pixels, card.stop(Detent.FIT))) }
@@ -167,6 +167,8 @@ private fun Everything(model: AppModel, layers: Layers) = BoxWithConstraints(Mod
             ) { PlaceCard(model, layers, story, room, if (riding) room.bar else 0.dp) { fitCard = it } }
         }
     }
+
+    if (stage == Stage.LOADING && model.store.arrival != null) Arriving(model, room, Modifier.align(Alignment.BottomCenter).widthIn(max = WIDE))
 
     AnimatedVisibility(riding, Modifier.align(Alignment.TopCenter), enter = slideInVertically(look.spring()) { -it * 2 } + fadeIn(), exit = slideOutVertically { -it * 2 } + fadeOut()) {
         model.ride?.let { ride ->

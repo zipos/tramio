@@ -93,9 +93,9 @@ Most “tour apps” are map pins plus a media player. Tramio has no list of tou
 
 ## Status (honest)
 
-**Works:** recognising your line, a whole ride with the screen off, calls and headphone buttons, a map of every place with its story to read and hear without a ride, topics and the slider, both looks, offline map. Every push to `main` runs the tests, builds both apps, rides bus 716 on two Android emulators and tram 13 in the iPhone simulator.
+**Works:** recognising your line, a whole ride with the screen off, calls and headphone buttons, a map of every place with its story to read and hear without a ride, topics and the slider, both looks, offline map. The Android app can carry its city or [download it](docs/city-packs.md). Every push to `main` runs the tests, builds both apps, rides bus 716 on two Android emulators and tram 13 in the iPhone simulator.
 
-**Does not, or not yet:** the iPhone app has only ever run in the simulator, and its builds are not signed: AltStore or iloader does that. The voice is synthetic, and the app says so. The facts were checked against the sources named in each file by a machine, not by a person. More than half of the stories are in the centre, so on every second ride of 25 minutes across the city there is nothing to hear yet. It is one city, built into the app, and its timetable covers about a month: rides keep working after that, but offline recognition gets worse and diversions go out of date. The plan is to [download cities as packs](docs/city-packs.md).
+**Does not, or not yet:** the iPhone app has only ever run in the simulator, and its builds are not signed: AltStore or iloader does that. The voice is synthetic, and the app says so. The facts were checked against the sources named in each file by a machine, not by a person. More than half of the stories are in the centre, so on every second ride of 25 minutes across the city there is nothing to hear yet. It is one city, and its timetable covers about a month: rides keep working after that, but offline recognition gets worse and diversions go out of date. The released Android app gets the city from a server that only the author's own devices can reach so far.
 
 ## Quick start
 
@@ -111,7 +111,7 @@ Most “tour apps” are map pins plus a media player. Tramio has no list of tou
 ./gradlew :app:preview --args="build/preview"          # every screen as a picture, without a phone
 ./gradlew :app:preview --args="build/preview riding android"   # some of them, in Android's look
 
-./gradlew :androidApp:assembleRelease -Pabi=arm64-v8a
+./gradlew :androidApp:assembleRelease -Pabi=arm64-v8a  # with the city inside; -Pserver=<address> leaves it out
 cd iosApp && xcodegen generate && open Tramio.xcodeproj
 ```
 

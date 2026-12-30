@@ -8,7 +8,9 @@ import app.tramio.core.geo.toPoint
 import app.tramio.core.story.Language
 import app.tramio.platform.Answer
 import app.tramio.platform.LocationAccess
+import app.tramio.platform.Net
 import app.tramio.platform.Phone
+import app.tramio.platform.Source
 import app.tramio.platform.Watch
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
@@ -19,6 +21,7 @@ import kotlinx.cinterop.usePinned
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.suspendCancellableCoroutine
+import okio.Path
 import platform.CoreLocation.CLAccuracyAuthorization
 import platform.CoreLocation.CLActivityTypeOtherNavigation
 import platform.CoreLocation.CLLocation
@@ -113,6 +116,11 @@ class IosPhone : Phone {
         // Without positions iOS puts a locked app to sleep in the first silence, so a trial ride keeps the screen on.
         UIApplication.sharedApplication.idleTimerDisabled = what == Watch.RIDING && !allowed
     }
+
+    // It is installed from a computer, and carries its city.
+    override val source: Source? = null
+    override val net = MutableStateFlow(Net.NONE)
+    override suspend fun download(url: String, to: Path, onBytes: (Long) -> Unit) = error("nothing to download")
 
     override suspend fun content(path: String): ByteArray = NSData.dataWithContentsOfFile(root + path)?.toByteArray() ?: error("no $path")
     override suspend fun contentUrl(path: String): String = "file://$root$path"

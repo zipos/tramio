@@ -7,6 +7,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,6 +18,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -39,9 +42,22 @@ import app.tramio.core.recognise.Certainty
 import app.tramio.core.story.Story
 import app.tramio.model.AppModel
 import app.tramio.model.Offer
+import app.tramio.platform.Arrival
 import app.tramio.platform.LocationAccess
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
+
+/** The very first start of an app that carries no city. */
+@Composable
+fun Arriving(model: AppModel, room: Room, modifier: Modifier) {
+    val t = Tramio.text
+    val failed = model.store.arrival == Arrival.NO_ANSWER
+    Column(modifier.background(Tramio.colors.sheet, Tramio.look.sheetShape).fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = Edge + 2.dp, end = Edge + 2.dp, top = 30.dp, bottom = room.bottom + 22.dp).semantics { liveRegion = LiveRegionMode.Polite }) {
+        Text(if (failed) t.noServer else t.fetching, Tramio.type.large)
+        Text(if (failed) t.noServerBody else t.fetchingBody, Tramio.type.body, Tramio.colors.soft, Modifier.padding(top = 12.dp))
+        if (failed) Tramio.look.MainButton(t.tryAgain, Purpose.ALLOW, null, null, Modifier.fillMaxWidth().padding(top = 22.dp)) { model.store.again() }
+    }
+}
 
 /** Before the phone may say where it is. */
 @Composable

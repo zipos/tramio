@@ -30,6 +30,19 @@ tasks.register<JavaExec>("assembleContent") {
     outputs.dir(out)
 }
 
+/** What a server hands out to an app built with -Pserver, in build/pack. */
+tasks.register<JavaExec>("assemblePack") {
+    group = "build"
+    dependsOn("assembleContent")
+    val out = rootDir.resolve("build/pack")
+    classpath = sourceSets.main.get().runtimeClasspath
+    mainClass = application.mainClass
+    workingDir = rootDir
+    args("pack", rootDir.resolve("build/content").path, out.path)
+    inputs.dir(rootDir.resolve("build/content")).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(out)
+}
+
 tasks.test {
     systemProperty("content", rootDir.resolve("content").path)
     inputs.dir(rootDir.resolve("content")).withPathSensitivity(PathSensitivity.RELATIVE)

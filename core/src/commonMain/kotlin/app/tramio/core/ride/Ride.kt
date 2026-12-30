@@ -42,6 +42,8 @@ class Ride(
     private var language: Language,
     private val heard: Set<String> = emptySet(),
     taste: Taste = Taste(),
+    /** False for a story whose recording has not come yet. The ride tells another one meanwhile, or none. */
+    private val ready: (Story) -> Boolean = { true },
 ) {
     private var programme = Programme(pattern, library, language, heard, taste)
     private val tracker = Tracker(pattern)
@@ -186,7 +188,8 @@ class Ride(
         checkEnd(now, along)
         val time = along?.let { clock(it, now) } ?: 0.0
         if (ended == null && backAt == null && along != null && tracker.awaySince == null && speaking == null && pausedAt == null && quiet(now, time) <= 0) {
-            val first = programme.plan(time, done).firstOrNull()
+            val first = programme.plan(time, done).firstOrNull()?.takeIf { ready(it.cue.story) }
+                ?: programme.cues.map { it.story }.filterNot(ready).ifEmpty { null }?.let { missing -> programme.plan(time, done + missing.map { it.group }).firstOrNull() }
             if (first != null && due(first, along, time, now)) {
                 begin(first.cue, now)
                 return first.cue

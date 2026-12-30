@@ -1,0 +1,240 @@
+package app.tramio
+
+import app.tramio.core.story.Language
+import app.tramio.model.AppModel
+import app.tramio.model.Stage
+import app.tramio.platform.Arrival
+import app.tramio.platform.Net
+import app.tramio.platform.Source
+import app.tramio.platform.Store
+import java.io.File
+import java.nio.file.Files
+import kotlin.test.AfterTest
+import kotlin.test.Test
+import kotlin.test.assertContentEquals
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancelChildren
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.job
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import okio.ByteString.Companion.encodeUtf8
+import okio.FileSystem
+import okio.Path.Companion.toOkioPath
+
+/** An app that carries no city, and the server it gets one from. */
+class StoreTest {
+    private val content = File(System.getProperty("content"))
+    private val folder = Files.createTempDirectory("tramio").toFile()
+    private val server = LaptopServer(content)
+
+    @AfterTest fun tidy() { folder.deleteRecursively() }
+
+    /** The same phone each time: what was downloaded stays. */
+    private fun phone(net: Net = Net.METERED) = LaptopPhone(content, source = Source("https://example.org/warsaw", FileSystem.SYSTEM, folder.toOkioPath())).also {
+        it.clock = 1_798_540_200_000
+        it.net.value = net
+        server.serve(it)
+    }
+
+    private fun run(test: suspend CoroutineScope.() -> Unit) = runBlocking(Dispatchers.Default.limitedParallelism(1)) {
+        coroutineScope { test(); coroutineContext.job.cancelChildren() }
+    }
+
+    private suspend fun until(what: () -> Boolean) = withTimeout(20_000) { while (!what()) delay(5) }
+
+    private val kept get() = folder.list()!!.toSet()
+
+    @Test fun beginsWithLittle() = run {
+        val model = AppModel(phone(), this)
+        model.load()
+        assertEquals(Stage.LOOKING, model.stage)
+        assertEquals(setOf("network.bin", "library.json"), server.asked.toSet())
+        assertNull(model.store.arrival)
+        val (here, whole) = model.store.share(Language.PL)
+        assertTrue(here in 1_000_000..3_000_000, "$here")
+        assertTrue(whole > 50_000_000, "$whole")
+    }
+
+    @Test fun waitsForTheServerAndSaysSo() = run {
+        server.up = false
+        val model = AppModel(phone(), this)
+        launch { model.load() }
+        until { model.store.arrival == Arrival.NO_ANSWER }
+        assertEquals(Stage.LOADING, model.stage)
+        server.up = true
+        model.store.again()
+        until { model.stage == Stage.LOOKING }
+        assertNull(model.store.arrival)
+    }
+
+    @Test fun beginsWithoutANetworkTheSecondTime() = run {
+        AppModel(phone(), this).load()
+        server.up = false
+        server.asked.clear()
+        val model = AppModel(phone(Net.NONE), this)
+        model.load()
+        assertEquals(Stage.LOOKING, model.stage)
+        assertTrue(server.asked.isEmpty())
+    }
+
+    @Test fun aRideFetchesWhatItTells() = run {
+        val phone = phone()
+        val model = AppModel(phone, this)
+        model.load()
+        model.rehearse(model.network.line("716").filter { it.headsign.contains("Piast") }.maxBy { p -> p.starts.values.maxOf { it.size } })
+        until { phone.logged.any { it.startsWith("provided") } }
+        assertTrue(server.asked.none { it.endsWith("pmtiles") || "/en" in it }, "only recordings in Polish")
+        // Whatever comes, the rest of the ride needs no network.
+        server.up = false
+        repeat(1200) { phone.clock += 1000; phone.voice.pass(1.0); model.tick(); if (it % 20 == 0) delay(1) }
+        assertTrue(phone.voice.played.size >= 3, "${phone.voice.played}")
+        assertTrue(phone.voice.played.flatten().filter { "voice/" !in it }.all { it.startsWith(folder.path) })
+    }
+
+    @Test fun aRideWithoutRecordingsIsSilentAndForgetsNothing() = run {
+        val phone = phone()
+        val model = AppModel(phone, this)
+        model.load()
+        server.up = false
+        model.rehearse(model.network.line("716").filter { it.headsign.contains("Piast") }.maxBy { p -> p.starts.values.maxOf { it.size } })
+        repeat(900) { phone.clock += 1000; phone.voice.pass(1.0); model.tick(); if (it % 20 == 0) delay(1) }
+        assertTrue(phone.voice.played.isEmpty())
+        assertTrue(model.heard.isEmpty(), "nothing was heard")
+        assertTrue(model.ride!!.told.isEmpty())
+        assertNull(model.ride!!.speaking)
+    }
+
+    @Test fun aStoryIsFetchedWhenItIsWanted() = run {
+        val phone = phone()
+        val model = AppModel(phone, this)
+        model.load()
+        val (one, other) = model.library.stories.filter { it.readings.isEmpty() }
+        model.listen(one)
+        assertEquals(one, model.listening)
+        until { phone.voice.played.isNotEmpty() }
+        assertTrue(one.id in model.heard)
+        server.up = false
+        model.listen(other)
+        until { model.lost != null }
+        assertEquals(other, model.lost)
+        assertNull(model.listening)
+        assertFalse(other.id in model.heard)
+        assertEquals(1, phone.voice.played.size)
+        // What is here is here.
+        model.listen(one)
+        assertNull(model.lost)
+        assertEquals(2, phone.voice.played.size)
+    }
+
+    @Test fun changedOnesMindWhileItWasComing() = run {
+        val phone = phone()
+        val model = AppModel(phone, this)
+        model.load()
+        model.listen(model.library.stories.first())
+        model.hush()
+        delay(200)
+        assertTrue(phone.voice.played.isEmpty())
+        assertTrue(model.heard.isEmpty())
+    }
+
+    @Test fun theMapIsStreamedUntilItIsHere() = run {
+        val phone = phone()
+        val store = Store(phone)
+        store.open()
+        assertTrue(store.url("map/warsaw.pmtiles").startsWith("https://example.org/warsaw/f/"))
+        assertTrue(store.url("map/fonts").startsWith("file://"), "the app's own")
+        store.bring(listOf("map/warsaw.pmtiles"))
+        assertTrue(store.url("map/warsaw.pmtiles").startsWith("file://${folder.path}/"))
+    }
+
+    @Test fun allOfItComesOverWifiOnly() = run {
+        val phone = phone(Net.METERED)
+        val model = AppModel(phone, this)
+        model.start()
+        until { model.stage == Stage.LOOKING }
+        delay(150)
+        assertTrue(server.asked.none { it.endsWith("m4a") || it.endsWith("pmtiles") }, "nothing of this over mobile data")
+        phone.net.value = Net.FREE
+        until { phone.logged.any { it.startsWith("whole-city") } }
+        assertFalse(model.store.filling)
+        val (here, whole) = model.store.share(Language.PL)
+        assertEquals(whole, here)
+        assertTrue(server.asked.none { "/en" in it })
+        assertEquals(server.asked.size, server.asked.toSet().size, "nothing twice")
+        model.clearCity()
+        until { kept.size == 3 }
+        assertFalse(model.store.auto)
+        assertTrue(model.store.has("network.bin"))
+        assertFalse(model.store.has("map/warsaw.pmtiles"))
+    }
+
+    @Test fun orNowIfTheRiderSaysSo() = run {
+        val phone = phone(Net.METERED)
+        val model = AppModel(phone, this)
+        model.start()
+        until { model.stage == Stage.LOOKING }
+        model.fillNow()
+        until { phone.logged.any { it.startsWith("whole-city") } }
+    }
+
+    @Test fun aNewerCityBeginsWithTheNextStart() = run {
+        val first = AppModel(phone(), this)
+        first.load()
+        val some = first.library.stories.first().let { "stories/${it.id}/pl.m4a" }
+        first.store.bring(listOf(some))
+        val old = File(first.store.place(some))
+        assertTrue(old.isFile)
+        server.change(some, "read anew".encodeUtf8())
+        server.change("library.json", File(content, "library.json").readText().replaceFirst("\"name\":{\"pl\":\"", "\"name\":{\"pl\":\"Nowe: ").encodeUtf8())
+        first.store.tend(Net.METERED, Language.PL)
+        assertEquals(old, File(first.store.place(some)), "a ride goes on with the city it began in")
+
+        val phone = phone()
+        val second = AppModel(phone, this)
+        second.load()
+        assertTrue(second.library.stories.any { it.name.pl.startsWith("Nowe: ") })
+        assertFalse(second.store.has(some))
+        assertFalse(old.exists(), "what no city needs is thrown away")
+        assertEquals("read anew", second.store.bytes(some).decodeToString())
+    }
+
+    @Test fun halfAFileIsNoFile() = run {
+        val phone = phone()
+        val store = Store(phone)
+        store.open()
+        val good = phone.server
+        phone.server = { "Welcome to the hotel".encodeToByteArray() }
+        assertTrue(runCatching { store.bring(listOf("map/warsaw.pmtiles")) }.isFailure)
+        assertFalse(store.has("map/warsaw.pmtiles"))
+        phone.server = good
+        // Several at once ask for the same file, and it comes once.
+        server.asked.clear()
+        coroutineScope { repeat(5) { launch { assertNotNull(store.bytes("map/warsaw.pmtiles")) } } }
+        assertEquals(1, server.asked.size)
+        assertContentEquals(File(content, "map/warsaw.pmtiles").readBytes(), store.bytes("map/warsaw.pmtiles"))
+        // What broke off in the middle is gone after the next start.
+        File(folder, "abc.m4a.part").writeText("x")
+        Store(phone).open()
+        assertTrue(kept.none { it.endsWith(".part") })
+    }
+
+    @Test fun anAppWithItsCityInsideNeverAsks() = run {
+        val phone = LaptopPhone(content).also { it.clock = 1_798_540_200_000; server.serve(it) }
+        val model = AppModel(phone, this)
+        model.start()
+        until { model.stage == Stage.LOOKING }
+        delay(50)
+        assertFalse(model.store.downloads)
+        assertTrue(server.asked.isEmpty())
+        assertEquals("stories/x/pl.m4a", model.store.place("stories/x/pl.m4a"))
+    }
+}

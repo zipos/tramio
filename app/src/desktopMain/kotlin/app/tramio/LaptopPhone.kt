@@ -1,21 +1,31 @@
 package app.tramio
 
 import app.tramio.core.Fix
+import app.tramio.core.pack.Pack
+import app.tramio.core.pack.PackFile
 import app.tramio.core.story.Language
 import app.tramio.platform.Answer
 import app.tramio.platform.Card
 import app.tramio.platform.Clip
 import app.tramio.platform.LocationAccess
+import app.tramio.platform.Net
 import app.tramio.platform.Phone
 import app.tramio.platform.Playback
+import app.tramio.platform.Source
 import app.tramio.platform.Voice
 import app.tramio.platform.Watch
 import java.io.File
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.yield
+import kotlinx.serialization.json.Json
+import okio.ByteString
+import okio.ByteString.Companion.encodeUtf8
+import okio.ByteString.Companion.toByteString
+import okio.Path
 
 /** A phone made of a folder and a clock that is wound by hand. For previews and tests. */
-class LaptopPhone(private val content: File, override val language: Language = Language.PL) : Phone {
+class LaptopPhone(private val content: File, override val language: Language = Language.PL, override val source: Source? = null) : Phone {
     var clock = 0L
     val notes = mutableMapOf<String, String>()
     val opened = mutableListOf<String>()
@@ -25,6 +35,10 @@ class LaptopPhone(private val content: File, override val language: Language = L
     /** Answers a request, or throws like a phone without a network. */
     var network: (String) -> Answer = { throw java.io.IOException("no network") }
 
+    /** Hands out a file, or throws like [network]. */
+    var server: suspend (String) -> ByteArray = { throw java.io.IOException("no network") }
+
+    override val net = MutableStateFlow(Net.FREE)
     override val access = MutableStateFlow(LocationAccess.ALLOWED)
     override val fixes = MutableSharedFlow<Fix>(extraBufferCapacity = 8)
     override val voice = SilentVoice(content)
@@ -35,11 +49,44 @@ class LaptopPhone(private val content: File, override val language: Language = L
     override suspend fun content(path: String): ByteArray = File(content, path).readBytes()
     override suspend fun contentUrl(path: String): String = "file://" + File(content, path).absolutePath
     override suspend fun fetch(url: String): Answer = network(url)
+    override suspend fun download(url: String, to: Path, onBytes: (Long) -> Unit) { val got = server(url); onBytes(got.size.toLong()); to.toFile().writeBytes(got) }
     override fun read(key: String): String? = notes[key]
     override fun write(key: String, value: String?) { if (value == null) notes.remove(key) else notes[key] = value }
     override fun open(url: String) { opened += url }
     override fun now(): Long = clock
     override fun log(event: String, detail: String) { logged += "$event $detail".trim() }
+}
+
+/** Hands out the files of a folder as a city's server would. */
+class LaptopServer(private val content: File) {
+    var up = true
+    /** What was asked for, by its name in the content. */
+    val asked = mutableListOf<String>()
+    private val changed = mutableMapOf<String, ByteString>()
+    private val listed = mutableMapOf<String, PackFile>()
+
+    /** From now on [path] has something else in it. */
+    fun change(path: String, to: ByteString) { changed[path] = to }
+
+    fun serve(phone: LaptopPhone) {
+        phone.network = { check(up && it.endsWith(Pack.LIST)) { "no network" }; Answer(Json.encodeToString(pack())) }
+        phone.server = { url ->
+            yield()
+            check(up) { "no network" }
+            val f = listed.getValue(url.substringAfterLast('/'))
+            asked += f.path
+            (changed[f.path] ?: File(content, f.path).readBytes().toByteString()).toByteArray()
+        }
+    }
+
+    private fun pack(): Pack {
+        val files = content.walk().filter { it.isFile }.map { it.relativeTo(content).path }.filter { it == "network.bin" || it == "library.json" || it.startsWith("stories/") || it.endsWith(".pmtiles") }
+            .map { path -> changed[path]?.let { PackFile.of(path, it) } ?: known.getOrPut(File(content, path).path) { PackFile.of(path, File(content, path).readBytes().toByteString()) } }.sortedBy { it.path }.toList()
+        files.associateByTo(listed) { it.name }
+        return Pack("warsaw", files.joinToString { it.name }.encodeUtf8().sha256().hex(), files)
+    }
+
+    private companion object { val known = mutableMapOf<String, PackFile>() }
 }
 
 /** Plays nothing, but takes as long over it as the recordings do. */
@@ -54,7 +101,7 @@ class SilentVoice(private val content: File) : Voice {
     private var held = false
 
     override fun play(clips: List<Clip>) {
-        for (c in clips) check(File(content, c.file).isFile) { "no recording ${c.file}" }
+        for (c in clips) check((if (c.file.startsWith('/')) File(c.file) else File(content, c.file)).isFile) { "no recording ${c.file}" }
         played += clips.map { it.file }
         held = false
         playback.value = Playback(playing = true, busy = true, length = clips.sumOf { it.seconds })

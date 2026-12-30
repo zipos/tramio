@@ -9,11 +9,15 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.PackageManager
 import android.content.pm.PackageManager.PERMISSION_GRANTED
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
 import android.location.LocationRequest
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -29,7 +33,9 @@ import app.tramio.core.geo.toPoint
 import app.tramio.core.story.Language
 import app.tramio.platform.Answer
 import app.tramio.platform.LocationAccess
+import app.tramio.platform.Net
 import app.tramio.platform.Phone
+import app.tramio.platform.Source
 import app.tramio.platform.Watch
 import java.io.File
 import java.net.HttpURLConnection
@@ -40,17 +46,25 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withContext
+import okio.FileSystem
+import okio.Path
+import okio.Path.Companion.toOkioPath
 
 class AndroidPhone(private val context: Context) : Phone {
     private val places = context.getSystemService(LocationManager::class.java)
     private val notes = context.getSharedPreferences("tramio", Context.MODE_PRIVATE)
-    private val packageInfo = context.packageManager.getPackageInfo(context.packageName, 0)
+    private val networks = context.getSystemService(ConnectivityManager::class.java)
 
     override val voice = AndroidVoice(context)
     override val access = MutableStateFlow(accessNow())
     override val fixes = MutableSharedFlow<Fix>(extraBufferCapacity = 16)
     override val language = if (Locale.getDefault().language == "pl") Language.PL else Language.EN
-    override val version: String = packageInfo.versionName ?: "?"
+    override val version: String = context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "?"
+
+    /** The address is written into the app when it is built: see androidApp/build.gradle.kts. */
+    override val source = context.packageManager.getApplicationInfo(context.packageName, PackageManager.GET_META_DATA).metaData?.getString("app.tramio.server")?.ifEmpty { null }
+        ?.let { Source(it, FileSystem.SYSTEM, File(context.filesDir, "city").toOkioPath()) }
+    override val net = MutableStateFlow(netOf(networks.getNetworkCapabilities(networks.activeNetwork)))
 
     /** The activity on the screen, needed to ask for permissions. */
     var activity: Activity? = null
@@ -59,10 +73,22 @@ class AndroidPhone(private val context: Context) : Phone {
     private var listeningTo: String? = null
 
     init {
+        // The copy of the map from when it was inside the app.
+        if (source != null) context.filesDir.listFiles { f -> f.name.startsWith("map-") }?.forEach { it.deleteRecursively() }
         val changed = object : BroadcastReceiver() {
             override fun onReceive(c: Context, i: Intent) = refresh()
         }
+        networks.registerDefaultNetworkCallback(object : ConnectivityManager.NetworkCallback() {
+            override fun onCapabilitiesChanged(network: Network, now: NetworkCapabilities) { net.value = netOf(now) }
+            override fun onLost(network: Network) { net.value = Net.NONE }
+        })
         ContextCompat.registerReceiver(context, changed, IntentFilter(LocationManager.PROVIDERS_CHANGED_ACTION), ContextCompat.RECEIVER_NOT_EXPORTED)
+    }
+
+    private fun netOf(now: NetworkCapabilities?) = when {
+        now == null -> Net.NONE
+        now.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED) -> Net.FREE
+        else -> Net.METERED
     }
 
     private fun has(permission: String) = context.checkSelfPermission(permission) == PERMISSION_GRANTED
@@ -169,7 +195,7 @@ class AndroidPhone(private val context: Context) : Phone {
     override suspend fun contentUrl(path: String): String {
         if (!path.endsWith(".pmtiles")) return "asset://content/$path"
         return withContext(Dispatchers.IO) {
-            val folder = File(context.filesDir, "map-${packageInfo.lastUpdateTime}")
+            val folder = File(context.filesDir, "map-${context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime}")
             val file = File(folder, path.substringAfterLast('/'))
             if (!file.exists()) {
                 context.filesDir.listFiles { f -> f.name.startsWith("map-") }?.forEach { it.deleteRecursively() }
@@ -182,13 +208,31 @@ class AndroidPhone(private val context: Context) : Phone {
         }
     }
 
-    override suspend fun fetch(url: String): Answer = runInterruptible(Dispatchers.IO) {
+    override suspend fun download(url: String, to: Path, onBytes: (Long) -> Unit) = request(url) { c ->
+        c.inputStream.use { from ->
+            to.toFile().outputStream().use { out ->
+                val some = ByteArray(1 shl 16)
+                var sum = 0L
+                while (true) {
+                    val n = from.read(some)
+                    if (n < 0) break
+                    out.write(some, 0, n)
+                    sum += n
+                    onBytes(sum)
+                }
+            }
+        }
+    }
+
+    override suspend fun fetch(url: String) = request(url) { c -> Answer(c.inputStream.use { it.readBytes().decodeToString() }, c.date.takeIf { it > 0 }) }
+
+    private suspend fun <T> request(url: String, read: (HttpURLConnection) -> T): T = runInterruptible(Dispatchers.IO) {
         val c = URL(url).openConnection() as HttpURLConnection
         try {
             c.connectTimeout = 6000
             c.readTimeout = 8000
             check(c.responseCode == 200) { "HTTP ${c.responseCode}" }
-            Answer(c.inputStream.use { it.readBytes().decodeToString() }, c.date.takeIf { it > 0 })
+            read(c)
         } finally {
             c.disconnect()
         }

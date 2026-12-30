@@ -1,25 +1,30 @@
-# City packs: an app with no city in it (29 December 2026)
+# City packs: an app with no city in it (30 December 2026)
 
-**In short:** the app that ships will hold nothing about Warsaw. A city becomes a pack that the app downloads from a server. The code is close to that already: all content comes through one function, `Phone.content(path)`, and what the code assumes about Warsaw fits in one small table. Nothing below is built yet.
+**In short:** built with `-Pserver=<address>`, the Android app holds none of Warsaw's content and downloads it from a server. That works since 0.4.0. What is left is in the code: it still takes some things about Warsaw for granted, listed in section 2. Without `-Pserver`, and on the iPhone, the city is still inside the app.
 
-## 1. What is in the app today
+```sh
+./gradlew :tools:assemblePack        # build/pack/warsaw: the list and the files
+./gradlew :androidApp:assembleRelease -Pabi=arm64-v8a -Pserver=https://example.org/warsaw
+```
+
+Any web server that can hand out parts of a file will do. [`tooling/nginx.conf`](../tooling/nginx.conf) is the one CI rides against.
+
+## 1. What belongs where
 
 | Part | MB | Belongs in |
 |---|---|---|
-| Photos of the stories | 32.2 | pack |
+| Photos of the stories | 35.1 | pack |
 | Map tiles | 22.7 | pack |
-| Polish recordings | 18.5 | pack |
-| English recordings | 16.5 | pack |
+| Recordings in both languages | 40.0 | pack |
 | Lines, stops and timetable | 1.5 | pack |
 | Texts and sources of the stories | 0.2 | pack |
 | Map letters and styles, "on the left", "on the right" | 1.7 | app |
-| The app itself | 53 | app |
 
-36 of those last 53 MB are code that R8 has never shrunk.
+The app itself was another 53 MB until R8 threw out the code that is never called, and the map engine went into the APK compressed.
 
 ## 2. What a pack holds
 
-The files that exist now (`network.bin`, `library.json`, `stories/`, the map tiles) and a new `city.json`. It says what the code takes for granted today:
+The network (`network.bin`), the stories (`library.json`, `stories/`) and the map tiles. Still missing is a `city.json` with what the code takes for granted today:
 
 | In `city.json` | Today in |
 |---|---|
@@ -36,24 +41,28 @@ The twelve topics are not Warsaw's. They stay in the app.
 
 ## 3. How it gets onto the phone
 
-- **Plain files on a web server.** A signed list names every file with its size and hash. The app checks both, resumes a broken download and fetches only what has changed.
-- **First start:** the app offers the nearest city and downloads its base: map, lines and texts, 24 MB.
-- **Start of a ride:** the recordings and photos of that ride, about 4 MB in one language. They have to be on the phone early, because a ride goes on in a pocket and through dead spots.
-- **Whole city for offline use:** another 51 MB in one language.
+- **Plain files on a web server.** `pack-1.json` lists every file with its size and a name made of its SHA-256. The app checks what it gets against the name, and never fetches a file twice. A changed file has a new name, so a server or a cache in between can keep everything for ever but the list. The 1 is the format: it rises when an older app could not read the files.
+- **First start:** the lines and the list of stories, 0.6 MB. Without a network the app says so and goes on by itself when there is one.
+- **Start of a ride:** all recordings of that route in the rider's language, those that come first at first. They have to be on the phone early, because a ride goes on in a pocket and through dead spots. A story whose recording has not come yet is not told, and another one takes its turn.
+- **The map** comes tile by tile from the server until the whole of it is on the phone. Photos come when they are first seen.
+- **The whole city:** 82 MB in one language. Over Wi-Fi it comes by itself, over mobile data only if the rider presses the button in the settings. There it can also be switched off and removed.
+- **A newer pack** is noticed when the app is opened, at most every three hours. Its lines and texts are fetched beside the old ones, and the app changes over at its next start, never during a ride.
+
+All of this is one class, [`Store`](../app/src/commonMain/kotlin/app/tramio/platform/Store.kt), with [its tests](../app/src/desktopTest/kotlin/app/tramio/StoreTest.kt). The list is not signed: https and the hashes say that a file is the server's, not that the server is honest.
 
 ## 4. What it gives besides a smaller app
 
-- **A new timetable without a new app.** `content/network.bin` ends on 7 January 2027. Today the only cure is another build.
+- **A new timetable without a new app.** `content/network.bin` ends on 7 January 2027.
 - **New and corrected stories the same day.**
 - **A second city** without touching the code, where its live data can be read in the same way.
 
 ## 5. Order of work
 
-1. `city.json`, and code that reads it, with the content still inside the app. No test should change its result.
-2. `Phone.content` looks in a folder on the phone first. On Android the map no longer has to be copied out of the app.
-3. Download, check, resume, remove, and the screen for the first start.
-4. The content leaves the package. CI builds the app and the pack separately and tests the app with a small made-up city.
-5. R8.
+1. ~~Download, check, remove, and the screen for the first start.~~ Done.
+2. ~~The content leaves the Android package, and R8 shrinks the rest.~~ Done.
+3. `city.json`, and code that reads it. No test should change its result.
+4. The same for the iPhone. `IosPhone` lacks only `download` and `net`.
+5. Taking up a broken download where it stopped. Only the map is large enough to be worth it.
 
 ## 6. Open
 

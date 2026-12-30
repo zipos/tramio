@@ -4,6 +4,7 @@ import app.tramio.core.Fix
 import app.tramio.core.story.Language
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
+import okio.Path
 
 enum class LocationAccess {
     /** Not asked yet, or refused. */
@@ -25,7 +26,7 @@ enum class Watch {
 data class Card(
     val title: String,
     val subtitle: String,
-    /** Path of a picture inside the app's content, if there is one. */
+    /** A picture, if there is one, named like the file of a [Clip]. */
     val picture: String?,
     val stopLabel: String,
 )
@@ -38,7 +39,7 @@ data class Playback(
     val length: Double = 0.0,
 )
 
-/** A recording in the app's content and its length. */
+/** A recording and its length. [file] is a path inside the app's content or, if it begins with a slash, one on the phone. */
 data class Clip(val file: String, val seconds: Double)
 
 /** Plays recordings one after another as a single piece. */
@@ -78,7 +79,13 @@ interface Phone {
     /** Which positions are wanted. [speaking]: a story is told without a ride, and has to go on when the phone is locked. */
     fun watch(what: Watch, speaking: Boolean = false)
 
-    /** A file from the app's content, whole. */
+    /** Where the city comes from. Null if the app carries it, as it does unless it was built for a server. */
+    val source: Source?
+    val net: StateFlow<Net>
+    /** Writes what is behind an address to a file, and says from time to time how much has come. Throws if it breaks off. */
+    suspend fun download(url: String, to: Path, onBytes: (Long) -> Unit)
+
+    /** A file from the app's own content, whole. Everybody but the [Store] asks the store instead. */
     suspend fun content(path: String): ByteArray
     /** The same file as a URL that the map engine can read directly, copied out of the app if need be. */
     suspend fun contentUrl(path: String): String

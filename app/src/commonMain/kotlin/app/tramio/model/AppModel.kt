@@ -35,12 +35,15 @@ import app.tramio.platform.Card
 import app.tramio.platform.Clip
 import app.tramio.platform.LocationAccess
 import app.tramio.platform.Phone
+import app.tramio.platform.Store
 import app.tramio.platform.Watch
 import app.tramio.ui.strings
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -69,6 +72,8 @@ internal const val SPOT = 30.0
  */
 @Stable
 class AppModel(val phone: Phone, private val scope: CoroutineScope) {
+    /** Everything the city is made of. */
+    val store = Store(phone)
     var stage by mutableStateOf(Stage.LOADING); private set
     var language by mutableStateOf(phone.read("language")?.let { code -> Language.entries.find { it.name == code } } ?: phone.language); private set
     var here by mutableStateOf<Fix?>(null); private set
@@ -102,6 +107,8 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     var vehicle by mutableStateOf<Vehicle?>(null); private set
     /** A story told without a ride, because the rider picked it on the map or from the list. */
     var listening by mutableStateOf<Story?>(null); private set
+    /** A story the rider wanted to hear, but its recording could not be had. */
+    var lost by mutableStateOf<Story?>(null); private set
     /** The day on which each story was last told, by its id. The latest one comes last. */
     var heard by mutableStateOf(
         phone.read("heard").orEmpty().split('\n').filter { it.isNotEmpty() }.associate { it.substringBeforeLast(' ') to it.substringAfterLast(' ').toLong() },
@@ -140,14 +147,18 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
                 beginWanted()
             } }
             launch { phone.fixes.collect(::onFix) }
+            tend()
             while (isActive) { tick(); delay(1000) }
         }
     }
 
     internal suspend fun load() {
+        store.open()
+        val lines = store.bytes("network.bin")
+        val stories = store.bytes("library.json")
         withContext(Dispatchers.Default) {
-            network = NetworkFile.read(Buffer().write(phone.content("network.bin")))
-            library = Json { ignoreUnknownKeys = true }.decodeFromString(phone.content("library.json").decodeToString())
+            network = NetworkFile.read(Buffer().write(lines))
+            library = Json { ignoreUnknownKeys = true }.decodeFromString(stories.decodeToString())
             recogniser = Recogniser(network)
         }
         phone.voice.onEnd = ::spoken
@@ -155,6 +166,34 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         phone.voice.onStopRide = ::stopRide
         stage = if (phone.access.value == LocationAccess.NOT_ALLOWED) Stage.WELCOME else Stage.LOOKING
         watch()
+    }
+
+    private var tending: Job? = null
+    private var tendedAt = 0L
+
+    /** Sees to it that the city is up to date and, if the rider wants that, all here. */
+    private fun tend() {
+        if (!store.downloads) return
+        tendedAt = phone.now()
+        tending?.cancel()
+        tending = scope.launch { phone.net.collectLatest { store.tend(it, language) } }
+    }
+
+    fun fill(auto: Boolean) {
+        store.choose(auto)
+        tend()
+    }
+
+    /** All of the city now, also over mobile data. */
+    fun fillNow() {
+        store.urge()
+        tend()
+    }
+
+    fun clearCity() {
+        tending?.cancel()
+        store.choose(false)
+        scope.launch { store.clear(); active?.let(::provide) }
     }
 
     /** The screen came to the front or went away. */
@@ -168,6 +207,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         // The summary of this morning's ride is not what anybody opens the app for in the evening.
         if (on && stage == Stage.ENDED && now - endedAt > STALE && (listening == null || held)) again()
         if (stage != Stage.LOADING) watch()
+        if (on && stage != Stage.LOADING && now - tendedAt > NEWS) tend()
         beginWanted()
     }
 
@@ -184,6 +224,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         this.language = language
         phone.write("language", language.name)
         retune()
+        tend()
     }
 
     fun choose(taste: Taste) {
@@ -195,7 +236,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
 
     private fun retune() {
         refreshOffers()
-        active?.let { it.retune(language, taste, phone.now()); ride = it.state }
+        active?.let { it.retune(language, taste, phone.now()); ride = it.state; provide(it) }
     }
 
     fun storiesAbout(topic: Topic) = library.stories.filter { topic in it.topics }.distinctBy { it.group }.size
@@ -348,14 +389,40 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         isDemo = demo != null
         this.vehicle = vehicle
         held = false
-        val r = Ride(pattern, library, language, heardLately(), taste)
+        val r = Ride(pattern, library, language, heardLately(), taste, ::ready)
         active = r
         ride = r.state
         stage = Stage.RIDING
         phone.log("ride", "${pattern.id} ${pattern.line} ${pattern.headsign}" + if (isDemo) " trial" else "")
         watch()
         showCard()
+        provide(r)
         if (demo == null) here?.takeIf { phone.now() - it.time < Recogniser.RECENT }?.let { step(r.onFix(it, phone.now()), r) }
+    }
+
+    private var providing: Job? = null
+
+    /**
+     * Recordings are small, and later on there may be no network: whatever this ride may tell is
+     * fetched as soon as it begins, first of all what it means to tell.
+     */
+    private fun provide(r: Ride) {
+        providing?.cancel()
+        val stories = (r.state.upcoming.map { it.cue.story } + programme(r.pattern).cues.map { it.story }).distinct()
+        val files = stories.flatMap(::readings)
+        if (files.all(store::has)) return
+        providing = scope.launch {
+            while (active === r) try {
+                store.bring(files)
+                phone.log("provided", "${files.size} files")
+                break
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                phone.log("no-recordings", e.toString())
+                delay(AGAIN)
+            }
+        }
     }
 
     private fun step(cue: Cue?, r: Ride) {
@@ -371,6 +438,9 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         showCard(cue)
         phone.voice.play(listOfNotNull(side?.let { Clip("voice/$it-$l.m4a", library.sideSeconds[language]) }) + recording(cue.story))
         remember(cue.story.id)
+        // Its photo is for the lock screen, and may come a little later than its voice.
+        val photo = cue.story.photo?.let { "stories/${it.file}" } ?: return
+        if (!store.has(photo)) whenHere(listOf(photo)) { if (it && active?.state?.speaking == cue) showCard(cue) }
     }
 
     private fun spoken() {
@@ -414,12 +484,30 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         phone.voice.stop()
         listening = story
         held = false
+        lost = null
         phone.log("listen", story.id)
         watch()
-        phone.voice.show(Card(story.name[language], "Tramio", story.photo?.let { "stories/${it.file}" }, strings(language).stop))
-        phone.voice.play(listOf(recording(story)))
-        remember(story.id)
+        phone.voice.show(Card(story.name[language], "Tramio", picture(story), strings(language).stop))
+        whenReady(story) { if (listening == story) { phone.voice.play(listOf(recording(story))); remember(story.id) } }
     }
+
+    /** At once if the recording is here, or else when it has come. */
+    private fun whenReady(story: Story, tell: () -> Unit) {
+        if (ready(story)) return tell()
+        whenHere(readings(story).take(1)) { came ->
+            if (came) return@whenHere tell()
+            lost = story
+            if (listening == story) silent()
+        }
+    }
+
+    private fun whenHere(files: List<String>, then: (Boolean) -> Unit) {
+        scope.launch {
+            then(try { store.bring(files); true } catch (e: CancellationException) { throw e } catch (e: Exception) { phone.log("no-file", e.toString()); false })
+        }
+    }
+
+    private fun picture(story: Story) = story.photo?.let { "stories/${it.file}" }?.takeIf(store::has)?.let(store::place)
 
     /** Ends a story that is told without a ride. */
     fun hush() {
@@ -445,15 +533,19 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     }
 
     private fun recording(story: Story): Clip {
-        val l = language.name.lowercase()
-        val readings = story.readings.filter { it.language == language }
-        val able = listOf("a") + readings.map { it.voice }
-        val by = voice?.takeIf { it in able } ?: if (voice == null) able[turn++ % able.size] else "a"
-        if (able.size > 1) readBy = (listOf(story to by.uppercase()) + readBy).take(12)
-        val reading = readings.find { it.voice == by } ?: return Clip("stories/${story.id}/$l.m4a", story.seconds[language])
-        phone.log("voice", by)
-        return Clip("stories/${story.id}/$l-$by.m4a", reading.seconds)
+        val others = story.readings.filter { it.language == language }
+        val able = voices(story).filter { store.has(file(story, it)) }.ifEmpty { listOf("a") }
+        val by = voice?.takeIf { it in able } ?: if (voice == null) able[turn++ % able.size] else able.first()
+        if (others.isNotEmpty()) { readBy = (listOf(story to by.uppercase()) + readBy).take(12); phone.log("voice", by) }
+        return Clip(store.place(file(story, by)), others.find { it.voice == by }?.seconds ?: story.seconds[language])
     }
+
+    private fun voices(story: Story) = listOf("a") + story.readings.filter { it.language == language }.map { it.voice }
+    private fun file(story: Story, voice: String) = "stories/${story.id}/${language.name.lowercase()}${if (voice == "a") "" else "-$voice"}.m4a"
+    /** The recordings a story may be told in, the one that is wanted first. */
+    private fun readings(story: Story) = voices(story).sortedByDescending { it == voice }.map { file(story, it) }
+    /** True if the story can be told without waiting for a download. */
+    private fun ready(story: Story) = readings(story).any(store::has)
 
     /** The voice for the stories that have several. Null lets them take turns. */
     fun choose(voice: String?) {
@@ -471,11 +563,15 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     fun tell(storyId: String) {
         val r = active ?: return
         if (r.state.speaking?.story?.id == storyId) return
-        phone.voice.stop()
-        held = false
-        r.pause(false, phone.now())
-        r.tell(storyId, phone.now())?.let(::speak)
-        ride = r.state
+        lost = null
+        whenReady(library.stories.find { it.id == storyId } ?: return) {
+            if (active !== r) return@whenReady
+            phone.voice.stop()
+            held = false
+            r.pause(false, phone.now())
+            r.tell(storyId, phone.now())?.let(::speak)
+            ride = r.state
+        }
     }
 
     /** Ends whatever is going on: a ride, or a story told without one. */
@@ -534,6 +630,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         phone.log("goes-on-riding")
         watch()
         showCard()
+        provide(r)
     }
 
     /** From the summary back to looking for a vehicle. The ride can still be taken up again for a while. */
@@ -582,7 +679,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         val t = strings(language)
         val towards = "${p.line} → ${p.headsign}"
         phone.voice.show(
-            if (cue != null) Card(cue.story.name[language], towards, cue.story.photo?.let { "stories/${it.file}" }, t.endRide)
+            if (cue != null) Card(cue.story.name[language], towards, picture(cue.story), t.endRide)
             else Card(towards, t.silence, null, t.endRide),
         )
     }
@@ -590,6 +687,10 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     private companion object {
         const val POLL = 8_000L
         const val DAY = 86_400_000L
+        /** How often to look for a newer city. */
+        const val NEWS = 3 * 3_600_000L
+        /** Between two attempts to fetch what a ride needs. */
+        const val AGAIN = 15_000L
         /** How long the summary of a ride waits to be read. */
         const val STALE = 30 * 60_000L
         /** How long a ride that was ended can still be gone on with. */

@@ -3,7 +3,9 @@
 
     python3 tooling/ride_android.py app.apk out/ way.txt [due]
 
-Installs the APK, goes through the real permission dialogs and starts moving along
+Installs the APK. If it carries no city, it has to say that its server does not answer,
+begin over a network that costs money with the little it needs, and fetch the rest once
+the network is free. Then the script goes through the real permission dialogs and starts moving along
 bus 716 with the network switched off. The app has to find out by itself what it is
 on. Without a network only the timetable can tell the lines on one road apart, so the
 phone's clock is set to a moment when a 716 leaves: [due], in seconds since 1970. Then
@@ -17,6 +19,7 @@ and the ride ends by itself at the terminus.
 import bisect
 import json
 import math
+import os
 import random
 import re
 import subprocess
@@ -267,6 +270,35 @@ def shows(text: str) -> bool:
             return True
         time.sleep(1)
     return False
+
+
+def metered(on: bool) -> None:
+    adb("shell", "cmd", "netpolicy", "set", "metered-network", "AndroidWifi", str(on).lower())
+
+
+def arrive() -> None:
+    """The first start of an app without a city, first with no network at all."""
+    if wait_for("no-city", 0, 60) is None:
+        say("The app carries its city")
+        return
+    check(find("The server does not answer", 30) is not None, "without a network the app says what is missing")
+    screenshot("0-no-server")
+    metered(True)
+    adb("shell", "svc", "wifi", "enable")
+    if not check(wait_for("city", 0, 120) is not None, "it goes on by itself when there is a network"):
+        finish()
+    check(find("Allow location", 40) is not None, "it begins with the little it needs")
+    time.sleep(8)
+    screenshot("0-streamed")
+    check(not any(e["event"] == "whole-city" for e in events), "over mobile data it does not fetch everything")
+    log = Path(os.environ.get("PACK_LOG", "/nowhere"))
+    if log.exists():
+        rows = log.read_text().splitlines()
+        check(any(".pmtiles" in r and '" 206 ' in r for r in rows), "it takes single tiles out of the map on the server")
+        say(f"  {sum(int(r.split('" ')[1].split()[1]) for r in rows) / 1e6:.1f} MB so far")
+    metered(False)
+    check(wait_for("whole-city", 0, 180) is not None, "over Wi-Fi it fetches the rest")
+    check(offline(), "the network is off again")
 
 
 def begin(vehicle: Vehicle) -> None:
@@ -551,6 +583,7 @@ def main() -> None:
     vehicle = Vehicle()
     time.sleep(1)
     adb("shell", "monkey", "-p", PACKAGE, "-c", "android.intent.category.LAUNCHER", "1")
+    arrive()
     begin(vehicle)
     ride(vehicle)
     look_around()

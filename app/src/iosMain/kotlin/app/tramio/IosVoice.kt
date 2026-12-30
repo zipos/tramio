@@ -143,6 +143,8 @@ class IosVoice(private val root: String) : Voice {
         return active && player?.play() == true
     }
 
+    private fun whole(path: String) = if (path.startsWith('/')) path else root + path
+
     override fun play(clips: List<Clip>) {
         this.clips = clips
         index = 0
@@ -160,7 +162,7 @@ class IosVoice(private val root: String) : Voice {
     private fun open(from: Double) {
         player?.delegate = null
         player?.stop()
-        player = AVAudioPlayer(NSURL.fileURLWithPath(root + clips[index].file), null).also {
+        player = AVAudioPlayer(NSURL.fileURLWithPath(whole(clips[index].file)), null).also {
             it.delegate = delegate
             it.currentTime = from
         }
@@ -253,7 +255,7 @@ class IosVoice(private val root: String) : Voice {
                 put(MPNowPlayingInfoPropertyElapsedPlaybackTime, playback.value.seconds)
             }
             put(MPNowPlayingInfoPropertyPlaybackRate, if (busy && !held) 1.0 else 0.0)
-            c.picture?.let { UIImage.imageWithContentsOfFile(root + it) }?.let { put(MPMediaItemPropertyArtwork, MPMediaItemArtwork(it.size) { _ -> it }) }
+            c.picture?.let { UIImage.imageWithContentsOfFile(whole(it)) }?.let { put(MPMediaItemPropertyArtwork, MPMediaItemArtwork(it.size) { _ -> it }) }
         }
     }
 }
