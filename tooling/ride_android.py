@@ -297,7 +297,15 @@ def arrive() -> None:
         check(any(".pmtiles" in r and '" 206 ' in r for r in rows), "it takes single tiles out of the map on the server")
         say(f"  {sum(int(r.split('" ')[1].split()[1]) for r in rows) / 1e6:.1f} MB so far")
     metered(False)
-    check(wait_for("whole-city", 0, 180) is not None, "over Wi-Fi it fetches the rest")
+    # The map is the last and largest file. Whoever leaves the house meanwhile must not get it over mobile data.
+    deadline = time.time() + 120
+    while not (half := ".pmtiles.part" in adb("shell", "ls", f"/data/data/{PACKAGE}/files/city")) and time.time() < deadline:
+        time.sleep(0.5)
+    if check(half, "over Wi-Fi it begins with the rest"):
+        metered(True)
+        check(wait_for("whole-city", 0, 20) is None, "back on mobile data it stops in the middle of a file")
+        metered(False)
+    check(wait_for("whole-city", 0, 180) is not None, "over Wi-Fi again it fetches everything")
     check(offline(), "the network is off again")
 
 

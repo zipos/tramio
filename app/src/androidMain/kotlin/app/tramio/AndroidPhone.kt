@@ -214,6 +214,8 @@ class AndroidPhone(private val context: Context) : Phone {
                 val some = ByteArray(1 shl 16)
                 var sum = 0L
                 while (true) {
+                    // Behind a VPN a connection outlives the change from Wi-Fi to mobile data, and would fetch the rest over that.
+                    if (Thread.interrupted()) throw InterruptedException()
                     val n = from.read(some)
                     if (n < 0) break
                     out.write(some, 0, n)
