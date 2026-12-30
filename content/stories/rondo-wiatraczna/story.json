@@ -1,0 +1,99 @@
+{
+  "id": "rondo-wiatraczna",
+  "group": "rondo-wiatraczna",
+  "name": {
+    "pl": "Rondo Wiatraczna",
+    "en": "Rondo Wiatraczna"
+  },
+  "place": {
+    "lat": 52.24498,
+    "lon": 21.0847
+  },
+  "pointsAt": false,
+  "reachM": 120,
+  "priority": 86,
+  "topics": [
+    "soon",
+    "rails"
+  ],
+  "wiki": {
+    "pl": "Rondo Wiatraczna w Warszawie"
+  },
+  "tone": "standard",
+  "text": {
+    "pl": "Pośrodku ronda Wiatraczna jest pętla tramwajowa. Pod rondem zaplanowano stację metra, a pod jej peronem tunel drogowy. Po budowie stacji rondo ma zniknąć, a w miejscu pętli ma powstać plac.",
+    "en": "Rondo {Wiatraczna|Vyatrachna} is a roundabout with a tram loop in the middle. A metro station is planned under it, and a road tunnel below the platform. Once the station is built, the roundabout is to disappear, and a square is to replace the loop."
+  },
+  "claims": [
+    {
+      "id": "rondo-wiatraczna-1",
+      "text": "There is a tram loop in the middle",
+      "verdict": "confirmed",
+      "sourceUrl": "https://metro.waw.pl/metro-warszawskie/linia-m3/aktualnosci-m3/",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "rondo-wiatraczna-1b",
+      "text": "There is a tram loop in the middle",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Rondo_Wiatraczna_w_Warszawie",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "rondo-wiatraczna-2",
+      "text": "A metro station is planned under the roundabout",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.rdc.pl/aktualnosci/warszawa/historia-ronda-wiatraczna-od-kozlaka-do-kina-i-metra_Me8MF0WNoyaT5Vb8KIRq",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "rondo-wiatraczna-2b",
+      "text": "A metro station is planned under the roundabout",
+      "verdict": "confirmed",
+      "sourceUrl": "https://metro.waw.pl/metro-warszawskie/linia-m3/aktualnosci-m3/",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "rondo-wiatraczna-3",
+      "text": "A road tunnel is planned below the station platform",
+      "verdict": "confirmed",
+      "sourceUrl": "https://architektura.muratorplus.pl/projekty/zbuduja-metro-i-tramwaj-zlikwiduja-rondo-przebuduja-dworzec-tak-zmieni-sie-praga-poludnie-aa-9j1z-L71x-nHPZ.html",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "rondo-wiatraczna-3b",
+      "text": "A road tunnel is planned below the station platform",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.rdc.pl/aktualnosci/warszawa/historia-ronda-wiatraczna-od-kozlaka-do-kina-i-metra_Me8MF0WNoyaT5Vb8KIRq",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "rondo-wiatraczna-4",
+      "text": "After the station is built the place will no longer work as a roundabout",
+      "verdict": "confirmed",
+      "sourceUrl": "https://architektura.muratorplus.pl/projekty/zbuduja-metro-i-tramwaj-zlikwiduja-rondo-przebuduja-dworzec-tak-zmieni-sie-praga-poludnie-aa-9j1z-L71x-nHPZ.html",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "rondo-wiatraczna-4b",
+      "text": "After the station is built the place will no longer work as a roundabout",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.rdc.pl/aktualnosci/warszawa/rondo-wiatraczna-praga-iii-linia-metra-kiedy-budowa-plany_vUNGC7jATdXNknZYpCoi",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "rondo-wiatraczna-5",
+      "text": "A square will take the place of the tram loop, which moves",
+      "verdict": "confirmed",
+      "sourceUrl": "https://architektura.muratorplus.pl/projekty/zbuduja-metro-i-tramwaj-zlikwiduja-rondo-przebuduja-dworzec-tak-zmieni-sie-praga-poludnie-aa-9j1z-L71x-nHPZ.html",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "rondo-wiatraczna-5b",
+      "text": "A square will take the place of the tram loop, which moves",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.rdc.pl/aktualnosci/warszawa/historia-ronda-wiatraczna-od-kozlaka-do-kina-i-metra_Me8MF0WNoyaT5Vb8KIRq",
+      "checkedAt": "2026-12-30"
+    }
+  ]
+}

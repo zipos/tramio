@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2025,
+    "caption": {
+      "pl": "Rondo Wiatraczna i pętla tramwajowa z góry, 2025",
+      "en": "Rondo Wiatraczna and its tram loop from above, 2025"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Emptywords",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rondo_Wiatraczna_Warsaw_2025_aerial.jpg"
+  }
+}

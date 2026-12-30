@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 674,
+    "year": 2025,
+    "caption": {
+      "pl": "Promenada od strony ulicy Ostrobramskiej, grudzień 2025",
+      "en": "Promenada seen from Ostrobramska Street, December 2025"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Cybularny",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:2025_Warszawa_CH_Promenada,_1.jpg"
+  }
+}

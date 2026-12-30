@@ -1,0 +1,30 @@
+{
+  "pl": {
+    "seconds": 22.3,
+    "text": "e83ffb078e3c77c8",
+    "voice": "supertonic-3/M2",
+    "label": "Supertonic 3"
+  },
+  "readings": [
+    {
+      "voice": "b",
+      "language": "pl",
+      "seconds": 22.6,
+      "text": "e83ffb078e3c77c8",
+      "label": "Supertonic 3 F1"
+    },
+    {
+      "voice": "d",
+      "language": "pl",
+      "seconds": 21.5,
+      "text": "e83ffb078e3c77c8",
+      "label": "Supertonic 3 M2, longer pauses"
+    }
+  ],
+  "en": {
+    "seconds": 18.0,
+    "text": "1d8d589fbc244294",
+    "voice": "supertonic-3/M2",
+    "label": "Supertonic 3"
+  }
+}

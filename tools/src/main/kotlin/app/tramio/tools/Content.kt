@@ -14,7 +14,7 @@ object Content {
         val wanted = mutableMapOf<String, File>()
         wanted["network.bin"] = File(content, "network.bin")
         for (s in library.stories) {
-            for (name in listOf("pl.m4a", "en.m4a")) wanted["stories/${s.id}/$name"] = File(content, "stories/${s.id}/$name")
+            for (name in listOf("pl.m4a", "en.m4a") + s.readings.map { "${it.language.name.lowercase()}-${it.voice}.m4a" }) wanted["stories/${s.id}/$name"] = File(content, "stories/${s.id}/$name")
             for (file in listOfNotNull(s.photo?.file, s.photo?.thumb, s.then?.file)) wanted["stories/$file"] = File(content, "stories/$file")
         }
         File(content, "voice").listFiles().orEmpty().filter { it.extension == "m4a" }.forEach { wanted["voice/${it.name}"] = it }

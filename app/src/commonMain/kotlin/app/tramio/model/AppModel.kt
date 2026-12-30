@@ -80,6 +80,13 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         ),
     ); private set
 
+    /** Voices to compare: the letter of the one that reads, or null for each in turn. "a" is the usual one. */
+    var voice by mutableStateOf(phone.read("voice")?.ifEmpty { null }); private set
+    val voices by lazy { listOf("a") + library.stories.flatMap { it.readings }.map { it.voice }.distinct().sorted() }
+    /** Who read what, the latest first: "Promenada" to "B". */
+    var readBy by mutableStateOf<List<Pair<Story, String>>>(emptyList()); private set
+    private var turn = 0
+
     /** Trams and buses around, from the city's live data. Empty without a network. */
     var vehicles by mutableStateOf<List<Vehicle>>(emptyList()); private set
     var online by mutableStateOf(false); private set
@@ -437,7 +444,22 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         watch()
     }
 
-    private fun recording(story: Story) = Clip("stories/${story.id}/${language.name.lowercase()}.m4a", story.seconds[language])
+    private fun recording(story: Story): Clip {
+        val l = language.name.lowercase()
+        val readings = story.readings.filter { it.language == language }
+        val able = listOf("a") + readings.map { it.voice }
+        val by = voice?.takeIf { it in able } ?: if (voice == null) able[turn++ % able.size] else "a"
+        if (able.size > 1) readBy = (listOf(story to by.uppercase()) + readBy).take(12)
+        val reading = readings.find { it.voice == by } ?: return Clip("stories/${story.id}/$l.m4a", story.seconds[language])
+        phone.log("voice", by)
+        return Clip("stories/${story.id}/$l-$by.m4a", reading.seconds)
+    }
+
+    /** The voice for the stories that have several. Null lets them take turns. */
+    fun choose(voice: String?) {
+        this.voice = voice
+        phone.write("voice", voice.orEmpty())
+    }
 
     fun back() {
         val p = phone.voice.playback.value

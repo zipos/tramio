@@ -3,6 +3,7 @@ package app.tramio.tools
 import app.tramio.core.story.Language
 import app.tramio.core.story.Topic
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.long
@@ -28,6 +29,21 @@ class ContentTest {
             }.map { "${s.id} $it" }
         }
         assertEquals(emptyList(), wrong, "run tooling/record.py")
+    }
+
+    /** Voices to compare read the same text as the usual one, and take about as long: the ride plans with its length. */
+    @Test fun everyReadingIsOfTheSameText() {
+        for (s in library.stories.filter { it.readings.isNotEmpty() }) {
+            val voice = json(s.id, "voice.json")
+            for (r in voice.getValue("readings").jsonArray.map { it.jsonObject }) {
+                val l = r.getValue("language").jsonPrimitive.content
+                assertEquals(voice.getValue(l).jsonObject.getValue("text"), r.getValue("text"), "${s.id} $l ${r.getValue("voice")}")
+            }
+            for (r in s.readings) {
+                assertTrue(File(content, "stories/${s.id}/${r.language.name.lowercase()}-${r.voice}.m4a").length() > 20_000, "${s.id} ${r.voice}")
+                assertTrue(r.seconds in s.seconds[r.language] - 8..s.seconds[r.language] + 8, "${s.id} ${r.language} ${r.voice}: ${r.seconds} s, usually ${s.seconds[r.language]}")
+            }
+        }
     }
 
     @Test fun textsFitTheirPlace() {

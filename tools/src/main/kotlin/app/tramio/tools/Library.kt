@@ -1,6 +1,7 @@
 package app.tramio.tools
 
 import app.tramio.core.story.Photo
+import app.tramio.core.story.Reading
 import app.tramio.core.story.Seconds
 import app.tramio.core.story.Story
 import app.tramio.core.story.StoryLibrary
@@ -49,6 +50,7 @@ object Library {
             video = s["video"]?.let { json.decodeFromJsonElement<Video>(it) },
             text = Words(shown(text.pl), shown(text.en)),
             seconds = Seconds(length("pl"), length("en")),
+            readings = voice["readings"]?.let { json.decodeFromJsonElement<List<Reading>>(it) }.orEmpty(),
             along = s["along"]?.takeIf { it !is JsonNull }?.let { json.decodeFromJsonElement(it) },
             heading = s["heading"]?.takeIf { it !is JsonNull }?.let { json.decodeFromJsonElement<Heading>(it) },
             modes = s["modes"]?.takeIf { it !is JsonNull }?.jsonArray?.map { Mode.valueOf(it.jsonPrimitive.content.uppercase()) },

@@ -1,0 +1,75 @@
+{
+  "id": "goclawek-petla",
+  "group": "goclawek-petla",
+  "name": {
+    "pl": "Pętla tramwajowa Gocławek",
+    "en": "Gocławek tram loop"
+  },
+  "place": {
+    "lat": 52.23778,
+    "lon": 21.11917
+  },
+  "pointsAt": true,
+  "reachM": 100,
+  "priority": 80,
+  "topics": [
+    "rails",
+    "soon"
+  ],
+  "tone": "standard",
+  "text": {
+    "pl": "Pętla Gocławek to koniec trasy tramwajowej na Grochowskiej. Tramwaje dojeżdżają tu od {1925|tysiąc dziewięćset dwudziestego piątego} roku. Długoterminowe plany miasta przewidują nową pętlę około pół kilometra dalej, przy węźle Marsa. Obecna zostałaby zlikwidowana.",
+    "en": "{Gocławek|Gotswavek} tram loop is the end of the line along {Grochowska|Grohovska} Street. Trams have run here since {1925|nineteen twenty-five}. The city's long-term plans include a new loop about half a kilometre further on, at the Marsa road junction. This one would be removed."
+  },
+  "claims": [
+    {
+      "id": "goclawek-petla-1",
+      "text": "The trams on Grochowska end at the Gocławek loop",
+      "verdict": "confirmed",
+      "sourceUrl": "https://architektura.muratorplus.pl/prezentacje/infrastruktura/pol-kilometra-szyn-na-ktore-warszawa-czeka-od-100-lat-pierwszy-krok-do-budowy-wykonany-aa-wk2J-KJZD-S8ze.html",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "goclawek-petla-2",
+      "text": "Trams have run along Grochowska to the Gocławek loop since 1925",
+      "verdict": "confirmed",
+      "sourceUrl": "https://architektura.muratorplus.pl/prezentacje/infrastruktura/pol-kilometra-szyn-na-ktore-warszawa-czeka-od-100-lat-pierwszy-krok-do-budowy-wykonany-aa-wk2J-KJZD-S8ze.html",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "goclawek-petla-2b",
+      "text": "Trams have run along Grochowska to the Gocławek loop since 1925",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.twoja-praga.pl/praga/miejsca/2335.html",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "goclawek-petla-3",
+      "text": "The city's plans to 2050 include extending the track to the Marsa junction",
+      "verdict": "confirmed",
+      "sourceUrl": "https://architektura.muratorplus.pl/prezentacje/infrastruktura/pol-kilometra-szyn-na-ktore-warszawa-czeka-od-100-lat-pierwszy-krok-do-budowy-wykonany-aa-wk2J-KJZD-S8ze.html",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "goclawek-petla-3b",
+      "text": "The city's plans to 2050 include extending the track to the Marsa junction",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.twoja-praga.pl/praga/miejsca/2335.html",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "goclawek-petla-4",
+      "text": "The present loop would be removed and a new one built about half a kilometre further",
+      "verdict": "confirmed",
+      "sourceUrl": "https://architektura.muratorplus.pl/prezentacje/infrastruktura/pol-kilometra-szyn-na-ktore-warszawa-czeka-od-100-lat-pierwszy-krok-do-budowy-wykonany-aa-wk2J-KJZD-S8ze.html",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "goclawek-petla-4b",
+      "text": "The present loop would be removed and a new one built about half a kilometre further",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.twoja-praga.pl/praga/miejsca/2335.html",
+      "checkedAt": "2026-12-30"
+    }
+  ]
+}

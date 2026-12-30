@@ -1,0 +1,99 @@
+{
+  "id": "piekarnia-rajcherta",
+  "group": "piekarnia-rajcherta",
+  "name": {
+    "pl": "Piekarnia Rajcherta",
+    "en": "Rajchert's bakery"
+  },
+  "place": {
+    "lat": 52.24569,
+    "lon": 21.08371
+  },
+  "pointsAt": true,
+  "reachM": 80,
+  "priority": 80,
+  "topics": [
+    "towers",
+    "food"
+  ],
+  "wiki": {
+    "pl": "Piekarnia Teodora Reicherta w Warszawie"
+  },
+  "tone": "standard",
+  "text": {
+    "pl": "Budynek z czerwonej cegły na rogu Grochowskiej i Wiatracznej to dawna piekarnia Teodora Rajcherta. Między wojnami należała do najnowocześniejszych w Warszawie. Dziś jest własnością miasta, które planuje tu centrum kultury.",
+    "en": "The red-brick building on the corner of {Grochowska|Grohovska} and {Wiatraczna|Vyatrachna} is the former bakery of Teodor {Rajchert|Rye-hert}. Between the wars it was one of the most modern bakeries in Warsaw. The city now owns it and plans a cultural centre here."
+  },
+  "claims": [
+    {
+      "id": "piekarnia-rajcherta-1",
+      "text": "The brick building near Grochowska and Wiatraczna is the bakery",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.raportwarszawski.pl/artykul/5626,zabytkowa-piekarnia-na-grochowie-odzyska-dawny-blask-warszawa-szuka-projektu-przebudowy",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "piekarnia-rajcherta-1b",
+      "text": "The brick building near Grochowska and Wiatraczna is the bakery",
+      "verdict": "confirmed",
+      "sourceUrl": "https://tvn24.pl/tvnwarszawa/praga-poludnie/warszawa-ruch-urzednikow-w-sprawie-piekarni-rajcherta-oglosili-konkurs-st9339198",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "piekarnia-rajcherta-2",
+      "text": "Built 1918-1926 by Teodor Rajchert and his wife as a bakery",
+      "verdict": "confirmed",
+      "sourceUrl": "https://tvn24.pl/tvnwarszawa/praga-poludnie/warszawa-ruch-urzednikow-w-sprawie-piekarni-rajcherta-oglosili-konkurs-st9339198",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "piekarnia-rajcherta-2b",
+      "text": "Built 1918-1926 by Teodor Rajchert and his wife as a bakery",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.eska.pl/news/nowe-zycie-zabytkowej-kamienicy-na-warszawskiej-pradze-co-powstanie-w-budynku-dawnej-piekarni-aa-XxmR-Koks-h7e3.html",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "piekarnia-rajcherta-3",
+      "text": "It was considered one of the most modern bakeries in Warsaw at the time",
+      "verdict": "confirmed",
+      "sourceUrl": "https://tvn24.pl/tvnwarszawa/praga-poludnie/warszawa-ruch-urzednikow-w-sprawie-piekarni-rajcherta-oglosili-konkurs-st9339198",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "piekarnia-rajcherta-3b",
+      "text": "It was considered one of the most modern bakeries in Warsaw at the time",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.eska.pl/news/nowe-zycie-zabytkowej-kamienicy-na-warszawskiej-pradze-co-powstanie-w-budynku-dawnej-piekarni-aa-XxmR-Koks-h7e3.html",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "piekarnia-rajcherta-4",
+      "text": "The building belongs to the district, which bought it in 2023",
+      "verdict": "confirmed",
+      "sourceUrl": "https://tvn24.pl/tvnwarszawa/praga-poludnie/warszawa-ruch-urzednikow-w-sprawie-piekarni-rajcherta-oglosili-konkurs-st9339198",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "piekarnia-rajcherta-4b",
+      "text": "The building belongs to the district, which bought it in 2023",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.eska.pl/news/nowe-zycie-zabytkowej-kamienicy-na-warszawskiej-pradze-co-powstanie-w-budynku-dawnej-piekarni-aa-XxmR-Koks-h7e3.html",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "piekarnia-rajcherta-5",
+      "text": "The building is planned to become a local culture centre",
+      "verdict": "confirmed",
+      "sourceUrl": "https://nowawarszawa.pl/zabytkowa-piekarnia-rajcherta-na-pradze-przejdzie-przebudowe-warszawa-oglosila-konkurs-architektoniczny/",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "piekarnia-rajcherta-5b",
+      "text": "The building is planned to become a local culture centre",
+      "verdict": "confirmed",
+      "sourceUrl": "https://tvn24.pl/tvnwarszawa/praga-poludnie/warszawa-ruch-urzednikow-w-sprawie-piekarni-rajcherta-oglosili-konkurs-st9339198",
+      "checkedAt": "2026-12-30"
+    }
+  ]
+}

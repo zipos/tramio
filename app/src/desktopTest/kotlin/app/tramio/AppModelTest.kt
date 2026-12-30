@@ -265,6 +265,21 @@ class AppModelTest {
         assertTrue(assertNotNull(model.ride).told.any { it.story.id == pick })
     }
 
+    @Test fun severalVoicesTakeTurnsOrOneStays() = bench {
+        model.onScreen(true)
+        val story = model.library.stories.first { s -> s.readings.any { it.language == Language.PL } }
+        val voices = story.readings.filter { it.language == Language.PL }.size + 1
+        repeat(voices) { model.listen(story); model.hush() }
+        assertEquals(voices, phone.voice.played.takeLast(voices).map { it.last() }.toSet().size, "each voice once")
+        assertEquals(voices, model.readBy.map { it.second }.toSet().size)
+        model.choose(story.readings.first { it.language == Language.PL }.voice)
+        repeat(2) { model.listen(story); model.hush() }
+        assertEquals(1, phone.voice.played.takeLast(2).map { it.last() }.toSet().size)
+        val plain = model.library.stories.first { it.readings.isEmpty() }
+        model.listen(plain)
+        assertEquals("stories/${plain.id}/pl.m4a", phone.voice.played.last().single(), "the others keep the usual voice")
+    }
+
     @Test fun aStoryIsToldWithoutARide() = bench {
         model.onScreen(true)
         val story = model.library.stories.first { it.photo != null }

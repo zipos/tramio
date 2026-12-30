@@ -1,0 +1,85 @@
+{
+  "id": "centralna-biblioteka-wojskowa",
+  "group": "centralna-biblioteka-wojskowa",
+  "name": {
+    "pl": "Centralna Biblioteka Wojskowa",
+    "en": "Central Military Library"
+  },
+  "place": {
+    "lat": 52.23483,
+    "lon": 21.08024
+  },
+  "pointsAt": true,
+  "reachM": 80,
+  "priority": 76,
+  "topics": [
+    "work"
+  ],
+  "wiki": {
+    "pl": "Centralna Biblioteka Wojskowa",
+    "en": "Central Military Library"
+  },
+  "tone": "standard",
+  "text": {
+    "pl": "Niski, szary budynek przy węźle to Centralna Biblioteka Wojskowa, główna biblioteka resortu obrony. Działa tu od {1991|tysiąc dziewięćset dziewięćdziesiątego pierwszego} roku. Ma ponad {750|siedemset pięćdziesiąt} tysięcy pozycji. Korzystają z niej żołnierze, studenci i uczniowie.",
+    "en": "The low grey building by the junction is the Central Military Library, the main library of Poland's defence ministry. It moved here in {1991|nineteen ninety-one}. It holds more than {750,000|seven hundred and fifty thousand} items. Its readers include soldiers, university students and school pupils."
+  },
+  "claims": [
+    {
+      "id": "centralna-biblioteka-wojskowa-1",
+      "text": "Main library of the defence ministry, at Ostrobramska 109",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Centralna_Biblioteka_Wojskowa",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "centralna-biblioteka-wojskowa-1b",
+      "text": "Main library of the defence ministry, at Ostrobramska 109",
+      "verdict": "confirmed",
+      "sourceUrl": "https://cbw.wp.mil.pl/u/SiM_1_10-2019_eISSN_etEyhP1.pdf",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "centralna-biblioteka-wojskowa-2",
+      "text": "Low (two storeys) and grey on the side facing Ostrobramska",
+      "verdict": "confirmed",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Centralna_Biblioteka_Wojskowa_2.jpg",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "centralna-biblioteka-wojskowa-2b",
+      "text": "Low (two storeys) and grey on the side facing Ostrobramska",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.openstreetmap.org/way/27825537",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "centralna-biblioteka-wojskowa-3",
+      "text": "In this building since summer 1991",
+      "verdict": "confirmed",
+      "sourceUrl": "https://cbw.wp.mil.pl/u/SiM_1_10-2019_eISSN_etEyhP1.pdf",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "centralna-biblioteka-wojskowa-4",
+      "text": "More than 750,000 items",
+      "verdict": "confirmed",
+      "sourceUrl": "https://cbw.wp.mil.pl/u/SiM_1_10-2019_eISSN_etEyhP1.pdf",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "centralna-biblioteka-wojskowa-4b",
+      "text": "More than 750,000 items",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Centralna_Biblioteka_Wojskowa",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "centralna-biblioteka-wojskowa-5",
+      "text": "Soldiers, students and pupils use it",
+      "verdict": "confirmed",
+      "sourceUrl": "https://dzieje.pl/node/2406",
+      "checkedAt": "2026-12-30"
+    }
+  ]
+}

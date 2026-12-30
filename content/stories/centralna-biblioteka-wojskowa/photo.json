@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 720,
+    "year": 2020,
+    "caption": {
+      "pl": "Wejście do Centralnej Biblioteki Wojskowej, 2020",
+      "en": "The entrance of the Central Military Library, 2020"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Rmikke",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Centralna_Biblioteka_Wojskowa_2.jpg"
+  }
+}

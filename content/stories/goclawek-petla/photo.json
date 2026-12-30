@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 788,
+    "year": 2021,
+    "caption": {
+      "pl": "Tramwaje na pętli Gocławek, 2021",
+      "en": "Trams at the Gocławek loop, 2021"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Bogdan JS",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:P%C4%99tla_tramwajowa_Goc%C5%82awek_Warszawa.jpg"
+  }
+}

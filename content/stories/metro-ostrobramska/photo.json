@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2022,
+    "caption": {
+      "pl": "Skrzyżowanie Ostrobramskiej z Zamieniecką, 2022",
+      "en": "The crossing of Ostrobramska and Zamieniecka streets, 2022"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Gizm07",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Skrzy%C5%BCowanie_Ostrobramska_-_Zamieniecka.jpg"
+  }
+}

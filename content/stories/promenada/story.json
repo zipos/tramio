@@ -1,0 +1,85 @@
+{
+  "id": "promenada",
+  "group": "promenada",
+  "name": {
+    "pl": "Promenada",
+    "en": "Promenada"
+  },
+  "place": {
+    "lat": 52.2333,
+    "lon": 21.1069
+  },
+  "pointsAt": true,
+  "reachM": 130,
+  "priority": 82,
+  "topics": [
+    "food",
+    "soon"
+  ],
+  "wiki": {
+    "pl": "Atrium Promenada"
+  },
+  "tone": "standard",
+  "text": {
+    "pl": "Budynek ze złotą fasadą to Promenada, jedno z największych centrów handlowych po prawej stronie Wisły. Sklepy i usługi zajmują ponad {63|sześćdziesiąt trzy} tysiące metrów kwadratowych. Rozbudowa, zaczęta w {2026|dwa tysiące dwudziestym szóstym} roku, ma dodać około {24|dwudziestu czterech} tysięcy.",
+    "en": "The building with the golden front is Promenada, one of the largest shopping centres on the right bank of the Vistula. Shops and services take up over {63,000|sixty-three thousand} square metres. An extension begun in {2026|twenty twenty-six} is planned to add about {24,000|twenty-four thousand}."
+  },
+  "claims": [
+    {
+      "id": "promenada-1",
+      "text": "One of the largest shopping centres on the right bank (was: the largest)",
+      "verdict": "confirmed",
+      "sourceUrl": "https://projektinwestor.pl/aktualnosc/warszawa-ruszyla-rozbudowa-centrum-handlowego-promenada",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "promenada-1b",
+      "text": "One of the largest shopping centres on the right bank (was: the largest)",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.propertynews.pl/centra-handlowe/juz-widac-nowe-skrzydlo-galerii-handlowej-w-warszawie-to-nie-koniec-wielkiej-rozbudowy,202161.html",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "promenada-2",
+      "text": "Over 63,000 square metres of shops and services",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.propertynews.pl/centra-handlowe/jest-150-sklepow-bedzie-210-wielka-rozbudowa-galerii-w-warszawie,198338.html",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "promenada-2b",
+      "text": "Over 63,000 square metres of shops and services",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.malls.com/pl/malls/promenada.html",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "promenada-3",
+      "text": "Extension begun in March 2026",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.propertynews.pl/centra-handlowe/juz-widac-nowe-skrzydlo-galerii-handlowej-w-warszawie-to-nie-koniec-wielkiej-rozbudowy,202161.html",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "promenada-3b",
+      "text": "Extension begun in March 2026",
+      "verdict": "confirmed",
+      "sourceUrl": "https://projektinwestor.pl/aktualnosc/warszawa-ruszyla-rozbudowa-centrum-handlowego-promenada",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "promenada-4",
+      "text": "The whole extension is planned to add about 24,000 square metres",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.propertynews.pl/centra-handlowe/juz-widac-nowe-skrzydlo-galerii-handlowej-w-warszawie-to-nie-koniec-wielkiej-rozbudowy,202161.html",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "promenada-4b",
+      "text": "The whole extension is planned to add about 24,000 square metres",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.propertynews.pl/centra-handlowe/jest-150-sklepow-bedzie-210-wielka-rozbudowa-galerii-w-warszawie,198338.html",
+      "checkedAt": "2026-12-30"
+    }
+  ]
+}

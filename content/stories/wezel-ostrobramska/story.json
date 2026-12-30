@@ -1,0 +1,98 @@
+{
+  "id": "wezel-ostrobramska",
+  "group": "wezel-ostrobramska",
+  "name": {
+    "pl": "Węzeł Ostrobramska",
+    "en": "Ostrobramska junction"
+  },
+  "place": {
+    "lat": 52.23531,
+    "lon": 21.07802
+  },
+  "pointsAt": false,
+  "reachM": 120,
+  "priority": 78,
+  "topics": [
+    "how"
+  ],
+  "wiki": {
+    "pl": "Trasa Łazienkowska"
+  },
+  "tone": "standard",
+  "text": {
+    "pl": "To węzeł Trasy Łazienkowskiej z ulicą Ostrobramską. Ostrobramska biegnie tu górą, po wiadukcie długim na {80|osiemdziesiąt} metrów. Ten odcinek ulicy zbudowano razem z trasą, otwartą w {1974|tysiąc dziewięćset siedemdziesiątym czwartym} roku.",
+    "en": "This is the junction of Ostrobramska Street and the {Łazienkowska|Wazhenkovska} Route, a main road across the Vistula. Ostrobramska passes above it on a viaduct {80|eighty} metres long. This part of the street was built together with the route, which opened in {1974|nineteen seventy-four}."
+  },
+  "claims": [
+    {
+      "id": "wezel-ostrobramska-1",
+      "text": "Two-level junction of the Łazienkowska Route and Ostrobramska",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.siskom.waw.pl/obwodnica-sr-poludnie.htm",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "wezel-ostrobramska-1b",
+      "text": "Two-level junction of the Łazienkowska Route and Ostrobramska",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Trasa_%C5%81azienkowska",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "wezel-ostrobramska-2",
+      "text": "Ostrobramska crosses above the route on a viaduct 80 m long (five spans)",
+      "verdict": "confirmed",
+      "sourceUrl": "https://repozytorium.biblos.pk.edu.pl/redo/resources/32537/file/suwFiles/RymszaJ_TrasaLazienkowa.pdf",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "wezel-ostrobramska-2b",
+      "text": "Ostrobramska crosses above the route on a viaduct 80 m long (five spans)",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.openstreetmap.org/way/203622901",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "wezel-ostrobramska-3",
+      "text": "This western part of Ostrobramska was built together with the route",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Ulica_Ostrobramska_w_Warszawie",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "wezel-ostrobramska-3b",
+      "text": "This western part of Ostrobramska was built together with the route",
+      "verdict": "confirmed",
+      "sourceUrl": "https://repozytorium.biblos.pk.edu.pl/redo/resources/32537/file/suwFiles/RymszaJ_TrasaLazienkowa.pdf",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "wezel-ostrobramska-4",
+      "text": "The route opened in July 1974",
+      "verdict": "confirmed",
+      "sourceUrl": "https://tvn24.pl/tvnwarszawa/srodmiescie/warszawa-50-lat-trasy-lazienkowskiej-st8009991",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "wezel-ostrobramska-4b",
+      "text": "The route opened in July 1974",
+      "verdict": "confirmed",
+      "sourceUrl": "https://repozytorium.biblos.pk.edu.pl/redo/resources/32537/file/suwFiles/RymszaJ_TrasaLazienkowa.pdf",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "wezel-ostrobramska-5",
+      "text": "The route crosses the Vistula",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.siskom.waw.pl/obwodnica-sr-poludnie.htm",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "wezel-ostrobramska-5b",
+      "text": "The route crosses the Vistula",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Trasa_%C5%81azienkowska",
+      "checkedAt": "2026-12-30"
+    }
+  ]
+}

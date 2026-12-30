@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 961,
+    "year": 2019,
+    "caption": {
+      "pl": "Aleja Stanów Zjednoczonych przy węźle z Ostrobramską, widok w stronę ronda Wiatraczna, 2019",
+      "en": "Stanów Zjednoczonych Avenue at the Ostrobramska junction, looking towards the Wiatraczna roundabout, 2019"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Cybularny",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_Warszawa_aleja_Stan%C3%B3w_Zjednoczonych,_1.jpg"
+  }
+}

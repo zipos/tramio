@@ -1,0 +1,61 @@
+{
+  "id": "metro-ostrobramska",
+  "group": "metro-ostrobramska",
+  "name": {
+    "pl": "Stacja metra Ostrobramska",
+    "en": "Ostrobramska metro station"
+  },
+  "place": {
+    "lat": 52.23477,
+    "lon": 21.09755
+  },
+  "pointsAt": false,
+  "reachM": 80,
+  "priority": 80,
+  "topics": [
+    "soon",
+    "rails"
+  ],
+  "tone": "standard",
+  "text": {
+    "pl": "Pod skrzyżowaniem Ostrobramskiej z Zamieniecką i Fieldorfa zaplanowano stację trzeciej linii metra. Pierwszy odcinek ma mieć osiem kilometrów i sześć nowych stacji, ze Stadionu Narodowego na Gocław. Budowa zależy od pieniędzy z Unii Europejskiej.",
+    "en": "Under the crossing of Ostrobramska, {Zamieniecka|Zamyenyetska} and {Fieldorfa|Fyeldorfa} streets, the city plans a station on its third metro line. The first section is to run eight kilometres, from the National Stadium to the {Gocław|Gotswaff} estate, with six new stations. Construction depends on European Union money."
+  },
+  "claims": [
+    {
+      "id": "metro-ostrobramska-1",
+      "text": "Ostrobramska station is planned under this crossing",
+      "verdict": "confirmed",
+      "sourceUrl": "https://metro.waw.pl/metro-warszawskie/linia-m3/aktualnosci-m3/",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "metro-ostrobramska-2",
+      "text": "First section about 8 km (8.1), six new stations, Stadion Narodowy to Gocław",
+      "verdict": "confirmed",
+      "sourceUrl": "https://metro.waw.pl/metro-warszawskie/linia-m3/aktualnosci-m3/",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "metro-ostrobramska-2b",
+      "text": "First section about 8 km (8.1), six new stations, Stadion Narodowy to Gocław",
+      "verdict": "confirmed",
+      "sourceUrl": "https://architektura.muratorplus.pl/prezentacje/projekty/za-nieco-ponad-rok-ruszy-budowa-3-linii-metra-warszawa-potwierdza-terminy-lecz-jest-jedno-ale-aa-5yFx-eSc9-ZUTd.html",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "metro-ostrobramska-3",
+      "text": "Construction depends on outside money; the city is seeking EU funds",
+      "verdict": "confirmed",
+      "sourceUrl": "https://architektura.muratorplus.pl/prezentacje/projekty/za-nieco-ponad-rok-ruszy-budowa-3-linii-metra-warszawa-potwierdza-terminy-lecz-jest-jedno-ale-aa-5yFx-eSc9-ZUTd.html",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "metro-ostrobramska-3b",
+      "text": "Construction depends on outside money; the city is seeking EU funds",
+      "verdict": "confirmed",
+      "sourceUrl": "https://metro.waw.pl/metro-warszawskie/linia-m3/aktualnosci-m3/",
+      "checkedAt": "2026-12-30"
+    }
+  ]
+}

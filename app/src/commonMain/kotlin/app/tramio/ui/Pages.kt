@@ -160,6 +160,15 @@ private fun Menu(model: AppModel, top: Dp, bottom: Dp, open: (Inside) -> Unit, o
                     if (known > 0) Text(t.forget, Tramio.type.strong, Tramio.colors.me, Modifier.press { model.forgetHeard(); known = 0 }.padding(top = 10.dp))
                 }
             }
+            if (model.voices.size > 1) item {
+                Tramio.look.Card(Place(2, 5)) {
+                    Text(t.voiceTest, Tramio.type.strong)
+                    Text(t.voiceTestNote(model.library.stories.count { it.readings.isNotEmpty() }), Tramio.type.label, Tramio.colors.soft, Modifier.padding(top = 4.dp, bottom = 10.dp))
+                    Tramio.look.Switch(listOf(true to t.inTurn, false to t.always), model.voice == null) { model.choose(if (it) null else "a") }
+                    model.voice?.let { one -> Box(Modifier.padding(top = 10.dp)) { Tramio.look.Switch(model.voices.map { it to it.uppercase() }, one) { model.choose(it) } } }
+                    for ((story, letter) in model.readBy) Text("$letter  ·  ${story.name[model.language]}", Tramio.type.body, modifier = Modifier.padding(top = 8.dp))
+                }
+            }
             item { Tramio.look.Card(Place(3, 5)) { Text(t.battery, Tramio.type.body); Text(t.voiceNote(model.library.voice), Tramio.type.body, Tramio.colors.soft, Modifier.padding(top = 8.dp)) } }
             item { Tramio.look.Door(t.sources, null, Place(4, 5)) { open(Inside.SOURCES) } }
         }
