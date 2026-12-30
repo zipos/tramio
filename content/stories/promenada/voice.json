@@ -1,100 +1,23 @@
 {
   "pl": {
-    "seconds": 22.3,
+    "seconds": 19.7,
     "text": "e83ffb078e3c77c8",
-    "voice": "supertonic-3/M2",
-    "label": "Supertonic 3"
+    "voice": "zonos3-mini/man",
+    "label": "ZONOS3 Mini"
   },
-  "readings": [
-    {
-      "voice": "b",
-      "language": "pl",
-      "seconds": 22.6,
-      "text": "e83ffb078e3c77c8",
-      "label": "Supertonic 3 F1"
-    },
-    {
-      "voice": "b",
-      "language": "en",
-      "seconds": 18.3,
-      "text": "1d8d589fbc244294",
-      "label": "Supertonic 3 F1"
-    },
-    {
-      "voice": "c",
-      "language": "pl",
-      "seconds": 17.0,
-      "text": "e83ffb078e3c77c8",
-      "label": "OmniVoice"
-    },
-    {
-      "voice": "d",
-      "language": "pl",
-      "seconds": 21.5,
-      "text": "e83ffb078e3c77c8",
-      "label": "Supertonic 3 M2, longer pauses"
-    },
-    {
-      "voice": "d",
-      "language": "en",
-      "seconds": 17.2,
-      "text": "1d8d589fbc244294",
-      "label": "Supertonic 3 M2, longer pauses"
-    },
-    {
-      "voice": "e",
-      "language": "pl",
-      "seconds": 17.7,
-      "text": "e83ffb078e3c77c8",
-      "label": "OmniVoice, longer pauses"
-    },
-    {
-      "voice": "f",
-      "language": "pl",
-      "seconds": 19.7,
-      "text": "e83ffb078e3c77c8",
-      "label": "ZONOS3 Mini, a man, longer pauses"
-    },
-    {
-      "voice": "g",
-      "language": "pl",
-      "seconds": 21.0,
-      "text": "e83ffb078e3c77c8",
-      "label": "ZONOS3 Mini, a woman, longer pauses"
-    },
-    {
-      "voice": "h",
-      "language": "pl",
-      "seconds": 18.1,
-      "text": "e83ffb078e3c77c8",
-      "label": "Chatterbox Multilingual V3, a man, longer pauses"
-    },
-    {
-      "voice": "i",
-      "language": "pl",
-      "seconds": 19.0,
-      "text": "e83ffb078e3c77c8",
-      "label": "Chatterbox Multilingual V3, a woman, longer pauses"
-    },
-    {
-      "voice": "j",
-      "language": "pl",
-      "seconds": 18.4,
-      "text": "e83ffb078e3c77c8",
-      "label": "VoxCPM2, a man, longer pauses"
-    },
-    {
-      "voice": "k",
-      "language": "pl",
-      "seconds": 20.6,
-      "text": "e83ffb078e3c77c8",
-      "label": "VoxCPM2, a woman, longer pauses"
-    }
-  ],
   "en": {
     "seconds": 18.0,
     "text": "1d8d589fbc244294",
     "voice": "supertonic-3/M2",
     "label": "Supertonic 3"
-  }
+  },
+  "readings": [
+    {
+      "voice": "woman",
+      "language": "pl",
+      "seconds": 22.6,
+      "text": "e83ffb078e3c77c8",
+      "label": "Supertonic 3 F1"
+    }
+  ]
 }

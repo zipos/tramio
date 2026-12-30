@@ -52,7 +52,7 @@ fun Lines(model: AppModel, top: Dp, bottom: Dp, first: Pair<String, Service>?, o
         var query by remember { mutableStateOf("") }
         val all = remember(model) { model.network.patterns.map { it.line to it.service }.distinct() }
         val told = remember(model, model.taste.topics) { model.linesWithStories() }
-        val shown = remember(query) { all.filter { it.first.startsWith(query.trim(), ignoreCase = true) } }
+        val shown = remember(query) { all.filter { (line) -> line.trimStart { !it.isDigit() }.startsWith(query.trim()) || line.startsWith(query.trim(), ignoreCase = true) } }
         Tramio.look.Page(Tramio.text.chooseLine, top, null, onClose) {
             Box(Modifier.padding(horizontal = Edge)) { Tramio.look.SearchField(Tramio.text.searchLine, query) { query = it } }
             Text(Tramio.text.storyLines, Tramio.type.label, Tramio.colors.soft, Modifier.padding(start = Edge + 2.dp, top = 12.dp))
@@ -144,10 +144,10 @@ private fun Menu(model: AppModel, top: Dp, bottom: Dp, open: (Inside) -> Unit, o
                     if (some < Topic.entries.size) t.someTopics(some, Topic.entries.size) else null,
                     if (model.taste.amount != Amount.ALL) t.amount(model.taste.amount).let { if (some < Topic.entries.size) it.lowercase() else it } else null,
                 ).joinToString("  ·  ").ifEmpty { t.everything }
-                Tramio.look.Door(t.whatToTell, detail, Place(0, 5)) { open(Inside.STORIES) }
+                Tramio.look.Door(t.whatToTell, detail, Place(0, 6)) { open(Inside.STORIES) }
             }
             item {
-                Tramio.look.Card(Place(1, 5)) {
+                Tramio.look.Card(Place(1, 6)) {
                     // With large letters the switch does not fit beside its name and goes below it.
                     FlowRow(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
                         Text(t.language, Tramio.type.strong)
@@ -156,23 +156,23 @@ private fun Menu(model: AppModel, top: Dp, bottom: Dp, open: (Inside) -> Unit, o
                 }
             }
             item {
-                Tramio.look.Card(Place(2, 5)) {
+                val hers = model.library.stories.count { s -> s.readings.any { it.language == model.language } }
+                Tramio.look.Card(Place(2, 6)) {
+                    if (hers > 0) FlowRow(Modifier.fillMaxWidth().padding(bottom = 8.dp), Arrangement.SpaceBetween, Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+                        Text(t.voice, Tramio.type.strong)
+                        Tramio.look.Switch(listOf(false to t.man, true to t.woman), model.woman) { model.choose(it) }
+                    }
+                    Text(listOfNotNull(t.herStories(hers, model.library.stories.size).takeIf { hers > 0 && model.woman }, t.voiceNote(model.library.voice)).joinToString(" "), Tramio.type.label, Tramio.colors.soft)
+                }
+            }
+            if (model.store.downloads) item { Tramio.look.Card(Place(3, 6)) { OnPhone(model) } }
+            item {
+                Tramio.look.Card(Place(4, 6)) {
                     Text(t.heard(known), Tramio.type.body)
                     if (known > 0) Text(t.forget, Tramio.type.strong, Tramio.colors.me, Modifier.press { model.forgetHeard(); known = 0 }.padding(top = 10.dp))
                 }
             }
-            if (model.store.downloads) item { Tramio.look.Card(Place(2, 5)) { OnPhone(model) } }
-            if (model.voices.size > 1) item {
-                Tramio.look.Card(Place(2, 5)) {
-                    Text(t.voiceTest, Tramio.type.strong)
-                    Text(t.voiceTestNote(model.library.stories.count { it.readings.isNotEmpty() }), Tramio.type.label, Tramio.colors.soft, Modifier.padding(top = 4.dp, bottom = 10.dp))
-                    Tramio.look.Switch(listOf(true to t.inTurn, false to t.always), model.voice == null) { model.choose(if (it) null else "a") }
-                    model.voice?.let { one -> for (row in model.voices.chunked(6)) Box(Modifier.padding(top = 10.dp)) { Tramio.look.Switch(row.map { it to it.uppercase() }, one) { model.choose(it) } } }
-                    for ((story, letter) in model.readBy) Text("$letter  ·  ${story.name[model.language]}", Tramio.type.body, modifier = Modifier.padding(top = 8.dp))
-                }
-            }
-            item { Tramio.look.Card(Place(3, 5)) { Text(t.battery, Tramio.type.body); Text(t.voiceNote(model.library.voice), Tramio.type.body, Tramio.colors.soft, Modifier.padding(top = 8.dp)) } }
-            item { Tramio.look.Door(t.sources, null, Place(4, 5)) { open(Inside.SOURCES) } }
+            item { Tramio.look.Door(t.sources, null, Place(5, 6)) { open(Inside.SOURCES) } }
         }
     }
 }

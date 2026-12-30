@@ -151,9 +151,9 @@ class AppModelTest {
         assertTrue("dropped ${phone.voice.played.single().last().split('/')[1]}" in phone.logged, "its place is long gone")
     }
 
-    private fun feed(p: Pattern, along: Double, time: Long, now: Long = time): Answer {
+    private fun feed(p: Pattern, along: Double, time: Long, now: Long = time, to: String? = p.headsign): Answer {
         val at = p.path.at(along).toLatLon()
-        return Answer("""{"positions":[{"vehicle":{"id":"9415","type":"3","agency":"0"},"routeName":"${p.line}","location":[${at.lon},${at.lat}],"timestamp":$time,"headsign":"${p.headsign}"}]}""", now)
+        return Answer("""{"positions":[{"vehicle":{"id":"9415","type":"3","agency":"0"},"routeName":"${p.line}","location":[${at.lon},${at.lat}],"timestamp":$time,"headsign":${to?.let { "\"$it\"" }}}]}""", now)
     }
 
     /** Lets a request that a tick has started come back. */
@@ -265,19 +265,39 @@ class AppModelTest {
         assertTrue(assertNotNull(model.ride).told.any { it.story.id == pick })
     }
 
-    @Test fun severalVoicesTakeTurnsOrOneStays() = bench {
+    @Test fun theWomanReadsWhereThereIsARecordingByHer() = bench {
+        val (hers, plain) = model.library.stories.partition { s -> s.readings.any { it.language == Language.PL } }.let { (a, b) -> a.first() to b.first() }
+        fun played(story: app.tramio.core.story.Story): String { model.listen(story); model.hush(); return phone.voice.played.last().single() }
+        assertEquals("stories/${hers.id}/pl.m4a", played(hers), "a man unless told otherwise")
+        model.choose(woman = true)
+        assertEquals("stories/${hers.id}/pl-woman.m4a", played(hers))
+        assertEquals("stories/${plain.id}/pl.m4a", played(plain))
+        model.choose(Language.EN)
+        assertEquals("stories/${hers.id}/en.m4a", played(hers), "she reads Polish only")
+    }
+
+    @Test fun aVehicleSaysWhereItGoes() = bench {
+        val p = route("716", "Piast")
+        var to: String? = p.headsign
+        phone.network = { feed(p, 400.0, phone.clock, to = to) }
         model.onScreen(true)
-        val story = model.library.stories.first { s -> s.readings.any { it.language == Language.PL } }
-        val voices = story.readings.filter { it.language == Language.PL }.size + 1
-        repeat(voices) { model.listen(story); model.hush() }
-        assertEquals(voices, phone.voice.played.takeLast(voices).map { it.last() }.toSet().size, "each voice once")
-        assertEquals(voices, model.readBy.map { it.second }.toSet().size)
-        model.choose(story.readings.first { it.language == Language.PL }.voice)
-        repeat(2) { model.listen(story); model.hush() }
-        assertEquals(1, phone.voice.played.takeLast(2).map { it.last() }.toSet().size)
-        val plain = model.library.stories.first { it.readings.isEmpty() }
-        model.listen(plain)
-        assertEquals("stories/${plain.id}/pl.m4a", phone.voice.played.last().single(), "the others keep the usual voice")
+        seconds(20, p.path.at(90.0))
+        model.eye(model.vehicles.single())
+        val offer = assertNotNull(model.eyed?.offer)
+        assertEquals(p.headsign, offer.headsign)
+        assertTrue(offer.option.along in 390.0..410.0, "${offer.option.along}")
+        // On its way to the depot it goes a way that the timetable does not know.
+        to = "Zjazd do zajezdni Ostrobramska"
+        seconds(10, p.path.at(90.0))
+        assertEquals(to, model.eyed?.vehicle?.headsign)
+        assertNull(model.eyed?.offer)
+        // Without a destination it carries nobody.
+        to = null
+        seconds(10, p.path.at(90.0))
+        assertEquals(emptyList(), model.vehicles)
+        phone.network = { throw java.io.IOException("no network") }
+        seconds(40, p.path.at(90.0))
+        assertNull(model.eyed, "nobody knows where it is by now")
     }
 
     @Test fun aStoryIsToldWithoutARide() = bench {

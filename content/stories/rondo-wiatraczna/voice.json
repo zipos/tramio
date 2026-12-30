@@ -1,4 +1,10 @@
 {
+  "pl": {
+    "seconds": 13.3,
+    "text": "9e7e769048ca8887",
+    "voice": "zonos3-mini/man",
+    "label": "ZONOS3 Mini"
+  },
   "en": {
     "seconds": 16.2,
     "text": "28789ffbe350691c",
@@ -7,80 +13,11 @@
   },
   "readings": [
     {
-      "voice": "b",
+      "voice": "woman",
       "language": "pl",
       "seconds": 14.8,
       "text": "9e7e769048ca8887",
       "label": "Supertonic 3 F1"
-    },
-    {
-      "voice": "c",
-      "language": "pl",
-      "seconds": 11.4,
-      "text": "9e7e769048ca8887",
-      "label": "OmniVoice"
-    },
-    {
-      "voice": "d",
-      "language": "pl",
-      "seconds": 13.5,
-      "text": "9e7e769048ca8887",
-      "label": "Supertonic 3 M2, longer pauses"
-    },
-    {
-      "voice": "e",
-      "language": "pl",
-      "seconds": 12.1,
-      "text": "9e7e769048ca8887",
-      "label": "OmniVoice, longer pauses"
-    },
-    {
-      "voice": "f",
-      "language": "pl",
-      "seconds": 13.3,
-      "text": "9e7e769048ca8887",
-      "label": "ZONOS3 Mini, a man, longer pauses"
-    },
-    {
-      "voice": "g",
-      "language": "pl",
-      "seconds": 14.8,
-      "text": "9e7e769048ca8887",
-      "label": "ZONOS3 Mini, a woman, longer pauses"
-    },
-    {
-      "voice": "h",
-      "language": "pl",
-      "seconds": 13.3,
-      "text": "9e7e769048ca8887",
-      "label": "Chatterbox Multilingual V3, a man, longer pauses"
-    },
-    {
-      "voice": "i",
-      "language": "pl",
-      "seconds": 14.8,
-      "text": "9e7e769048ca8887",
-      "label": "Chatterbox Multilingual V3, a woman, longer pauses"
-    },
-    {
-      "voice": "j",
-      "language": "pl",
-      "seconds": 13.8,
-      "text": "9e7e769048ca8887",
-      "label": "VoxCPM2, a man, longer pauses"
-    },
-    {
-      "voice": "k",
-      "language": "pl",
-      "seconds": 14.9,
-      "text": "9e7e769048ca8887",
-      "label": "VoxCPM2, a woman, longer pauses"
     }
-  ],
-  "pl": {
-    "seconds": 14.5,
-    "text": "9e7e769048ca8887",
-    "voice": "supertonic-3/M2",
-    "label": "Supertonic 3"
-  }
+  ]
 }

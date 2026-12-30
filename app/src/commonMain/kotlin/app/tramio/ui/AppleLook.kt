@@ -220,22 +220,6 @@ object AppleLook : Look {
         Box(Modifier.fillMaxHeight().fillMaxWidth(told).background(Tramio.colors.ink, CircleShape))
     }
 
-    /** Rings that go out and come back with nothing: looking, without a spinner. */
-    @Composable
-    override fun Searching(on: Boolean) {
-        val c = Tramio.colors.me
-        val phase by rememberInfiniteTransition().animateFloat(0f, 1f, infiniteRepeatable(tween(2400, easing = LinearOutSlowInEasing)))
-        Box(Modifier.size(52.dp), Alignment.Center) {
-            if (on) Canvas(Modifier.fillMaxSize()) {
-                for (i in 0..1) {
-                    val p = (phase + i * 0.5f) % 1f
-                    drawCircle(c.copy(alpha = 0.32f * (1 - p)), size.minDimension / 2 * (0.3f + 0.7f * p))
-                }
-            }
-            Canvas(Modifier.size(17.dp)) { drawCircle(Color.White); drawCircle(if (on) c else Color(0xFFB0B0B8), size.minDimension / 2 * 0.76f) }
-        }
-    }
-
     @Composable
     override fun LineChip(line: String, service: Service, headsign: String, small: Boolean, onClick: () -> Unit) =
         Pill(Modifier.press(onClick = onClick).heightIn(min = 44.dp), padding = if (small) PaddingValues(11.dp, 5.dp, 14.dp, 5.dp) else PaddingValues(6.dp, 6.dp, 13.dp, 6.dp)) {
@@ -359,4 +343,4 @@ object AppleLook : Look {
     }
 }
 
-internal val LineKeyboard = KeyboardOptions(keyboardType = KeyboardType.Ascii, imeAction = ImeAction.Search)
+internal val LineKeyboard = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Search)

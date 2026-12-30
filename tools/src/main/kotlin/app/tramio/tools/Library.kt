@@ -22,7 +22,7 @@ object Library {
     fun read(root: File): StoryLibrary {
         val stories = root.listFiles()!!.filter { it.isDirectory }.sorted().mapNotNull(::story)
         val side = File(root, "../voice/sides.json").takeIf { it.exists() }?.let { json.decodeFromString<Seconds>(it.readText()) }
-        return StoryLibrary("Supertonic 3", stories, side ?: Seconds(1.0, 1.1))
+        return StoryLibrary("Supertonic 3, ZONOS3 Mini", stories, side ?: Seconds(1.0, 1.1))
     }
 
     private fun story(dir: File): Story? {

@@ -69,8 +69,6 @@ interface Look {
     /** How much of the story has been told. */
     @Composable fun Track(told: Float, service: Service, modifier: Modifier)
 
-    /** Still looking for the line, or unable to. */
-    @Composable fun Searching(on: Boolean)
     /** Another line it could be: number and destination. */
     @Composable fun LineChip(line: String, service: Service, headsign: String, small: Boolean, onClick: () -> Unit)
     @Composable fun TextChip(text: String, onClick: () -> Unit)

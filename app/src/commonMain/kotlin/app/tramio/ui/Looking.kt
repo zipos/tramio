@@ -38,9 +38,12 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.tramio.core.live.Vehicle
+import app.tramio.core.network.Service
 import app.tramio.core.recognise.Certainty
 import app.tramio.core.story.Story
 import app.tramio.model.AppModel
+import app.tramio.model.Eyed
 import app.tramio.model.Offer
 import app.tramio.platform.Arrival
 import app.tramio.platform.LocationAccess
@@ -88,7 +91,8 @@ fun Welcome(model: AppModel, layers: Layers, room: Room, onFit: (Dp) -> Unit) {
 fun Looking(model: AppModel, layers: Layers, room: Room, onFit: (Dp) -> Unit) {
     val t = Tramio.text
     val density = LocalDensity.current
-    val best = model.offers.firstOrNull()?.takeIf { model.certainty != Certainty.LOOKING }
+    val eyed = model.eyed
+    val best = if (eyed != null) eyed.offer else model.offers.firstOrNull()?.takeIf { model.certainty != Certainty.LOOKING }
     val which = best?.pattern?.let { it.line to it.headsign }
 
     // Low, the sheet does not rise when a line is found: the phone says so.
@@ -106,30 +110,39 @@ fun Looking(model: AppModel, layers: Layers, room: Room, onFit: (Dp) -> Unit) {
     Rise(layers.base, room, {
         val go = model.unfinished
         when {
-            best != null -> Bar(room, best.pattern.headsign, promise(model, best), { layers.raise() }, { Plate(best.pattern.line, best.pattern.service, Modifier.padding(start = 6.dp)) }) {
+            eyed != null && best == null -> Bar(room, eyed.vehicle.headsign.orEmpty(), nearby(eyed.vehicle), { layers.raise() }, { Plate(eyed.vehicle.line, eyed.vehicle.service, Modifier.padding(start = 6.dp)) }) {
+                Tramio.look.RoundButton(Tramio.icons.close, t.close, false) { layers.blink() }
+            }
+            best != null -> Bar(room, best.headsign, promise(model, best), { layers.raise() }, { Plate(best.pattern.line, best.pattern.service, Modifier.padding(start = 6.dp)) }) {
                 Tramio.look.SmallButton(Tramio.icons.play, t.start, best.pattern.service) { begin(best) }
             }
             go != null -> Bar(room, t.goOnWith(go.line), if (off) t.switchedOff else waiting(model, off), { layers.raise() }, { Plate(go.line, go.service, Modifier.padding(start = 6.dp)) }) {
                 Tramio.look.SmallButton(Tramio.icons.play, t.goOnWith(go.line), go.service) { model.goOn() }
             }
-            else -> Bar(room, if (off) t.switchedOff else t.looking, waiting(model, off), { layers.raise() }, { Tramio.look.Searching(!off) }) {
+            else -> Bar(room, if (off) t.switchedOff else t.looking, waiting(model, off), { layers.raise() }) {
                 Tramio.look.RoundButton(Tramio.icons.search, t.chooseLine, false, lines)
             }
         }
     }) {
         item(key = "card") {
             AnimatedContent(
-                best, Modifier.onSizeChanged { onFit(with(density) { it.height.toDp() } + room.bottom) },
+                eyed to best, Modifier.onSizeChanged { onFit(with(density) { it.height.toDp() } + room.bottom) },
                 // The sheet moves by itself: the content under it is as tall as it will be, at once.
                 transitionSpec = { fadeIn(tween(300)) togetherWith fadeOut(tween(160)) using SizeTransform(clip = false) { _, _ -> snap() } },
-                contentKey = { it?.pattern?.line to it?.pattern?.headsign },
-            ) { offer -> if (offer == null) Searching(model, off, lines) else Found(model, offer, begin, lines) }
+                contentKey = { (eyed, offer) -> listOf(eyed?.vehicle?.id, offer?.pattern?.line, offer?.headsign) },
+            ) { (eyed, offer) ->
+                if (eyed != null) Passing(model, eyed, begin) { layers.blink() }
+                else if (offer != null) Found(model, offer, begin, lines)
+                else Nothing(model, off, { layers.eye(it) }, lines)
+            }
         }
         if (best != null) {
             val p = best.pattern
             val along = best.option.along
             item(key = "route") { Section(routeTitle(p, best.option.vehicle?.number)) }
             route(legs(p, along, best.stories), p, along, p.timeAt(along)) { layers.open(it, listed = true) }
+        } else if (eyed != null) {
+            items(eyed.vehicle.calls, key = { "call ${it.sequence}" }) { Text(it.stop, Tramio.type.body, modifier = Modifier.padding(horizontal = Edge + 2.dp, vertical = 7.dp)) }
         } else {
             val open = { s: Story -> layers.open(s, listed = true) }
             val near = nearby(model)
@@ -161,7 +174,7 @@ private fun steady(what: Any?): () -> Boolean {
 }
 
 /** True if there is something under the card to pull the sheet up for. */
-fun hasMore(model: AppModel) = model.offers.isNotEmpty() && model.certainty != Certainty.LOOKING || nearby(model).isNotEmpty() || model.heard.isNotEmpty()
+fun hasMore(model: AppModel) = model.eyed != null || model.offers.isNotEmpty() && model.certainty != Certainty.LOOKING || nearby(model).isNotEmpty() || model.heard.isNotEmpty()
 
 /** The closest places, with their distances. Farther than a walk there is nothing "nearby". */
 private fun nearby(model: AppModel): List<Pair<Story, Double>> {
@@ -184,16 +197,11 @@ private fun Unfinished(model: AppModel) = model.unfinished?.let { p ->
 }
 
 @Composable
-private fun Searching(model: AppModel, off: Boolean, onLines: () -> Unit) = Column(Modifier.fillMaxWidth().padding(top = 26.dp, bottom = 14.dp)) {
+private fun Nothing(model: AppModel, off: Boolean, onVehicle: (Vehicle) -> Unit, onLines: () -> Unit) = Column(Modifier.fillMaxWidth().padding(top = 26.dp, bottom = 14.dp)) {
     val t = Tramio.text
     Unfinished(model)
-    Row(Modifier.padding(horizontal = Edge + 2.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
-        Tramio.look.Searching(!off)
-        Column(Modifier.weight(1f)) {
-            Text(if (off) t.switchedOff else t.looking, Tramio.type.heading)
-            Text(waiting(model, off), Tramio.type.label, Tramio.colors.soft, Modifier.padding(top = 2.dp))
-        }
-    }
+    Text(if (off) t.switchedOff else t.looking, Tramio.type.heading, modifier = Modifier.padding(horizontal = Edge + 2.dp))
+    Text(waiting(model, off), Tramio.type.label, Tramio.colors.soft, Modifier.padding(start = Edge + 2.dp, end = Edge + 2.dp, top = 2.dp))
     val me = model.here
     val near = if (me == null) emptyList() else model.vehicles.map { it to it.at.distanceTo(me.at) }.filter { it.second < 350 }.sortedBy { it.second }.map { it.first }
     if (near.isNotEmpty()) {
@@ -204,12 +212,57 @@ private fun Searching(model: AppModel, off: Boolean, onLines: () -> Unit) = Colu
         val chips = near.take(if (all) 12 else 4).sortedWith(compareBy({ it.line.padStart(4) }, { it.id }))
         val steady = steady(chips.map { it.id })
         FlowRow(Modifier.padding(horizontal = Edge), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
-            for (v in chips) Tramio.look.LineChip(v.line, v.service, v.headsign.orEmpty(), small = true) { if (steady()) model.ride(v) }
+            for (v in chips) Tramio.look.LineChip(v.line, v.service, v.headsign.orEmpty(), small = true) { if (steady()) onVehicle(v) }
             if (!all && near.size > 4) Tramio.look.TextChip("+${minOf(near.size, 12) - 4}") { all = true }
         }
     }
     if (off) Tramio.look.MainButton(t.switchOnLocation, Purpose.ALLOW, null, null, Modifier.fillMaxWidth().padding(start = Edge, end = Edge, top = 20.dp)) { model.phone.askForLocation() }
     Tramio.look.MainButton(t.chooseLine, Purpose.ASIDE, null, null, Modifier.fillMaxWidth().padding(start = Edge, end = Edge, top = if (off) 10.dp else 20.dp), onLines)
+}
+
+@Composable
+private fun nearby(v: Vehicle) = "${Tramio.text.around}  ·  ${Tramio.text.number(v.number)}"
+
+/** A vehicle nearby that was tapped: where it goes. */
+@Composable
+private fun Passing(model: AppModel, eyed: Eyed, begin: (Offer) -> Unit, onClose: () -> Unit) = Column(Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 14.dp)) {
+    val t = Tramio.text
+    val v = eyed.vehicle
+    Row(Modifier.padding(start = Edge + 2.dp, end = Edge - 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(nearby(v), Tramio.type.label, Tramio.colors.soft, Modifier.weight(1f))
+        Tramio.look.RoundButton(Tramio.icons.close, t.close, false, onClose)
+    }
+    val offer = eyed.offer
+    if (offer != null) {
+        Way(model, offer)
+        Tramio.look.MainButton(t.ride, Purpose.GO, v.service, Tramio.icons.play, Modifier.fillMaxWidth().padding(start = Edge, end = Edge, top = 20.dp)) { begin(offer) }
+    } else {
+        Heading(v.line, v.service, v.headsign.orEmpty(), t.offTimetable)
+        if (v.calls.isNotEmpty()) Text(t.nextStops, Tramio.type.strong, modifier = Modifier.padding(start = Edge + 2.dp, top = 18.dp))
+    }
+}
+
+@Composable
+private fun Heading(line: String, service: Service, to: String, detail: String) = Row(Modifier.padding(start = Edge, end = Edge, top = 10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+    Badge(line, service, size = BadgeSize.LARGE)
+    Column(Modifier.weight(1f)) {
+        Text(to, Tramio.type.heading, lines = 2)
+        Text(detail, Tramio.type.label, Tramio.colors.soft, lines = 2)
+    }
+}
+
+/** Line, destination, and what there is to hear until then. */
+@Composable
+private fun Way(model: AppModel, offer: Offer) {
+    val t = Tramio.text
+    val p = offer.pattern
+    Heading(p.line, p.service, offer.headsign, t.time(p.seconds - p.timeAt(offer.option.along)))
+    if (offer.stories.isNotEmpty()) Row(Modifier.padding(start = Edge, end = Edge, top = 18.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+        // Only real photos: a row of empty tiles promises nothing.
+        val photos = offer.stories.filter { it.story.photo != null }.take(if (LocalDensity.current.fontScale > 1.3f) 2 else 3)
+        for (s in photos) Thumb(s.story, Tramio.colors.of(p.service).ink, 56.dp)
+        Text(t.stories(offer.stories.size), Tramio.type.strong, modifier = Modifier.weight(1f).padding(start = 6.dp), lines = 2)
+    } else Text(if (model.hiddenByTaste(p, offer.option.along)) "${t.noneOfYours} ${t.changeTopics}" else t.noStoriesBody, Tramio.type.body, Tramio.colors.soft, Modifier.padding(start = Edge + 2.dp, end = Edge + 2.dp, top = 16.dp))
 }
 
 @Composable
@@ -220,20 +273,8 @@ private fun Found(model: AppModel, offer: Offer, begin: (Offer) -> Unit, onLines
     val how = if (model.certainty == Certainty.SURE) t.sure else t.likely
     Unfinished(model)
     // Read aloud by a screen reader as soon as the line is known.
-    Text(how, Tramio.type.label, c.soft, Modifier.padding(horizontal = Edge + 2.dp).semantics { liveRegion = LiveRegionMode.Polite; contentDescription = "$how ${p.line}, ${p.headsign}" })
-    Row(Modifier.padding(start = Edge, end = Edge, top = 10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
-        Badge(p.line, p.service, size = BadgeSize.LARGE)
-        Column(Modifier.weight(1f)) {
-            Text(p.headsign, Tramio.type.heading, lines = 2)
-            Text(t.time(p.seconds - p.timeAt(offer.option.along)), Tramio.type.label, c.soft, lines = 1)
-        }
-    }
-    if (offer.stories.isNotEmpty()) Row(Modifier.padding(start = Edge, end = Edge, top = 18.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
-        // Only real photos: a row of empty tiles promises nothing.
-        val photos = offer.stories.filter { it.story.photo != null }.take(if (LocalDensity.current.fontScale > 1.3f) 2 else 3)
-        for (s in photos) Thumb(s.story, c.of(p.service).ink, 56.dp)
-        Text(t.stories(offer.stories.size), Tramio.type.strong, modifier = Modifier.weight(1f).padding(start = 6.dp), lines = 2)
-    } else Text(if (model.hiddenByTaste(p, offer.option.along)) "${t.noneOfYours} ${t.changeTopics}" else t.noStoriesBody, Tramio.type.body, c.soft, Modifier.padding(start = Edge + 2.dp, end = Edge + 2.dp, top = 16.dp))
+    Text(how, Tramio.type.label, c.soft, Modifier.padding(horizontal = Edge + 2.dp).semantics { liveRegion = LiveRegionMode.Polite; contentDescription = "$how ${p.line}, ${offer.headsign}" })
+    Way(model, offer)
     Tramio.look.MainButton(t.start, Purpose.GO, p.service, Tramio.icons.play, Modifier.fillMaxWidth().padding(start = Edge, end = Edge, top = 20.dp)) { begin(offer) }
     // All in sight: whoever is on another line must not have to find out that a row scrolls. And in the
     // order of their numbers, or they would change places while somebody aims at one.

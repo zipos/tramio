@@ -157,6 +157,10 @@ private class Stage3(val phone: LaptopPhone, val model: AppModel) {
 private val shots = listOf(
     Shot("welcome") { phone.access.value = LocationAccess.NOT_ALLOWED; model.load() },
     Shot("looking") { model.load(); drive(route("716", "Piastów"), 40.0, 12, live = true) },
+    // A vehicle in the row of those nearby: where it goes. The second one has turned off to its depot.
+    Shot("vehicle", press = { model.eye(model.vehicles.first()); settle() }) { model.load(); drive(route("716", "Piastów"), 40.0, 12, live = true) },
+    Shot("vehicle-tapped", press = { tap(110f, 742f) }) { model.load(); drive(route("716", "Piastów"), 40.0, 12, live = true) },
+    Shot("vehicle-depot", press = { tap(110f, 742f); model.eye(model.eyed!!.vehicle.copy(headsign = "Zjazd do zajezdni Ostrobramska")); settle() }) { model.load(); drive(route("716", "Piastów"), 40.0, 12, live = true) },
     Shot("looking-offline") { model.load(); model.onScreen(true); model.tick() },
     Shot("switched-off") { phone.access.value = LocationAccess.SWITCHED_OFF; model.load(); model.onScreen(true); model.tick() },
     Shot("found") { model.load(); drive(route("716", "Piastów"), 900.0, 90, live = true) },
@@ -212,7 +216,7 @@ private val shots = listOf(
     Shot("no-server", server = true) { model.start() },
     Shot("small-no-server", server = true, small = true) { model.start() },
     Shot("settings-city", server = true, press = { tap(36f, 30f) }) { LaptopServer(File("build/content")).serve(phone); phone.net.value = Net.METERED; model.load(); model.onScreen(true); model.tick() },
-    Shot("settings-voice", press = { tap(36f, 30f) }) { model.load(); model.onScreen(true); model.tick(); model.choose("h") },
+    Shot("settings-voice", press = { tap(36f, 30f) }) { model.load(); model.onScreen(true); model.tick(); model.choose(woman = true) },
     Shot("settings", press = { tap(36f, 30f) }) { model.load(); model.onScreen(true); model.tick() },
     Shot("topics", press = { tap(36f, 30f); tap(200f, 140f) }) { model.load(); model.onScreen(true); model.tick(); model.choose(Taste(Topic.entries.toSet() - Topic.HISTORY - Topic.WORK, Amount.MANY)) },
     Shot("topics-en", language = Language.EN, press = { tap(36f, 30f); tap(200f, 140f) }) { model.load(); model.onScreen(true); model.tick() },

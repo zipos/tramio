@@ -220,14 +220,6 @@ class MaterialLook(private val colours: @Composable (dark: Boolean) -> ColorSche
     override fun Track(told: Float, service: Service, modifier: Modifier) = LinearProgressIndicator({ told }, modifier, gapSize = 0.dp, drawStopIndicator = {})
 
     @Composable
-    override fun Searching(on: Boolean) {
-        val s = MaterialTheme.colorScheme
-        Box(Modifier.size(48.dp).background(if (on) Color.Transparent else s.errorContainer, CircleShape), Alignment.Center) {
-            if (on) CircularProgressIndicator(Modifier.size(34.dp), strokeWidth = 3.5.dp) else Icon(icons.pin, s.onErrorContainer, 26.dp)
-        }
-    }
-
-    @Composable
     private fun Chip(onClick: () -> Unit, height: Dp, start: Dp, end: Dp, content: @Composable () -> Unit) {
         val s = MaterialTheme.colorScheme
         Surface(onClick, Modifier.button(), shape = CircleShape, color = s.secondaryContainer, contentColor = s.onSecondaryContainer) {
@@ -344,7 +336,11 @@ class MaterialLook(private val colours: @Composable (dark: Boolean) -> ColorSche
     @Composable
     override fun <T> Switch(options: List<Pair<T, String>>, chosen: T, onChoose: (T) -> Unit) = SingleChoiceSegmentedButtonRow {
         options.forEachIndexed { i, (option, name) ->
-            SegmentedButton(option == chosen, { onChoose(option) }, SegmentedButtonDefaults.itemShape(i, options.size), icon = {}) {
+            SegmentedButton(
+                option == chosen, { onChoose(option) }, SegmentedButtonDefaults.itemShape(i, options.size), icon = {},
+                // With the greys of some wallpapers the usual colour of the chosen one can hardly be told from the card.
+                colors = SegmentedButtonDefaults.colors(activeContainerColor = MaterialTheme.colorScheme.primary, activeContentColor = MaterialTheme.colorScheme.onPrimary),
+            ) {
                 // The row is as wide as its texts ask for, and by itself a text asks only for its longest word.
                 Text(name, Tramio.type.label, LocalContentColor.current, Modifier.width(IntrinsicSize.Max), lines = 1)
             }

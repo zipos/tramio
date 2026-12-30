@@ -103,7 +103,7 @@ private fun Everything(model: AppModel, layers: Layers) = BoxWithConstraints(Mod
 
     val covered = with(density) { maxOf(minOf(base.rest, base.stop(Detent.FIT)), if (layers.isOpen) minOf(card.rest, card.stop(Detent.FIT)) else 0f).toDp() }
     val clear = Clear(top + if (riding) banner + 16.dp else 16.dp, covered)
-    CityMap(model.phone, model.store, scene(model, layers), aim(model, layers, clear, maxWidth, height), clear, layers::touched, { layers.open(it) }, layers::land)
+    CityMap(model.phone, model.store, scene(model, layers), aim(model, layers, clear, maxWidth, height), clear, layers::touched, { layers.open(it) }, layers::eye, layers::land)
 
     // Follows the sheets up to their cards. In front of a full one there is no map left to press buttons for.
     val high = { maxOf(minOf(base.pixels, base.stop(Detent.FIT)), minOf(card.pixels, card.stop(Detent.FIT))) }
@@ -137,7 +137,7 @@ private fun Everything(model: AppModel, layers: Layers) = BoxWithConstraints(Mod
             height, Modifier.align(Alignment.BottomCenter).widthIn(max = WIDE).zIndex(if (riding) 1f else 0f),
             title = when (stage) {
                 Stage.RIDING, Stage.ENDED -> model.ride?.let { it.speaking?.story?.name?.get(model.language) ?: routeTitle(it.pattern, model.vehicle?.number) }
-                Stage.LOOKING -> model.offers.firstOrNull()?.takeIf { model.certainty != Certainty.LOOKING }?.let { routeTitle(it.pattern, null) }
+                Stage.LOOKING -> (if (model.eyed != null) model.eyed?.offer else model.offers.firstOrNull()?.takeIf { model.certainty != Certainty.LOOKING })?.let { routeTitle(it.pattern, null) }
                 else -> null
             },
             onGone = if (stage == Stage.ENDED) model::again else null,
@@ -216,7 +216,8 @@ private fun scene(model: AppModel, layers: Layers): Scene {
     if (model.stage == Stage.LOADING) return Scene()
     val me = model.here
     val ride = model.ride
-    val best = model.offers.firstOrNull()
+    val eyed = model.eyed
+    val best = if (eyed != null) eyed.offer else model.offers.firstOrNull()
     val pattern = if (model.stage == Stage.LOOKING) best?.pattern else ride?.pattern
     val ours = remember(pattern, model.stage, model.heard.size, model.taste) {
         if (model.stage == Stage.ENDED) ride?.told?.map { it.story.id }?.toSet().orEmpty() else pattern?.let(model::passes).orEmpty()
@@ -240,7 +241,7 @@ private fun scene(model: AppModel, layers: Layers): Scene {
         } ?: Scene()
         Stage.LOOKING -> Scene(
             route = best?.pattern, along = best?.option?.along, places = places, ours = ours, heard = heard, off = off, current = model.listening, chosen = chosen,
-            vehicles = me?.let { at -> model.vehicles.sortedBy { it.at.distanceTo(at.at) }.take(28) }.orEmpty(), mine = best?.option?.vehicle?.id,
+            vehicles = me?.let { at -> model.vehicles.sortedBy { it.at.distanceTo(at.at) }.take(28) }.orEmpty(), mine = best?.option?.vehicle?.id?.takeIf { eyed == null }, eyed = eyed?.vehicle?.id,
             me = me?.at, heading = me?.heading?.takeIf { (me.speed ?: 0.0) > 1.5 },
         )
         // Told on this ride is what this map is about, and no reason to fade.
@@ -260,6 +261,12 @@ private fun aim(model: AppModel, layers: Layers, clear: Clear, width: Dp, height
         Wish.City -> Aim.Look(remember(model.library, clear, width, height) { framing(model.library.stories.map { it.at }, width, height, clear) })
         is Wish.Near -> Aim.Near(w.story.at)
         is Wish.Seen -> Aim.Seen(w.story.at)
+        Wish.Way -> {
+            // Where it is when it is tapped, and all the way from there: following it would keep the map moving.
+            val e = remember(model.eyed?.vehicle?.id, model.eyed?.offer?.pattern) { model.eyed }
+            val points = remember(e) { e?.offer?.let { o -> o.pattern.path.let { p -> (0 until p.size).map(p::point).filter { p.project(it).along >= o.option.along } } }.orEmpty() + listOfNotNull(e?.vehicle?.at) }
+            Aim.Look(if (points.isEmpty()) own else remember(points, clear, width, height) { framing(points, width, height, clear) })
+        }
         Wish.Fingers -> Aim.Rest
     }
 }

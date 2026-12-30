@@ -6,6 +6,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import app.tramio.core.live.Vehicle
 import app.tramio.core.network.Service
 import app.tramio.core.story.Story
 import app.tramio.model.AppModel
@@ -29,6 +30,8 @@ sealed interface Wish {
     data class Near(val story: Story) : Wish
     /** One place, moving the map no more than it takes to see it. */
     data class Seen(val story: Story) : Wish
+    /** The way that the vehicle somebody has tapped still has to go. */
+    data object Way : Wish
     /** Whatever fingers have left there. */
     data object Fingers : Wish
 }
@@ -75,6 +78,7 @@ class Layers(private val model: AppModel, private val scope: CoroutineScope, spr
     fun home() {
         val telling = isOpen && model.listening == place
         if (telling) aside() else close()
+        model.eye(null)
         wish = Wish.Rider
         away = false
         if (telling) before = Wish.Rider to false else scope.launchNow { base.rise() }
@@ -95,6 +99,21 @@ class Layers(private val model: AppModel, private val scope: CoroutineScope, spr
         wish = if (listed) Wish.Near(story) else Wish.Seen(story)
         scope.launchNow { base.duck() }
         scope.launchNow { card.to(Detent.FIT) }
+    }
+
+    /** Shows where a vehicle nearby is going, on the map and in the sheet. */
+    fun eye(v: Vehicle) {
+        close()
+        model.eye(v)
+        wish = Wish.Way
+        away = true
+        raise()
+    }
+
+    /** The rider has seen enough of that vehicle. */
+    fun blink() {
+        model.eye(null)
+        if (wish == Wish.Way) home()
     }
 
     /** Puts the card away. Whoever does that has heard enough. */
@@ -132,7 +151,7 @@ class Layers(private val model: AppModel, private val scope: CoroutineScope, spr
     fun told() { if (isOpen && card.detent == Detent.MINI) close() }
 
     /** A tap on the map, on nothing in particular: away with whatever lies over it. */
-    fun land() { if (isOpen) aside() else makeRoom() }
+    fun land() { if (isOpen) aside() else if (model.eyed != null) blink() else makeRoom() }
 
     /** A story that is being told goes on in a row at the bottom. */
     private fun aside() {
@@ -175,7 +194,7 @@ class Layers(private val model: AppModel, private val scope: CoroutineScope, spr
     fun returned() { if (model.stage == Stage.RIDING) home() }
 
     /** False if a step back leaves the app. */
-    val canGoBack get() = page != null || isOpen || away || model.stage == Stage.ENDED ||
+    val canGoBack get() = page != null || isOpen || away || model.eyed != null || model.stage == Stage.ENDED ||
         base.standing == Detent.TALL || base.standing == Detent.FIT && Detent.MINI in base.stops
 
     fun back() {
@@ -183,7 +202,7 @@ class Layers(private val model: AppModel, private val scope: CoroutineScope, spr
             page != null -> page = null
             isOpen -> if (card.detent == Detent.TALL) scope.launchNow { card.to(Detent.FIT) } else close()
             base.standing == Detent.TALL -> scope.launchNow { base.to(Detent.FIT) }
-            away -> home()
+            away || model.eyed != null -> home()
             model.stage == Stage.ENDED -> model.again()
             else -> scope.launchNow { base.to(Detent.MINI) }
         }

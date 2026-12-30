@@ -1,9 +1,9 @@
 {
   "pl": {
-    "seconds": 21.4,
+    "seconds": 18.1,
     "text": "7f4bcfb6ca0dba1d",
-    "voice": "supertonic-3/M2",
-    "label": "Supertonic 3"
+    "voice": "zonos3-mini/man",
+    "label": "ZONOS3 Mini"
   },
   "en": {
     "seconds": 16.3,
@@ -13,74 +13,11 @@
   },
   "readings": [
     {
-      "voice": "b",
+      "voice": "woman",
       "language": "pl",
       "seconds": 21.8,
       "text": "7f4bcfb6ca0dba1d",
       "label": "Supertonic 3 F1"
-    },
-    {
-      "voice": "c",
-      "language": "pl",
-      "seconds": 15.8,
-      "text": "7f4bcfb6ca0dba1d",
-      "label": "OmniVoice"
-    },
-    {
-      "voice": "d",
-      "language": "pl",
-      "seconds": 19.4,
-      "text": "7f4bcfb6ca0dba1d",
-      "label": "Supertonic 3 M2, longer pauses"
-    },
-    {
-      "voice": "e",
-      "language": "pl",
-      "seconds": 16.8,
-      "text": "7f4bcfb6ca0dba1d",
-      "label": "OmniVoice, longer pauses"
-    },
-    {
-      "voice": "f",
-      "language": "pl",
-      "seconds": 18.1,
-      "text": "7f4bcfb6ca0dba1d",
-      "label": "ZONOS3 Mini, a man, longer pauses"
-    },
-    {
-      "voice": "g",
-      "language": "pl",
-      "seconds": 21.4,
-      "text": "7f4bcfb6ca0dba1d",
-      "label": "ZONOS3 Mini, a woman, longer pauses"
-    },
-    {
-      "voice": "h",
-      "language": "pl",
-      "seconds": 18.1,
-      "text": "7f4bcfb6ca0dba1d",
-      "label": "Chatterbox Multilingual V3, a man, longer pauses"
-    },
-    {
-      "voice": "i",
-      "language": "pl",
-      "seconds": 19.1,
-      "text": "7f4bcfb6ca0dba1d",
-      "label": "Chatterbox Multilingual V3, a woman, longer pauses"
-    },
-    {
-      "voice": "j",
-      "language": "pl",
-      "seconds": 17.7,
-      "text": "7f4bcfb6ca0dba1d",
-      "label": "VoxCPM2, a man, longer pauses"
-    },
-    {
-      "voice": "k",
-      "language": "pl",
-      "seconds": 19.9,
-      "text": "7f4bcfb6ca0dba1d",
-      "label": "VoxCPM2, a woman, longer pauses"
     }
   ]
 }

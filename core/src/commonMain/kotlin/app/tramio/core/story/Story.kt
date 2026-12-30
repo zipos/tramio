@@ -94,7 +94,7 @@ data class Video(val id: String, val by: String, val title: String) {
     val url get() = "https://www.youtube.com/watch?v=$id"
 }
 
-/** The same text read by another voice, in `<language>-<voice>.m4a`. */
+/** The same text read by another voice than the usual one, in `<language>-<voice>.m4a`. */
 @Serializable
 data class Reading(val voice: String, val language: Language, val seconds: Double)
 
@@ -123,7 +123,7 @@ data class Story(
     val video: Video? = null,
     val text: Words,
     val seconds: Seconds,
-    /** Recordings to compare with the usual one. Few stories have any. */
+    /** Recordings by somebody else. Few stories have any so far. */
     val readings: List<Reading> = emptyList(),
     /** Points on a street the vehicle has to run along, `[lat, lon]`. */
     val along: List<List<Double>>? = null,

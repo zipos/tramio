@@ -235,9 +235,7 @@ class Recogniser(private val network: Network) {
 
     /** The pattern a vehicle of the live feed is running. */
     fun patternFor(v: Vehicle): Pattern? = network.line(v.line).filter { it.mode == v.mode }.map { p ->
-        val pass = p.path.passes(v.at, 90.0).minByOrNull {
-            it.distance + (v.heading?.let { h -> abs(turn(h, p.path.headingAt(it.along))) / 2 } ?: 0.0)
-        }
+        val pass = pass(p, v)
         var score = if (pass == null) -4.0 else 1.0 - pass.distance / 90
         if (v.headsign != null && p.headsign.equals(v.headsign, ignoreCase = true)) score += 2
         for (c in v.calls) {
@@ -247,6 +245,13 @@ class Recogniser(private val network: Network) {
         score += p.starts.values.sumOf { it.size }.coerceAtMost(500) / 1000.0
         p to score
     }.maxByOrNull { it.second }?.takeIf { it.second > 0 }?.first
+
+    /** The run [v] is on and how far it has got, if the timetable knows a run to where it says it is going. */
+    fun run(v: Vehicle): Option? = patternFor(v)?.takeIf { it.headsign.equals(v.headsign, ignoreCase = true) }?.let { p -> pass(p, v)?.let { Option(p, v, 1.0, it.along) } }
+
+    private fun pass(p: Pattern, v: Vehicle) = p.path.passes(v.at, 90.0).minByOrNull {
+        it.distance + (v.heading?.let { h -> abs(turn(h, p.path.headingAt(it.along))) / 2 } ?: 0.0)
+    }
 
     private fun alongOn(p: Pattern, here: Fix): Double? = p.path.passes(here.at, 120.0).minByOrNull {
         val heading = here.heading?.takeIf { (here.speed ?: 0.0) > 2.5 }

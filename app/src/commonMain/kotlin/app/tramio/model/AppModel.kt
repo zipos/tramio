@@ -58,7 +58,12 @@ data class Offer(
     val live: Boolean,
 ) {
     val pattern get() = option.pattern
+    /** Where it goes. On its last run of the day a vehicle turns off to its depot, and only it knows. */
+    val headsign get() = option.vehicle?.headsign ?: pattern.headsign
 }
+
+/** A vehicle nearby that somebody wants to know more about. No [offer] if the timetable has no run to where it is going. */
+data class Eyed(val vehicle: Vehicle, val offer: Offer?)
 
 enum class Stage { LOADING, WELCOME, LOOKING, RIDING, ENDED }
 
@@ -85,15 +90,12 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         ),
     ); private set
 
-    /** Voices to compare: the letter of the one that reads, or null for each in turn. "a" is the usual one. */
-    var voice by mutableStateOf(phone.read("voice")?.ifEmpty { null }); private set
-    val voices by lazy { listOf("a") + library.stories.flatMap { it.readings }.map { it.voice }.distinct().sorted() }
-    /** Who read what, the latest first: "Promenada" to "B". */
-    var readBy by mutableStateOf<List<Pair<Story, String>>>(emptyList()); private set
-    private var turn = 0
+    /** True if a woman is to read wherever there is a recording by her. A man reads everything. */
+    var woman by mutableStateOf(phone.read("voice") == WOMAN); private set
 
     /** Trams and buses around, from the city's live data. Empty without a network. */
     var vehicles by mutableStateOf<List<Vehicle>>(emptyList()); private set
+    var eyed by mutableStateOf<Eyed?>(null); private set
     var online by mutableStateOf(false); private set
     var offers by mutableStateOf<List<Offer>>(emptyList()); private set
     var certainty by mutableStateOf(Certainty.LOOKING); private set
@@ -261,7 +263,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
             Stage.LOOKING -> {
                 if (onScreen && now - lastPoll > POLL) poll(now)
                 // Without news the vehicles are somewhere else by now.
-                if (online && now - lastSeen > 3 * POLL) { online = false; vehicles = emptyList() }
+                if (online && now - lastSeen > 3 * POLL) { online = false; vehicles = emptyList(); eye(null) }
                 refreshOffers()
             }
             Stage.RIDING -> active?.let { r ->
@@ -292,8 +294,10 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
                 }
                 recogniser.onVehicles(found, phone.now())
                 lastSeen = phone.now()
-                vehicles = found
+                // Without a destination it carries nobody.
+                vehicles = found.filter { it.headsign != null }
                 online = true
+                eyed?.let { old -> vehicles.find { it.id == old.vehicle.id }?.let(::eye) }
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Throwable) {
@@ -362,8 +366,8 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     /** Rides [pattern] from [along] without a vehicle, to see and hear what it is like. */
     fun rehearse(pattern: Pattern, along: Double = 0.0, pace: Double = 1.0) = begin(pattern, null, Demo(pattern, along, phone.now(), pace))
 
-    /** Rides a vehicle picked from those nearby. */
-    fun ride(v: Vehicle) { recogniser.patternFor(v)?.let { begin(it, v, null) } }
+    /** Looks at a vehicle nearby: where it goes, and what there is to hear on the way. */
+    fun eye(v: Vehicle?) { eyed = v?.let { Eyed(it, recogniser.run(it)?.let(::offer)) } }
 
     /** Rides [pattern] for real, picked by hand. */
     fun begin(pattern: Pattern) {
@@ -384,6 +388,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     private fun begin(pattern: Pattern, vehicle: Vehicle?, demo: Demo?) {
         interrupt()
         forget()
+        eye(null)
         wanted = null
         begunAt = phone.now()
         this.demo = demo
@@ -410,7 +415,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     private fun provide(r: Ride) {
         providing?.cancel()
         val stories = (r.state.upcoming.map { it.cue.story } + programme(r.pattern).cues.map { it.story }).distinct()
-        val files = stories.flatMap(::readings)
+        val files = stories.map(::file)
         if (files.all(store::has)) return
         providing = scope.launch {
             while (active === r) try {
@@ -495,7 +500,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     /** At once if the recording is here, or else when it has come. */
     private fun whenReady(story: Story, tell: () -> Unit) {
         if (ready(story)) return tell()
-        whenHere(readings(story).take(1)) { came ->
+        whenHere(listOf(file(story))) { came ->
             if (came) return@whenHere tell()
             lost = story
             if (listening == story) silent()
@@ -533,25 +538,17 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         watch()
     }
 
-    private fun recording(story: Story): Clip {
-        val others = story.readings.filter { it.language == language }
-        val able = voices(story).filter { store.has(file(story, it)) }.ifEmpty { listOf("a") }
-        val by = voice?.takeIf { it in able } ?: if (voice == null) able[turn++ % able.size] else able.first()
-        if (others.isNotEmpty()) { readBy = (listOf(story to by.uppercase()) + readBy).take(12); phone.log("voice", by) }
-        return Clip(store.place(file(story, by)), others.find { it.voice == by }?.seconds ?: story.seconds[language])
-    }
+    private fun recording(story: Story) = Clip(store.place(file(story)), hers(story)?.seconds ?: story.seconds[language])
 
-    private fun voices(story: Story) = listOf("a") + story.readings.filter { it.language == language }.map { it.voice }
-    private fun file(story: Story, voice: String) = "stories/${story.id}/${language.name.lowercase()}${if (voice == "a") "" else "-$voice"}.m4a"
-    /** The recordings a story may be told in, the one that is wanted first. */
-    private fun readings(story: Story) = voices(story).sortedByDescending { it == voice }.map { file(story, it) }
+    private fun hers(story: Story) = if (woman) story.readings.find { it.language == language && it.voice == WOMAN } else null
+    private fun file(story: Story) = "stories/${story.id}/${language.name.lowercase()}${if (hers(story) == null) "" else "-$WOMAN"}.m4a"
     /** True if the story can be told without waiting for a download. */
-    private fun ready(story: Story) = readings(story).any(store::has)
+    private fun ready(story: Story) = store.has(file(story))
 
-    /** The voice for the stories that have several. Null lets them take turns. */
-    fun choose(voice: String?) {
-        this.voice = voice
-        phone.write("voice", voice.orEmpty())
+    fun choose(woman: Boolean) {
+        this.woman = woman
+        phone.write("voice", if (woman) WOMAN else null)
+        active?.let(::provide)
     }
 
     fun back() {
@@ -687,6 +684,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
 
     private companion object {
         const val POLL = 8_000L
+        const val WOMAN = "woman"
         const val DAY = 86_400_000L
         /** How often to look for a newer city. */
         const val NEWS = 3 * 3_600_000L

@@ -12,6 +12,7 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -151,6 +152,8 @@ class Scene(
     val vehicles: List<Vehicle> = emptyList(),
     /** The vehicle taken for the rider's own. */
     val mine: String? = null,
+    /** The one that was tapped. */
+    val eyed: String? = null,
     val me: Point? = null,
     val heading: Double? = null,
     val estimated: Boolean = false,
@@ -175,7 +178,7 @@ private class Fingers {
 
 /** [onLand]: a tap on nothing in particular. */
 @Composable
-fun CityMap(phone: Phone, store: Store, scene: Scene, aim: Aim, clear: Clear, onTouched: () -> Unit, onPlace: (Story) -> Unit, onLand: () -> Unit, modifier: Modifier = Modifier) {
+fun CityMap(phone: Phone, store: Store, scene: Scene, aim: Aim, clear: Clear, onTouched: () -> Unit, onPlace: (Story) -> Unit, onVehicle: (Vehicle) -> Unit, onLand: () -> Unit, modifier: Modifier = Modifier) {
     val candidates = remember(scene.places, scene.ours, scene.off) { scene.candidates }
     val spread = remember(candidates) { Scales.spread(candidates, candidates.count { it.id in scene.ours }) }
     fun pictured(scale: Int, seen: (Point) -> Boolean = { true }) = candidates.filterIndexed { i, s -> spread.shows(i, scale) && (!scene.few || s.id in scene.ours) && seen(s.at) }
@@ -183,7 +186,7 @@ fun CityMap(phone: Phone, store: Store, scene: Scene, aim: Aim, clear: Clear, on
     LocalMapStandIn.current?.let { still ->
         Box(modifier.fillMaxSize()) {
             still.Draw(scene, aim, clear) { zoom, bearing, place ->
-                if (zoom >= VEHICLES) Vehicles(scene, place)
+                if (zoom >= VEHICLES) Vehicles(scene, { 0 }, onVehicle, place)
                 Photos(scene, pictured(Scales.at(zoom)), { 0 }, onPlace, place)
                 Rider(scene, { bearing }, place)
             }
@@ -208,6 +211,7 @@ fun CityMap(phone: Phone, store: Store, scene: Scene, aim: Aim, clear: Clear, on
         val scope = rememberCoroutineScope()
         val touched by rememberUpdatedState(onTouched)
         val picked by rememberUpdatedState(onPlace)
+        val seen by rememberUpdatedState(onVehicle)
         val land by rememberUpdatedState(onLand)
         val places by rememberUpdatedState(scene.places)
         val fingers = remember { Fingers() }
@@ -254,7 +258,7 @@ fun CityMap(phone: Phone, store: Store, scene: Scene, aim: Aim, clear: Clear, on
             interactions = remember { MapInteractions { onGestureStart { fingers.gestures++; touched() }; onUnhandledClick { land(); ClickResult.Consume } } },
             overlay = {
                 // Whatever moves over the ground has a layer of its own, or it would have all photos measured again with every step.
-                if (vehicles) GeographicLayout(Modifier.fillMaxSize()) { Vehicles(scene) { at -> Modifier.placedAt(at.toPosition()) } }
+                if (vehicles) GeographicLayout(Modifier.fillMaxSize()) { Vehicles(scene, { fingers.gestures }, seen) { at -> Modifier.placedAt(at.toPosition()) } }
                 Photos(scene, shown, { fingers.gestures }, picked) { at -> Modifier.placedAt(at.toPosition()) }
                 GeographicLayout(Modifier.fillMaxSize()) { Rider(scene, { map.cameraPosition.bearing }) { at -> Modifier.placedAt(at.toPosition()) } }
             },
@@ -527,8 +531,13 @@ internal fun Photos(scene: Scene, shown: List<Story>, gestures: () -> Int, onPla
 }
 
 @Composable
-internal fun Vehicles(scene: Scene, place: @Composable (Point) -> Modifier) {
-    for (v in scene.vehicles) if (v.id != scene.mine) key(v.id) { Box(place(gliding(v.at))) { VehiclePin(v.line, v.service, false) } }
+internal fun Vehicles(scene: Scene, gestures: () -> Int, onVehicle: (Vehicle) -> Unit, place: @Composable (Point) -> Modifier) {
+    // The one that was tapped comes last, on top of the others.
+    for (v in scene.vehicles.sortedBy { it.id == scene.eyed }) if (v.id != scene.mine) key(v.id) {
+        val name = "${v.line} → ${v.headsign}"
+        val now by rememberUpdatedState(v)
+        Box(place(gliding(v.at)).tap(name, gestures) { onVehicle(now) }.defaultMinSize(48.dp, 48.dp), Alignment.Center) { VehiclePin(v.line, v.service, v.id == scene.eyed) }
+    }
 }
 
 /** The rider, and the vehicle under them. */
@@ -550,12 +559,12 @@ private fun gliding(at: Point, millis: Int = 1800): Point {
 }
 
 @Composable
-private fun VehiclePin(line: String, service: Service, mine: Boolean) {
+private fun VehiclePin(line: String, service: Service, large: Boolean) {
     val c = Tramio.colors
     Box(
-        Modifier.shadow(if (mine) 8.dp else 2.dp, CircleShape).background(c.sheet, CircleShape).padding(if (mine) 2.5.dp else 1.5.dp)
-            .background(c.of(service).sign, CircleShape).padding(horizontal = if (mine) 10.dp else 7.dp, vertical = if (mine) 5.dp else 2.5.dp),
-    ) { Text(line, if (mine) Tramio.type.strong else Tramio.type.small, c.of(service).on, lines = 1) }
+        Modifier.shadow(if (large) 8.dp else 2.dp, CircleShape).background(c.sheet, CircleShape).padding(if (large) 2.5.dp else 1.5.dp)
+            .background(c.of(service).sign, CircleShape).padding(horizontal = if (large) 10.dp else 7.dp, vertical = if (large) 5.dp else 2.5.dp),
+    ) { Text(line, if (large) Tramio.type.strong else Tramio.type.small, c.of(service).on, lines = 1) }
 }
 
 /** The photo of a place, on the ground it belongs to. Those of the ride wear the colour of the line. */

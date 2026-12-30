@@ -132,6 +132,8 @@ class ElevenLabs:
         return path
 
 
+# Voices that this script cannot make.
+ELSEWHERE = ("zonos3-mini/",)
 PROVIDERS = {"supertonic": Supertonic, "elevenlabs": ElevenLabs}
 
 
@@ -254,9 +256,11 @@ def main() -> None:
             raw = story["text"][lang]
             target = folder / f"{lang}.m4a"
             have = ledger.get(lang)
-            current = bool(
-                have and target.exists() and have["text"] == text_hash(spoken(raw)) and have["voice"] == voice_key
-            )
+            same = have and target.exists() and have["text"] == text_hash(spoken(raw))
+            # What another program has made is only replaced once its text has changed.
+            if same and have["voice"].startswith(ELSEWHERE):
+                continue
+            current = bool(same and have["voice"] == voice_key)
             if current and not args.improve:
                 continue
             jobs.append(
