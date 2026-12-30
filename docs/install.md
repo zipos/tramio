@@ -9,8 +9,8 @@ These are test builds for the author and a few friends. The [releases page](http
 
 Needs Android 10 or later and a 64-bit phone, which nearly every phone since 2017 is.
 
-> [!IMPORTANT]
-> **Since 0.4.0 the Android app is small because it carries no city.** It gets Warsaw from the author's own server, which for now only answers inside a private network. Outside of it the app stops at "The server does not answer". Take [0.3.0](https://github.com/zipos/tramio/releases/tag/v0.3.0) then, or [build it yourself](../README.md#quick-start): without `-Pserver` the city is inside.
+> [!NOTE]
+> **The Android app is small because it carries no city.** It gets Warsaw on the first start: less than 1 MB to begin with, the rest over Wi-Fi. If it stops at "The server does not answer", try again later, or [build it yourself](../README.md#quick-start): without `-Pserver` the city is inside. 0.4.0 only works on the author's own devices; take the newest version.
 
 **Remove a Tramio from before 29 December 2026 first** (it was called "Tramio 2"). It was signed with another key, so Android refuses to put the new one over it. Its settings and the list of stories you have heard go with it.
 
