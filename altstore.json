@@ -14,6 +14,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "0.3.0",
+          "buildVersion": "1",
+          "date": "2026-12-30T17:46:50Z",
+          "localizedDescription": "A voice test on the right bank. Seven new stories in Praga-Południe, written in the plain, factual tone, each read in seven ways to compare.",
+          "downloadURL": "https://github.com/zipos/tramio/releases/download/v0.3.0/Tramio-0.3.0.ipa",
+          "size": 116786473,
+          "sha256": "27384e7287020ea5ddd7b84190dd1d8964b8be2c37db914553e2726cb6e3fc28",
+          "minOSVersion": "15.5"
+        },
+        {
           "version": "0.2.0",
           "buildVersion": "1",
           "date": "2026-12-29T20:55:35Z",
