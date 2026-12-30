@@ -14,6 +14,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "0.4.0",
+          "buildVersion": "1",
+          "date": "2026-12-30T19:54:57Z",
+          "localizedDescription": "A small Android app: 12 MB instead of 154. Warsaw is no longer inside. It is downloaded, and over mobile data only the little that a ride needs.",
+          "downloadURL": "https://github.com/zipos/tramio/releases/download/v0.4.0/Tramio-0.4.0.ipa",
+          "size": 119177659,
+          "sha256": "b5fcdd358e5665fc0f01a7d8dae434741b4aae7422ec9e2929623114cd511959",
+          "minOSVersion": "15.5"
+        },
+        {
           "version": "0.3.0",
           "buildVersion": "1",
           "date": "2026-12-30T17:46:50Z",
