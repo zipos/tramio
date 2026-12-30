@@ -36,7 +36,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.TransformOrigin
@@ -81,6 +80,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.transformWhile
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import org.maplibre.compose.MaplibreComposable
 import org.maplibre.compose.camera.CameraAnchor
 import org.maplibre.compose.camera.CameraAnimation
@@ -189,9 +189,9 @@ fun CityMap(phone: Phone, store: Store, scene: Scene, aim: Aim, clear: Clear, on
     LocalMapStandIn.current?.let { still ->
         Box(modifier.fillMaxSize()) {
             still.Draw(scene, aim, clear) { zoom, bearing, place ->
-                Vehicles(scene, zoom >= VEHICLES, { 0 }, onVehicle, place)
+                Vehicles(scene, zoom >= VEHICLES, { 0 }, onVehicle, { delay(BEAT) }, place)
                 Photos(scene, pictured(Scales.at(zoom)), { 0 }, onPlace, place)
-                Rider(scene, { bearing }, place)
+                Rider(scene, { bearing }, { delay(BEAT) }, place)
             }
         }
         return
@@ -252,6 +252,10 @@ fun CityMap(phone: Phone, store: Store, scene: Scene, aim: Aim, clear: Clear, on
                 }
             }
         }
+        // While the map glides too, both move in the same picture, or there would be twice as many.
+        val beat: suspend () -> Unit = remember(map) {
+            { if (fingers.gliding) { val before = map.cameraPosition; withTimeoutOrNull(BEAT * 3) { snapshotFlow { map.cameraPosition }.first { it != before } } } else delay(BEAT) }
+        }
         val vehicles by remember(map) { derivedStateOf { map.cameraPosition.zoom >= VEHICLES } }
         MaplibreMap(
             // Only watches: what the fingers do is the map's business.
@@ -262,9 +266,9 @@ fun CityMap(phone: Phone, store: Store, scene: Scene, aim: Aim, clear: Clear, on
             interactions = remember { MapInteractions { onGestureStart { fingers.gestures++; touched() }; onUnhandledClick { land(); ClickResult.Consume } } },
             overlay = {
                 // Whatever moves over the ground has a layer of its own, or it would have all photos measured again with every step.
-                if (vehicles || scene.eyed != null) GeographicLayout(Modifier.fillMaxSize()) { Vehicles(scene, vehicles, { fingers.gestures }, seen) { at -> Modifier.placedAt(at.toPosition()) } }
+                if (vehicles || scene.eyed != null) GeographicLayout(Modifier.fillMaxSize()) { Vehicles(scene, vehicles, { fingers.gestures }, seen, beat) { at -> Modifier.placedAt(at.toPosition()) } }
                 Photos(scene, shown, { fingers.gestures }, picked) { at -> Modifier.placedAt(at.toPosition()) }
-                GeographicLayout(Modifier.fillMaxSize()) { Rider(scene, { map.cameraPosition.bearing }) { at -> Modifier.placedAt(at.toPosition()) } }
+                GeographicLayout(Modifier.fillMaxSize()) { Rider(scene, { map.cameraPosition.bearing }, beat) { at -> Modifier.placedAt(at.toPosition()) } }
             },
         )
     }
@@ -535,36 +539,36 @@ internal fun Photos(scene: Scene, shown: List<Story>, gestures: () -> Int, onPla
 }
 
 @Composable
-internal fun Vehicles(scene: Scene, all: Boolean, gestures: () -> Int, onVehicle: (Vehicle) -> Unit, place: @Composable (Point) -> Modifier) {
+internal fun Vehicles(scene: Scene, all: Boolean, gestures: () -> Int, onVehicle: (Vehicle) -> Unit, beat: suspend () -> Unit, place: @Composable (Point) -> Modifier) {
     // The one that was tapped comes last, on top of the others.
     for (v in scene.vehicles.sortedBy { it.id == scene.eyed }) if (v.id != scene.mine && (all || v.id == scene.eyed)) key(v.id) {
         val name = "${v.line} → ${v.headsign}"
         val now by rememberUpdatedState(v)
-        Box(place(gliding(v.at)).tap(name, gestures) { onVehicle(now) }.defaultMinSize(48.dp, 48.dp), Alignment.Center) { VehiclePin(v.line, v.service, v.id == scene.eyed) }
+        Box(place(gliding(v.at, beat)).tap(name, gestures) { onVehicle(now) }.defaultMinSize(48.dp, 48.dp), Alignment.Center) { VehiclePin(v.line, v.service, v.id == scene.eyed) }
     }
 }
 
 /** The rider, and the vehicle under them. */
 @Composable
-internal fun Rider(scene: Scene, bearing: () -> Double, place: @Composable (Point) -> Modifier) {
+internal fun Rider(scene: Scene, bearing: () -> Double, beat: suspend () -> Unit, place: @Composable (Point) -> Modifier) {
     // The number stands over the ground the vehicle is on, or the rider's own dot would lie on it.
-    scene.vehicles.find { it.id == scene.mine }?.let { v -> key(v.id) { Box(place(gliding(v.at)).padding(bottom = 60.dp)) { VehiclePin(v.line, v.service, true) } } }
-    scene.me?.let { me -> Box(place(gliding(me, 1050))) { Me(scene.heading, bearing, scene.estimated) } }
+    scene.vehicles.find { it.id == scene.mine }?.let { v -> key(v.id) { Box(place(gliding(v.at, beat)).padding(bottom = 60.dp)) { VehiclePin(v.line, v.service, true) } } }
+    scene.me?.let { me -> Box(place(gliding(me, beat, 1050))) { Me(scene.heading, bearing, scene.estimated) } }
 }
 
 /**
  * [at], on its way there from where it was. A vehicle moves by less than a pixel in a thirtieth of a second,
- * so more pictures than that would only warm the phone.
+ * so more pictures than that would only warm the phone. [beat] waits for the next one.
  */
 @Composable
-private fun gliding(at: Point, millis: Int = 1800): Point {
+private fun gliding(at: Point, beat: suspend () -> Unit, millis: Int = 1800): Point {
     var shown by remember { mutableStateOf(at) }
     LaunchedEffect(at) {
         val from = shown
         val start = withFrameMillis { it }
         var part = if (from.distanceTo(at) > 900) 1.0 else 0.0
         while (part < 1) {
-            delay(1000L / FEW - 8)
+            beat()
             part = withFrameMillis { (it - start).toDouble() / millis }.coerceIn(0.0, 1.0)
             shown = Point(from.x + (at.x - from.x) * part, from.y + (at.y - from.y) * part)
         }
@@ -575,6 +579,8 @@ private fun gliding(at: Point, millis: Int = 1800): Point {
 
 /** Pictures a second while something only glides over the map. */
 private const val FEW = 30
+/** Milliseconds from one of them to the next, less what it takes to draw it. */
+private const val BEAT = 25L
 
 @Composable
 private fun VehiclePin(line: String, service: Service, large: Boolean) {

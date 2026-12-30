@@ -9,11 +9,9 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -47,7 +45,6 @@ import app.tramio.model.Eyed
 import app.tramio.model.Offer
 import app.tramio.platform.Arrival
 import app.tramio.platform.LocationAccess
-import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 
 /** The very first start of an app that carries no city. */

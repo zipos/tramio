@@ -1,7 +1,6 @@
 package app.tramio.ui
 
 import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
@@ -149,7 +147,7 @@ internal fun StoryRow(story: Story, detail: String?, tint: Color, modifier: Modi
 /** How far the voice has got, and how much is left. Without a story the line stays empty, so that nothing jumps when one begins. */
 @Composable
 internal fun Progress(playback: Playback, service: app.tramio.core.network.Service, modifier: Modifier = Modifier) = Row(modifier, Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
-    val told by animateFloatAsState(if (playback.length > 0) (playback.seconds / playback.length).toFloat().coerceIn(0f, 1f) else 0f, tween(260))
+    val told = if (playback.length > 0) (playback.seconds / playback.length).toFloat().coerceIn(0f, 1f) else 0f
     Tramio.look.Track(told, service, Modifier.weight(1f))
     Text(clock(playback.length - playback.seconds), Tramio.type.small.copy(fontFeatureSettings = "tnum"), Tramio.colors.soft)
 }

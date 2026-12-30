@@ -1,8 +1,5 @@
 package app.tramio.ui
 
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -131,9 +128,10 @@ private fun Time(text: String, style: TextStyle, color: Color) = Text(text, styl
 @Composable
 private fun Line(s: Signs, ahead: Color) {
     val c = Tramio.colors
-    val done by animateFloatAsState(s.done, tween(1000, easing = LinearEasing))
     Canvas(Modifier.padding(horizontal = 16.dp).fillMaxWidth().height(14.dp)) {
         val thick = 4.dp.toPx()
+        // It creeps by a pixel a second. An animation in between would have the whole screen drawn all the time.
+        val done = s.done
         val at = size.width * done
         drawLine(ahead, Offset(0f, center.y), Offset(size.width, center.y), thick, StrokeCap.Round)
         if (done > 0f) drawLine(c.gone, Offset(0f, center.y), Offset(at, center.y), thick, StrokeCap.Round)
