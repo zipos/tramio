@@ -15,14 +15,26 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
@@ -31,6 +43,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.tramio.core.ride.RideState
+import kotlin.math.PI
+import kotlin.math.sin
+import kotlinx.coroutines.delay
 
 /** What the banner says: two rows like in a timetable, a name and its time, and a line with the vehicle on it. */
 internal class Signs(
@@ -54,7 +69,7 @@ internal fun signs(ride: RideState, trial: Boolean, t: Strings): Signs {
     val next = ride.next
     fun time(seconds: Double) = (if (ride.guessing && seconds >= 45) "~" else "") + t.time(seconds)
     return when {
-        ride.offRoute -> Signs(t.offRoute, second = t.offRouteShort, done = 1f)
+        ride.offRoute -> Signs(t.offRoute, second = t.offRouteShort, done = 0f)
         along == null -> Signs(t.findingPlace, second = p.headsign, towards = true, done = 0f)
         next == null -> Signs(t.terminus, second = p.headsign, done = 1f, dot = Signs.Dot.SURE)
         else -> {
@@ -86,7 +101,7 @@ fun Banner(ride: RideState, trial: Boolean, modifier: Modifier, onRoute: () -> U
     ) {
         // With large letters on a narrow phone the name of the stop needs the whole width.
         val narrow = maxWidth < 300.dp * LocalDensity.current.fontScale
-        Column(Modifier.padding(bottom = 7.dp)) {
+        Column(Modifier.padding(bottom = 5.dp)) {
             Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp, top = 7.dp), Arrangement.spacedBy(4.dp), Alignment.CenterVertically) {
                 Plate(ride.pattern.line, service)
                 if (narrow) Box(Modifier.weight(1f).padding(start = 8.dp, end = 4.dp)) { Entry(s.second, s.secondTime, Tramio.type.label, c.soft, s.towards) }
@@ -125,19 +140,54 @@ private fun Entry(name: String, time: String?, style: TextStyle, color: Color, t
 @Composable
 private fun Time(text: String, style: TextStyle, color: Color) = Text(text, style.copy(fontFeatureSettings = "tnum"), color, lines = 1)
 
+/**
+ * The way from the first stop to the last. What lies behind is filled, the last stop waits at the right,
+ * and the arrow is where the vehicle is and where it goes. While it drives, a light runs ahead of it now
+ * and then: that needs a second of drawing out of five, and none at all at a stop.
+ */
 @Composable
-private fun Line(s: Signs, ahead: Color) {
+private fun Line(s: Signs, colour: Color) {
     val c = Tramio.colors
-    Canvas(Modifier.padding(horizontal = 16.dp).fillMaxWidth().height(14.dp)) {
-        val thick = 4.dp.toPx()
-        // It creeps by a pixel a second. An animation in between would have the whole screen drawn all the time.
-        val done = s.done
-        val at = size.width * done
-        drawLine(ahead, Offset(0f, center.y), Offset(size.width, center.y), thick, StrokeCap.Round)
-        if (done > 0f) drawLine(c.gone, Offset(0f, center.y), Offset(at, center.y), thick, StrokeCap.Round)
-        if (s.dot != Signs.Dot.NONE) {
-            drawCircle(c.sheet, 7.dp.toPx(), Offset(at, center.y))
-            drawCircle(if (s.dot == Signs.Dot.GUESSED) c.faint else c.me, 5.dp.toPx(), Offset(at, center.y))
+    val done by rememberUpdatedState(s.done)
+    var light by remember { mutableFloatStateOf(0f) }
+    if (s.dot != Signs.Dot.NONE) LaunchedEffect(Unit) {
+        // Whoever has switched animations off on the phone gets none here.
+        if (coroutineContext[MotionDurationScale]?.scaleFactor == 0f) return@LaunchedEffect
+        var before = done
+        while (true) {
+            delay(3600)
+            if (done == before) continue
+            before = done
+            // A frame is also what the loop has to wait for as long as nobody sees the screen.
+            val start = withFrameMillis { it }
+            do { delay(25); light = withFrameMillis { (it - start) / 1300f }.coerceAtMost(1f) } while (light < 1f)
+            light = 0f
         }
+    }
+    Canvas(Modifier.padding(horizontal = 14.dp).fillMaxWidth().height(20.dp)) {
+        val thick = 6.dp.toPx()
+        val y = center.y
+        val r = 9.dp.toPx()
+        val from = thick / 2
+        val end = size.width - r
+        val at = r + (end - r) * done
+        val rest = colour.copy(alpha = if (c.dark) 0.34f else 0.22f)
+        drawLine(rest, Offset(from, y), Offset(end, y), thick, StrokeCap.Round)
+        if (light > 0f && end > at) {
+            // It starts under the arrow and fades out in the last stop.
+            val half = 34.dp.toPx()
+            val x = at + (end - at) * light
+            val glow = colour.copy(alpha = 0.75f * sin(PI.toFloat() * light))
+            clipRect(left = at, right = end) { drawLine(Brush.horizontalGradient(0f to Color.Transparent, 0.75f to glow, 1f to Color.Transparent, startX = x - half, endX = x + half), Offset(x - half, y), Offset(x + half, y), thick) }
+        }
+        if (s.dot == Signs.Dot.NONE) return@Canvas
+        drawLine(colour, Offset(from, y), Offset(at, y), thick, StrokeCap.Round)
+        drawCircle(c.sheet, 7.dp.toPx(), Offset(end, y))
+        drawCircle(colour, 5.dp.toPx(), Offset(end, y))
+        drawCircle(c.sheet, r + 2.dp.toPx(), Offset(at, y))
+        drawCircle(if (s.dot == Signs.Dot.GUESSED) c.faint else c.me, r, Offset(at, y))
+        val w = 2.2.dp.toPx()
+        val h = 3.6.dp.toPx()
+        drawPath(Path().apply { moveTo(at - w * 0.7f, y - h); lineTo(at + w * 1.1f, y); lineTo(at - w * 0.7f, y + h) }, c.sheet, style = Stroke(2.2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
     }
 }

@@ -113,7 +113,7 @@ private fun Everything(model: AppModel, layers: Layers) = BoxWithConstraints(Mod
         Arrangement.spacedBy(12.dp), Alignment.Bottom,
     ) {
         // Credits stay beside the data they belong to, whatever the sheet does.
-        FlowRow(Modifier.weight(1f), Arrangement.spacedBy(6.dp), Arrangement.spacedBy(4.dp)) {
+        FlowRow(Modifier.weight(1f), Arrangement.spacedBy(4.dp)) {
             if (stage == Stage.LOOKING && model.showsLiveData || riding && model.vehicle != null) Credit(Tramio.text.dataFrom) { model.phone.open(Zbiorkom.HOME) }
             Credit("© OpenStreetMap") { model.phone.open("https://www.openstreetmap.org/copyright") }
         }
@@ -207,7 +207,8 @@ private fun Cover(page: Page?, content: @Composable (Page) -> Unit) {
 @Composable
 private fun Credit(text: String, onClick: () -> Unit) = LocalDensity.current.let { d ->
     CompositionLocalProvider(LocalDensity provides Density(d.density, minOf(d.fontScale, 1f))) {
-        Text(text, Tramio.type.small, Tramio.colors.soft, Modifier.press(onClick = onClick).background(Tramio.colors.sheet.copy(alpha = 0.78f), RoundedCornerShape(8.dp)).padding(horizontal = 8.dp, vertical = 4.dp))
+        // The ground to press on is larger than what is seen.
+        Text(text, Tramio.type.small.copy(fontSize = 10.sp, lineHeight = 13.sp), Tramio.colors.soft, Modifier.press(onClick = onClick).padding(top = 14.dp).background(Tramio.colors.sheet.copy(alpha = 0.6f), RoundedCornerShape(5.dp)).padding(horizontal = 5.dp, vertical = 1.dp))
     }
 }
 

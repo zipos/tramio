@@ -49,20 +49,20 @@ final class RideTest: XCTestCase {
         XCTAssertTrue(tile.waitForExistence(timeout: 10), "no line \(line) in the list:\n\(app.debugDescription.prefix(6000))")
         sleep(1)
         tile.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
-        _ = find("Jadę teraz", 10)
+        _ = find("Właśnie jadę", 10)
         sleep(1)
         // The headsign may be on the map card too: take the pair that stands closest together.
         let all = { (label: String) in self.app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).allElementsBoundByIndex }
         // Now and then a slow simulator loses a tap. The page closes when it was taken.
         for _ in 0..<5 {
-            let buttons = all("Jadę teraz")
+            let buttons = all("Właśnie jadę")
             if buttons.isEmpty { return }
             let pairs = all(headsign).flatMap { way in buttons.map { (button: $0, below: $0.frame.minY - way.frame.minY) } }
             guard let button = pairs.filter({ $0.below > 0 }).min(by: { $0.below < $1.below })?.button else { return XCTFail("no way to \(headsign)") }
             button.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
             for _ in 0..<8 {
                 sleep(1)
-                if all("Jadę teraz").isEmpty { return }
+                if all("Właśnie jadę").isEmpty { return }
             }
         }
         XCTFail("the ride does not begin:\n\(app.debugDescription.prefix(6000))")
@@ -77,17 +77,17 @@ final class RideTest: XCTestCase {
 
         // Moving along with the tram, the app must name some line by itself. Which one is up to the
         // city: the real trams and buses are on the map too, and none of them drives with this one.
-        _ = find("Zacznij", 240)
+        _ = find("Start", 240)
         sleep(2)
         shot("2-found")
         choose("13", towards: "Kawęczyńska - Bazylika")
         sleep(3)
         shot("3-riding")
 
-        // "Opowieść 1 z 25" and a running clock: a story is being told.
-        let telling = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Opowieść '")).firstMatch
+        // "Miejsce 1 z 25" and a running clock: a story is being told.
+        let telling = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Miejsce '")).firstMatch
         let fold = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Zwiń")).firstMatch
-        let rider = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Pokaż, gdzie jestem")).firstMatch
+        let rider = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Moja lokalizacja")).firstMatch
         for _ in 0..<4 {
             XCTAssertTrue(telling.waitForExistence(timeout: 240), "no story was told:\n\(app.debugDescription.prefix(6000))")
             // A slow simulator may take longer to look than the story to end. Then the next one will do.

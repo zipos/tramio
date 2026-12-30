@@ -316,7 +316,7 @@ def begin(vehicle: Vehicle) -> None:
     screenshot("1-welcome")
     tap("Allow location")
     tap_until_gone("com.android.permissioncontroller:id/permission_allow_foreground_only_button", 20)
-    check(find("What are you riding|You seem to be on|You are on", 40) is not None, "it says that the line will show up")
+    check(find(r"What are you riding\?|You seem to be on|You are on", 40) is not None, "it says that the line will show up")
     time.sleep(6)
     screenshot("2-looking")
     if due:
