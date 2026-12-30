@@ -229,25 +229,35 @@ private fun scene(model: AppModel, layers: Layers): Scene {
     val heard = model.heard.keys
     return when (model.stage) {
         Stage.RIDING -> ride?.let { r ->
-            val on = r.along?.let(r.pattern.path::at)
+            val along = held(r)
+            val on = along?.let(r.pattern.path::at)
             Scene(
-                route = r.pattern, along = r.along, places = places, ours = ours, heard = heard, off = off, current = r.speaking?.story, chosen = chosen,
+                route = r.pattern, along = along, places = places, ours = ours, heard = heard, off = off, current = r.speaking?.story, chosen = chosen,
                 few = !layers.away,
                 // On the route the dot rides on the line, not beside it where GPS puts it.
                 me = if (r.offRoute || on == null) me?.at else on,
-                heading = r.along?.let { r.pattern.path.headingAt(it + 8) },
+                heading = along?.let { r.pattern.path.headingAt(it + 8) },
                 estimated = r.guessing,
             )
         } ?: Scene()
         Stage.LOOKING -> Scene(
             route = best?.pattern, along = best?.option?.along, places = places, ours = ours, heard = heard, off = off, current = model.listening, chosen = chosen,
-            vehicles = me?.let { at -> model.vehicles.sortedBy { it.at.distanceTo(at.at) }.take(28) }.orEmpty(), mine = best?.option?.vehicle?.id?.takeIf { eyed == null }, eyed = eyed?.vehicle?.id,
+            vehicles = me?.let { at -> model.vehicles.sortedBy { if (it.id == eyed?.vehicle?.id) 0.0 else it.at.distanceTo(at.at) }.take(28) }.orEmpty(), mine = best?.option?.vehicle?.id?.takeIf { eyed == null }, eyed = eyed?.vehicle?.id,
             me = me?.at, heading = me?.heading?.takeIf { (me.speed ?: 0.0) > 1.5 },
         )
         // Told on this ride is what this map is about, and no reason to fade.
         Stage.ENDED -> Scene(route = ride?.pattern, along = ride?.pattern?.length, places = places, ours = ours, heard = heard - ours, off = off, current = model.listening, chosen = chosen, few = !layers.away)
         else -> Scene(places = places, heard = heard, off = off, current = model.listening, chosen = chosen, me = me?.at)
     }
+}
+
+/** How far the ride has got. At a red light that stays the same, whatever GPS says, or the map would never come to rest. */
+@Composable
+private fun held(ride: RideState): Double? {
+    var held by remember(ride.pattern) { mutableStateOf(ride.along) }
+    val now = ride.along
+    if (now == null || held.let { it == null || abs(it - now) > 4 }) held = now
+    return held
 }
 
 private val Centre = Point(0.0, 150.0)
@@ -277,7 +287,7 @@ private fun own(model: AppModel, clear: Clear, width: Dp, height: Dp): View {
     val ride: RideState? = model.ride
     return when (model.stage) {
         Stage.RIDING -> {
-            val along = ride?.along
+            val along = ride?.let { held(it) }
             if (ride == null || along == null) View(model.here?.at?.takeIf { Limits.reach(ride?.pattern, it) } ?: ride?.pattern?.path?.at(0.0) ?: Centre, 14.6)
             else {
                 val heading = ride.pattern.path.headingAt(along + 70, 120.0)

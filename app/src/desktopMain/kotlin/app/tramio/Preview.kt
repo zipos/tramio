@@ -157,10 +157,12 @@ private class Stage3(val phone: LaptopPhone, val model: AppModel) {
 private val shots = listOf(
     Shot("welcome") { phone.access.value = LocationAccess.NOT_ALLOWED; model.load() },
     Shot("looking") { model.load(); drive(route("716", "Piastów"), 40.0, 12, live = true) },
-    // A vehicle in the row of those nearby: where it goes. The second one has turned off to its depot.
-    Shot("vehicle", press = { model.eye(model.vehicles.first()); settle() }) { model.load(); drive(route("716", "Piastów"), 40.0, 12, live = true) },
-    Shot("vehicle-tapped", press = { tap(110f, 742f) }) { model.load(); drive(route("716", "Piastów"), 40.0, 12, live = true) },
-    Shot("vehicle-depot", press = { tap(110f, 742f); model.eye(model.eyed!!.vehicle.copy(headsign = "Zjazd do zajezdni Ostrobramska")); settle() }) { model.load(); drive(route("716", "Piastów"), 40.0, 12, live = true) },
+    // Nothing recognised yet: the lines nearby wait in a row.
+    Shot("looking-nothing") { model.load(); drive(route("716", "Piastów"), 40.0, 3, live = true) },
+    // A finger on a vehicle on the map, then on one in the row: where it goes. The last one has turned off to its depot.
+    Shot("vehicle-map", press = { tap(201f, 418f) }) { model.load(); drive(route("716", "Piastów"), 40.0, 12, live = true) },
+    Shot("vehicle-row", press = { tap(200f, 822f) }) { model.load(); drive(route("716", "Piastów"), 40.0, 12, live = true) },
+    Shot("vehicle-depot", press = { tap(200f, 822f); model.eyed?.let { model.eye(it.vehicle.copy(headsign = "Zjazd do zajezdni Ostrobramska")) }; settle() }) { model.load(); drive(route("716", "Piastów"), 40.0, 12, live = true) },
     Shot("looking-offline") { model.load(); model.onScreen(true); model.tick() },
     Shot("switched-off") { phone.access.value = LocationAccess.SWITCHED_OFF; model.load(); model.onScreen(true); model.tick() },
     Shot("found") { model.load(); drive(route("716", "Piastów"), 900.0, 90, live = true) },

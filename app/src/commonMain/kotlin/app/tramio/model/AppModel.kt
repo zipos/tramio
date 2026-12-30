@@ -246,7 +246,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
 
     internal fun onFix(fix: Fix) {
         if (demo != null) return
-        here = fix
+        here = fix.heldAt(here)
         when (stage) {
             Stage.LOOKING -> recogniser.onFix(fix)
             Stage.RIDING -> active?.let { step(it.onFix(fix, phone.now()), it) }
