@@ -20,11 +20,39 @@
       "label": "Supertonic 3 F1"
     },
     {
+      "voice": "c",
+      "language": "pl",
+      "seconds": 15.8,
+      "text": "7f4bcfb6ca0dba1d",
+      "label": "OmniVoice"
+    },
+    {
       "voice": "d",
       "language": "pl",
       "seconds": 19.4,
       "text": "7f4bcfb6ca0dba1d",
       "label": "Supertonic 3 M2, longer pauses"
+    },
+    {
+      "voice": "e",
+      "language": "pl",
+      "seconds": 16.8,
+      "text": "7f4bcfb6ca0dba1d",
+      "label": "OmniVoice, longer pauses"
+    },
+    {
+      "voice": "f",
+      "language": "pl",
+      "seconds": 18.1,
+      "text": "7f4bcfb6ca0dba1d",
+      "label": "ZONOS3 Mini, a man, longer pauses"
+    },
+    {
+      "voice": "g",
+      "language": "pl",
+      "seconds": 21.4,
+      "text": "7f4bcfb6ca0dba1d",
+      "label": "ZONOS3 Mini, a woman, longer pauses"
     }
   ]
 }
