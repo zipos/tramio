@@ -26,7 +26,9 @@ under that licence.
 
 Recordings in content/stories and content/voice are synthetic speech made with the model
 named in each voice.json file. Supertonic 3 is released by Supertone Inc. under an
-OpenRAIL-M licence, ZONOS3 Mini by Zyphra under the Apache License 2.0. The readings made
+OpenRAIL-M licence, ZONOS3 Mini by Zyphra and VoxCPM2 by OpenBMB under the Apache License
+2.0, Chatterbox Multilingual by Resemble AI under the MIT License; it puts a watermark into
+its recordings that nobody hears. The readings made
 with OmniVoice (k2-fsa) are there for a listening test only: its model is under CC BY-NC,
 so they must not be used commercially.
 

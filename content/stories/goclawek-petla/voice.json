@@ -53,6 +53,20 @@
       "seconds": 21.4,
       "text": "7f4bcfb6ca0dba1d",
       "label": "ZONOS3 Mini, a woman, longer pauses"
+    },
+    {
+      "voice": "h",
+      "language": "pl",
+      "seconds": 18.1,
+      "text": "7f4bcfb6ca0dba1d",
+      "label": "Chatterbox Multilingual V3, a man, longer pauses"
+    },
+    {
+      "voice": "i",
+      "language": "pl",
+      "seconds": 19.1,
+      "text": "7f4bcfb6ca0dba1d",
+      "label": "Chatterbox Multilingual V3, a woman, longer pauses"
     }
   ]
 }
