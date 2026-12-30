@@ -9,6 +9,7 @@ import androidx.compose.runtime.setValue
 import app.tramio.core.Fix
 import app.tramio.core.live.Vehicle
 import app.tramio.core.live.Zbiorkom
+import app.tramio.core.geo.turn
 import app.tramio.core.network.Network
 import app.tramio.core.network.NetworkFile
 import app.tramio.core.network.Pattern
@@ -38,6 +39,7 @@ import app.tramio.platform.Phone
 import app.tramio.platform.Store
 import app.tramio.platform.Watch
 import app.tramio.ui.strings
+import kotlin.math.abs
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -249,9 +251,19 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         here = fix.heldAt(here)
         when (stage) {
             Stage.LOOKING -> recogniser.onFix(fix)
-            Stage.RIDING -> active?.let { step(it.onFix(fix, phone.now()), it) }
+            Stage.RIDING -> active?.let { if (!turnsRound(fix, it)) step(it.onFix(fix, phone.now()), it) }
             else -> {}
         }
+    }
+
+    /** Picked the wrong way round: it is on the street of its route, but against it, and the same line has a run that fits. */
+    private fun turnsRound(fix: Fix, r: Ride): Boolean {
+        val heading = fix.heading?.takeIf { r.state.offRoute && (fix.speed ?: 0.0) > DRIVING } ?: return false
+        fun Pattern.runs(turned: ClosedFloatingPointRange<Double>) = path.passes(fix.at, STREET).any { it.along < path.length - ENDING && abs(turn(heading, path.headingAt(it.along))) in turned }
+        // On a detour, or round a corner, it is only beside its route.
+        if (!r.state.pattern.runs(135.0..180.0)) return false
+        begin(network.line(r.state.pattern.line).filter { it.runs(0.0..45.0) }.maxByOrNull { p -> p.starts.values.maxOfOrNull { it.size } ?: 0 } ?: return false, null, null)
+        return true
     }
 
     internal fun tick() {
@@ -685,6 +697,12 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     private companion object {
         const val POLL = 8_000L
         const val WOMAN = "woman"
+        /** Metres from the middle of the street that are still on it, for a position that is not quite right. */
+        const val STREET = 45.0
+        /** Metres a second from which the direction of movement can be trusted. */
+        const val DRIVING = 2.5
+        /** Metres before the terminus where no ride needs to begin any more. */
+        const val ENDING = 300
         const val DAY = 86_400_000L
         /** How often to look for a newer city. */
         const val NEWS = 3 * 3_600_000L

@@ -116,6 +116,22 @@ class AppModelTest {
         assertTrue(phone.voice.played.any { it.size == 2 && it[0].startsWith("voice/") })
     }
 
+    @Test fun aRidePickedTheWrongWayRoundTurnsRound() = bench {
+        val right = route("520", "Centralny")
+        model.begin(route("520", "Marysin"))
+        drive(right, 300.0, 60)
+        assertEquals(right.headsign, assertNotNull(model.ride).pattern.headsign)
+        // It stays with that, through a detour as well.
+        drive(right, 360.0, 400)
+        val told = model.ride!!.told.map { it.story.id }
+        assertTrue(told.isNotEmpty(), "at ${model.ride!!.along}, next ${model.ride!!.upcoming.firstOrNull()?.start}")
+        drive(right, 760.0, 60, aside = 200.0)
+        assertTrue(model.ride!!.offRoute)
+        drive(right, 820.0, 40)
+        assertFalse(model.ride!!.offRoute)
+        assertTrue(model.ride!!.told.map { it.story.id }.containsAll(told), "$told, then ${model.ride!!.told.map { it.story.id }}")
+    }
+
     @Test fun aTrialRideNeedsNoPositionAndLeavesNoTrace() = bench(LocationAccess.NOT_ALLOWED) {
         val p = route("13", "Kaw")
         model.rehearse(p, p.alongAt(model.stories(p).first().start - 6))
