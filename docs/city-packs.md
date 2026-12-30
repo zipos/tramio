@@ -9,6 +9,8 @@
 
 Any web server that can hand out parts of a file will do. [`tooling/nginx.conf`](../tooling/nginx.conf) is the one CI rides against.
 
+It must not stand in the phone's own network, though. From Android 17 on, apps do not reach their neighbours there without a permission of its own (`ACCESS_LOCAL_NETWORK`), and a blocked connection simply gets no answer. A server behind a VPN is fine: there Android counts only the phone's own address as local (`getEffectiveLocalPrefixes` in its `ConnectivityService`).
+
 ## 1. What belongs where
 
 | Part | MB | Belongs in |

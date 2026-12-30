@@ -49,8 +49,10 @@ jobs:
         env:
           KEYSTORE: ${{ secrets.TRAMIO_KEYSTORE_BASE64 }}
           TRAMIO_KEYSTORE_PASSWORD: ${{ secrets.TRAMIO_KEYSTORE_PASSWORD }}
-          # Where the app gets its city from. The one for the emulator asks the runner itself. A fork has no server, and its app carries the city.
-          SERVER: ${{ matrix.abi == 'x86_64' && 'http://10.0.2.2:8787/warsaw' || secrets.TRAMIO_SERVER }}
+          # Where the app gets its city from. The one for the emulator asks the runner itself, under an address
+          # reserved for examples, as Android 17 keeps apps away from the local network, 10.0.2.2 included.
+          # A fork has no server, and its app carries the city.
+          SERVER: ${{ matrix.abi == 'x86_64' && 'http://198.51.100.7:8787/warsaw' || secrets.TRAMIO_SERVER }}
           BUILD: ${{ github.ref_type != 'tag' && format('-Pbuild={0}', github.run_number) || '' }}
         run: |
           # Always the key of the releases, so that any build installs over any other. A fork has none and signs with a debug key.
@@ -102,7 +104,8 @@ jobs:
           ./gradlew -q :tools:assemblePack
           sudo cp -r build/pack /srv/tramio
           sudo nginx -c "$PWD/tooling/nginx.conf"
-          curl -sSI http://localhost:8787/warsaw/pack-1.json
+          sudo ip address add 198.51.100.7/32 dev lo
+          curl -sSfI http://198.51.100.7:8787/warsaw/pack-1.json
       - uses: actions/download-artifact@v4
         with: { name: apk-x86_64, path: apk }
       - name: Allow hardware acceleration

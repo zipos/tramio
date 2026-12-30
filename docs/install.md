@@ -1,6 +1,6 @@
 # Installing Tramio
 
-These are test builds for the author and a few friends. The [releases page](https://github.com/zipos/tramio/releases) has one file for Android (`.apk`, 11 MB) and one for the iPhone (`.ipa`, 117 MB). Neither is in a store, so each phone needs a helper app that installs Tramio and looks for new versions.
+These are test builds for the author and a few friends. The [releases page](https://github.com/zipos/tramio/releases) has one file for Android (`.apk`, 12 MB) and one for the iPhone (`.ipa`, 117 MB). Neither is in a store, so each phone needs a helper app that installs Tramio and looks for new versions.
 
 - [Android, with Obtainium](#android-with-obtainium): five minutes, updates by itself.
 - [iPhone, with AltStore](#iphone-with-altstore): needs a computer, and again every week. **AltStore's sign-in has been broken since 25 December 2026**, so use [iloader](#iphone-with-iloader-while-altstore-is-broken) until it is repaired.
