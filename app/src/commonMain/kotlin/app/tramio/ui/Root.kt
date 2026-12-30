@@ -82,6 +82,7 @@ private fun Everything(model: AppModel, layers: Layers) = BoxWithConstraints(Mod
     val look = Tramio.look
     val stage = model.stage
     val riding = stage == Stage.RIDING
+    val light = rememberLight(model.ride?.along.takeIf { riding })
     val base = layers.base
     val card = layers.card
     val room = Room(minOf(maxWidth, WIDE), height, bottom, maxOf(80.dp, with(density) { 42.sp.toDp() } + 28.dp))
@@ -150,7 +151,7 @@ private fun Everything(model: AppModel, layers: Layers) = BoxWithConstraints(Mod
                     when (stage) {
                         Stage.WELCOME -> Welcome(model, layers, room) { fit = it }
                         Stage.LOOKING -> Looking(model, layers, room) { fit = it }
-                        Stage.RIDING -> model.ride?.let { Riding(model, it, layers, room) { h -> fit = h } }
+                        Stage.RIDING -> model.ride?.let { Riding(model, it, layers, room, light) { h -> fit = h } }
                         Stage.ENDED -> model.ride?.let { Ended(model, it, layers, room) { h -> fit = h } }
                         Stage.LOADING -> {}
                     }
@@ -173,9 +174,7 @@ private fun Everything(model: AppModel, layers: Layers) = BoxWithConstraints(Mod
     AnimatedVisibility(riding, Modifier.align(Alignment.TopCenter), enter = slideInVertically(look.spring()) { -it * 2 } + fadeIn(), exit = slideOutVertically { -it * 2 } + fadeOut()) {
         model.ride?.let { ride ->
             Banner(
-                ride, model.isDemo, Modifier.padding(top = top + 8.dp, start = 12.dp, end = 12.dp).widthIn(max = WIDE).onSizeChanged { banner = with(density) { it.height.toDp() } }, layers::showRoute,
-                // One X at a time: with a card open it would be anybody's guess what this one closes.
-                onEnd = if (layers.isOpen) null else model::stopRide,
+                ride, model.isDemo, light, Modifier.padding(top = top + 8.dp, start = 12.dp, end = 12.dp).widthIn(max = WIDE).onSizeChanged { banner = with(density) { it.height.toDp() } }, layers::showRoute,
             )
         }
     }

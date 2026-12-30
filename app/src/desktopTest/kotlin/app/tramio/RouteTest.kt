@@ -10,6 +10,7 @@ import app.tramio.ui.Leg
 import app.tramio.ui.Signs
 import app.tramio.ui.legs
 import app.tramio.ui.signs
+import app.tramio.ui.step
 import app.tramio.ui.strings
 import java.io.File
 import kotlin.test.Test
@@ -53,6 +54,16 @@ class RouteTest {
         assertEquals(t.findingPlace to p.headsign, lost.first to lost.second)
         assertNull(lost.firstTime)
         assertEquals(t.offRoute, signs(state(5).copy(offRoute = true), false, t).first)
+    }
+
+    @Test fun theArrowMovesFromStopToStop() {
+        fun at(along: Double) = step(legs(p, along, emptyList()), p, along)
+        val (a, b) = p.stopAlong[5] to p.stopAlong[6]
+        assertEquals(0.5f, at((a + b) / 2), 0.01f)
+        assertTrue(at(a + 1) < 0.02f && at(b - 16) > 0.9f)
+        // At a stop it begins anew, and at the last one it has arrived.
+        assertTrue(at(b) < 0.02f)
+        assertEquals(1f, at(p.stopAlong.last()))
     }
 
     @Test fun theLastStopIsNotNamedTwice() {

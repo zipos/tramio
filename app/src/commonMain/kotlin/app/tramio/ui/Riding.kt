@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -34,7 +35,7 @@ import kotlin.math.roundToInt
  * the route. The sheet is as high in both, so that the map does not jump with every story.
  */
 @Composable
-fun Riding(model: AppModel, ride: RideState, layers: Layers, room: Room, onFit: (Dp) -> Unit) {
+fun Riding(model: AppModel, ride: RideState, layers: Layers, room: Room, light: State<Float>, onFit: (Dp) -> Unit) {
     val t = Tramio.text
     val c = Tramio.colors
     val density = LocalDensity.current
@@ -88,13 +89,12 @@ fun Riding(model: AppModel, ride: RideState, layers: Layers, room: Room, onFit: 
             }
             reading(cue.story, tint, model)
         }
-        item(key = "route") { Section(routeTitle(ride.pattern, model.vehicle?.number)) }
-        route(legs(ride.pattern, ride.along ?: 0.0, ride.upcoming, cue, ride.told), ride.pattern, ride.along, ride.clock.takeIf { ride.along != null }) { layers.open(it, listed = true) }
+        item(key = "route") { RouteHead(ride.pattern, model.vehicle?.number, model::stopRide) }
+        route(legs(ride.pattern, ride.along ?: 0.0, ride.upcoming, cue, ride.told), ride.pattern, ride.along, ride.clock.takeIf { ride.along != null }, light) { layers.open(it, listed = true) }
         if (ride.told.isNotEmpty()) {
             item(key = "told") { Section(t.told) }
             items(ride.told.reversed(), key = { "told ${it.story.id}" }) { StoryRow(it.story, it.story.topics.firstOrNull()?.let(t.topic), tint) { layers.open(it.story, listed = true) } }
         }
-        item(key = "end") { Box(Modifier.fillMaxWidth().padding(top = 18.dp), Alignment.Center) { Tramio.look.WordButton(t.endRide, Modifier) { model.stopRide() } } }
     }
     // Somebody pressed the banner: down to the route.
     val before = remember { layers.route }
