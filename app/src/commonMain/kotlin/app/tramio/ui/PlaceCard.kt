@@ -95,7 +95,7 @@ private fun about(model: AppModel, story: Story): String {
     val t = Tramio.text
     val ride = model.ride.takeIf { model.stage == Stage.RIDING }
     val slot = ride?.upcoming?.find { it.story.id == story.id }
-    if (slot != null) return listOfNotNull(t.inMinutes(((slot.start - ride.clock) / 60).roundToInt()), t.side(slot.cue.side)?.lowercase()).joinToString("  ·  ")
+    if (slot != null) return listOfNotNull(t.inMinutes(((slot.start - ride.clock) / 60).roundToInt()).takeIf { ride.along != null }, t.side(slot.cue.side)?.lowercase()).joinToString("  ·  ")
     val far = model.here?.at?.distanceTo(story.at)
     val stop = remember(story) { model.stopBy(story) }
     return listOfNotNull(

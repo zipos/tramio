@@ -60,7 +60,7 @@ fun Riding(model: AppModel, ride: RideState, layers: Layers, room: Room, onFit: 
             toggle()
             Tramio.look.RoundButton(Tramio.icons.skip, t.nextStory, false) { model.skip() }
         } else if (next != null) Bar(
-            room, next.story.name[model.language], if (model.held) t.paused else "${t.inMinutes(((next.start - ride.clock) / 60).roundToInt())}  ·  ${t.nextStory.lowercase()}",
+            room, next.story.name[model.language], if (model.held) t.paused else if (ride.along == null) t.nextStory else "${t.inMinutes(((next.start - ride.clock) / 60).roundToInt())}  ·  ${t.nextStory.lowercase()}",
             { if (layers.base.standing == Detent.MINI) layers.raise() else layers.open(next.story, listed = true) }, { Thumb(next.story, tint) },
         ) { toggle() }
         else {
@@ -89,7 +89,7 @@ fun Riding(model: AppModel, ride: RideState, layers: Layers, room: Room, onFit: 
             reading(cue.story, tint, model)
         }
         item(key = "route") { Section(routeTitle(ride.pattern, model.vehicle?.number)) }
-        route(legs(ride.pattern, ride.along ?: 0.0, ride.upcoming, cue, ride.told), ride.pattern, ride.along, ride.clock) { layers.open(it, listed = true) }
+        route(legs(ride.pattern, ride.along ?: 0.0, ride.upcoming, cue, ride.told), ride.pattern, ride.along, ride.clock.takeIf { ride.along != null }) { layers.open(it, listed = true) }
         if (ride.told.isNotEmpty()) {
             item(key = "told") { Section(t.told) }
             items(ride.told.reversed(), key = { "told ${it.story.id}" }) { StoryRow(it.story, it.story.topics.firstOrNull()?.let(t.topic), tint) { layers.open(it.story, listed = true) } }

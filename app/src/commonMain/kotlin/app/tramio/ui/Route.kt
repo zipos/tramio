@@ -61,8 +61,8 @@ internal fun routeTitle(p: Pattern, number: String?): String = Tramio.text.let {
     listOfNotNull(if (p.mode == Mode.TRAM) t.tram(p.line) else t.bus(p.line), number?.let(t.number)).joinToString("  ·  ")
 }
 
-/** The route as one line: the stops on it, and the stories where they belong. [clock] is how far a normal run would be, in seconds. */
-internal fun LazyListScope.route(legs: List<Leg>, p: Pattern, from: Double?, clock: Double, onStory: (Story) -> Unit) {
+/** The route as one line: the stops on it, and the stories where they belong. [clock] is how far a normal run would be, in seconds, or null as long as nobody knows where it is. */
+internal fun LazyListScope.route(legs: List<Leg>, p: Pattern, from: Double?, clock: Double?, onStory: (Story) -> Unit) {
     val behind = if (from == null) 0 else p.stopAlong.count { it <= from + 15 }
     if (behind > 0) item(key = "behind", contentType = "behind") {
         LegRow(null, p.service, first = true, last = legs.isEmpty(), gone = true, 40.dp, { Spot(12.dp, Tramio.colors.me, Tramio.colors.sheet) }) { Text(Tramio.text.stopsBehind(behind), Tramio.type.label, Tramio.colors.soft, Modifier.weight(1f)) }
@@ -77,17 +77,17 @@ internal fun LazyListScope.route(legs: List<Leg>, p: Pattern, from: Double?, clo
 }
 
 @Composable
-private fun Halt(leg: Leg.Halt, service: Service, first: Boolean, clock: Double) {
+private fun Halt(leg: Leg.Halt, service: Service, first: Boolean, clock: Double?) {
     val c = Tramio.colors
     val line = c.of(service).ink
     LegRow(null, service, first, leg.last, gone = false, 40.dp, { if (leg.last) Spot(14.dp, line, line) else Spot(11.dp, c.sheet, line) }) {
         Text(leg.name, if (leg.last) Tramio.type.strong else Tramio.type.label, if (leg.last) c.ink else c.soft, Modifier.weight(1f), lines = 2)
-        Text(Tramio.text.time(leg.second - clock), Tramio.type.label.copy(fontFeatureSettings = "tnum"), c.soft, lines = 1)
+        if (clock != null) Text(Tramio.text.time(leg.second - clock), Tramio.type.label.copy(fontFeatureSettings = "tnum"), c.soft, lines = 1)
     }
 }
 
 @Composable
-private fun Tale(leg: Leg.Tale, service: Service, first: Boolean, last: Boolean, clock: Double, onClick: () -> Unit) {
+private fun Tale(leg: Leg.Tale, service: Service, first: Boolean, last: Boolean, clock: Double?, onClick: () -> Unit) {
     val c = Tramio.colors
     val t = Tramio.text
     val line = c.of(service).ink
@@ -96,8 +96,9 @@ private fun Tale(leg: Leg.Tale, service: Service, first: Boolean, last: Boolean,
     }) {
         Column(Modifier.weight(1f)) {
             Text(leg.cue.story.name[Tramio.language], Tramio.type.strong, lines = 2)
-            val at = when (leg.state) { Leg.State.PLANNED -> t.inMinutes(((leg.start - clock) / 60).roundToInt()); Leg.State.NOW -> t.now; Leg.State.TOLD -> t.heardThis }
-            Text(listOfNotNull(at, t.side(leg.cue.side)?.lowercase()?.takeIf { leg.state != Leg.State.TOLD }).joinToString("  ·  "), Tramio.type.label, c.soft, lines = 1)
+            val at = when (leg.state) { Leg.State.PLANNED -> clock?.let { t.inMinutes(((leg.start - it) / 60).roundToInt()) }; Leg.State.NOW -> t.now; Leg.State.TOLD -> t.heardThis }
+            val more = listOfNotNull(at, t.side(leg.cue.side)?.lowercase()?.takeIf { leg.state != Leg.State.TOLD })
+            if (more.isNotEmpty()) Text(more.joinToString("  ·  "), Tramio.type.label, c.soft, lines = 1)
         }
     }
 }
