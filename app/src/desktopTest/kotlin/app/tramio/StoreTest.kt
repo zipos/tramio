@@ -207,6 +207,19 @@ class StoreTest {
         assertEquals("read anew", second.store.bytes(some).decodeToString())
     }
 
+    @Test fun aCityThatCannotBeReadIsNotLetIn() = run {
+        AppModel(phone(), this).load()
+        server.change("library.json", "{\"stories\": 12}".encodeUtf8())
+        val phone = phone()
+        val first = AppModel(phone, this)
+        first.start()
+        until { phone.logged.any { it.startsWith("no-download") } }
+        val second = AppModel(phone(), this)
+        second.load()
+        assertEquals(Stage.LOOKING, second.stage)
+        assertTrue(second.library.stories.size > 100)
+    }
+
     @Test fun halfAFileIsNoFile() = run {
         val phone = phone()
         val store = Store(phone)

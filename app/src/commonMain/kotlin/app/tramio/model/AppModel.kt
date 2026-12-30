@@ -73,7 +73,7 @@ internal const val SPOT = 30.0
 @Stable
 class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     /** Everything the city is made of. */
-    val store = Store(phone)
+    val store = Store(phone, { lines, stories -> read(lines, stories) })
     var stage by mutableStateOf(Stage.LOADING); private set
     var language by mutableStateOf(phone.read("language")?.let { code -> Language.entries.find { it.name == code } } ?: phone.language); private set
     var here by mutableStateOf<Fix?>(null); private set
@@ -157,8 +157,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         val lines = store.bytes("network.bin")
         val stories = store.bytes("library.json")
         withContext(Dispatchers.Default) {
-            network = NetworkFile.read(Buffer().write(lines))
-            library = Json { ignoreUnknownKeys = true }.decodeFromString(stories.decodeToString())
+            read(lines, stories).let { (n, l) -> network = n; library = l }
             recogniser = Recogniser(network)
         }
         phone.voice.onEnd = ::spoken
@@ -195,6 +194,8 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         store.choose(false)
         scope.launch { store.clear(); active?.let(::provide) }
     }
+
+    private fun read(lines: ByteArray, stories: ByteArray) = NetworkFile.read(Buffer().write(lines)) to Json { ignoreUnknownKeys = true }.decodeFromString<StoryLibrary>(stories.decodeToString())
 
     /** The screen came to the front or went away. */
     fun onScreen(on: Boolean) {

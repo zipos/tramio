@@ -50,7 +50,11 @@ enum class Arrival { COMING, NO_ANSWER }
  * the main thread.
  */
 @Stable
-class Store(private val phone: Phone) {
+class Store(
+    private val phone: Phone,
+    /** Throws if this app cannot read a city's network.bin and library.json. Such a city is not let in: with it the app would never start again. */
+    private val read: (network: ByteArray, library: ByteArray) -> Unit = { _, _ -> },
+) {
     private val source = phone.source
     private var pack: Pack? = null
     private var paths = emptyMap<String, PackFile>()
@@ -103,7 +107,7 @@ class Store(private val phone: Phone) {
 
     /** Megabytes of the city on the phone, and all there are for one who listens in [language]. */
     fun share(language: Language): Pair<Long, Long> {
-        val whole = pack?.whole(language).orEmpty()
+        val whole = (next ?: pack)?.whole(language).orEmpty()
         return whole.filter { it.name in here }.sumOf { it.size } + partly to whole.sumOf { it.size }
     }
 
@@ -120,10 +124,10 @@ class Store(private val phone: Phone) {
     private fun Source.tidy(): Pack? {
         files.createDirectories(folder)
         val names = files.list(folder).map { it.name }.toSet()
-        fun read(list: String) = try { Json.decodeFromString<Pack>(files.read(folder / list) { readUtf8() }) } catch (_: Exception) { null }?.takeIf { p -> p.base.all { it.name in names } }
-        val newer = read(NEXT)
+        fun list(list: String) = try { Json.decodeFromString<Pack>(files.read(folder / list) { readUtf8() }) } catch (_: Exception) { null }?.takeIf { p -> p.base.all { it.name in names } }
+        val newer = list(NEXT)
         if (newer != null) files.atomicMove(folder / NEXT, folder / NOW)
-        val pack = newer ?: read(NOW) ?: return null
+        val pack = newer ?: list(NOW) ?: return null
         val ours = pack.files.map { it.name }.toSet()
         for (name in names - ours - NOW) files.deleteRecursively(folder / name)
         here = names intersect ours
@@ -142,7 +146,7 @@ class Store(private val phone: Phone) {
                 val pack = ask()
                 use(pack)
                 opened.complete(Unit)
-                all(pack.base, 2)
+                begin(pack)
                 keep(pack, NOW)
                 phone.log("city", pack.version)
                 arrival = null
@@ -162,6 +166,15 @@ class Store(private val phone: Phone) {
     fun again() { pressed.trySend(Unit) }
 
     private suspend fun Source.ask() = Json.decodeFromString<Pack>(phone.fetch("$server/${Pack.LIST}").text)
+
+    /** Fetches what the app needs to begin with [pack], and tries whether it can. */
+    private suspend fun Source.begin(pack: Pack) {
+        all(pack.base, 2)
+        withContext(Dispatchers.Default) {
+            fun file(path: String) = files.read(at(pack.base.first { it.path == path })) { readByteArray() }
+            read(file("network.bin"), file("library.json"))
+        }
+    }
 
     private suspend fun Source.keep(pack: Pack, list: String) = withContext(Dispatchers.Default) {
         val part = folder / "$list$PART"
@@ -190,7 +203,7 @@ class Store(private val phone: Phone) {
     private suspend fun Source.look() {
         val newest = ask()
         if (newest.version == (next ?: pack)?.version) return
-        all(newest.base, 2)
+        begin(newest)
         keep(newest, NEXT)
         next = newest
         phone.log("newer-city", newest.version)

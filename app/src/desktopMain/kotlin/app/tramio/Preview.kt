@@ -212,6 +212,7 @@ private val shots = listOf(
     Shot("no-server", server = true) { model.start() },
     Shot("small-no-server", server = true, small = true) { model.start() },
     Shot("settings-city", server = true, press = { tap(36f, 30f) }) { LaptopServer(File("build/content")).serve(phone); phone.net.value = Net.METERED; model.load(); model.onScreen(true); model.tick() },
+    Shot("settings-voice", press = { tap(36f, 30f) }) { model.load(); model.onScreen(true); model.tick(); model.choose("h") },
     Shot("settings", press = { tap(36f, 30f) }) { model.load(); model.onScreen(true); model.tick() },
     Shot("topics", press = { tap(36f, 30f); tap(200f, 140f) }) { model.load(); model.onScreen(true); model.tick(); model.choose(Taste(Topic.entries.toSet() - Topic.HISTORY - Topic.WORK, Amount.MANY)) },
     Shot("topics-en", language = Language.EN, press = { tap(36f, 30f); tap(200f, 140f) }) { model.load(); model.onScreen(true); model.tick() },

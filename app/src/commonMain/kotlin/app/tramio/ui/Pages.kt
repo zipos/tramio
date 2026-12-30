@@ -167,7 +167,7 @@ private fun Menu(model: AppModel, top: Dp, bottom: Dp, open: (Inside) -> Unit, o
                     Text(t.voiceTest, Tramio.type.strong)
                     Text(t.voiceTestNote(model.library.stories.count { it.readings.isNotEmpty() }), Tramio.type.label, Tramio.colors.soft, Modifier.padding(top = 4.dp, bottom = 10.dp))
                     Tramio.look.Switch(listOf(true to t.inTurn, false to t.always), model.voice == null) { model.choose(if (it) null else "a") }
-                    model.voice?.let { one -> Box(Modifier.padding(top = 10.dp)) { Tramio.look.Switch(model.voices.map { it to it.uppercase() }, one) { model.choose(it) } } }
+                    model.voice?.let { one -> for (row in model.voices.chunked(6)) Box(Modifier.padding(top = 10.dp)) { Tramio.look.Switch(row.map { it to it.uppercase() }, one) { model.choose(it) } } }
                     for ((story, letter) in model.readBy) Text("$letter  ·  ${story.name[model.language]}", Tramio.type.body, modifier = Modifier.padding(top = 8.dp))
                 }
             }
