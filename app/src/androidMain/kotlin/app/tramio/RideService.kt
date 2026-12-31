@@ -14,14 +14,15 @@ import android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
 import android.graphics.drawable.Icon
 import android.os.Build
 import android.os.IBinder
-import android.os.PowerManager
 import app.tramio.platform.Watch
 import app.tramio.shared.R
 
-/** Keeps the app running, with positions and sound, while the phone is locked in a pocket: for a ride, or for a story told without one. */
+/**
+ * Keeps the app running, with positions and sound, while the phone is locked in a pocket: for a ride, or for a story told
+ * without one. The processor may sleep meanwhile: see [Waking].
+ */
 class RideService : Service() {
     private val app get() = application as TramioApp
-    private var lock: PowerManager.WakeLock? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -35,10 +36,6 @@ class RideService : Service() {
         val canLocate = app.phone.watching == Watch.RIDING && checkSelfPermission(ACCESS_FINE_LOCATION) == PERMISSION_GRANTED
         startForeground(ID, notification(), FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK or if (canLocate) FOREGROUND_SERVICE_TYPE_LOCATION else 0)
         running = this
-        if (lock == null) lock = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "tramio:ride").apply {
-            setReferenceCounted(false)
-            acquire(4 * 60 * 60 * 1000L)
-        }
         voice.onCard = { getSystemService(NotificationManager::class.java).notify(ID, notification()) }
         app.phone.log("service", "started")
         if (!wanted) stopSelf()
@@ -86,8 +83,6 @@ class RideService : Service() {
     override fun onDestroy() {
         app.phone.voice.onCard = {}
         running = null
-        lock?.release()
-        lock = null
         app.phone.log("service", "stopped")
         super.onDestroy()
     }

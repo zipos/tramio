@@ -18,6 +18,8 @@ enum class Watch {
     OFF,
     /** While the app is on the screen. */
     LOOKING,
+    /** For a trial ride: it goes on with the screen off, but by the clock, and needs no position. */
+    TRIAL,
     /** For a whole ride, also with the screen off. */
     RIDING,
 }
@@ -76,8 +78,11 @@ interface Phone {
     val version: String
 
     fun askForLocation()
-    /** Which positions are wanted. [speaking]: a story is told without a ride, and has to go on when the phone is locked. */
-    fun watch(what: Watch, speaking: Boolean = false)
+    /**
+     * Which positions are wanted. One in [every] seconds is enough: between two of them the receiver and, in a pocket, the
+     * whole phone may sleep. [speaking]: a story is told without a ride, and has to go on when the phone is locked.
+     */
+    fun watch(what: Watch, speaking: Boolean = false, every: Int = 1)
 
     /** Where the city comes from. Null if the app carries it, as it does unless it was built for a server. */
     val source: Source?

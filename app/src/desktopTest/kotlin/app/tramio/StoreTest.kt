@@ -113,6 +113,26 @@ class StoreTest {
         assertNull(model.ride!!.speaking)
     }
 
+    @Test fun ofTwoStoriesTappedTheLastOneIsTold() = run {
+        val phone = phone()
+        val model = AppModel(phone, this)
+        model.load()
+        model.begin(model.network.line("13").first())
+        val (slow, quick) = model.ride!!.upcoming.map { it.cue.story.id }.take(2)
+        val serve = phone.server
+        // Nothing has come when they are tapped, and the first one takes longer.
+        var open = false
+        phone.server = { url -> val got = serve(url); if (server.asked.last().contains("/$slow/")) while (!open) delay(5); got }
+        model.tell(slow)
+        model.tell(quick)
+        until { phone.voice.played.isNotEmpty() }
+        open = true
+        until { model.store.has("stories/$slow/pl.m4a") }
+        delay(50)
+        assertEquals(1, phone.voice.played.size)
+        assertEquals(quick, model.ride!!.speaking?.story?.id)
+    }
+
     @Test fun aStoryIsFetchedWhenItIsWanted() = run {
         val phone = phone()
         val model = AppModel(phone, this)

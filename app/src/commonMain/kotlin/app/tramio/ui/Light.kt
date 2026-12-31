@@ -16,7 +16,7 @@ import kotlinx.coroutines.delay
 
 /**
  * While the vehicle drives, a light runs ahead of it now and then: from 0, where it is, to 1, far ahead, and
- * 0 in between. That needs a second of drawing out of five, and none at all at a stop. To be read only
+ * 0 in between. That needs a second of drawing out of ten, and none at all at a stop. To be read only
  * where something is drawn. [along] is where the vehicle is, or null as long as nobody knows.
  */
 @Composable
@@ -29,12 +29,12 @@ internal fun rememberLight(along: Double?): State<Float> {
             if (coroutineContext[MotionDurationScale]?.scaleFactor == 0f) return@LaunchedEffect
             var before = here
             while (true) {
-                delay(3600)
+                delay(8600)
                 if (here == before) continue
                 before = here
                 // A frame is also what the loop has to wait for as long as nobody sees the screen.
                 val start = withFrameMillis { it }
-                do { delay(25); light.floatValue = withFrameMillis { (it - start) / 1300f }.coerceAtMost(1f) } while (light.floatValue < 1f)
+                do { delay(33); light.floatValue = withFrameMillis { (it - start) / 1300f }.coerceAtMost(1f) } while (light.floatValue < 1f)
                 light.floatValue = 0f
             }
         } finally { light.floatValue = 0f }

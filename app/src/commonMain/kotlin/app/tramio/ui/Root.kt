@@ -28,6 +28,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -108,12 +109,15 @@ private fun Everything(model: AppModel, layers: Layers) = BoxWithConstraints(Mod
     val ceiling = height - top - if (riding) banner + 16.dp else 56.dp
 
     val covered = with(density) { maxOf(minOf(base.rest, base.stop(Detent.FIT)), if (layers.isOpen) minOf(card.rest, card.stop(Detent.FIT)) else 0f).toDp() }
-    val clear = Clear(top + if (riding) banner + 16.dp else 16.dp, covered)
-    CityMap(model.phone, model.store, scene(model, layers, pose), aim(model, layers, pose, clear, maxWidth, height), clear, layers::touched, { layers.open(it) }, layers::eye, layers::land)
-
     // Follows the sheets up to their cards. In front of a full one there is no map left to press buttons for.
     val high = { maxOf(minOf(base.pixels, base.stop(Detent.FIT)), minOf(card.pixels, card.stop(Detent.FIT))) }
     val full = { maxOf(if (Detent.TALL in base.stops) base.progress(Detent.FIT, Detent.TALL) else 0f, if (Detent.TALL in card.stops) card.progress(Detent.FIT, Detent.TALL) else 0f) }
+
+    val clear = Clear(top + if (riding) banner + 16.dp else 16.dp, covered)
+    val hidden by remember(layers) { derivedStateOf { layers.page != null || full() > 0.98f } }
+    val sight = held(Sight(scene(model, layers, pose), aim(model, layers, pose, clear, maxWidth, height), clear), hidden)
+    CityMap(model.phone, model.store, sight.scene, sight.aim, sight.clear, layers::touched, { layers.open(it) }, layers::eye, layers::land)
+
     if (stage != Stage.LOADING) Row(
         Modifier.align(Alignment.BottomCenter).fillMaxWidth().offset { IntOffset(0, -high().roundToInt()) }.graphicsLayer { alpha = (1 - full() * 3).coerceIn(0f, 1f) }.padding(start = 14.dp, end = 14.dp, bottom = 10.dp),
         Arrangement.spacedBy(12.dp), Alignment.Bottom,
@@ -193,6 +197,17 @@ private fun Everything(model: AppModel, layers: Layers) = BoxWithConstraints(Mod
     }
 }
 
+/** All that the map is told. */
+private class Sight(val scene: Scene, val aim: Aim, val clear: Clear)
+
+/** Under a page or a full sheet nobody sees the map. It stays as it was, or it would go on drawing whole screens for nobody. */
+@Composable
+private fun held(sight: Sight, hidden: Boolean): Sight {
+    val last = remember { arrayOf(sight) }
+    if (!hidden) last[0] = sight
+    return last[0]
+}
+
 /** On a tablet the sheets stay as wide as a large phone. */
 private val WIDE = 560.dp
 
@@ -247,7 +262,7 @@ private fun scene(model: AppModel, layers: Layers, pose: Course.Pose?): Scene {
         } ?: Scene()
         Stage.LOOKING -> Scene(
             route = best?.pattern, along = best?.option?.along, places = places, ours = ours, heard = heard, off = off, current = model.listening, chosen = chosen,
-            vehicles = me?.let { at -> model.vehicles.sortedBy { if (it.id == eyed?.vehicle?.id) 0.0 else it.at.distanceTo(at.at) }.take(28) }.orEmpty(), mine = best?.option?.vehicle?.id?.takeIf { eyed == null }, eyed = eyed?.vehicle?.id,
+            vehicles = me?.let { at -> model.vehicles.sortedBy { if (it.id == eyed?.vehicle?.id) 0.0 else it.at.distanceTo(at.at) }.take(28) }.orEmpty(), mine = best?.option?.vehicle?.id?.takeIf { eyed == null }, aboard = model.certainty == Certainty.SURE, eyed = eyed?.vehicle?.id,
             me = me?.at, heading = me?.heading?.takeIf { (me.speed ?: 0.0) > 1.5 },
         )
         // Told on this ride is what this map is about, and no reason to fade.

@@ -2,6 +2,7 @@ package app.tramio
 
 import androidx.compose.ui.unit.dp
 import app.tramio.core.geo.LatLon
+import app.tramio.core.geo.Point
 import app.tramio.core.geo.toLatLon
 import app.tramio.core.geo.toPoint
 import app.tramio.core.network.NetworkFile
@@ -11,9 +12,12 @@ import app.tramio.ui.Clear
 import app.tramio.ui.Hit
 import app.tramio.ui.Limits
 import app.tramio.ui.Scales
+import app.tramio.ui.View
 import app.tramio.ui.framing
 import app.tramio.ui.hit
 import app.tramio.ui.metresPerDp
+import app.tramio.ui.pause
+import app.tramio.ui.rate
 import java.io.File
 import kotlin.math.abs
 import kotlin.test.Test
@@ -92,6 +96,19 @@ class MapTest {
         val network = NetworkFile.read(Buffer().write(File(content, "network.bin").readBytes()))
         val out = network.patterns.first { p -> (0 until p.path.size).any { !Limits.reach(null, p.path.point(it)) } }
         for (i in 0 until out.path.size) assertTrue(Limits.reach(out, out.path.point(i)), "a line that leaves town takes the map with it")
+    }
+
+    @Test fun nothingIsDrawnMoreOftenThanAnEyeCanFollow() {
+        val from = View(Point(0.0, 0.0), 15.6, 0.0, 42.0)
+        fun rate(metres: Double, degrees: Double = 0.0) = rate(from to from.copy(at = Point(0.0, metres), bearing = degrees), 2.6f)
+        assertEquals(10, rate(1.0), "a crawl")
+        assertEquals(30, rate(12.0), "a street")
+        assertEquals(30, rate(0.0, 10.0), "a corner")
+        assertTrue(rate(6.0) in 11..29, "a jam")
+        // A vehicle seen from far away needs a picture a second, one close by thirty, and one that stands none at all.
+        assertTrue(pause(15.0, 20.0, 1800) >= 1800)
+        assertTrue(1000 / pause(15.0, 0.4, 1800) in 15..30)
+        assertTrue(1000 / pause(300.0, 0.4, 1800) in 20..40)
     }
 
     @Test fun aFingerHitsWhatIsClearlyNearest() {

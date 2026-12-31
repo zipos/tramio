@@ -30,7 +30,8 @@ import platform.CoreLocation.CLLocationManagerDelegateProtocol
 import platform.CoreLocation.kCLAuthorizationStatusAuthorizedAlways
 import platform.CoreLocation.kCLAuthorizationStatusAuthorizedWhenInUse
 import platform.CoreLocation.kCLAuthorizationStatusNotDetermined
-import platform.CoreLocation.kCLLocationAccuracyBestForNavigation
+import platform.CoreLocation.kCLLocationAccuracyBest
+import platform.CoreLocation.kCLLocationAccuracyThreeKilometers
 import platform.Foundation.NSBundle
 import platform.Foundation.NSData
 import platform.Foundation.NSDate
@@ -80,7 +81,7 @@ class IosPhone : Phone {
 
     init {
         places.delegate = delegate
-        places.desiredAccuracy = kCLLocationAccuracyBestForNavigation
+        places.desiredAccuracy = kCLLocationAccuracyBest
         places.activityType = CLActivityTypeOtherNavigation
         places.pausesLocationUpdatesAutomatically = false
     }
@@ -106,15 +107,19 @@ class IosPhone : Phone {
         else open(UIApplicationOpenSettingsURLString)
     }
 
-    override fun watch(what: Watch, speaking: Boolean) {
+    /** An iPhone knows no intervals, and [every] is lost on it: positions are what keeps the app running in a pocket. */
+    override fun watch(what: Watch, speaking: Boolean, every: Int) {
         val allowed = access.value == LocationAccess.ALLOWED
+        val riding = what == Watch.RIDING || what == Watch.TRIAL
+        // The most exact kind of all is meant for a phone that is plugged in, says Apple. A trial ride only has to stay awake.
+        places.desiredAccuracy = if (what == Watch.TRIAL) kCLLocationAccuracyThreeKilometers else kCLLocationAccuracyBest
         // With this on, a ride goes on in a pocket; iOS shows that the app uses the location.
-        places.allowsBackgroundLocationUpdates = what == Watch.RIDING && allowed
+        places.allowsBackgroundLocationUpdates = riding && allowed
         places.showsBackgroundLocationIndicator = true
         if (what != Watch.OFF && allowed) places.startUpdatingLocation() else places.stopUpdatingLocation()
-        voice.riding(what == Watch.RIDING || speaking)
+        voice.riding(riding || speaking)
         // Without positions iOS puts a locked app to sleep in the first silence, so a trial ride keeps the screen on.
-        UIApplication.sharedApplication.idleTimerDisabled = what == Watch.RIDING && !allowed
+        UIApplication.sharedApplication.idleTimerDisabled = riding && !allowed
     }
 
     // It is installed from a computer, and carries its city.

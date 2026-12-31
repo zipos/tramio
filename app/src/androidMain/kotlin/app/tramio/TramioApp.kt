@@ -10,8 +10,10 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.expressiveLightColorScheme
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
 import app.tramio.model.AppModel
+import app.tramio.model.Stage
 import app.tramio.ui.MaterialLook
 import app.tramio.ui.Root
 import kotlinx.coroutines.MainScope
@@ -39,7 +41,12 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         app.phone.activity = this
-        setContent { Root(app.model, AndroidLook) }
+        setContent {
+            // Nobody scrolls much during a ride, and a display that draws twice as often needs more than the app itself.
+            val riding = app.model.stage == Stage.RIDING
+            LaunchedEffect(riding) { window.attributes = window.attributes.apply { preferredRefreshRate = if (riding) 60f else 0f } }
+            Root(app.model, AndroidLook)
+        }
     }
 
     override fun onStart() {

@@ -71,4 +71,6 @@ tasks.register<JavaExec>("preview") {
 tasks.named<Test>("desktopTest") {
     dependsOn(":tools:assembleContent")
     systemProperty("content", rootDir.resolve("build/content").path)
+    // The sheets alone take longer than all the others together.
+    maxParallelForks = 2
 }

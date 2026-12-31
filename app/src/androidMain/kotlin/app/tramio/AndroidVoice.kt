@@ -47,6 +47,7 @@ class AndroidVoice(private val context: Context) : Voice {
     /** Set if nobody will tell when it is given back, so that it has to be asked for. */
     private var asking = false
     private var hasFocus = false
+    private var jumps = 0
 
     private val player = ExoPlayer.Builder(context).setHandleAudioBecomingNoisy(true).setSeekBackIncrementMs(10_000).build().apply {
         setAudioAttributes(androidx.media3.common.AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_SPEECH).build(), false)
@@ -165,6 +166,7 @@ class AndroidVoice(private val context: Context) : Voice {
         var i = 0
         while (i < clips.size - 1 && left >= clips[i].seconds) left -= clips[i++].seconds
         player.seekTo(i, (left * 1000).toLong())
+        jumps++
         publish()
     }
 
@@ -180,6 +182,7 @@ class AndroidVoice(private val context: Context) : Voice {
     }
 
     private var shown: Any? = null
+    private var said: Any? = null
     private var drawnButtons: Any? = null
 
     private fun publish() {
@@ -190,7 +193,8 @@ class AndroidVoice(private val context: Context) : Voice {
         // While nothing is told the ride still "plays": the headphones' button then means "no stories, please".
         val actions = PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or PlaybackState.ACTION_PLAY_PAUSE or PlaybackState.ACTION_STOP or
             if (busy) PlaybackState.ACTION_SKIP_TO_NEXT or PlaybackState.ACTION_REWIND or PlaybackState.ACTION_SEEK_TO else 0
-        val now = listOf(held, clips, card, if (busy) (at / 5).toInt() else 0)
+        // The system counts the seconds by itself from here: it is told when that begins, ends or jumps.
+        val now = listOf(held, clips, card, player.isPlaying, jumps)
         if (now == shown) return
         shown = now
         val buttons = held to busy
@@ -202,6 +206,10 @@ class AndroidVoice(private val context: Context) : Voice {
                 .apply { if (c != null) addCustomAction(PlaybackState.CustomAction.Builder(STOP_RIDE, c.stopLabel, android.R.drawable.ic_menu_close_clear_cancel).build()) }
                 .build(),
         )
+        // This carries the photo, and every copy of it goes to the lock screen and to whoever else shows it.
+        val what = c to clips
+        if (what == said) return
+        said = what
         session.setMetadata(
             MediaMetadata.Builder().apply {
                 if (c == null) return@apply
@@ -218,9 +226,16 @@ class AndroidVoice(private val context: Context) : Voice {
     fun picture(c: Card): android.graphics.Bitmap? {
         val path = c.picture ?: return null
         drawn?.let { if (it.first == path) return it.second }
-        val bitmap = try { (if (path.startsWith("/")) java.io.File(path).inputStream() else context.assets.open("content/$path")).use { BitmapFactory.decodeStream(it) } } catch (_: java.io.IOException) { null }
+        val bitmap = try { small((if (path.startsWith("/")) java.io.File(path).inputStream() else context.assets.open("content/$path")).use { it.readBytes() }) } catch (_: java.io.IOException) { null }
         drawn = path to bitmap
         return bitmap
+    }
+
+    /** As large as a lock screen shows it, and no larger. */
+    private fun small(photo: ByteArray): android.graphics.Bitmap? {
+        val size = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(photo, 0, photo.size, size)
+        return BitmapFactory.decodeByteArray(photo, 0, photo.size, BitmapFactory.Options().apply { inSampleSize = (size.outWidth / 600).coerceIn(1, 8) })
     }
 
     override fun show(card: Card?) {

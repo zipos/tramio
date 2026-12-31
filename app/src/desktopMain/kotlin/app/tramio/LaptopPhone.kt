@@ -31,6 +31,7 @@ class LaptopPhone(private val content: File, override val language: Language = L
     val opened = mutableListOf<String>()
     val logged = mutableListOf<String>()
     var watching = Watch.OFF
+    var every = 1
     var speaking = false
     /** Answers a request, or throws like a phone without a network. */
     var network: (String) -> Answer = { throw java.io.IOException("no network") }
@@ -45,7 +46,7 @@ class LaptopPhone(private val content: File, override val language: Language = L
     override val version = "preview"
 
     override fun askForLocation() { access.value = LocationAccess.ALLOWED }
-    override fun watch(what: Watch, speaking: Boolean) { watching = what; this.speaking = speaking }
+    override fun watch(what: Watch, speaking: Boolean, every: Int) { watching = what; this.speaking = speaking; this.every = every }
     override suspend fun content(path: String): ByteArray = File(content, path).readBytes()
     override suspend fun contentUrl(path: String): String = "file://" + File(content, path).absolutePath
     override suspend fun fetch(url: String): Answer = network(url)

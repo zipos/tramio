@@ -95,6 +95,8 @@ class AppModelTest {
         assertEquals(Watch.RIDING, phone.watching)
         model.stopRide()
         assertEquals(Watch.OFF, phone.watching)
+        model.rehearse(route("716", "Piast"))
+        assertEquals(Watch.TRIAL, phone.watching, "it goes by the clock")
     }
 
     @Test fun findsTheLineWithoutANetworkAndTellsItsStories() = bench {
@@ -130,6 +132,21 @@ class AppModelTest {
         drive(right, 820.0, 40)
         assertFalse(model.ride!!.offRoute)
         assertTrue(model.ride!!.told.map { it.story.id }.containsAll(told), "$told, then ${model.ride!!.told.map { it.story.id }}")
+    }
+
+    @Test fun aRideOnHoldStaysOnHoldWhenItTurnsRound() = bench {
+        val right = route("520", "Centralny")
+        model.begin(route("520", "Marysin"))
+        phone.voice.pause()
+        assertTrue(model.held)
+        drive(right, 300.0, 400)
+        assertEquals(right.headsign, assertNotNull(model.ride).pattern.headsign)
+        assertTrue(model.held)
+        assertEquals(emptyList(), phone.voice.played, "nobody asked for a story")
+        model.toggle()
+        assertFalse(model.held)
+        drive(right, 700.0, 300)
+        assertTrue(phone.voice.played.isNotEmpty())
     }
 
     @Test fun aTrialRideNeedsNoPositionAndLeavesNoTrace() = bench(LocationAccess.NOT_ALLOWED) {

@@ -77,6 +77,8 @@ class Store(
     var auto by mutableStateOf(phone.read("fill") != "off"); private set
     /** Set when the rider wants all of it now, over any network. */
     private var urged = false
+    /** When the server was last asked whether there is a newer city, and answered. */
+    private var lookedAt = 0L
 
     val downloads get() = source != null
     /** True if a newer city is here and waits to take over, see [change]. */
@@ -211,9 +213,11 @@ class Store(
     /** Looks for a newer city, and fetches all of this one if that is wanted and [net] allows it. Tries again until it is done. */
     suspend fun tend(net: Net, language: Language) {
         if (source == null || net == Net.NONE) return
+        var wait = 60_000L
         while (true) {
             try {
-                source.look()
+                // Every hole in the network ends up here, and the list is not a new one after each of them.
+                if (phone.now() - lookedAt > HOUR) { source.look(); lookedAt = phone.now() }
                 if (net == Net.FREE && auto || urged) fill(language)
                 urged = false
                 return
@@ -221,7 +225,8 @@ class Store(
                 throw e
             } catch (e: Exception) {
                 phone.log("no-download", e.toString())
-                delay(60_000)
+                delay(wait)
+                wait = (wait * 2).coerceAtMost(HOUR / 4)
             }
         }
     }
@@ -308,5 +313,6 @@ class Store(
         const val NOW = "pack.json"
         const val NEXT = "next.json"
         const val PART = ".part"
+        const val HOUR = 60 * 60 * 1000L
     }
 }

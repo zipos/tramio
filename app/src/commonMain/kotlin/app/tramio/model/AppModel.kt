@@ -36,6 +36,7 @@ import app.tramio.core.story.Video
 import app.tramio.platform.Card
 import app.tramio.platform.Clip
 import app.tramio.platform.LocationAccess
+import app.tramio.platform.Net
 import app.tramio.platform.Phone
 import app.tramio.platform.Store
 import app.tramio.platform.Watch
@@ -47,9 +48,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.Json
 import okio.Buffer
 
@@ -148,6 +151,8 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     private var misses = 0
     /** When, and where, the phone was last seen to have got anywhere. */
     private var restingAt: Pair<Long, Point>? = null
+    /** When the last position came. */
+    private var cameAt = 0L
 
     fun start() {
         scope.launch {
@@ -247,7 +252,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
 
     private fun watch() = phone.watch(
         when {
-            stage == Stage.RIDING -> Watch.RIDING
+            stage == Stage.RIDING -> if (demo == null) Watch.RIDING else Watch.TRIAL
             stage == Stage.LOOKING && onScreen && phone.access.value == LocationAccess.ALLOWED -> Watch.LOOKING
             else -> Watch.OFF
         },
@@ -277,11 +282,15 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
 
     internal fun onFix(fix: Fix) {
         if (demo != null) return
-        here = fix.heldAt(here)
-        if (restingAt.let { it == null || it.second.distanceTo(fix.at) > ANYWHERE }) restingAt = phone.now() to fix.at
+        val now = phone.now()
+        cameAt = now
+        // The ride gets it like the map does. At a red light GPS wanders, and the ride must not creep on with it.
+        val held = fix.heldAt(here)
+        here = held
+        if (restingAt.let { it == null || it.second.distanceTo(fix.at) > ANYWHERE }) restingAt = now to fix.at
         when (stage) {
             Stage.LOOKING -> recogniser.onFix(fix)
-            Stage.RIDING -> active?.let { if (!turnsRound(fix, it)) step(it.onFix(fix, phone.now()), it) }
+            Stage.RIDING -> active?.let { if (!turnsRound(held, it)) step(it.onFix(held, now), it) }
             else -> {}
         }
     }
@@ -292,7 +301,13 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         fun Pattern.runs(turned: ClosedFloatingPointRange<Double>) = path.passes(fix.at, STREET).any { it.along < path.length - ENDING && abs(turn(heading, path.headingAt(it.along))) in turned }
         // On a detour, or round a corner, it is only beside its route.
         if (!r.state.pattern.runs(135.0..180.0)) return false
-        begin(network.line(r.state.pattern.line).filter { it.runs(0.0..45.0) }.maxByOrNull { p -> p.starts.values.maxOfOrNull { it.size } ?: 0 } ?: return false, null, null)
+        val back = network.line(r.state.pattern.line).filter { it.runs(0.0..45.0) }.maxByOrNull { p -> p.starts.values.maxOfOrNull { it.size } ?: 0 } ?: return false
+        val quiet = held
+        // Out with the story of the other direction, and with its pause: the voice would keep that to itself.
+        phone.voice.stop()
+        phone.voice.show(null)
+        begin(back, null, null)
+        if (quiet) phone.voice.pause()
         return true
     }
 
@@ -316,7 +331,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
                     val fix = d.fix(now)
                     here = fix
                     step(r.onFix(fix, now), r)
-                } else step(r.onTick(now), r)
+                } else if (now - cameAt > 1500) step(r.onTick(now), r) // A position has done the same already.
             }
             else -> {}
         }
@@ -332,10 +347,14 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         else -> POLL
     }
 
+    private var polling: Job? = null
+
     private fun poll(now: Long) {
         val at = here ?: return
+        // On a slow network one question is enough.
+        if (polling?.isActive == true) return
         lastPoll = now
-        scope.launch {
+        polling = scope.launch {
             try {
                 val found = withContext(Dispatchers.Default) {
                     val asked = phone.now()
@@ -487,23 +506,29 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
 
     /**
      * Recordings are small, and later on there may be no network: whatever this ride may tell is
-     * fetched as soon as it begins, first of all what it means to tell.
+     * fetched as soon as it begins, first of all what it means to tell. After that the radio can sleep.
      */
     private fun provide(r: Ride) {
         providing?.cancel()
         val stories = (r.state.upcoming.map { it.cue.story } + programme(r.pattern).cues.map { it.story }).distinct()
-        val files = stories.map(::file)
+        val files = stories.map(::file) + r.state.upcoming.mapNotNull { photo(it.cue.story) }
         if (files.all(store::has)) return
         providing = scope.launch {
-            while (active === r) try {
-                store.bring(files)
-                phone.log("provided", "${files.size} files")
-                break
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                phone.log("no-recordings", e.toString())
-                delay(AGAIN)
+            var wait = AGAIN
+            while (active === r) {
+                try {
+                    store.bring(files)
+                    phone.log("provided", "${files.size} files")
+                    break
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    phone.log("no-recordings", e.toString())
+                }
+                val net = phone.net.value
+                // Another network is worth trying at once. The same one is not, again and again for the whole ride.
+                val other = withTimeoutOrNull(wait) { phone.net.first { it != net && it != Net.NONE } }
+                wait = if (other != null) AGAIN else (wait * 2).coerceAtMost(300_000)
             }
         }
     }
@@ -522,7 +547,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         phone.voice.play(listOfNotNull(side?.let { Clip("voice/$it-$l.m4a", library.sideSeconds[language]) }) + recording(cue.story))
         remember(cue.story.id)
         // Its photo is for the lock screen, and may come a little later than its voice.
-        val photo = cue.story.photo?.let { "stories/${it.file}" } ?: return
+        val photo = photo(cue.story) ?: return
         if (!store.has(photo)) whenHere(listOf(photo)) { if (it && active?.state?.speaking == cue) showCard(cue) }
     }
 
@@ -590,7 +615,9 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         }
     }
 
-    private fun picture(story: Story) = story.photo?.let { "stories/${it.file}" }?.takeIf(store::has)?.let(store::place)
+    private fun photo(story: Story) = story.photo?.let { "stories/${it.file}" }
+
+    private fun picture(story: Story) = photo(story)?.takeIf(store::has)?.let(store::place)
 
     /** Ends a story that is told without a ride. */
     fun hush() {
@@ -635,12 +662,16 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         active?.onSeek(p.length - to, phone.now())
     }
 
+    private var asked: String? = null
+
     fun tell(storyId: String) {
         val r = active ?: return
+        // While two recordings are on their way, the one that was tapped last is the one to tell.
+        asked = storyId
         if (r.state.speaking?.story?.id == storyId) return
         lost = null
         whenReady(library.stories.find { it.id == storyId } ?: return) {
-            if (active !== r) return@whenReady
+            if (active !== r || asked != storyId) return@whenReady
             phone.voice.stop()
             held = false
             r.pause(false, phone.now())

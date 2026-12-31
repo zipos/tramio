@@ -71,6 +71,8 @@ class AndroidPhone(private val context: Context) : Phone {
     var watching = Watch.OFF; private set
     private var serving = false
     private var listeningTo: String? = null
+    private var every = 1
+    internal val waking = Waking(context) { log("late", "no position in $it s") }
 
     init {
         // The copy of the map from when it was inside the app.
@@ -135,16 +137,22 @@ class AndroidPhone(private val context: Context) : Phone {
         refresh()
     }
 
-    override fun watch(what: Watch, speaking: Boolean) {
+    override fun watch(what: Watch, speaking: Boolean, every: Int) {
         val boarding = what == Watch.RIDING && watching != Watch.RIDING
-        val serve = what == Watch.RIDING || speaking
+        val serve = what == Watch.RIDING || what == Watch.TRIAL || speaking
         watching = what
+        this.every = every
         if (boarding && Build.VERSION.SDK_INT >= 33 && !has(POST_NOTIFICATIONS)) activity?.requestPermissions(arrayOf(POST_NOTIFICATIONS), ASK_NOTIFICATIONS)
         // A ride needs more from the service than a story does, so it is started anew for one.
         if (serve && !serving || boarding) RideService.start(context)
         if (!serve && serving) RideService.stop()
         serving = serve
         listen()
+        waking.set(when {
+            what == Watch.TRIAL -> Waking.Need.ALWAYS
+            what == Watch.RIDING -> Waking.Need.POSITIONS
+            else -> Waking.Need.NONE
+        }, every)
     }
 
     private val listener = object : LocationListener {
@@ -157,6 +165,7 @@ class AndroidPhone(private val context: Context) : Phone {
                 speed = if (location.hasSpeed()) location.speed.toDouble() else null,
                 heading = if (location.hasBearing()) location.bearing.toDouble() else null,
             )
+            waking.onPosition()
             fixes.tryEmit(fix)
         }
         override fun onProviderEnabled(provider: String) = refresh()
@@ -167,21 +176,22 @@ class AndroidPhone(private val context: Context) : Phone {
     @SuppressLint("MissingPermission")
     private fun listen() {
         val provider = when {
-            watching == Watch.OFF || access.value == LocationAccess.NOT_ALLOWED -> null
+            watching == Watch.OFF || watching == Watch.TRIAL || access.value == LocationAccess.NOT_ALLOWED -> null
             Build.VERSION.SDK_INT >= 31 && LocationManager.FUSED_PROVIDER in places.allProviders -> LocationManager.FUSED_PROVIDER
             else -> LocationManager.GPS_PROVIDER
         }
         // Switched off and on again, a request made before may stay silent: ask anew.
-        val wanted = provider?.let { "$it ${access.value}" }
+        val wanted = provider?.let { "$it ${access.value} $every" }
         if (wanted == listeningTo) return
-        places.removeUpdates(listener)
+        // With only another interval the new request takes the place of the old one, and the receiver goes on.
+        if (wanted?.substringBeforeLast(' ') != listeningTo?.substringBeforeLast(' ')) places.removeUpdates(listener)
         listeningTo = wanted
         if (provider == null) return
         try {
             if (Build.VERSION.SDK_INT >= 31) {
-                val request = LocationRequest.Builder(1000).setQuality(LocationRequest.QUALITY_HIGH_ACCURACY).setMinUpdateIntervalMillis(800).build()
+                val request = LocationRequest.Builder(every * 1000L).setQuality(LocationRequest.QUALITY_HIGH_ACCURACY).setMinUpdateIntervalMillis(every * 800L).build()
                 places.requestLocationUpdates(provider, request, context.mainExecutor, listener)
-            } else places.requestLocationUpdates(provider, 1000, 0f, listener, Looper.getMainLooper())
+            } else places.requestLocationUpdates(provider, every * 1000L, 0f, listener, Looper.getMainLooper())
         } catch (e: Exception) {
             // No GPS in this device, or the permission has just been taken away.
             log("location-error", e.toString())
@@ -228,15 +238,17 @@ class AndroidPhone(private val context: Context) : Phone {
 
     override suspend fun fetch(url: String) = request(url) { c -> Answer(c.inputStream.use { it.readBytes().decodeToString() }, c.date.takeIf { it > 0 }) }
 
-    private suspend fun <T> request(url: String, read: (HttpURLConnection) -> T): T = runInterruptible(Dispatchers.IO) {
-        val c = URL(url).openConnection() as HttpURLConnection
-        try {
-            c.connectTimeout = 6000
-            c.readTimeout = 8000
-            check(c.responseCode == 200) { "HTTP ${c.responseCode}" }
-            read(c)
-        } finally {
-            c.disconnect()
+    private suspend fun <T> request(url: String, read: (HttpURLConnection) -> T): T = waking.during(serving) {
+        runInterruptible(Dispatchers.IO) {
+            val c = URL(url).openConnection() as HttpURLConnection
+            try {
+                c.connectTimeout = 6000
+                c.readTimeout = 8000
+                check(c.responseCode == 200) { "HTTP ${c.responseCode}" }
+                read(c)
+            } finally {
+                c.disconnect()
+            }
         }
     }
 
