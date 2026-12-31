@@ -1,7 +1,7 @@
 package app.tramio.core.ride
 
 import app.tramio.core.Fix
-import app.tramio.core.geo.Point
+import app.tramio.core.live.Vehicle
 import app.tramio.core.network.Pattern
 import app.tramio.core.story.Language
 import app.tramio.core.story.Story
@@ -21,6 +21,8 @@ data class RideState(
     val clock: Double = 0.0,
     val guessing: Boolean = false,
     val offRoute: Boolean = false,
+    /** Beside the route because the vehicle has not come yet: it has not driven once. */
+    val waiting: Boolean = false,
     /** The vehicle is not moving. */
     val stands: Boolean = false,
     val next: StopAhead? = null,
@@ -48,9 +50,12 @@ class Ride(
     taste: Taste = Taste(),
     /** False for a story whose recording has not come yet. The ride tells another one meanwhile, or none. */
     private val ready: (Story) -> Boolean = { true },
+    /** The vehicle itself, if the live data has shown which one it is. */
+    vehicle: Vehicle? = null,
 ) {
     private var programme = Programme(pattern, library, language, heard, taste)
     private val tracker = Tracker(pattern)
+    private val aboard = Aboard(pattern, vehicle)
     private val done = mutableSetOf<String>()
     private val told = mutableListOf<Cue>()
     private var speaking: Cue? = null
@@ -68,10 +73,6 @@ class Ride(
     /** When the ride was gone on with, as long as nobody knows where it has got to meanwhile. */
     private var backAt: Long? = null
     private var terminusSince: Long? = null
-    private var movedAt: Long? = null
-    private var movedTo: Point? = null
-    /** When the phone last moved faster than anybody walks. */
-    private var drivenAt = 0L
     /** The stop it is at, and since when. */
     private var stop: Int? = null
     private var stopSince = 0L
@@ -92,8 +93,8 @@ class Ride(
     /** Returns the story to start now, if there is one. */
     fun onFix(fix: Fix, now: Long = fix.time): Cue? {
         if (ended != null) return null
-        if ((fix.speed ?: 0.0) > DRIVEN) drivenAt = now
         tracker.onFix(fix)
+        aboard.onFix(fix, now, tracker.awaySince)
         return step(now)
     }
 
@@ -101,6 +102,23 @@ class Ride(
         if (ended != null) return null
         tracker.onTick(now)
         return step(now)
+    }
+
+    /** The vehicle that is ridden, as last reported, if anybody knows which one it is. */
+    val vehicle: Vehicle? get() = aboard.vehicle
+
+    /** True if that vehicle has gone somewhere else, as far as anybody can tell. Whoever is driven now is on another one. */
+    val elsewhere: Boolean get() = aboard.elsewhere(tracker.awaySince)
+
+    /** True if the live positions of the vehicles around are worth a request now. Whoever asks has to make it: it counts as made. */
+    fun asks(now: Long): Boolean = ended == null && aboard.asks(now, tracker.awaySince)
+
+    /** The answer to that request. The ride may be over after it. */
+    fun onVehicles(all: List<Vehicle>, now: Long) {
+        if (ended != null) return
+        aboard.onVehicles(all, now)
+        checkEnd(now)
+        refresh(now)
     }
 
     /** The voice has finished, or the rider skipped the story and wants the next one. */
@@ -163,8 +181,7 @@ class Ride(
         pausedAt = null
         // As if just boarded: what made it look finished must happen anew.
         terminusSince = null
-        movedAt = null
-        drivenAt = 0
+        aboard.again()
         if (now - tracker.lastFix < STILL_THERE) mend(now) else backAt = now
         refresh(now)
     }
@@ -189,7 +206,7 @@ class Ride(
     private fun step(now: Long): Cue? {
         val along = tracker.along
         backAt?.let { if (tracker.lastFix > it) mend(now) }
-        checkEnd(now, along)
+        checkEnd(now)
         refresh(now)
         val time = state.clock
         if (ended != null || backAt != null || along == null || tracker.awaySince != null || speaking != null || pausedAt != null || quiet(now, time) > 0) return null
@@ -244,18 +261,11 @@ class Ride(
         refresh(now)
     }
 
-    private fun checkEnd(now: Long, along: Double?) {
-        val away = tracker.awaySince
+    private fun checkEnd(now: Long) {
         // Nobody is cut off in the middle of a sentence, unless they have put it on hold.
         val busy = speaking != null && pausedAt == null
-        // Beside the route and no longer driving. A detour is driven, and before boarding nothing is.
-        if (!busy && away != null && drivenAt > 0 && now - maxOf(away, drivenAt) > GOT_OFF) return end(RideEnd.LEFT_VEHICLE, now)
-        // Got off beside the route, or location is switched off: no use listening for hours.
-        // Real positions count, not `along`, which the timetable moves on when there are none.
-        val moved = movedAt
-        val at = tracker.lastAt
-        if (moved == null || at != null && (movedTo?.distanceTo(at) ?: 1e9) > 150) { movedAt = now; movedTo = at }
-        else if (!busy && now - moved > STANDSTILL) return end(RideEnd.LEFT_VEHICLE, now)
+        if (!busy && aboard.over(now, tracker.awaySince)) return end(RideEnd.LEFT_VEHICLE, now)
+        val along = tracker.along
         if (along != null && atTerminus(along)) {
             val since = terminusSince ?: now.also { terminusSince = it }
             if (speaking == null && now - since > LAST_MINUTE) end(RideEnd.TERMINUS, now)
@@ -282,12 +292,14 @@ class Ride(
         // What is told next has to wait for the end of this story, and for the silence after it.
         val busy = time + if (speaking != null) left(now) + programme.silence else quiet(now, time)
         val (upcoming, missing) = if (ended == null) plan(busy) else emptyList<Slot>() to 0
+        val offRoute = tracker.awaySince?.let { now - it > STRAY } == true
         state = RideState(
             pattern = pattern,
             along = along,
             clock = time,
             guessing = tracker.isGuessing(now),
-            offRoute = tracker.awaySince?.let { now - it > STRAY } == true,
+            offRoute = offRoute,
+            waiting = offRoute && !aboard.hasDriven,
             stands = tracker.stoodSince != null,
             next = along?.let { nextStop(it, time) },
             secondsLeft = pattern.seconds - time,
@@ -321,11 +333,8 @@ class Ride(
         val BREATH = Amount.ALL.silence
         /** A story that stops with more than this many seconds to go was not heard to its end. */
         const val CUT_SHORT = 3.0
-        const val DRIVEN = 4.0
         /** Milliseconds after a position in which the vehicle is still as good as there. */
         const val STILL_THERE = 8_000L
-        const val GOT_OFF = 90_000L
-        const val STANDSTILL = 30 * 60_000L
         /** Milliseconds beside the route that may be a bad position and are not worth a word. */
         const val STRAY = 6_000L
         const val AT_TERMINUS = 45.0

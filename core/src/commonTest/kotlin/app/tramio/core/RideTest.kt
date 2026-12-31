@@ -141,9 +141,9 @@ class RideTest {
         val r = rider()
         while (r.t < 60) r.second()
         val home = r.pattern.path.at(r.pattern.alongAt(r.t))
-        while (r.t < 60 + 25 * 60) r.second(fix = home, speed = 0.0, heading = null)
-        assertNull(r.ride.state.ended, "a long jam is still a ride")
-        while (r.t < 60 + 32 * 60) r.second(fix = home, speed = 0.0, heading = null)
+        while (r.t < 60 + 9 * 60) r.second(fix = home, speed = 0.0, heading = null)
+        assertNull(r.ride.state.ended, "a long red light is still a ride")
+        while (r.t < 60 + 11 * 60) r.second(fix = home, speed = 0.0, heading = null)
         assertEquals(RideEnd.LEFT_VEHICLE, r.ride.state.ended)
     }
 
@@ -152,7 +152,7 @@ class RideTest {
         val r = rider()
         while (r.t < 60) r.second()
         val home = r.pattern.path.at(r.pattern.alongAt(r.t))
-        while (r.t < 60 + 32 * 60) r.second(fix = home.takeIf { r.t.toInt() % 20 == 0 }, speed = 0.0, heading = null)
+        while (r.t < 60 + 11 * 60) r.second(fix = home.takeIf { r.t.toInt() % 20 == 0 }, speed = 0.0, heading = null)
         assertEquals(RideEnd.LEFT_VEHICLE, r.ride.state.ended)
     }
 
@@ -548,7 +548,7 @@ class RideTest {
         repeat(120) { walk() }
         assertNull(r.ride.state.ended)
         // Driven on, back to the route and off again: now it is over.
-        repeat(5) { r.second(fix = Point(1300.0, 300.0), speed = 9.0) }
+        repeat(25) { i -> r.second(fix = Point(1300.0 + 9 * i, 300.0), speed = 9.0) }
         while (r.ride.state.ended == null && r.t < 1200) walk()
         assertEquals(RideEnd.LEFT_VEHICLE, r.ride.state.ended)
     }
