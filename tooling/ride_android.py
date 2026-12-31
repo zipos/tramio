@@ -439,7 +439,7 @@ def look_at_a_stop(mark: int) -> None:
         return
     press(when)
     check(find(r"(Stop|Last stop)\s+·\s+in .+", 15) is not None, f"a tap on {stop} opens its card")
-    check(find("Within a walk|Lines from here", 5) is not None, "it says what is around it or what stops there")
+    check(find("A short walk away|Lines from here", 5) is not None, "it says what is around it or what stops there")
     time.sleep(3)
     screenshot("5-stop")
     adb("shell", "input", "keyevent", "KEYCODE_BACK")

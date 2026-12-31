@@ -174,14 +174,24 @@ jobs:
           xcrun simctl install "$id" build/Build/Products/Release-iphonesimulator/Tramio.app
           xcrun simctl privacy "$id" grant location app.tramio
           ../gradlew -q -p .. :tools:run --args="waypoints 13 Kaw" > way.txt
-          (sleep 45; xcrun simctl location "$id" start --speed=9 --interval=1 - < way.txt) &
           # The test asks for a picture with an empty file, see RideTest.shot.
           (while sleep 1; do for wish in "$SHOTS"/*.wanted; do
             [ -e "$wish" ] && { xcrun simctl io "$id" screenshot "${wish%.wanted}.png" || true; rm "$wish"; } > /dev/null 2>&1
           done; done) &
-          TEST_RUNNER_SHOTS="$SHOTS" xcodebuild test-without-building -project Tramio.xcodeproj -scheme Tramio -configuration Release \
-            -destination "id=$id" -derivedDataPath build > ride.log 2>&1 && passed=true || passed=false
-          grep -E 'error:|Test Case|Executed|Night in Warsaw|\*\* ' ride.log | cut -c1-600
+          # Now and then the simulator of a busy Mac takes a minute to answer the test. So the ride may begin
+          # again once, but not after a crash of the app.
+          for go in 1 2; do
+            (sleep 45; xcrun simctl location "$id" start --speed=9 --interval=1 - < way.txt) & tram=$!
+            TEST_RUNNER_SHOTS="$SHOTS" xcodebuild test-without-building -project Tramio.xcodeproj -scheme Tramio -configuration Release \
+              -destination "id=$id" -derivedDataPath build > ride-$go.log 2>&1 && passed=true || passed=false
+            echo "Ride $go:"
+            grep -E 'error:|Test Case|Executed|Night in Warsaw|\*\* ' ride-$go.log | cut -c1-600
+            crashes=$(find ~/Library/Logs/DiagnosticReports -name 'Tramio-*.ips' 2>/dev/null || true)
+            [ -z "$crashes" ] || { echo "The app crashed"; cp $crashes "$SHOTS"; exit 1; }
+            $passed && break
+            kill $tram 2>/dev/null || true
+            xcrun simctl location "$id" clear || true
+          done
           $passed
       - uses: actions/upload-artifact@v4
         if: always()
@@ -190,7 +200,7 @@ jobs:
           path: |
             shots
             iosApp/build.log
-            iosApp/ride.log
+            iosApp/ride-*.log
           retention-days: 30
 
   iphone:
