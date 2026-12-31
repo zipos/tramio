@@ -105,6 +105,7 @@ Most “tour apps” are map pins plus a media player. Tramio has no list of tou
 ./gradlew :core:jvmTest :tools:test :app:desktopTest   # all tests, half a minute
 ./gradlew :tools:run --args="ride 716"                 # what line 716 tells, and when
 ./gradlew :tools:run --args="timing"                   # how early or late the voice is, all over the city
+./gradlew :tools:run --args="timing needed"            # the same for a phone in a pocket, asked for a position only when a story needs one
 ./gradlew :tools:run --args="mix 25"                   # what a ride of 25 minutes tells, topic by topic
 ./gradlew :tools:run --args="silence 25"               # how many such rides pass nothing to tell, and where a story is missed most
 ./gradlew :tools:run --args="simulate 300"             # how fast and how well vehicles are recognised

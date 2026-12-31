@@ -31,12 +31,13 @@ fun main(args: Array<String>) {
         "waypoints" -> waypoints(args[1], args[2])
         "due" -> due(args[1], args[2])
         "ride" -> plan(args[1], args.getOrElse(2) { "" })
-        "timing" -> timing(args.getOrNull(1)?.let(::File))
+        "timing" -> timing(args.drop(1).firstOrNull { it != "needed" }?.let(::File), "needed" in args)
         "boarding" -> Boarding(loadNetwork(), File(args[1])).report(args.getOrNull(2)?.toInt() ?: 600, args.getOrNull(3)?.toDouble() ?: 8.0, args.getOrNull(4) == "known", args.getOrNull(5)?.split(",")?.map { it.toDouble() } ?: listOf(-10.0, 0.0, 12.0, 20.0))
+        "off" -> Off(loadNetwork(), File(args[1])).report()
         "whereabouts" -> Boarding(loadNetwork(), File(args[1])).whereabouts()
         "mix" -> Riders(args.getOrNull(1)?.toInt() ?: 25).mix()
         "silence" -> Riders(args.getOrNull(1)?.toInt() ?: 25).silence()
-        else -> println("usage: network <warsaw-gtfs.zip> | content <folder> | pack <content> <folder> | simulate [rides] | ride <line> [headsign] | timing [positions.jsonl] | boarding <positions.jsonl> [rides] [seconds between two looks] | mix [minutes] | silence [minutes]")
+        else -> println("usage: network <warsaw-gtfs.zip> | content <folder> | pack <content> <folder> | simulate [rides] | ride <line> [headsign] | timing [positions.jsonl] [needed] | boarding <positions.jsonl> [rides] [seconds between two looks] | off <positions.jsonl> | mix [minutes] | silence [minutes]")
     }
 }
 
@@ -62,13 +63,22 @@ private fun plan(line: String, headsign: String) {
     }
 }
 
-/** How early or late the voice is, on pretended rides over the whole city or on recorded ones. */
-private fun timing(positions: File?) {
+/**
+ * How early or late the voice is, on pretended rides over the whole city or on recorded ones. With [needed] it also
+ * rides them in a pocket, where the phone is only asked for a position when the ride needs one.
+ */
+private fun timing(positions: File?, needed: Boolean) {
     val network = loadNetwork()
     val library = Library.read(File("content/stories"))
     val drives = if (positions != null) Timing.recorded(network, positions) else Timing.pretended(network)
-    val hits = Timing.measure(network, library, drives)
-    Timing.report(if (positions != null) "recorded" else "pretended", hits, drives.size)
+    val name = if (positions != null) "recorded" else "pretended"
+    if (needed) return Timing.Asked.entries.forEach { asked ->
+        val all = Timing.measure(network, library, drives, asked = asked)
+        println("\n${asked.words}: ${"%.1f".format(60.0 * all.positions / all.seconds)} a minute, ${all.told} stories told, ${all.left} rides taken for left")
+        Timing.report(name, all.hits, drives.size)
+    }
+    val hits = Timing.measure(network, library, drives).hits
+    Timing.report(name, hits, drives.size)
     Timing.worst(hits)
     Timing.soonest(hits)
 }

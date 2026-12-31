@@ -7,6 +7,7 @@ import app.tramio.core.network.Network
 import app.tramio.core.network.Pattern
 import app.tramio.core.ride.Cue
 import app.tramio.core.ride.Ride
+import app.tramio.core.ride.RideEnd
 import app.tramio.core.ride.Taste
 import app.tramio.core.story.Language
 import app.tramio.core.story.StoryLibrary
@@ -30,6 +31,12 @@ object Timing {
 
     /** Where a vehicle was at each second, however that is known. */
     class Drive(val pattern: Pattern, val begins: Double, val ends: Double, val name: String = "", val alongAt: (Double) -> Double)
+
+    /** When the phone is asked where it is. In a pocket it is only asked when the ride needs it, and may take a while to find out. */
+    enum class Asked(val words: String, val late: Int) { EVERY_SECOND("a position every second", 0), AS_NEEDED("positions as needed", 0), AS_NEEDED_LATE("as needed, and the first after a rest 15 s late", 15) }
+
+    /** What became of one ride, or of many. */
+    class Ridden(val hits: List<Hit>, val told: Int, val positions: Int, val seconds: Int, val left: Int)
 
     fun pretended(network: Network, seed: Int = 11): List<Drive> {
         val city = City(network, network.days.keys.min() + 1, Random(seed))
@@ -72,23 +79,37 @@ object Timing {
         }
     }
 
-    fun ride(drive: Drive, library: StoryLibrary, language: Language, taste: Taste = Taste(), city: City): List<Hit> {
+    fun ride(drive: Drive, library: StoryLibrary, language: Language, taste: Taste = Taste(), city: City, asked: Asked = Asked.EVERY_SECOND): Ridden {
         val ride = Ride(drive.pattern, library, language, taste = taste)
         val phone = city.Phone(6.0, Random(drive.pattern.id))
-        val day = 20000
+        val day = city.day
         val began = mutableListOf<Triple<Cue, Double, Double>>()
         var until = Double.MAX_VALUE
+        var due = 0.0
+        var positions = 0
         var t = 0.0
         while (ride.state.ended == null && drive.begins + t < drive.ends) {
             val now = City.millis(day, t)
-            if (t >= until) { ride.onSpoken(now); until = Double.MAX_VALUE }
+            if (t >= until) {
+                ride.onSpoken(now)
+                until = Double.MAX_VALUE
+                // Asking anew takes the receiver a moment.
+                if (asked != Asked.EVERY_SECOND) due = minOf(due, t + maxOf(2, ride.rest(now, seen = false)))
+            }
             val along = drive.alongAt(drive.begins + t)
             // The phone knows where it was a second ago.
-            val told = ride.onFix(phone.fix(t, drive.pattern.path.at(drive.alongAt(drive.begins + t - 1))), now)
-            if (told != null) { began += Triple(told, t, along); until = t + told.seconds }
+            val fix = phone.fix(t, drive.pattern.path.at(drive.alongAt(drive.begins + t - 1)))
+            if (t >= due) {
+                val told = ride.onFix(fix, now)
+                positions++
+                if (told != null) { began += Triple(told, t, along); until = t + told.seconds }
+                // It would like to know which vehicle this is, and nobody answers.
+                ride.asks(now)
+                if (asked != Asked.EVERY_SECOND) due = t + ride.rest(now, seen = false).let { if (it >= 10) it + asked.late else it }
+            }
             t += 1
         }
-        return began.mapNotNull { (cue, at, along) ->
+        val hits = began.mapNotNull { (cue, at, along) ->
             var level = if (along >= cue.along) at else at + 1
             val step = if (along >= cue.along) -1 else 1
             while (level in 0.0..drive.ends - drive.begins && (drive.alongAt(drive.begins + level) >= cue.along) == (step < 0)) level += step
@@ -96,11 +117,13 @@ object Timing {
             val place = cue.story.at
             Hit(drive.pattern, cue, level - at, cue.along - along, drive.pattern.path.at(cue.along).distanceTo(place), cue.along - drive.alongAt(drive.begins + at + cue.seconds))
         }
+        return Ridden(hits, began.size, positions, t.toInt(), if (ride.state.ended == RideEnd.LEFT_VEHICLE) 1 else 0)
     }
 
-    fun measure(network: Network, library: StoryLibrary, drives: List<Drive>, taste: Taste = Taste()): List<Hit> {
+    fun measure(network: Network, library: StoryLibrary, drives: List<Drive>, taste: Taste = Taste(), asked: Asked = Asked.EVERY_SECOND): Ridden {
         val city = City(network, network.days.keys.min() + 1, Random(1))
-        return drives.parallelStream().map { ride(it, library, Language.PL, taste, city) }.toList().flatten()
+        val all = drives.parallelStream().map { ride(it, library, Language.PL, taste, city, asked) }.toList()
+        return Ridden(all.flatMap { it.hits }, all.sumOf { it.told }, all.sumOf { it.positions }, all.sumOf { it.seconds }, all.sumOf { it.left })
     }
 
     fun report(name: String, hits: List<Hit>, drives: Int) {
