@@ -6,8 +6,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import app.tramio.core.geo.Point
 import app.tramio.core.live.Vehicle
 import app.tramio.core.network.Service
+import app.tramio.core.network.Station
 import app.tramio.core.story.Story
 import app.tramio.model.AppModel
 import app.tramio.model.Stage
@@ -27,13 +29,20 @@ sealed interface Wish {
     /** Every place at once. */
     data object City : Wish
     /** One place from close by. */
-    data class Near(val story: Story) : Wish
+    data class Near(val at: Point) : Wish
     /** One place, moving the map no more than it takes to see it. */
-    data class Seen(val story: Story) : Wish
+    data class Seen(val at: Point) : Wish
     /** The way that the vehicle somebody has tapped still has to go. */
     data object Way : Wish
     /** Whatever fingers have left there. */
     data object Fingers : Wish
+}
+
+/** What the card over the map is about. */
+sealed interface About {
+    data class Place(val story: Story) : About
+    /** A stop, and where it is on the map: on the line of a route, or in the middle of its posts. */
+    data class Halt(val station: Station, val at: Point) : About
 }
 
 /**
@@ -45,11 +54,12 @@ sealed interface Wish {
 class Layers(private val model: AppModel, private val scope: CoroutineScope, spring: AnimationSpec<Float>) {
     /** The sheet of the stage: what to ride, the ride, or what it was like. */
     val base = SheetState(spring)
-    /** The card of a place, in front of it. */
+    /** The card of a place or a stop, in front of it. */
     val card = SheetState(spring, Detent.GONE)
     var page by mutableStateOf<Page?>(null)
     /** What the card is about, as long as any of it shows. */
-    var place by mutableStateOf<Story?>(null); private set
+    var about by mutableStateOf<About?>(null); private set
+    val place get() = (about as? About.Place)?.story
     /** True until somebody puts the card away. */
     var isOpen by mutableStateOf(false); private set
     var wish by mutableStateOf<Wish>(Wish.Rider); private set
@@ -76,12 +86,11 @@ class Layers(private val model: AppModel, private val scope: CoroutineScope, spr
 
     /** Back to the rider, with the sheet as high as it was. A story that is being told goes on. */
     fun home() {
-        val telling = isOpen && model.listening == place
-        if (telling) aside() else close()
+        if (isOpen) aside()
         model.eye(null)
         wish = Wish.Rider
         away = false
-        if (telling) before = Wish.Rider to false else scope.launchNow { base.rise() }
+        if (isOpen) before = Wish.Rider to false else scope.launchNow { base.rise() }
     }
 
     /** Opens the card of a place. [listed]: it was picked from a list, so the map has yet to go there. */
@@ -93,16 +102,24 @@ class Layers(private val model: AppModel, private val scope: CoroutineScope, spr
             return
         }
         if (model.listening != null && model.listening != story) model.hush()
+        show(About.Place(story), story.at, listed)
+    }
+
+    /** Opens the card of a stop, which is at that point of the map. A story that is being told goes on. */
+    fun open(station: Station, at: Point, listed: Boolean = false) = show(About.Halt(station, at), at, listed)
+
+    private fun show(what: About, at: Point, listed: Boolean) {
         if (!isOpen) before = wish to base.ducked
         isOpen = true
-        place = story
-        wish = if (listed) Wish.Near(story) else Wish.Seen(story)
+        about = what
+        wish = if (listed) Wish.Near(at) else Wish.Seen(at)
         scope.launchNow { base.duck() }
         scope.launchNow { card.to(Detent.FIT) }
     }
 
     /** Shows where a vehicle nearby is going, on the map and in the sheet. */
     fun eye(v: Vehicle) {
+        model.hush()
         close()
         model.eye(v)
         wish = Wish.Way
@@ -126,15 +143,21 @@ class Layers(private val model: AppModel, private val scope: CoroutineScope, spr
     /** The card is on its way out, by [close] or by a finger. What it had pushed aside comes back. */
     fun left() {
         if (!isOpen) return
+        if (wish is Wish.Near || wish is Wish.Seen) wish = before.first
+        // A story told on the sofa has gone on behind the card of a stop, and gets its row back.
+        model.listening?.takeIf { about is About.Halt }?.let { story ->
+            about = About.Place(story)
+            scope.launchNow { card.to(Detent.MINI) }
+            return
+        }
         isOpen = false
         model.hush()
-        if (wish is Wish.Near || wish is Wish.Seen) wish = before.first
         if (!before.second) scope.launchNow { base.rise() }
     }
 
     /** A finger has caught the card on its way out: then it is still open. */
     fun kept() {
-        if (isOpen || place == null) return
+        if (isOpen || about == null) return
         before = wish to base.ducked
         isOpen = true
         if (card.detent == Detent.MINI && model.listening == null) close() else scope.launchNow { base.duck() }
@@ -144,7 +167,7 @@ class Layers(private val model: AppModel, private val scope: CoroutineScope, spr
     fun gone() {
         if (card.detent != Detent.GONE) return
         left()
-        place = null
+        if (!isOpen) about = null
     }
 
     /** A story told without a ride is over. A row that says so is of no use to anybody; an open card may still be read. */
@@ -183,6 +206,7 @@ class Layers(private val model: AppModel, private val scope: CoroutineScope, spr
 
     /** Another stage has begun. The map goes where it wants it; a sheet that the rider had put down stays down. */
     fun stage() {
+        model.hush()
         close()
         page = null
         wish = Wish.Rider

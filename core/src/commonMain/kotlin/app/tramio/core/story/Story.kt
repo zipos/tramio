@@ -1,6 +1,7 @@
 package app.tramio.core.story
 
 import app.tramio.core.geo.LatLon
+import app.tramio.core.geo.Point
 import app.tramio.core.geo.toPoint
 import app.tramio.core.network.Mode
 import kotlinx.serialization.SerialName
@@ -143,4 +144,7 @@ data class StoryLibrary(
     val stories: List<Story>,
     /** Length of the short recordings "On your left." and "On your right." */
     val sideSeconds: Seconds = Seconds(1.0, 1.0),
-)
+) {
+    /** The places no farther than so many [metres] from a point, and how far they are. The nearest one comes first. */
+    fun near(at: Point, metres: Double): List<Pair<Story, Double>> = stories.map { it to it.at.distanceTo(at) }.filter { it.second < metres }.sortedBy { it.second }
+}

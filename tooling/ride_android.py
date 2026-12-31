@@ -414,6 +414,38 @@ def until(fits, timeout: float = 40, gone: bool = False) -> dict | None:
     return None
 
 
+def look_at_a_stop(mark: int) -> None:
+    """From the list of the route to the map, and back to the same row of the list."""
+    middle = lambda n: sum(map(int, re.findall(r"\d+", n["bounds"])[1::2])) / 2
+    left = lambda n: int(re.findall(r"\d+", n["bounds"])[0])
+    stop = when = None
+    for _ in range(6):
+        adb("shell", "input", "swipe", "540", "1700", "540", "1000", "600")
+        time.sleep(2)
+        screen = nodes()
+        head = next((top(n) for n in screen if n.get("content-desc") == "Show less"), None)
+        if head is None:
+            continue
+        # Only stops have nothing but a time at the end of their row. The bar over the map has some too.
+        for n in [n for n in screen if re.fullmatch(r"<?\d+ min", n.get("text", "")) and head + 200 < top(n) < 1900]:
+            name = next((m for m in screen if m.get("text") and left(m) < left(n) and abs(middle(m) - middle(n)) < 12), None)
+            if name:
+                stop, when = name["text"], n
+                break
+        if when:
+            break
+    if not check(when is not None, "the list of the route has stops with their times"):
+        return
+    press(when)
+    check(find(r"(Stop|Last stop)\s+·\s+in .+", 15) is not None, f"a tap on {stop} opens its card")
+    check(find("Within a walk|Lines from here", 5) is not None, "it says what is around it or what stops there")
+    time.sleep(3)
+    screenshot("5-stop")
+    adb("shell", "input", "keyevent", "KEYCODE_BACK")
+    check(find("Show less", 15) is not None and find(re.escape(stop), 5) is not None, f"one step back is the list, with {stop} still in sight")
+    check(not any(e["event"] == "end" for e in events[mark:]), "the ride goes on")
+
+
 def ride(vehicle: Vehicle) -> None:
     mark = next(i for i, e in enumerate(events) if e["event"] == "ride")
     call = {"what": "the call", "from": 0.0, "to": 0.0, "mark": 0}
@@ -458,6 +490,7 @@ def ride(vehicle: Vehicle) -> None:
             check(find("Show less", 5) is not None, f"the sheet pulls up ({pull} of 3 pulls)")
             check(shows(text_of(story)), f"it shows the text of {story}")
             screenshot("5-text")
+            look_at_a_stop(mark)
             adb("shell", "cmd", "media_session", "dispatch", "play")
             vehicle.held = False
             adb("shell", "input", "swipe", "540", "440", "540", "2200", "250")

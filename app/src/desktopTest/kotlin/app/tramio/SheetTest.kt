@@ -19,6 +19,7 @@ import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.unit.Density
 import app.tramio.model.AppModel
 import app.tramio.model.Stage
+import app.tramio.ui.About
 import app.tramio.ui.AppleLook
 import app.tramio.ui.Detent
 import app.tramio.ui.Layers
@@ -88,6 +89,14 @@ class SheetTest {
             send(PointerEventType.Release, to); rest(1300)
         }
 
+        suspend fun tap(x: Float, y: Float) {
+            fun send(what: PointerEventType) = scene.sendPointerEvent(what, Offset(x, y), timeMillis = ms, type = PointerType.Touch)
+            send(PointerEventType.Press); pass(80); send(PointerEventType.Release); rest(1300)
+        }
+
+        /** The first row that begins at the top of the full sheet, and how far it is out of sight. */
+        fun row() = layers.base.list!!.let { it.layoutInfo.visibleItemsInfo.first().key to it.firstVisibleItemScrollOffset }
+
         /** True if the sheet covers the map nearly up to the top. */
         fun tall(): Boolean {
             val at = Bitmap.makeFromImage(scene.render(ms * 1_000_000)).asComposeImageBitmap().toPixelMap()[3, 330]
@@ -138,7 +147,7 @@ class SheetTest {
         then { layers.showRoute() }
         then { layers.open(story, listed = true) }
         assertEquals(Detent.FIT to Detent.MINI, card to base)
-        assertEquals(Wish.Near(story), layers.wish)
+        assertEquals(Wish.Near(story.at), layers.wish)
         carry(560f, 200f)
         then { layers.page = Page.Settings }
         val steps = mutableListOf<String>()
@@ -164,7 +173,7 @@ class SheetTest {
         // A place opened and closed leaves both as they were.
         val story = model.ride!!.upcoming.last().story
         then { layers.open(story) }
-        assertEquals(Detent.FIT to Wish.Seen(story), card to layers.wish)
+        assertEquals(Detent.FIT to Wish.Seen(story.at), card to layers.wish)
         then { layers.land() }
         assertEquals(Detent.MINI to Wish.Fingers, base to layers.wish)
         assertNull(layers.place)
@@ -196,6 +205,43 @@ class SheetTest {
         assertEquals(story, model.ride?.speaking?.story)
         assertNull(layers.place)
         assertEquals(Detent.FIT, base)
+    }
+
+    @Test fun aLookAtAStopEndsAtTheSameRowOfTheList() = riding {
+        val told = model.ride!!.speaking
+        then { layers.showRoute() }
+        layers.base.list!!.scrollToItem(9, 20)
+        rest(300)
+        val row = row()
+        val list = layers.base.list!!.layoutInfo
+        val halt = list.visibleItemsInfo.filter { "${it.key}".startsWith("stop ") }[3]
+        // The head of a full sheet pushes its list down by so much.
+        tap(200f, 915 - layers.base.pixels + 36 + halt.offset + halt.size / 2)
+        val about = layers.about as About.Halt
+        val p = model.ride!!.pattern
+        assertEquals("stop ${p.stopAlong[p.stops.indexOfFirst { it.name == about.station.name }]}", halt.key)
+        assertEquals(Detent.FIT to Detent.MINI, card to base)
+        assertEquals(Wish.Near(about.at), layers.wish)
+        // One of the lines that stop there, and back to the stop.
+        then { layers.page = Page.Lines(model.linesFrom(about.station).first()) }
+        then { layers.back() }
+        assertEquals(about to Detent.FIT, layers.about to card)
+        second()
+        then { layers.back() }
+        assertNull(layers.about)
+        assertEquals(Detent.TALL to Wish.Rider, base to layers.wish)
+        assertEquals(row, row())
+        assertEquals(Stage.RIDING to told, model.stage to model.ride!!.speaking)
+        assertFalse(model.held)
+        // The same by a pull and by a tap on the map.
+        val (station, at) = about
+        then { layers.open(station, at, listed = true) }
+        pull(600f, 860f); rest(1500)
+        assertEquals(Detent.TALL to row, base to row())
+        then { layers.open(station, at, listed = true) }
+        then { layers.land() }
+        assertEquals(Detent.TALL to row, base to row())
+        assertEquals(told, model.ride!!.speaking)
     }
 
     /** Its lists would have it twice, and a list with the same row twice takes the app down. */
@@ -282,6 +328,14 @@ class SheetTest {
             then { layers.home() }
             assertEquals(Detent.MINI to Wish.Rider, card to layers.wish)
             assertEquals(story, model.listening)
+            // Neither is a look at a stop.
+            val stop = model.network.stations.first { it.name == "Centrum" }
+            then { layers.open(stop, stop.at) }
+            assertEquals(Detent.FIT to About.Halt(stop, stop.at), card to layers.about)
+            assertEquals(story, model.listening)
+            then { layers.back() }
+            assertEquals(Detent.MINI to story, card to layers.place)
+            assertEquals(story to Wish.Rider, model.listening to layers.wish)
             // It is over: a row that says so helps nobody.
             while (model.listening != null) second()
             rest(1500)

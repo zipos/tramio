@@ -15,6 +15,7 @@ import app.tramio.core.network.Network
 import app.tramio.core.network.NetworkFile
 import app.tramio.core.network.Pattern
 import app.tramio.core.network.Service
+import app.tramio.core.network.Station
 import app.tramio.core.recognise.Guess
 import app.tramio.core.recognise.Option
 import app.tramio.core.recognise.Certainty
@@ -740,8 +741,22 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     fun heardLast(): List<Story> = heard.keys.reversed().mapNotNull { id -> library.stories.find { it.id == id } }
 
     /** The lines from which a story can be told. Those that run most often come first. */
-    fun linesPast(story: Story): List<Pair<String, Service>> = network.near(story.at).filter { passes(it, story) }
-        .groupBy { it.line to it.service }.entries.sortedByDescending { (_, runs) -> runs.sumOf { p -> p.starts.values.maxOfOrNull { it.size } ?: 0 } }.map { it.key }
+    fun linesPast(story: Story): List<Pair<String, Service>> = lines(network.near(story.at).filter { passes(it, story) })
+
+    /** The lines to take from a stop. Those with something to hear on the way come first. */
+    fun linesFrom(station: Station): List<Pair<String, Service>> {
+        val ways = network.from(station)
+        val telling = buildSet {
+            for (s in library.stories.filter(taste::wants)) for (p in network.near(s.at)) {
+                val from = ways[p]
+                if (from != null && p.line !in this && (s.modes == null || p.mode in s.modes!!) && p.path.passes(s.at, s.reachM).any { it.along > from }) add(p.line)
+            }
+        }
+        return lines(ways.keys).sortedByDescending { it.first in telling }
+    }
+
+    private fun lines(ways: Collection<Pattern>) = ways.groupBy { it.line to it.service }.entries
+        .sortedByDescending { (_, runs) -> runs.sumOf { p -> p.starts.values.maxOfOrNull { it.size } ?: 0 } }.map { it.key }
 
     /** Other stories at the same spot. */
     fun sameSpot(story: Story): List<Story> = library.stories.filter { it.id != story.id && it.at.distanceTo(story.at) < SPOT }

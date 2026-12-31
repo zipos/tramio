@@ -26,4 +26,12 @@ class StationTest {
         assertTrue(network.stations.size < network.stops.size / 2, "${network.stations.size} of ${network.stops.size} posts")
         for (s in network.stops) assertTrue(s in network.station(s).stops)
     }
+
+    @Test fun onlyWaysThatGoOnLeadFromAStop() {
+        for (s in network.stations.filterIndexed { i, _ -> i % 40 == 0 }) {
+            val all = network.patterns.filter { p -> p.stops.dropLast(1).any { it in s.stops } }
+            assertEquals(all.map { it.id }.toSet(), network.from(s).keys.map { it.id }.toSet(), "$s")
+            for ((p, along) in network.from(s)) assertTrue(p.stops[p.stopAlong.indexOfFirst { it == along }] in s.stops, "$s, $p")
+        }
+    }
 }

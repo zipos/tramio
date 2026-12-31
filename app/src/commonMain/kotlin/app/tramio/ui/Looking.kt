@@ -137,7 +137,7 @@ fun Looking(model: AppModel, layers: Layers, room: Room, onFit: (Dp) -> Unit) {
             val p = best.pattern
             val along = best.option.along
             item(key = "route") { RouteHead(p, best.option.vehicle?.number) }
-            route(legs(p, along, best.stories), p, along, p.timeAt(along)) { layers.open(it, listed = true) }
+            route(legs(p, along, best.stories), p, along, p.timeAt(along), onStop = { stop, at -> layers.open(model.network.station(stop), at, listed = true) }) { layers.open(it, listed = true) }
         } else if (eyed != null) {
             items(eyed.vehicle.calls, key = { "call ${it.sequence}" }) { Text(it.stop, Tramio.type.body, modifier = Modifier.padding(horizontal = Edge + 2.dp, vertical = 7.dp)) }
         } else {

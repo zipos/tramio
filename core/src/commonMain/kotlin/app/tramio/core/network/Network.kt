@@ -130,7 +130,7 @@ class Network(
 ) {
     /** The stops as people know them. The same name far away, in another village, is another one. */
     val stations: List<Station> = stops.groupBy { it.name }.values.flatMap(::together)
-    private val stationOf = HashMap<Stop, Station>().also { of -> for (s in stations) for (stop in s.stops) of[stop] = s }
+    private val stationOf = HashMap<String, Station>().also { of -> for (s in stations) for (stop in s.stops) of[stop.id] = s }
     private val byLine = patterns.groupBy { it.line }
     private val cells = HashMap<Long, MutableList<Int>>()
 
@@ -149,7 +149,19 @@ class Network(
 
     fun line(name: String): List<Pattern> = byLine[name].orEmpty()
 
-    fun station(stop: Stop): Station = stationOf.getValue(stop)
+    /** A ride may go on with the stops of the timetable before this one. Most of them are still there. */
+    fun station(stop: Stop): Station = stationOf[stop.id] ?: Station(stop.name, listOf(stop))
+
+    /** Every way that calls at a stop and goes on from there, and how many metres along it the stop is. */
+    fun from(station: Station): Map<Pattern, Double> {
+        val ids = station.stops.mapTo(HashSet()) { it.id }
+        return buildMap {
+            for (p in station.stops.flatMapTo(LinkedHashSet()) { near(it.at) }) {
+                val i = p.stops.indexOfFirst { it.id in ids }
+                if (i in 0 until p.stops.lastIndex) put(p, p.stopAlong[i])
+            }
+        }
+    }
 
     private fun together(same: List<Stop>): List<Station> {
         val left = same.toMutableList()

@@ -90,7 +90,7 @@ fun Riding(model: AppModel, ride: RideState, layers: Layers, room: Room, light: 
             reading(cue.story, tint, model)
         }
         item(key = "route") { RouteHead(ride.pattern, model.vehicle?.number, model::stopRide) }
-        route(legs(ride.pattern, ride.along ?: 0.0, ride.upcoming, cue, ride.told), ride.pattern, ride.along, ride.clock.takeIf { ride.along != null }, light) { layers.open(it, listed = true) }
+        route(legs(ride.pattern, ride.along ?: 0.0, ride.upcoming, cue, ride.told), ride.pattern, ride.along, ride.clock.takeIf { ride.along != null }, light, { stop, at -> layers.open(model.network.station(stop), at, listed = true) }) { layers.open(it, listed = true) }
         if (ride.told.isNotEmpty()) {
             item(key = "told") { Section(t.told) }
             items(ride.told.reversed(), key = { "told ${it.story.id}" }) { StoryRow(it.story, it.story.topics.firstOrNull()?.let(t.topic), tint) { layers.open(it.story, listed = true) } }

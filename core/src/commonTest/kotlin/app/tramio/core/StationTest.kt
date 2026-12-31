@@ -30,4 +30,12 @@ class StationTest {
         val network = network(post("a", "School", 0.0), post("b", "School", 9000.0), post("c", "School", 9040.0))
         assertEquals(listOf(1, 2), network.stations.map { it.stops.size })
     }
+
+    /** A ride may be older than the timetable that has come meanwhile. */
+    @Test fun aPostOfAnOlderTimetableIsFoundByItsNumberOrStandsAlone() {
+        val network = network(post("a", "Mill", 0.0), post("b", "Mill", 60.0))
+        assertSame(network.stations.single(), network.station(post("b", "Mill", 61.0)))
+        val gone = post("z", "Harbour", 0.0)
+        assertEquals("Harbour" to listOf(gone), network.station(gone).let { it.name to it.stops })
+    }
 }

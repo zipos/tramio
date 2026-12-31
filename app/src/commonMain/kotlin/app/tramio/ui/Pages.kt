@@ -37,6 +37,7 @@ import app.tramio.core.network.Pattern
 import app.tramio.core.story.Language
 import app.tramio.core.story.Photo
 import app.tramio.model.AppModel
+import app.tramio.model.Stage
 import kotlin.math.roundToInt
 
 /** Every line of the city, for riders who know better than the app, or who are at home. [first] is open already. */
@@ -44,9 +45,11 @@ import kotlin.math.roundToInt
 @Composable
 fun Lines(model: AppModel, top: Dp, bottom: Dp, first: Pair<String, Service>?, onClose: () -> Unit) {
     var line by remember { mutableStateOf(first) }
-    BackHandler(line != null) { line = null }
+    // In a ride somebody looks up where one line goes. The choice among all of them is for whoever is about to board.
+    val riding = model.stage == Stage.RIDING
+    BackHandler(line != null && !riding) { line = null }
     val chosen = line
-    if (chosen != null) Directions(model, chosen.first, chosen.second, top, bottom, { line = null }, onClose)
+    if (chosen != null) Directions(model, chosen.first, chosen.second, top, bottom, { line = null }.takeUnless { riding }, onClose)
     else {
         var query by remember { mutableStateOf("") }
         val all = remember(model.network) { model.network.patterns.map { it.line to it.service }.distinct() }
@@ -70,7 +73,7 @@ fun Lines(model: AppModel, top: Dp, bottom: Dp, first: Pair<String, Service>?, o
 }
 
 @Composable
-private fun Directions(model: AppModel, line: String, service: Service, top: Dp, bottom: Dp, back: () -> Unit, onClose: () -> Unit) {
+private fun Directions(model: AppModel, line: String, service: Service, top: Dp, bottom: Dp, back: (() -> Unit)?, onClose: () -> Unit) {
     // One entry per destination: the run that is made most often.
     val ways = remember(line) {
         model.network.line(line).groupBy { it.headsign }.values
@@ -97,7 +100,8 @@ private fun Way(model: AppModel, p: Pattern, onClose: () -> Unit) {
         if (stories.isNotEmpty()) FlowRow(Modifier.padding(top = 14.dp), Arrangement.spacedBy(8.dp), maxLines = 1) {
             stories.filter { it.story.photo != null }.take(5).forEach { Thumb(it.story, c.of(p.service).ink, 50.dp) }
         }
-        Tramio.look.Choices(
+        // Nobody leaves the ride by looking at another line.
+        if (model.stage != Stage.RIDING) Tramio.look.Choices(
             t.ride, { model.begin(p); onClose() },
             t.rehearse.takeIf { stories.isNotEmpty() }, {
                 // Straight to the first story: nobody at home waits for a bus.

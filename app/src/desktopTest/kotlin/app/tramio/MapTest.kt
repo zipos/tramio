@@ -111,6 +111,17 @@ class MapTest {
         assertEquals(Hit.One(d), hit(listOf(c to 9f, d to 8f)))
     }
 
+    @Test fun aStopIsHitOnlyIfItIsClearlyNearerThanAnyPlace() {
+        val network = NetworkFile.read(Buffer().write(File(content, "network.bin").readBytes()))
+        val (stop, other) = Marks(network, null).others
+        val place = stories.first()
+        assertEquals(Hit.Stop(stop), hit(emptyList(), listOf(other to 15f, stop to 12f)))
+        assertEquals(Hit.None, hit(emptyList(), listOf(stop to 21f)))
+        assertEquals(Hit.One(place), hit(listOf(place to 9f), listOf(stop to 4f)))
+        assertEquals(Hit.Stop(stop), hit(listOf(place to 10f), listOf(stop to 4f)))
+        assertEquals(Hit.One(place), hit(listOf(place to 3f), listOf(stop to 3f)))
+    }
+
     @Test fun noStopIsDrawnTwice() {
         val network = NetworkFile.read(Buffer().write(File(content, "network.bin").readBytes()))
         assertEquals(network.stations.size, Marks(network, null).others.size)
