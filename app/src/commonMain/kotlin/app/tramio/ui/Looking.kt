@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -65,13 +66,19 @@ fun Welcome(model: AppModel, layers: Layers, room: Room, onFit: (Dp) -> Unit) {
     val t = Tramio.text
     val density = LocalDensity.current
     val lines = { layers.page = Page.Lines() }
+    val places = inSight(model, layers)
     Rise(layers.base, room, {
-        Bar(room, t.noLocation, t.whyLocation, { layers.raise() }) {
+        Bar(room, if (places != null) howMany(places) else t.noLocation, if (places != null) names(places) else t.whyLocation, { layers.raise() }) {
             Tramio.look.RoundButton(Tramio.icons.search, t.chooseLine, false, lines)
             Tramio.look.ShortButton(t.allow, Purpose.ALLOW, null) { model.phone.askForLocation() }
         }
     }) {
-        item(key = "welcome") {
+        if (places != null) {
+            item(key = "sight") {
+                InSight(model, layers, places, t.allowLocation, lines, Modifier.onSizeChanged { onFit(with(density) { it.height.toDp() } + room.bottom) })
+            }
+            more(model, layers, places)
+        } else item(key = "welcome") {
             Column(Modifier.onSizeChanged { onFit(with(density) { it.height.toDp() } + room.bottom) }.fillMaxWidth().padding(start = Edge + 2.dp, end = Edge + 2.dp, top = 30.dp, bottom = 14.dp)) {
                 Text(t.welcomeTitle, Tramio.type.large)
                 Text(t.welcomeBody, Tramio.type.body, Tramio.colors.soft, Modifier.padding(top = 12.dp))
@@ -83,13 +90,59 @@ fun Welcome(model: AppModel, layers: Layers, room: Room, onFit: (Dp) -> Unit) {
     }
 }
 
+/** So many of the places on the map belong to the card, which leaves half of the map in sight. The others come when it is pulled up. */
+internal const val FIRST = 4
+
+/** What to show of the places on the map: the best ones first, and last those that were heard. Null while the sheet is about the rider. */
+@Composable
+private fun inSight(model: AppModel, layers: Layers): List<Story>? {
+    val all = layers.free
+    // What is heard from this list keeps its place in it, or nobody would find the row they came from.
+    return remember(all, model.taste.topics) { all?.sortedWith(compareBy({ it.id in model.heard }, { !model.taste.wants(it) }, { -it.priority }, { it.id })) }
+}
+
+@Composable
+private fun howMany(places: List<Story>) = Tramio.text.let { t -> if (places.isEmpty()) t.emptyMap else t.onMap(places.size) }
+
+@Composable
+private fun names(places: List<Story>) = Tramio.language.let { l -> if (places.isEmpty()) Tramio.text.emptyMapHint else places.take(2).joinToString("  ·  ") { it.name[l] } }
+
+/** The places on the map. [allow] is what the button says that lets the app know where it is, if it does not. */
+@Composable
+private fun InSight(model: AppModel, layers: Layers, places: List<Story>, allow: String?, onLines: () -> Unit, modifier: Modifier = Modifier) = Column(modifier.fillMaxWidth().padding(top = 20.dp, bottom = if (allow != null || places.isEmpty()) 14.dp else 0.dp)) {
+    val t = Tramio.text
+    Unfinished(model)
+    if (places.isNotEmpty()) Row(Modifier.padding(start = Edge + 2.dp, end = Edge - 6.dp, bottom = 6.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+        Text(howMany(places), Tramio.type.heading, modifier = Modifier.weight(1f), lines = 2)
+        Tramio.look.RoundButton(Tramio.icons.search, t.chooseLine, false, onLines)
+    } else Column(Modifier.padding(start = Edge + 2.dp, end = Edge + 2.dp, top = 6.dp)) {
+        Text(t.emptyMap, Tramio.type.heading)
+        Text(t.emptyMapHint, Tramio.type.label, Tramio.colors.soft, Modifier.padding(top = 2.dp))
+    }
+    for (s in places.take(FIRST)) PlaceRow(model, layers, s)
+    if (allow != null) Tramio.look.MainButton(allow, Purpose.ALLOW, null, null, Modifier.fillMaxWidth().padding(start = Edge, end = Edge, top = 14.dp)) { model.phone.askForLocation() }
+    if (places.isEmpty()) Tramio.look.MainButton(t.chooseLine, Purpose.ASIDE, null, null, Modifier.fillMaxWidth().padding(start = Edge, end = Edge, top = if (allow != null) 10.dp else 20.dp), onLines)
+}
+
+/** The rest of them. Nobody reads a list of the whole city: that is what the map is for. */
+private fun LazyListScope.more(model: AppModel, layers: Layers, places: List<Story>) = items(places.take(20).drop(FIRST), key = { "sight ${it.id}" }) { PlaceRow(model, layers, it) }
+
+@Composable
+private fun PlaceRow(model: AppModel, layers: Layers, s: Story) = Tramio.text.let { t ->
+    StoryRow(s, listOfNotNull(s.topics.firstOrNull()?.let(t.topic), t.heardThis.takeIf { s.id in model.heard }).joinToString("  ·  "), Tramio.colors.soft) { layers.open(s, listed = true) }
+}
+
+/** The line that the rider seems to be on, or that of the vehicle that was tapped. */
+internal val AppModel.found: Offer? get() = eyed.let { e -> if (e != null) e.offer else offers.firstOrNull()?.takeIf { certainty != Certainty.LOOKING } }
+
 /** Which line it is. Pulled up: its route, or while there is none yet, places to read and hear about. */
 @Composable
 fun Looking(model: AppModel, layers: Layers, room: Room, onFit: (Dp) -> Unit) {
     val t = Tramio.text
     val density = LocalDensity.current
     val eyed = model.eyed
-    val best = if (eyed != null) eyed.offer else model.offers.firstOrNull()?.takeIf { model.certainty != Certainty.LOOKING }
+    val best = model.found
+    val places = inSight(model, layers)
     val which = best?.pattern?.let { it.line to it.headsign }
 
     // Low, the sheet does not rise when a line is found: the phone says so.
@@ -103,6 +156,8 @@ fun Looking(model: AppModel, layers: Layers, room: Room, onFit: (Dp) -> Unit) {
     val begin = { o: Offer -> if (steady()) model.begin(o) }
     val lines = { layers.page = Page.Lines() }
     val off = model.phone.access.value == LocationAccess.SWITCHED_OFF
+    val near = nearby(model)
+    val last = remember(model.heard, model.library) { model.heardLast().take(20) }
 
     Rise(layers.base, room, {
         val go = model.unfinished
@@ -116,20 +171,21 @@ fun Looking(model: AppModel, layers: Layers, room: Room, onFit: (Dp) -> Unit) {
             go != null -> Bar(room, t.goOnWith(go.line), if (off) t.switchedOff else waiting(model, off), { layers.raise() }, { Plate(go.line, go.service, Modifier.padding(start = 6.dp)) }) {
                 Tramio.look.SmallButton(Tramio.icons.play, t.goOnWith(go.line), go.service) { model.goOn() }
             }
-            else -> Bar(room, if (off) t.switchedOff else t.looking, waiting(model, off), { layers.raise() }) {
+            else -> Bar(room, if (places != null) howMany(places) else if (off) t.switchedOff else t.looking, if (places != null) names(places) else waiting(model, off), { layers.raise() }) {
                 Tramio.look.RoundButton(Tramio.icons.search, t.chooseLine, false, lines)
             }
         }
     }) {
         item(key = "card") {
             AnimatedContent(
-                eyed to best, Modifier.onSizeChanged { onFit(with(density) { it.height.toDp() } + room.bottom) },
+                Triple(eyed, best, places), Modifier.onSizeChanged { onFit(with(density) { it.height.toDp() } + room.bottom) },
                 // The sheet moves by itself: the content under it is as tall as it will be, at once.
                 transitionSpec = { fadeIn(tween(300)) togetherWith fadeOut(tween(160)) using SizeTransform(clip = false) { _, _ -> snap() } },
-                contentKey = { (eyed, offer) -> listOf(eyed?.vehicle?.id, offer?.pattern?.line, offer?.headsign) },
-            ) { (eyed, offer) ->
+                contentKey = { (eyed, offer, places) -> listOf(eyed?.vehicle?.id, offer?.pattern?.line, offer?.headsign, places != null) },
+            ) { (eyed, offer, places) ->
                 if (eyed != null) Passing(model, eyed, begin) { layers.blink() }
                 else if (offer != null) Found(model, offer, begin, lines)
+                else if (places != null) InSight(model, layers, places, t.switchOnLocation.takeIf { off }, lines)
                 else Nothing(model, off, { layers.eye(it) }, lines)
             }
         }
@@ -140,14 +196,13 @@ fun Looking(model: AppModel, layers: Layers, room: Room, onFit: (Dp) -> Unit) {
             route(legs(p, along, best.stories), p, along, p.timeAt(along), onStop = { stop, at -> layers.open(model.network.station(stop), at, listed = true) }) { layers.open(it, listed = true) }
         } else if (eyed != null) {
             items(eyed.vehicle.calls, key = { "call ${it.sequence}" }) { Text(it.stop, Tramio.type.body, modifier = Modifier.padding(horizontal = Edge + 2.dp, vertical = 7.dp)) }
-        } else {
+        } else if (places != null) more(model, layers, places)
+        else {
             val open = { s: Story -> layers.open(s, listed = true) }
-            val near = nearby(model)
             if (near.isNotEmpty()) {
                 item(key = "near") { Section(t.near) }
                 items(near, key = { "near ${it.first.id}" }) { (s, far) -> StoryRow(s, listOfNotNull(s.topics.firstOrNull()?.let(t.topic), t.metres(far)).joinToString("  ·  "), Tramio.colors.soft) { open(s) } }
             }
-            val last = model.heardLast().take(20)
             if (last.isNotEmpty()) {
                 item(key = "recently") { Section(t.recently) }
                 items(last, key = { "last ${it.id}" }) { s -> StoryRow(s, s.topics.firstOrNull()?.let(t.topic), Tramio.colors.soft) { open(s) } }
@@ -171,12 +226,18 @@ private fun steady(what: Any?): () -> Boolean {
 }
 
 /** True if there is something under the card to pull the sheet up for. */
-fun hasMore(model: AppModel) = model.eyed != null || model.offers.isNotEmpty() && model.certainty != Certainty.LOOKING || nearby(model).isNotEmpty() || model.heard.isNotEmpty()
+fun hasMore(model: AppModel) = model.eyed != null || model.found != null || model.heard.isNotEmpty() || model.here?.at.let { me -> me != null && model.library.stories.any { it.at.distanceTo(me) < NEARBY } }
 
-/** The closest places, with their distances. Farther than a walk there is nothing "nearby". */
+/** Farther than a walk there is nothing "nearby". */
+private const val NEARBY = 2000.0
+
+/** The closest places, with their distances. A few steps change nothing about them. */
+@Composable
 private fun nearby(model: AppModel): List<Pair<Story, Double>> {
-    val me = model.here?.at ?: return emptyList()
-    return model.library.stories.map { it to it.at.distanceTo(me) }.filter { it.second < 2000 }.sortedBy { it.second }.take(10)
+    val me = model.here?.at
+    var at by remember { mutableStateOf(me) }
+    if (me == null || at.let { it == null || it.distanceTo(me) > 40 }) at = me
+    return remember(at, model.library) { at?.let { model.library.near(it, NEARBY).take(10) }.orEmpty() }
 }
 
 @Composable

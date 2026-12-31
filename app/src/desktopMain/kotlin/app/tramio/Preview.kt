@@ -38,6 +38,7 @@ import app.tramio.core.network.Pattern
 import app.tramio.core.ride.Amount
 import app.tramio.core.ride.Taste
 import app.tramio.core.story.Language
+import app.tramio.core.story.Story
 import app.tramio.core.story.Topic
 import app.tramio.model.AppModel
 import app.tramio.model.Stage
@@ -179,6 +180,15 @@ private val shots = listOf(
     // The round button at the lower right of the map: everything there is to hear about.
     Shot("city", press = { tap(374f, 553f) }) { model.load(); drive(route("716", "Piastów"), 900.0, 90, live = true) },
     Shot("city-dark", dark = true, press = { tap(374f, 553f) }) { model.load(); drive(route("716", "Piastów"), 900.0, 90, live = true) },
+    // Nothing recognised, and somebody looks around: the sheet is about what the map shows.
+    Shot("free-city", press = { tap(374f, 565f) }) { model.load(); drive(route("716", "Piastów"), 40.0, 3, live = true) },
+    Shot("free", press = { tap(374f, 565f); drag(850f, 560f) }) { model.load(); drive(route("716", "Piastów"), 40.0, 3, live = true) },
+    Shot("free-tall", dark = true, language = Language.EN, press = { tap(374f, 565f); drag(850f, 560f); drag(560f, 160f); drag(700f, 500f) }) { model.load(); drive(route("716", "Piastów"), 40.0, 3, live = true) },
+    Shot("free-welcome", language = Language.EN, press = { tap(206f, 807f); drag(850f, 560f) }) { phone.access.value = LocationAccess.NOT_ALLOWED; model.load() },
+    Shot("free-welcome-low", language = Language.EN, press = { tap(206f, 807f) }) { phone.access.value = LocationAccess.NOT_ALLOWED; model.load() },
+    Shot("small-free", small = true, press = { tap(323f, 386f); drag(610f, 300f) }) { model.load(); drive(route("716", "Piastów"), 40.0, 3, live = false) },
+    Shot("small-free-low", small = true, press = { tap(323f, 386f) }) { model.load(); drive(route("716", "Piastów"), 40.0, 3, live = false) },
+    Shot("small-free-welcome", small = true, press = { tap(180f, 550f) }) { phone.access.value = LocationAccess.NOT_ALLOWED; model.load() },
     // A photo on the map leads to the card of the place.
     Shot("place", press = { tap(215f, 199f) }) { phone.access.value = LocationAccess.NOT_ALLOWED; model.load() },
     Shot("place-tall", press = { tap(215f, 199f); drag(640f, 160f) }) { phone.access.value = LocationAccess.NOT_ALLOWED; model.load() },
@@ -320,10 +330,13 @@ private class Still(private val phone: LaptopPhone, private val store: Store, pr
     private var last = View(Point(0.0, 150.0), 12.4)
 
     @Composable
-    override fun Draw(scene: Scene, aim: Aim, clear: Clear, pins: @Composable (zoom: Double, bearing: Double, place: @Composable (Point) -> Modifier) -> Unit) = BoxWithConstraints(Modifier.fillMaxSize()) {
+    override fun Draw(scene: Scene, aim: Aim, clear: Clear, onSight: ((List<Story>) -> Unit)?, pins: @Composable (zoom: Double, bearing: Double, place: @Composable (Point) -> Modifier) -> Unit) = BoxWithConstraints(Modifier.fillMaxSize()) {
         val view = when (aim) { is Aim.Look -> aim.view; is Aim.Near -> last.copy(at = aim.at, zoom = maxOf(last.zoom, 15.0)); is Aim.Seen, Aim.Rest -> last }
         SideEffect { last = view }
         val focus = clear.middle(maxHeight)
+        LaunchedEffect(onSight != null, view, focus, scene.places) {
+            onSight?.invoke(scene.places.filter { s -> onScreen(s.at, view, focus, maxWidth.value, maxHeight.value).let { (x, y) -> x > 0 && x < maxWidth.value && y > clear.top.value && y < (maxHeight - clear.low).value } })
+        }
         val dark = Tramio.colors.dark
         val paint = Paint.now(scene)
         var image by remember { mutableStateOf(kept) }

@@ -50,7 +50,6 @@ import androidx.compose.ui.zIndex
 import app.tramio.core.geo.Point
 import app.tramio.core.geo.turn
 import app.tramio.core.live.Zbiorkom
-import app.tramio.core.recognise.Certainty
 import app.tramio.core.ride.RideState
 import app.tramio.model.AppModel
 import app.tramio.model.Stage
@@ -104,8 +103,8 @@ private fun Everything(model: AppModel, layers: Layers) = BoxWithConstraints(Mod
     val ceiling = height - top - if (riding) banner + 16.dp else 56.dp
 
     val covered = with(density) { maxOf(minOf(base.rest, base.stop(Detent.FIT)), if (layers.isOpen) minOf(card.rest, card.stop(Detent.FIT)) else 0f).toDp() }
-    val clear = Clear(top + if (riding) banner + 16.dp else 16.dp, covered)
-    CityMap(model.phone, model.store, scene(model, layers), aim(model, layers, clear, maxWidth, height), clear, layers::touched, { layers.open(it) }, { station, at -> layers.open(station, at) }, layers::eye, layers::land)
+    val clear = Clear(top + if (riding) banner + 16.dp else 16.dp, covered, low)
+    CityMap(model.phone, model.store, scene(model, layers), aim(model, layers, clear, maxWidth, height), clear, if (layers.watches) layers::sees else null, layers::touched, { layers.open(it) }, { station, at -> layers.open(station, at) }, layers::eye, layers::land)
 
     // Follows the sheets up to their cards. In front of a full one there is no map left to press buttons for.
     val high = { maxOf(minOf(base.pixels, base.stop(Detent.FIT)), minOf(card.pixels, card.stop(Detent.FIT))) }
@@ -128,6 +127,7 @@ private fun Everything(model: AppModel, layers: Layers) = BoxWithConstraints(Mod
     val back = layers.canGoBack
     BackHandler(back) { layers.back() }
 
+    val free = layers.free
     // In a ride the row of the ride stays in front of the card of a place or a stop: it is what tells and pauses.
     Box(Modifier.matchParentSize()) {
         if (stage != Stage.LOADING) Sheet(
@@ -135,12 +135,11 @@ private fun Everything(model: AppModel, layers: Layers) = BoxWithConstraints(Mod
             mini = low.takeIf { stage != Stage.ENDED },
             // With the largest text on a small phone even the card fills the screen, and scrolls.
             fit = minOf(fit, ceiling - 60.dp),
-            tall = ceiling.takeIf { fit > ceiling - 60.dp || riding || stage == Stage.LOOKING && hasMore(model) || stage == Stage.ENDED && model.ride?.told?.isNotEmpty() == true },
+            tall = ceiling.takeIf { fit > ceiling - 60.dp || riding || (if (free != null) free.size > FIRST else stage == Stage.LOOKING && hasMore(model)) || stage == Stage.ENDED && model.ride?.told?.isNotEmpty() == true },
             height, Modifier.align(Alignment.BottomCenter).widthIn(max = WIDE).zIndex(if (riding) 1f else 0f),
             title = when (stage) {
                 Stage.RIDING, Stage.ENDED -> model.ride?.let { it.speaking?.story?.name?.get(model.language) ?: routeTitle(it.pattern, model.vehicle?.number) }
-                Stage.LOOKING -> (if (model.eyed != null) model.eyed?.offer else model.offers.firstOrNull()?.takeIf { model.certainty != Certainty.LOOKING })?.let { routeTitle(it.pattern, null) }
-                else -> null
+                else -> model.found?.let { routeTitle(it.pattern, null) } ?: free?.let { Tramio.text.onMap(it.size) }
             },
             onGone = if (stage == Stage.ENDED) model::again else null,
             edge = riding && layers.isOpen,

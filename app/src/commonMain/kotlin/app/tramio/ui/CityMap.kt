@@ -147,8 +147,8 @@ sealed interface Aim {
     data object Rest : Aim
 }
 
-/** So much of the map is covered at the top and at the bottom. What it is about belongs in between. */
-data class Clear(val top: Dp, val bottom: Dp) {
+/** So much of the map is covered at the top and at the bottom. What it is about belongs in between. [low]: covered even when the sheet is put down. */
+data class Clear(val top: Dp, val bottom: Dp, val low: Dp = bottom) {
     /** The middle of what is left, from 0 at the top of the map to 1 at the bottom. */
     fun middle(height: Dp) = ((top + (height - bottom)) / 2 / height).coerceIn(0.15f, 0.85f)
 }
@@ -190,9 +190,9 @@ class Scene(
     internal val candidates get() = if (off.isEmpty()) places else places.filter { it.id !in off || it.id in ours }
 }
 
-/** Previews draw a still picture of the map in place of the live one. [pins] puts everything that lies over it where the still says. */
+/** Previews draw a still picture of the map in place of the live one. [pins] puts everything that lies over it where the still says. For [onSight] see [CityMap]. */
 fun interface MapStandIn {
-    @Composable fun Draw(scene: Scene, aim: Aim, clear: Clear, pins: @Composable (zoom: Double, bearing: Double, place: @Composable (Point) -> Modifier) -> Unit)
+    @Composable fun Draw(scene: Scene, aim: Aim, clear: Clear, onSight: ((List<Story>) -> Unit)?, pins: @Composable (zoom: Double, bearing: Double, place: @Composable (Point) -> Modifier) -> Unit)
 
     /** Its time is that of the pictures drawn. */
     suspend fun beat(): Long { delay(BEAT); return withFrameMillis { it } }
@@ -209,16 +209,16 @@ private class Fingers {
     var gliding by mutableStateOf(false)
 }
 
-/** [onLand]: a tap on nothing in particular. */
+/** [onLand]: a tap on nothing in particular. [onSight]: the map has come to rest and shows these places. Null: nobody wants to know. */
 @Composable
-fun CityMap(phone: Phone, store: Store, scene: Scene, aim: Aim, clear: Clear, onTouched: () -> Unit, onPlace: (Story) -> Unit, onStop: (Station, Point) -> Unit, onVehicle: (Vehicle) -> Unit, onLand: () -> Unit, modifier: Modifier = Modifier) {
+fun CityMap(phone: Phone, store: Store, scene: Scene, aim: Aim, clear: Clear, onSight: ((List<Story>) -> Unit)?, onTouched: () -> Unit, onPlace: (Story) -> Unit, onStop: (Station, Point) -> Unit, onVehicle: (Vehicle) -> Unit, onLand: () -> Unit, modifier: Modifier = Modifier) {
     val candidates = remember(scene.places, scene.ours, scene.off) { scene.candidates }
     val spread = remember(candidates) { Scales.spread(candidates, candidates.count { it.id in scene.ours }) }
     fun pictured(scale: Int, seen: (Point) -> Boolean = { true }) = candidates.filterIndexed { i, s -> spread.shows(i, scale) && (!scene.few || s.id in scene.ours) && seen(s.at) }
 
     LocalMapStandIn.current?.let { still ->
         Box(modifier.fillMaxSize()) {
-            still.Draw(scene, aim, clear) { zoom, bearing, place ->
+            still.Draw(scene, aim, clear, onSight) { zoom, bearing, place ->
                 Vehicles(scene, zoom >= VEHICLES, { 0 }, onVehicle, still::beat, place)
                 Photos(scene, pictured(Scales.at(zoom)), { 0 }, onPlace, place)
                 Rider(scene, { bearing }, still::beat, place)
@@ -272,6 +272,7 @@ fun CityMap(phone: Phone, store: Store, scene: Scene, aim: Aim, clear: Clear, on
                     is Hit.Stop -> halted(hit.mark.station, hit.mark.at)
                     // Too close together to tell which one was meant: come nearer, and they part.
                     Hit.Crowd -> {
+                        fingers.gestures++
                         touched()
                         scope.launch { map.animateCameraAround(CameraAnchor.Screen(finger), zoom = (map.cameraPosition.zoom + 3).coerceAtMost(17.0), animation = CameraAnimation.Ease { duration = 450.milliseconds }) }
                     }
@@ -284,6 +285,7 @@ fun CityMap(phone: Phone, store: Store, scene: Scene, aim: Aim, clear: Clear, on
             ChosenStop(scene, paint)
         }
         Camera(map, aim, clear, focus, fingers)
+        Sight(map, scene.places, clear, fingers, onSight)
 
         val scale by produceState(Scales.at(map.cameraPosition.zoom), map) { snapshotFlow { map.cameraPosition.zoom }.collect { value = Scales.at(it, value) } }
         val shown by remember(map, candidates, scene.ours, scene.few) {
@@ -328,8 +330,13 @@ fun CityMap(phone: Phone, store: Store, scene: Scene, aim: Aim, clear: Clear, on
 private fun Camera(map: MapState, aim: Aim, clear: Clear, focus: Float, fingers: Fingers) {
     val now by rememberUpdatedState(aim)
     val free by rememberUpdatedState(clear)
+    // Where fingers had left the map before it flew to something from a list, and how often they had moved it by then.
+    var left by remember(map) { mutableStateOf<Pair<CameraPosition, Int>?>(null) }
+    var rested by remember(map) { mutableStateOf(false) }
     // What is looked at may change all the time without this starting anew.
     LaunchedEffect(map, if (aim is Aim.Look) Aim.Look::class else aim) {
+        if (aim is Aim.Near && rested) left = map.cameraPosition to fingers.gestures
+        rested = aim == Aim.Rest
         when (aim) {
             is Aim.Look -> {
                 fun view() = (now as? Aim.Look ?: aim).view
@@ -349,9 +356,14 @@ private fun Camera(map: MapState, aim: Aim, clear: Clear, focus: Float, fingers:
                 // The card that covers the place has yet to say how tall it is.
                 snapshotFlow { free.takeIf { !fingers.down } }.collectLatest { if (it != null) map.uncover(aim.at, it) }
             }
-            // Turned, and then zoomed out by hand: a map of the whole city has north at the top.
-            Aim.Rest -> snapshotFlow { map.cameraMotion.inProgress }.collect { moving ->
-                if (!moving && map.cameraPosition.zoom < 12 && abs(turn(map.cameraPosition.bearing, 0.0)) > 0.5) map.move(CameraUpdate(bearing = 0.0), CameraAnimation.Ease { duration = 300.milliseconds })
+            Aim.Rest -> {
+                // Whoever has seen enough of that goes on where the list was.
+                left?.takeIf { (_, gestures) -> gestures == fingers.gestures }?.let { (at) -> map.move(CameraUpdate(at.center, at.zoom, at.bearing, at.pitch, at.focus), FLIGHT) }
+                left = null
+                // Turned, and then zoomed out by hand: a map of the whole city has north at the top.
+                snapshotFlow { map.cameraMotion.inProgress }.collect { moving ->
+                    if (!moving && map.cameraPosition.zoom < 12 && abs(turn(map.cameraPosition.bearing, 0.0)) > 0.5) map.move(CameraUpdate(bearing = 0.0), CameraAnimation.Ease { duration = 300.milliseconds })
+                }
             }
         }
     }
@@ -359,6 +371,22 @@ private fun Camera(map: MapState, aim: Aim, clear: Clear, focus: Float, fingers:
     // the map is in the rider's hands it stays put, or it would slide away under the finger.
     val led = aim is Aim.Look || aim is Aim.Near
     LaunchedEffect(map, focus, led) { if (led) map.send(fingers, CameraAnimation.Ease { duration = 350.milliseconds }) { CameraUpdate(focus = TransformOrigin(0.5f, focus)) } }
+}
+
+/** Tells which places can be seen, each time the map has come to rest and no finger holds it. */
+@Composable
+private fun Sight(map: MapState, places: List<Story>, clear: Clear, fingers: Fingers, onSight: ((List<Story>) -> Unit)?) {
+    val tell by rememberUpdatedState(onSight)
+    LaunchedEffect(map, places, clear.top, clear.low, onSight != null) {
+        if (onSight != null) snapshotFlow { fingers.down || map.cameraMotion.inProgress || map.viewport == null }.collectLatest { busy ->
+            if (busy) return@collectLatest
+            // Between two pulls of a finger, and before a flight, it only seems to rest.
+            delay(250)
+            val port = map.viewport ?: return@collectLatest
+            val (width, height) = port.size.width to port.size.height - clear.low
+            tell?.invoke(places.filter { s -> port.screenLocationFromPosition(s.at.toPosition())?.let { it.x > 0.dp && it.x < width && it.y > clear.top && it.y < height } == true })
+        }
+    }
 }
 
 private val FLIGHT = CameraAnimation.Fly { speed = 2.4 }

@@ -17,8 +17,12 @@ import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.unit.Density
+import app.tramio.core.Fix
+import app.tramio.core.recognise.Certainty
+import app.tramio.core.story.Story
 import app.tramio.model.AppModel
 import app.tramio.model.Stage
+import app.tramio.platform.LocationAccess
 import app.tramio.ui.About
 import app.tramio.ui.AppleLook
 import app.tramio.ui.Detent
@@ -48,10 +52,12 @@ class SheetTest {
     private class Hand(val phone: LaptopPhone, val model: AppModel, look: Look, scope: CoroutineScope, private val frame: Int = 16) {
         var ms = 0L
         lateinit var layers: Layers
+        /** What the map would tell about the places it shows, as long as somebody wants to know. */
+        var sight: ((List<Story>) -> Unit)? = null
         val scene = ImageComposeScene(412, 915, Density(1f), scope.coroutineContext) {
             val inside = rememberCoroutineScope()
             val made = remember { Layers(model, inside, look.spring()).also { layers = it } }
-            CompositionLocalProvider(LocalMapStandIn provides MapStandIn { _, _, _, _ -> Box(Modifier.fillMaxSize().background(Color.Magenta)) }) { Screen(model, made, look, false) }
+            CompositionLocalProvider(LocalMapStandIn provides MapStandIn { _, _, _, onSight, _ -> sight = onSight; Box(Modifier.fillMaxSize().background(Color.Magenta)) }) { Screen(model, made, look, false) }
         }
         val base get() = layers.base.standing
         val card get() = layers.card.standing
@@ -349,6 +355,85 @@ class SheetTest {
             assertNull(layers.place)
             scene.close()
         }
+    }
+
+    /** A model with the whole city, and nobody on their way yet. */
+    private fun looking(access: LocationAccess = LocationAccess.ALLOWED, test: suspend Hand.() -> Unit) = runBlocking(MainUIDispatcher) {
+        val phone = LaptopPhone(File(System.getProperty("content"))).apply { clock = 1_798_540_200_000; this.access.value = access }
+        val model = AppModel(phone, this)
+        model.load()
+        val hand = Hand(phone, model, material, this)
+        hand.rest(2000)
+        hand.test()
+        hand.scene.close()
+    }
+
+    @Test fun whoeverLooksAroundOnTheMapSeesInTheSheetWhatItShows() = looking {
+        val all = model.library.stories
+        assertNull(sight, "with the rider nobody wants to know")
+        assertNull(layers.free)
+        then { layers.touched() }
+        assertNull(layers.free, "not before the map has come to rest")
+        then { sight!!(all.take(12)) }
+        assertEquals(12, layers.free?.size)
+        then { layers.touched(); sight!!(all.takeLast(3)) }
+        assertEquals(3, layers.free?.size)
+        then { sight!!(emptyList()) }
+        assertEquals(0, layers.free?.size)
+        then { layers.raise() }
+        then { layers.city() }
+        then { sight!!(all) }
+        assertEquals(all.size, layers.free?.size)
+        // A place out of the list and back: the same list at the same row, whatever the map has shown meanwhile.
+        then { layers.raise() }
+        pull(700f, 250f); rest(1300)
+        assertEquals(Detent.TALL, base)
+        layers.base.list!!.scrollToItem(6, 10)
+        rest(300)
+        val row = row()
+        then { layers.open(all.first(), listed = true) }
+        assertNull(sight, "a card open over the map leaves the list alone")
+        then { layers.back() }
+        assertEquals(Detent.TALL to Wish.City, base to layers.wish)
+        assertEquals(row to all.size, row() to layers.free?.size)
+        // With the rider again everything is as before.
+        then { layers.home() }
+        assertNull(layers.free)
+        assertNull(sight)
+    }
+
+    @Test fun theRidersOwnLineComesBeforeThePlacesOnTheMap() = looking {
+        then { layers.touched() }
+        then { sight!!(model.library.stories.take(12)) }
+        assertNotNull(layers.free)
+        model.onScreen(true)
+        val p = model.network.line("523").maxBy { p -> p.starts.values.maxOf { it.size } }
+        for (i in 0 until 120) {
+            val along = p.alongAt(p.timeAt(900.0) + i)
+            model.onFix(Fix(p.path.at(along), phone.clock, 6.0, 8.0, p.path.headingAt(along)))
+            second()
+            if (model.offers.isNotEmpty() && model.certainty != Certainty.LOOKING) break
+        }
+        rest(1300)
+        assertTrue(model.certainty != Certainty.LOOKING)
+        assertNull(layers.free)
+        assertTrue(layers.away, "and the map stays where it is")
+        then { layers.home() }
+        assertNull(layers.free)
+    }
+
+    @Test fun beforeTheFirstRideTheCityCanBeLookedAtToo() = looking(LocationAccess.NOT_ALLOWED) {
+        assertEquals(Stage.WELCOME, model.stage)
+        then { layers.city() }
+        then { sight!!(model.library.stories) }
+        assertEquals(Detent.MINI to model.library.stories.size, base to layers.free?.size)
+        pull(860f, 560f); rest(1300)
+        pull(700f, 250f); rest(1300)
+        assertEquals(Detent.TALL, base)
+        then { layers.back() }
+        then { layers.back() }
+        assertNull(layers.free)
+        assertEquals(Detent.FIT to Wish.Rider, base to layers.wish)
     }
 
     @Test fun theSheetFollowsTheFingerWhateverHappensInIt() {

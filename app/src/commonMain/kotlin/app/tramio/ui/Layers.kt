@@ -65,10 +65,21 @@ class Layers(private val model: AppModel, private val scope: CoroutineScope, spr
     var wish by mutableStateOf<Wish>(Wish.Rider); private set
     /** True once the map is not with the rider any more: moved by a finger, or showing the whole city. */
     var away by mutableStateOf(false); private set
+    /** The places that the map showed when fingers last left it. Null as long as it is with the rider. */
+    private var sight by mutableStateOf<List<Story>?>(null)
     /** Counts how often somebody wanted to see the route in the sheet of the ride. */
     var route by mutableIntStateOf(0); private set
     /** What the map showed before the card, and whether the sheet was out of the way then. */
     private var before: Pair<Wish, Boolean> = Wish.Rider to false
+
+    /** True while somebody looks around on the map, without a ride. A card that shows a place on it leaves the list as it was. */
+    val watches get() = (wish == Wish.Fingers || wish == Wish.City) && (model.stage == Stage.LOOKING || model.stage == Stage.WELCOME)
+
+    /** The map has come to rest and shows these. */
+    fun sees(places: List<Story>) { if (watches) sight = places }
+
+    /** What the sheet is about while somebody looks around: the places on the map. The rider's own line and a vehicle that was tapped come before that. */
+    val free get() = sight.takeIf { away && (model.stage == Stage.LOOKING || model.stage == Stage.WELCOME) && model.eyed == null && model.found == null }
 
     /** A finger moves the map. It gets all the room there is, and nobody else moves it any more. */
     fun touched() = leaveRider(Wish.Fingers)
@@ -90,6 +101,7 @@ class Layers(private val model: AppModel, private val scope: CoroutineScope, spr
         model.eye(null)
         wish = Wish.Rider
         away = false
+        sight = null
         if (isOpen) before = Wish.Rider to false else scope.launchNow { base.rise() }
     }
 
@@ -211,6 +223,7 @@ class Layers(private val model: AppModel, private val scope: CoroutineScope, spr
         page = null
         wish = Wish.Rider
         away = false
+        sight = null
         scope.launchNow { if (base.detent == Detent.TALL) base.to(Detent.FIT) else base.rise() }
     }
 
