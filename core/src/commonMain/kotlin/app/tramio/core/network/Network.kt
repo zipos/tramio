@@ -24,6 +24,14 @@ enum class Service(val mode: Mode) {
 /** A platform or a post, not a pair of them: the two sides of a street are two stops. */
 class Stop(val id: String, val name: String, val at: Point)
 
+/** A stop as people know it: all posts of one name that stand together, on both sides of the street and round the corner. */
+class Station(val name: String, val stops: List<Stop>) {
+    /** The middle of its posts. */
+    val at = Point(stops.sumOf { it.at.x } / stops.size, stops.sumOf { it.at.y } / stops.size)
+
+    override fun toString() = "$name (${stops.size})"
+}
+
 /**
  * One way a line runs: a fixed list of stops along a fixed path. A line has at least two, and more
  * for short runs and detours.
@@ -120,6 +128,9 @@ class Network(
     /** Which services run on a day, by days since 1970-01-01. */
     val days: Map<Int, IntArray>,
 ) {
+    /** The stops as people know them. The same name far away, in another village, is another one. */
+    val stations: List<Station> = stops.groupBy { it.name }.values.flatMap(::together)
+    private val stationOf = HashMap<Stop, Station>().also { of -> for (s in stations) for (stop in s.stops) of[stop] = s }
     private val byLine = patterns.groupBy { it.line }
     private val cells = HashMap<Long, MutableList<Int>>()
 
@@ -138,6 +149,25 @@ class Network(
 
     fun line(name: String): List<Pattern> = byLine[name].orEmpty()
 
+    fun station(stop: Stop): Station = stationOf.getValue(stop)
+
+    private fun together(same: List<Stop>): List<Station> {
+        val left = same.toMutableList()
+        return buildList {
+            while (left.isNotEmpty()) {
+                val posts = mutableListOf(left.removeAt(0))
+                var i = 0
+                while (i < posts.size) {
+                    val near = left.filter { it.at.distanceTo(posts[i].at) < TOGETHER }
+                    posts += near
+                    left -= near.toSet()
+                    i++
+                }
+                add(Station(posts.first().name, posts))
+            }
+        }
+    }
+
     /** Patterns that may run within about a street's width of [at]. A coarse filter: check distances after. */
     fun near(at: Point): List<Pattern> {
         val out = LinkedHashSet<Int>()
@@ -153,5 +183,7 @@ class Network(
 
     private companion object {
         const val CELL = 250.0
+        /** Metres from one post to the next that can still be the same stop, across the largest squares. */
+        const val TOGETHER = 400.0
     }
 }

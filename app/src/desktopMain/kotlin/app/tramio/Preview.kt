@@ -55,6 +55,8 @@ import app.tramio.ui.Paint
 import app.tramio.ui.PlaceLayers
 import app.tramio.ui.Root
 import app.tramio.ui.RouteLayers
+import app.tramio.ui.StopLayers
+import app.tramio.ui.behind
 import app.tramio.ui.Scene
 import app.tramio.ui.Tramio
 import app.tramio.ui.View
@@ -203,6 +205,10 @@ private val shots = listOf(
     Shot("small-found", small = true) { model.load(); drive(route("13", "Kawęczyńska"), 900.0, 90, live = true) },
     Shot("small-riding", small = true) { ride("180", "Wilanów", 700) },
     Shot("huge-riding", small = true, font = 2.6f, press = { drag(500f, 200f); drag(500f, 200f) }) { ride("180", "Wilanów", 700) },
+    // Stops of the route with their names, and the others around them.
+    Shot("stops") { model.load(); drive(route("520", ""), 9000.0, 60, live = false) },
+    Shot("stops-dark", dark = true) { model.load(); drive(route("4", ""), 9000.0, 60, live = false) },
+    Shot("riding-centre") { ride("4", "", 900, quiet = true) },
     Shot("riding-long-name", press = { drag(720f, 160f) }) { ride("197", "Gwiaździsta", 130) },
     Shot("riding-video", press = { drag(720f, 160f) }) { ride("175", "Lotnisko", 0, story = "okecie") },
     Shot("ended-video", press = { drag(700f, 160f); repeat(3) { drag(800f, 100f) } }) { ride("175", "Lotnisko", 0, story = "okecie"); model.stopRide() },
@@ -313,13 +319,13 @@ private class Still(private val phone: LaptopPhone, private val store: Store, pr
         val paint = Paint.now(scene)
         var image by remember { mutableStateOf(kept) }
         val density = LocalDensity.current
-        val key = listOf(view, focus, scene.route?.id, scene.ours, scene.heard, scene.off, dark)
+        val key = listOf(view, focus, scene.route?.id, scene.route?.behind(scene.along), scene.ours, scene.heard, scene.off, dark)
         LaunchedEffect(key) {
             drawing = true
             delay(120)
             // The map engine gives up now and then when several of these run side by side.
             for (attempt in 1..4) {
-                val shooter = maps.createSnapshotter(BaseStyle.Json(mapStyle(store, dark))) { RouteLayers(scene, paint); PlaceLayers(scene, paint) {} }
+                val shooter = maps.createSnapshotter(BaseStyle.Json(mapStyle(store, dark))) { StopLayers(scene, paint); RouteLayers(scene, paint); PlaceLayers(scene, paint) {} }
                 val taken = try {
                     shooter.capture(DpSize(maxWidth, maxHeight)) {
                         this.density = density

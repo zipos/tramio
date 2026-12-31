@@ -89,7 +89,7 @@ internal fun step(legs: List<Leg>, p: Pattern, from: Double): Float {
  * The route as one line: the stops on it, and the stories where they belong. As in the bar above the map, what lies behind
  * is filled, what is ahead is pale, and an arrow moves towards the next stop. [clock] is how far a normal run would be, in seconds, or null as long as nobody knows where it is. */
 internal fun LazyListScope.route(legs: List<Leg>, p: Pattern, from: Double?, clock: Double?, light: State<Float>? = null, onStory: (Story) -> Unit) {
-    val behind = if (from == null) 0 else p.stopAlong.count { it <= from + 15 }
+    val behind = p.behind(from)
     if (behind > 0) item(key = "behind", contentType = "behind") {
         Here(p.service, if (from == null) 0f else step(legs, p, from), last = legs.isEmpty(), light) { Text(Tramio.text.stopsBehind(behind), Tramio.type.label, Tramio.colors.soft, Modifier.weight(1f)) }
     }

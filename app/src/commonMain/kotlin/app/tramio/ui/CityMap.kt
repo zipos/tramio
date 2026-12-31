@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
@@ -43,15 +44,19 @@ import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import app.tramio.core.geo.LatLon
 import app.tramio.core.geo.Point
 import app.tramio.core.geo.Spread
@@ -59,8 +64,10 @@ import app.tramio.core.geo.toLatLon
 import app.tramio.core.geo.toPoint
 import app.tramio.core.geo.turn
 import app.tramio.core.live.Vehicle
+import app.tramio.core.network.Network
 import app.tramio.core.network.Pattern
 import app.tramio.core.network.Service
+import app.tramio.core.network.Station
 import app.tramio.core.story.Story
 import app.tramio.model.SPOT
 import app.tramio.platform.Net
@@ -71,6 +78,7 @@ import kotlin.math.floor
 import kotlin.math.hypot
 import kotlin.math.log2
 import kotlin.math.pow
+import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeSource
 import kotlinx.coroutines.CancellationException
@@ -82,6 +90,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.transformWhile
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.serialization.json.JsonPrimitive
 import org.maplibre.compose.MaplibreComposable
 import org.maplibre.compose.camera.CameraAnchor
 import org.maplibre.compose.camera.CameraAnimation
@@ -90,17 +99,26 @@ import org.maplibre.compose.camera.CameraPosition
 import org.maplibre.compose.camera.CameraUpdate
 import org.maplibre.compose.camera.CubicBezier
 import org.maplibre.compose.camera.PitchLimit
+import org.maplibre.compose.expression.dsl.asString
+import org.maplibre.compose.expression.dsl.branch
+import org.maplibre.compose.expression.dsl.case
 import org.maplibre.compose.expression.dsl.const
+import org.maplibre.compose.expression.dsl.feature
 import org.maplibre.compose.expression.dsl.interpolate
 import org.maplibre.compose.expression.dsl.linear
+import org.maplibre.compose.expression.dsl.textOffset
+import org.maplibre.compose.expression.dsl.textVariableAnchorOffset
 import org.maplibre.compose.expression.dsl.zoom
 import org.maplibre.compose.expression.value.LineCap
 import org.maplibre.compose.expression.value.LineJoin
+import org.maplibre.compose.expression.value.SymbolAnchor
+import org.maplibre.compose.expression.value.TextJustify
 import org.maplibre.compose.interaction.ClickResult
 import org.maplibre.compose.interaction.MapInteractions
 import org.maplibre.compose.layer.Anchor
 import org.maplibre.compose.layer.CircleLayer
 import org.maplibre.compose.layer.LineLayer
+import org.maplibre.compose.layer.SymbolLayer
 import org.maplibre.compose.map.MapState
 import org.maplibre.compose.map.MaplibreMap
 import org.maplibre.compose.map.RenderOptions
@@ -135,6 +153,8 @@ data class Clear(val top: Dp, val bottom: Dp) {
 
 /** Everything drawn over the city. */
 class Scene(
+    /** Its stops. Null: none are shown. */
+    val network: Network? = null,
     val route: Pattern? = null,
     /** Metres of the route already behind. */
     val along: Double? = null,
@@ -159,6 +179,8 @@ class Scene(
     val me: Point? = null,
     val heading: Double? = null,
     val estimated: Boolean = false,
+    /** The map turns with the vehicle, so the route ahead always leads up. */
+    val turns: Boolean = false,
 ) {
     /** Those that may have a photo, in the same order. */
     internal val candidates get() = if (off.isEmpty()) places else places.filter { it.id !in off || it.id in ours }
@@ -229,6 +251,7 @@ fun CityMap(phone: Phone, store: Store, scene: Scene, aim: Aim, clear: Clear, on
             baseStyle = BaseStyle.Json(json),
             initialCameraPosition = ((aim as? Aim.Look)?.view ?: View(Point(0.0, 0.0), Limits.FAR)).let { CameraPosition(it.at.toPosition(), it.zoom, it.bearing, it.pitch, TransformOrigin(0.5f, focus)) },
         ) {
+            StopLayers(scene, paint)
             RouteLayers(scene, paint)
             PlaceLayers(scene, paint) { finger ->
                 val port = map.viewport
@@ -405,7 +428,7 @@ internal fun hit(near: List<Pair<Story, Float>>): Hit {
 internal fun ground(dark: Boolean) = if (dark) Color(0xFF17191E) else Color(0xFFF4F2EC)
 
 /** The colours of what the map engine draws. It does not live in the theme, so they are handed over. */
-internal class Paint(val line: Color, val ground: Color, val gone: Color, val fresh: Color, val heard: Color) {
+internal class Paint(val line: Color, val ground: Color, val gone: Color, val fresh: Color, val heard: Color, val ink: Color) {
     companion object {
         @Composable
         fun now(scene: Scene): Paint {
@@ -413,9 +436,40 @@ internal class Paint(val line: Color, val ground: Color, val gone: Color, val fr
             return Paint(
                 line = scene.route?.let { c.of(it.service).ink } ?: Color.Transparent,
                 ground = if (c.dark) Color(0xFF17191E) else Color.White,
-                gone = c.gone, fresh = c.accent, heard = c.faint,
+                gone = c.gone, fresh = c.accent, heard = c.faint, ink = c.ink,
             )
         }
+    }
+}
+
+/** From this scale on the stops of a route are more than beads on a string, and from the next there is room for their names. */
+private const val HALTS = 12.5f
+private const val NAMES = 13.5f
+/** In the centre the stops are a finger's width apart by now, with a dozen of them in sight. */
+private const val STOPS = 14f
+
+/** A stop on the map. */
+internal data class Mark(val station: Station, val at: Point)
+
+/** All stops, each of them once. Those of the route lie on its line, all others in the middle of their posts. */
+internal class Marks(network: Network?, route: Pattern?) {
+    val ours: List<Mark> = if (network == null || route == null) emptyList() else route.stops.mapIndexed { i, s -> Mark(network.station(s), route.stopAt(i)) }
+    val others: List<Mark> = ours.map { it.station }.toSet().let { on -> network?.stations.orEmpty().filter { it !in on } }.map { Mark(it, it.at) }
+}
+
+/** How many stops of a route are behind whoever has got so far. A few metres before it, one is reached. */
+internal fun Pattern.behind(along: Double?): Int = if (along == null) 0 else stopAlong.count { it <= along + 15 }
+
+private fun Pattern.stopAt(i: Int) = path.at(stopAlong[i])
+
+/** Every stop that is not on the route. */
+@Composable
+@MaplibreComposable
+internal fun StopLayers(scene: Scene, paint: Paint) {
+    val others = remember(scene.network, scene.route) { Marks(scene.network, scene.route).others }
+    Anchor.Below("labels-start") {
+        val source = rememberGeoJsonSource(remember(others) { GeoJsonData.JsonString(geoJson(others.map { it.at })) })
+        CircleLayer("stops", source) { minZoom = STOPS; color = const(paint.ground); radius = const(2.6.dp); strokeColor = const(paint.heard); strokeWidth = const(1.6.dp) }
     }
 }
 
@@ -426,12 +480,46 @@ internal fun RouteLayers(scene: Scene, paint: Paint) {
     Anchor.Below("labels-start") {
         val whole = rememberGeoJsonSource(remember(route) { GeoJsonData.JsonString(geoJson(route, 0.0, route.length)) })
         val done = rememberGeoJsonSource(remember(route, scene.along?.let { (it / 5).toInt() }) { GeoJsonData.JsonString(geoJson(route, 0.0, scene.along ?: 0.0)) })
-        val stops = rememberGeoJsonSource(remember(route) { GeoJsonData.JsonString(geoJson(route.stops.map { it.at })) })
         LineLayer("route-casing", whole) { color = const(paint.ground); width = const(11.dp); cap = const(LineCap.Round); join = const(LineJoin.Round) }
         LineLayer("route", whole) { color = const(paint.line); width = const(6.5.dp); cap = const(LineCap.Round); join = const(LineJoin.Round) }
         LineLayer("route-done", done) { color = const(paint.gone); width = const(6.5.dp); cap = const(LineCap.Round); join = const(LineJoin.Round) }
-        CircleLayer("route-stops", stops) { minZoom = 12.5f; color = const(paint.ground); radius = const(2.3.dp) }
     }
+    // These change once per stop, not with every metre.
+    val behind = route.behind(scene.along)
+    val passed = rememberGeoJsonSource(remember(route, behind) { GeoJsonData.JsonString(geoJson(List(behind) { route.stopAt(it) })) })
+    val ahead = rememberGeoJsonSource(remember(route, behind, scene.along != null, scene.turns) { GeoJsonData.JsonString(ahead(route, behind, scene.along != null, scene.turns)) })
+    Anchor.Below("labels-start") {
+        CircleLayer("route-stops", passed) { minZoom = HALTS; color = const(paint.ground); radius = const(2.3.dp) }
+        CircleLayer("route-stops-ahead", ahead) {
+            minZoom = HALTS
+            color = const(paint.ground)
+            radius = case(branch(feature.has("large"), const(5.dp)), fallback = const(3.4.dp))
+            strokeColor = const(paint.line)
+            strokeWidth = case(branch(feature.has("large"), const(3.dp)), fallback = const(2.2.dp))
+        }
+    }
+    // Over all labels of the map, which make room for them: where to get off matters more than what a side street is called.
+    // The largest letters would leave no room for the map itself.
+    val density = LocalDensity.current
+    CompositionLocalProvider(LocalDensity provides Density(density.density, minOf(density.fontScale, 1.4f))) { Anchor.Top {
+        SymbolLayer("route-stop-names", ahead) {
+            minZoom = NAMES
+            sortKey = case(branch(feature.has("large"), const(0f)), fallback = const(1f))
+            textField = feature["name"].asString().cast()
+            textFont = const(listOf("Inter-SemiBold"))
+            textSize = const(12.sp)
+            textColor = const(paint.ink)
+            textHaloColor = const(paint.ground)
+            textHaloWidth = const(1.6.dp)
+            // On whichever side of the line there is room, but never on the line itself.
+            textVariableAnchorOffset = case(
+                branch(feature.has("across"), textVariableAnchorOffset(SymbolAnchor.Bottom to textOffset(0.em, (-0.8).em), SymbolAnchor.Top to textOffset(0.em, 0.8.em))),
+                fallback = textVariableAnchorOffset(SymbolAnchor.Left to textOffset(0.9.em, 0.em), SymbolAnchor.Right to textOffset((-0.9).em, 0.em)),
+            )
+            textJustify = const(TextJustify.Auto)
+            textMaxWidth = const(9.em)
+        }
+    } }
 }
 
 /** A dot for every place there is, from any height. Those that have room get their photo on top of it, see [Photos]. */
@@ -517,9 +605,22 @@ internal suspend fun mapStyle(store: Store, dark: Boolean): String {
 internal fun Point.toPosition() = toLatLon().let { Position(it.lon, it.lat) }
 private fun Position.toPoint() = LatLon(latitude, longitude).toPoint()
 
-private fun Point.json() = toLatLon().let { "[${it.lon},${it.lat}]" }
+private fun Point.json() = toLatLon().let { "[${short(it.lon)},${short(it.lat)}]" }
+
+/** Ten centimetres are close enough. Whole numbers are quicker to write than fractions, and there are thousands of them. No degree is negative here. */
+private fun short(degrees: Double) = (degrees * 1e6).roundToInt().let { "${it / 1_000_000}.${(it % 1_000_000).toString().padStart(6, '0')}" }
 
 internal fun geoJson(places: List<Point>): String = places.joinToString(",", """{"type":"Feature","properties":{},"geometry":{"type":"MultiPoint","coordinates":[""", "]}}") { it.json() }
+
+/**
+ * The stops ahead of a route, with their names. The last one is large, and so is the first if it is the [next]. A route that
+ * crosses the screen from side to side says so, unless the map [turns] with it.
+ */
+internal fun ahead(p: Pattern, behind: Int, next: Boolean, turns: Boolean): String = (behind until p.stops.size).joinToString(",", """{"type":"FeatureCollection","features":[""", "]}") { i ->
+    val large = if (i == p.stops.lastIndex || next && i == behind) ""","large":true""" else ""
+    val across = if (!turns && abs(turn(p.path.headingAt(p.stopAlong[i], 120.0), 90.0)).let { minOf(it, 180 - it) } < 45) ""","across":true""" else ""
+    """{"type":"Feature","properties":{"name":${JsonPrimitive(p.stops[i].name)}$large$across},"geometry":{"type":"Point","coordinates":${p.stopAt(i).json()}}}"""
+}
 
 internal fun geoJson(p: Pattern, from: Double, to: Double): String {
     val points = buildList {
