@@ -125,7 +125,7 @@ fun Looking(model: AppModel, layers: Layers, room: Room, onFit: (Dp) -> Unit) {
             AnimatedContent(
                 eyed to best, Modifier.onSizeChanged { onFit(with(density) { it.height.toDp() } + room.bottom) },
                 // The sheet moves by itself: the content under it is as tall as it will be, at once.
-                transitionSpec = { fadeIn(tween(300)) togetherWith fadeOut(tween(160)) using SizeTransform(clip = false) { _, _ -> snap() } },
+                transitionSpec = { fadeIn(tween(220, 140)) togetherWith fadeOut(tween(140)) using SizeTransform(clip = false) { _, _ -> snap() } },
                 contentKey = { (eyed, offer) -> listOf(eyed?.vehicle?.id, offer?.pattern?.line, offer?.headsign) },
             ) { (eyed, offer) ->
                 if (eyed != null) Passing(model, eyed, begin) { layers.blink() }

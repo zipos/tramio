@@ -418,7 +418,8 @@ def ride(vehicle: Vehicle) -> None:
     mark = next(i for i, e in enumerate(events) if e["event"] == "ride")
     call = {"what": "the call", "from": 0.0, "to": 0.0, "mark": 0}
     button = {"what": "the pause button", "from": 0.0, "to": 0.0, "mark": 0}
-    locked = 0.0
+    locked = look = 0.0
+    awake: list[bool] = []
 
     def hold(it: dict, begins: list[str], ends: list[str]) -> None:
         """Interrupt the middle of a story and let it go on after HOLD_SEC."""
@@ -468,10 +469,12 @@ def ride(vehicle: Vehicle) -> None:
             adb("shell", "dumpsys", "battery", "unplug")
             screen_off()
             check("mWakefulness=Awake" not in adb("shell", "dumpsys", "power"), "the screen is off")
-            check(holds_wake_lock(), "the ride holds a wake lock")
             adb("shell", "dumpsys", "deviceidle", "force-idle", "light")
             locked = time.time()
         elif locked:
+            if time.time() > look:
+                awake.append(holds_wake_lock())
+                look = time.time() + 5
             hold(call, ["emu", "gsm", "call", "5551234"], ["emu", "gsm", "cancel", "5551234"])
             if call["to"] and time.time() - call["to"] > 60:
                 press = ["shell", "cmd", "media_session", "dispatch"]
@@ -522,6 +525,11 @@ def ride(vehicle: Vehicle) -> None:
         check(ended["event"] == "told" and heard > 0.8 * whole, f"{story} is told to its end: {heard:.0f} of {whole:.0f} s")
     dark = [e for e, _ in tells if e["at"] > locked]
     check(len(dark) >= 4, f"{len(dark)} stories with the screen off")
+    # Between two positions the processor may sleep, unless a story is about to begin.
+    kept = sum(awake) / max(1, len(awake))
+    check(0 < kept < 0.75, f"in the pocket the ride kept the phone awake for {kept:.0%} of the time")
+    late = sum(e["event"] == "late" for e in seen)
+    check(late <= 2, f"positions stayed away {late} time(s)")
     end = next((e for e in seen if e["event"] == "end"), None)
     check(end is not None and end["detail"] == "TERMINUS", f"the ride ends by itself at the terminus ({end and end['detail']}, {vehicle.along:.0f} of {vehicle.length:.0f} m)")
     time.sleep(3)

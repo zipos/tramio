@@ -158,7 +158,7 @@ The tag goes through the same tests and rides as every push. When all of them ar
 
 Everything that is not code is listed in [NOTICE](NOTICE). Two duties to keep in mind when changing the interface:
 
-- Live positions come from [zbiorkom.live](https://zbiorkom.live). [Its terms](https://api.zbiorkom.live/api6-open/license) ask for “Data: zbiorkom.live” with a link, visible the whole time next to the data, no advertising or paywall beside it, and permission for anything commercial or advertised. The app asks only while it looks for your line, and only for a square of town a few kilometres wide.
+- Live positions come from [zbiorkom.live](https://zbiorkom.live). [Its terms](https://api.zbiorkom.live/api6-open/license) ask for “Data: zbiorkom.live” with a link, visible the whole time next to the data, no advertising or paywall beside it, and permission for anything commercial or advertised. The app asks while it looks for your line, and a few times during a ride: to find your vehicle among the others, and to see whether it has driven on without you. It asks only for a square of town a few kilometres wide.
 - “© OpenStreetMap” stays on the map.
 
 ## License

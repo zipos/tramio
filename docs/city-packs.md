@@ -54,7 +54,7 @@ All of this is one class, [`Store`](../app/src/commonMain/kotlin/app/tramio/plat
 
 ## 4. What it gives besides a smaller app
 
-- **A new timetable without a new app.** `content/network.bin` ends on 7 January 2027.
+- **A new timetable without a new app.** `content/network.bin` ends on 28 January 2027, and the diversions in it end on the 7th.
 - **New and corrected stories the same day.**
 - **A second city** without touching the code, where its live data can be read in the same way.
 
