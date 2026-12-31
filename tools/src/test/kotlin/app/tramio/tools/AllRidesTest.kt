@@ -68,7 +68,7 @@ class AllRidesTest {
     /** By the clock on the wall: buses stand at stops and at red lights, and in between they are fast. */
     @Test fun theVoiceKeepsToItsPlaces() {
         val drives = Timing.pretended(network, seed = 3)
-        val hits = Timing.measure(network, library, drives)
+        val hits = Timing.measure(network, library, drives).hits
         Timing.report("pretended", hits, drives.size)
         fun share(what: (Timing.Hit) -> Boolean) = hits.count(what).toDouble() / hits.size
         assertEquals("", hits.filter { it.late }.joinToString("\n") { "${it.route}: ${it.cue.story.id} ${-it.metres.toInt()} m after its place" })

@@ -32,12 +32,26 @@ class Tracker(private val pattern: Pattern) {
     private var fixAlong = 0.0
     private var doubted: Pair<Double, Long>? = null
     /** The first of the positions beside the route that nothing has explained yet. */
-    private var strayAt: Long? = null
+    var strayAt: Long? = null
+        private set
     private var lastStray = 0L
     /** Since when it has been moving against the route. */
     private var contraryAt: Long? = null
     /** Seen moving against the route. Standing still proves nothing until it moves the right way. */
     private var against = false
+    /** Seconds until the next position, as somebody has asked for it, and since when they have wanted it that soon. */
+    private var rest = 1
+    private var askedAt = 0L
+
+    /** The next position will not come before [seconds] have gone by: until then its silence says nothing. */
+    fun expect(seconds: Int, now: Long) {
+        if (seconds < rest) askedAt = now
+        rest = seconds
+    }
+
+    /** Seconds of silence that are nothing unusual. After a longer rest the receiver has to find itself first. */
+    private val usual get() = if (rest < 5) SILENT else rest + WARM
+
     fun onFix(fix: Fix) {
         if (fix.accuracy > USELESS || (lastFix != 0L && fix.time <= lastFix)) return
         val beside = NEAR + fix.accuracy.coerceAtMost(40.0)
@@ -68,10 +82,10 @@ class Tracker(private val pattern: Pattern) {
             settle(hit.along, fix)
             return
         }
-        // After a gap it may be further on. After a while beside the route anything goes: a street that
+        // After a tunnel it may be further on. After a while beside the route anything goes: a street that
         // the route uses twice may have been taken for the wrong time.
         val lost = awaySince?.let { fix.time - it > ASTRAY } == true
-        val again = if (!unsure && (gap > 20 || strayAt != null)) entry(fix, beside)?.takeIf { lost || it > fixAlong - BACK } else null
+        val again = if (!unsure && (gap > maxOf(20.0, usual) || strayAt != null)) entry(fix, beside)?.takeIf { lost || it > fixAlong - BACK } else null
         if (again != null) settle(again, fix) else away(fix.time)
         if (awaySince != null) goes(fix.speed ?: speed, fix.time)
     }
@@ -129,7 +143,7 @@ class Tracker(private val pattern: Pattern) {
     }
 
     /** True while the position is an estimate. */
-    fun isGuessing(now: Long) = along != null && now - lastFix > SILENT * 1000
+    fun isGuessing(now: Long) = along != null && now - maxOf(lastFix, askedAt) > usual * 1000
 
     /** It was moving when they stopped. Otherwise it is more likely that somebody has got off and gone down to the metro. */
     fun drivesOn(now: Long) = isGuessing(now) && speed >= MOVING
@@ -139,7 +153,8 @@ class Tracker(private val pattern: Pattern) {
         private const val BACK = 60.0
         private const val TOP_SPEED = 25.0
         private const val PLAUSIBLE = 32.0
-        private const val USELESS = 150.0
+        /** Metres of accuracy from which a position is as good as none. */
+        const val USELESS = 150.0
         /** Metres by which two passes must differ before the nearer one is the better one. */
         private const val SAME = 25.0
         /** Milliseconds beside the route after which its place on the route is open again. */
@@ -156,5 +171,7 @@ class Tracker(private val pattern: Pattern) {
         /** Seconds without a position before the timetable takes over, and until it gives up. */
         private const val SILENT = 8.0
         private const val LOST = 150.0
+        /** Seconds that the first position after a rest may be late. */
+        private const val WARM = 15.0
     }
 }

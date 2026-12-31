@@ -27,12 +27,13 @@ class AboardTest {
         }
     }
 
-    /** A phone that is at [at] in second t, among [buses], or without a network. */
-    private class Rider(val buses: List<Bus>?, known: String? = null, val pattern: Pattern = Sample.east, stories: Boolean = false) {
+    /** A phone that is at [at] in second t, among [buses], or without a network. [pocket]: with positions only as needed. */
+    private class Rider(val buses: List<Bus>?, known: String? = null, val pattern: Pattern = Sample.east, val pocket: Boolean = false, stories: Boolean = false) {
         val ride = Ride(pattern, if (stories) library(story("a", 1000.0, 40.0), story("b", 3000.0, -40.0)) else library(), Language.EN, vehicle = buses?.find { it.id == known }?.report(0.0))
         var t = 0.0
         val asked = mutableListOf<Double>()
         val began = mutableListOf<String>()
+        private var due = 0.0
         val now get() = NOON + (t * 1000).toLong()
 
         /** Until second [until] or the end of the ride. */
@@ -41,9 +42,10 @@ class AboardTest {
                 val here = at(t)
                 val before = at(t - 1)
                 if (here == null) ride.onTick(now)?.let { began += it.story.id; ride.onSpoken(now) }
-                else {
+                else if (t >= due) {
                     val speed = before?.distanceTo(here) ?: 0.0
                     ride.onFix(Fix(here, now, accuracy, speed, if (speed > 0.5) before!!.headingTo(here) else null), now)?.let { began += it.story.id; ride.onSpoken(now) }
+                    if (pocket) due = t + ride.rest(now, seen = false)
                 }
                 if (ride.asks(now)) { asked += t; buses?.let { all -> ride.onVehicles(all.map { it.report(t) }, now) } }
                 t += 1
@@ -58,8 +60,8 @@ class AboardTest {
     private val ours = Bus("ours", at = ::drive)
     private fun walk(t: Double, dx: Double, dy: Double) = Point(10 * OFF + dx * 1.35 * (t - OFF), dy * 1.35 * (t - OFF))
 
-    /** With a network, however the line was picked. */
-    private fun everybody(vararg buses: Bus) = listOf(null, "ours").map { Rider(buses.toList(), it) }
+    /** With a network, however the line was picked and however often positions come. */
+    private fun everybody(vararg buses: Bus) = listOf(null, "ours").flatMap { known -> listOf(false, true).map { Rider(buses.toList(), known, pocket = it) } }
 
     private fun assertOff(r: Rider, within: Double, what: String) {
         assertEquals(RideEnd.LEFT_VEHICLE, r.ended, what)
@@ -72,8 +74,8 @@ class AboardTest {
     }
 
     @Test fun withoutANetworkItTakesTenMinutes() {
-        for (way in listOf(1.0, -1.0, 0.0)) {
-            val r = Rider(null).go(OFF, at = ::drive).go(2000.0) { walk(it, way, 0.0) }
+        for (pocket in listOf(false, true)) for (way in listOf(1.0, -1.0, 0.0)) {
+            val r = Rider(null, pocket = pocket).go(OFF, at = ::drive).go(2000.0) { walk(it, way, 0.0) }
             assertOff(r, 630.0, "$way")
             assertTrue(r.t - OFF > 590, "$way: over after ${r.t - OFF} s")
         }

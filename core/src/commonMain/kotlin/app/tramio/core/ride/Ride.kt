@@ -73,6 +73,8 @@ class Ride(
     /** When the ride was gone on with, as long as nobody knows where it has got to meanwhile. */
     private var backAt: Long? = null
     private var terminusSince: Long? = null
+    /** When there last was any position, or when somebody first asked for one. */
+    private var heardAt: Long? = null
     /** The stop it is at, and since when. */
     private var stop: Int? = null
     private var stopSince = 0L
@@ -93,6 +95,7 @@ class Ride(
     /** Returns the story to start now, if there is one. */
     fun onFix(fix: Fix, now: Long = fix.time): Cue? {
         if (ended != null) return null
+        if (fix.accuracy <= Tracker.USELESS) heardAt = now
         tracker.onFix(fix)
         aboard.onFix(fix, now, tracker.awaySince)
         return step(now)
@@ -120,6 +123,28 @@ class Ride(
         checkEnd(now)
         refresh(now)
     }
+
+    /**
+     * Seconds until the next position is needed. [seen]: somebody looks at the screen, and the map lives from them. In a
+     * pocket they are only for the next story, and to notice that the rider has got off. The answer holds until the next
+     * position, or until something happens: a story is over, the ride is on hold or goes on, the screen comes on.
+     */
+    fun rest(now: Long, seen: Boolean): Int = (if (!seen) unseen(now) else if (stood(now) >= 10) 3 else 1).also { tracker.expect(it, now) }
+
+    private fun unseen(now: Long): Int {
+        val silent = now - (heardAt ?: now.also { heardAt = it })
+        // Indoors the receiver finds nothing, and looking for it costs the most.
+        if (silent > 90_000) return 30
+        tracker.strayAt?.let { return if (now - it < 120_000) 5 else 15 }
+        val along = tracker.along?.takeIf { backAt == null } ?: return 1
+        val most = if (aboard.searches) 10 else 20
+        val next = state.upcoming.firstOrNull()?.takeIf { pausedAt == null } ?: return most
+        val still = maxOf(left(now), (next.start - clock(along, now)) / next.cue.brisk - silent / 1000.0) - READY
+        return if (still >= 5) minOf(still.toInt(), most) else if (stood(now) > 20) 5 else 1
+    }
+
+    /** Seconds for which it has been standing. */
+    private fun stood(now: Long) = tracker.stoodSince?.let { (now - it) / 1000 } ?: 0
 
     /** The voice has finished, or the rider skipped the story and wants the next one. */
     fun onSpoken(now: Long) {
@@ -181,6 +206,7 @@ class Ride(
         pausedAt = null
         // As if just boarded: what made it look finished must happen anew.
         terminusSince = null
+        heardAt = now
         aboard.again()
         if (now - tracker.lastFix < STILL_THERE) mend(now) else backAt = now
         refresh(now)
@@ -341,5 +367,7 @@ class Ride(
         /** Metres ahead within which a picked story still says where to look. */
         const val NEARBY = 350.0
         const val LAST_MINUTE = 25_000L
+        /** Seconds before a story from when on it needs every position. */
+        const val READY = 30
     }
 }
