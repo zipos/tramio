@@ -1,12 +1,15 @@
 package app.tramio.tools
 
 import app.tramio.core.WarsawTime
+import app.tramio.core.geo.Course
+import app.tramio.core.geo.turn
 import app.tramio.core.ride.Programme
 import app.tramio.core.ride.Ride
 import app.tramio.core.ride.RideEnd
 import app.tramio.core.story.Language
 import java.io.File
 import java.util.concurrent.ConcurrentLinkedQueue
+import kotlin.math.abs
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -17,6 +20,26 @@ class AllRidesTest {
     private val network = loadNetwork(File(content, "network.bin"))
     private val library = Library.read(File(content, "stories"))
     private val day = network.days.keys.min() + 1
+
+    /** The map turns with the road everywhere in the city, and nowhere so fast that somebody gets dizzy. */
+    @Test fun theMapFollowsEveryRoute() {
+        val problems = ConcurrentLinkedQueue<String>()
+        network.patterns.parallelStream().forEach { p ->
+            val course = Course(p.path)
+            var pose = course.step(0.0, stands = false, 1.0)
+            var astray = 0
+            var s = 0.0
+            while (s < p.length) {
+                s += 8
+                val next = course.step(minOf(s, p.length), stands = false, 1.0)
+                if (abs(turn(pose.bearing, next.bearing)) > 30.01) problems += "$p: ${turn(pose.bearing, next.bearing)} at $s"
+                if (abs(turn(p.path.headingAt(s - 16, 60.0), next.bearing)) > 60) astray++
+                pose = next
+            }
+            if (astray * 8 > maxOf(400.0, p.length * 0.04)) problems += "$p: looks somewhere else for ${astray * 8} m of ${p.length.toInt()}"
+        }
+        assertTrue(problems.isEmpty(), "${problems.size}: ${problems.take(8)}")
+    }
 
     /**
      * One run of every route in the city that has stories, late and uneven, with drifting GPS, a

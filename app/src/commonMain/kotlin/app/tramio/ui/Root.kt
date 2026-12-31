@@ -34,6 +34,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.backhandler.BackHandler
@@ -47,17 +48,19 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
+import app.tramio.core.geo.Course
 import app.tramio.core.geo.Point
-import app.tramio.core.geo.turn
+import app.tramio.core.geo.moved
 import app.tramio.core.live.Zbiorkom
 import app.tramio.core.recognise.Certainty
 import app.tramio.core.ride.RideState
 import app.tramio.model.AppModel
 import app.tramio.model.Stage
 import kotlin.math.PI
-import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.roundToInt
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 
 @Composable
 fun Root(model: AppModel, look: Look, dark: Boolean? = null) {
@@ -82,7 +85,9 @@ private fun Everything(model: AppModel, layers: Layers) = BoxWithConstraints(Mod
     val look = Tramio.look
     val stage = model.stage
     val riding = stage == Stage.RIDING
-    val light = rememberLight(model.ride?.along.takeIf { riding })
+    val pose = course(model)
+    // By the same measure as the map: at a red light neither of them moves.
+    val light = rememberLight(pose?.along)
     val base = layers.base
     val card = layers.card
     val room = Room(minOf(maxWidth, WIDE), height, bottom, maxOf(80.dp, with(density) { 42.sp.toDp() } + 28.dp))
@@ -104,7 +109,7 @@ private fun Everything(model: AppModel, layers: Layers) = BoxWithConstraints(Mod
 
     val covered = with(density) { maxOf(minOf(base.rest, base.stop(Detent.FIT)), if (layers.isOpen) minOf(card.rest, card.stop(Detent.FIT)) else 0f).toDp() }
     val clear = Clear(top + if (riding) banner + 16.dp else 16.dp, covered)
-    CityMap(model.phone, model.store, scene(model, layers), aim(model, layers, clear, maxWidth, height), clear, layers::touched, { layers.open(it) }, layers::eye, layers::land)
+    CityMap(model.phone, model.store, scene(model, layers, pose), aim(model, layers, pose, clear, maxWidth, height), clear, layers::touched, { layers.open(it) }, layers::eye, layers::land)
 
     // Follows the sheets up to their cards. In front of a full one there is no map left to press buttons for.
     val high = { maxOf(minOf(base.pixels, base.stop(Detent.FIT)), minOf(card.pixels, card.stop(Detent.FIT))) }
@@ -212,7 +217,7 @@ private fun Credit(text: String, onClick: () -> Unit) = LocalDensity.current.let
 }
 
 @Composable
-private fun scene(model: AppModel, layers: Layers): Scene {
+private fun scene(model: AppModel, layers: Layers, pose: Course.Pose?): Scene {
     if (model.stage == Stage.LOADING) return Scene()
     val me = model.here
     val ride = model.ride
@@ -229,7 +234,7 @@ private fun scene(model: AppModel, layers: Layers): Scene {
     val heard = model.heard.keys
     return when (model.stage) {
         Stage.RIDING -> ride?.let { r ->
-            val along = held(r)
+            val along = pose?.along
             val on = along?.let(r.pattern.path::at)
             Scene(
                 route = r.pattern, along = along, places = places, ours = ours, heard = heard, off = off, current = r.speaking?.story, chosen = chosen,
@@ -251,21 +256,38 @@ private fun scene(model: AppModel, layers: Layers): Scene {
     }
 }
 
-/** How far the ride has got. At a red light that stays the same, whatever GPS says, or the map would never come to rest. */
+/** Where the map is on its way through the ride, and which way is up. One step for every position, and some more until it lies still. */
 @Composable
-private fun held(ride: RideState): Double? {
-    var held by remember(ride.pattern) { mutableStateOf(ride.along) }
-    val now = ride.along
-    if (now == null || held.let { it == null || abs(it - now) > 4 }) held = now
-    return held
+private fun course(model: AppModel): Course.Pose? {
+    val pattern = model.ride?.pattern.takeIf { model.stage == Stage.RIDING }
+    // Up to date from the first picture on, or a preview would have none.
+    val course = remember(pattern) { pattern?.let { Course(it.path) }?.also { c -> model.ride?.along?.let { c.step(it, true, 1.0) } } }
+    var pose by remember(course) { mutableStateOf(course?.pose) }
+    LaunchedEffect(course) {
+        if (course == null) return@LaunchedEffect
+        var stepped = model.phone.now()
+        snapshotFlow { model.ride?.let { it.along to it.stands } }.collectLatest { ride ->
+            val (along, stands) = ride ?: return@collectLatest
+            if (along == null) return@collectLatest
+            while (true) {
+                val now = model.phone.now()
+                pose = course.step(along, stands, ((now - stepped) / 1000.0).coerceIn(0.2, 2.0))
+                stepped = now
+                if (course.rests) break
+                // As long as positions come, they set the pace.
+                delay(1500)
+            }
+        }
+    }
+    return pose
 }
 
 private val Centre = Point(0.0, 150.0)
 
 /** What the camera is to do: see [Wish]. */
 @Composable
-private fun aim(model: AppModel, layers: Layers, clear: Clear, width: Dp, height: Dp): Aim {
-    val own = own(model, clear, width, height)
+private fun aim(model: AppModel, layers: Layers, pose: Course.Pose?, clear: Clear, width: Dp, height: Dp): Aim {
+    val own = own(model, pose, clear, width, height)
     return when (val w = layers.wish) {
         Wish.Rider -> Aim.Look(own)
         Wish.City -> Aim.Look(remember(model.library, clear, width, height) { framing(model.library.stories.map { it.at }, width, height, clear) })
@@ -283,20 +305,16 @@ private fun aim(model: AppModel, layers: Layers, clear: Clear, width: Dp, height
 
 /** What each stage wants to show by itself. */
 @Composable
-private fun own(model: AppModel, clear: Clear, width: Dp, height: Dp): View {
+private fun own(model: AppModel, pose: Course.Pose?, clear: Clear, width: Dp, height: Dp): View {
     val ride: RideState? = model.ride
     return when (model.stage) {
         Stage.RIDING -> {
-            val along = ride?.let { held(it) }
-            if (ride == null || along == null) View(model.here?.at?.takeIf { Limits.reach(ride?.pattern, it) } ?: ride?.pattern?.path?.at(0.0) ?: Centre, 14.6)
+            if (ride == null || pose == null) View(model.here?.at?.takeIf { Limits.reach(ride?.pattern, it) } ?: ride?.pattern?.path?.at(0.0) ?: Centre, 14.6)
             else {
-                val heading = ride.pattern.path.headingAt(along + 70, 120.0)
-                // The city turns only when the road really does.
-                var held by remember(ride.pattern) { mutableStateOf(heading) }
-                if (abs(turn(held, heading)) > 9) held = heading
-                // Looks a little ahead, as long as that leaves the vehicle itself in sight above the sheet.
+                // Looks a little ahead, as long as that leaves the vehicle itself in sight above the sheet. Straight ahead and not
+                // along the route, so the vehicle stays where it is on the screen while the city turns around it.
                 val half = (height - clear.top - clear.bottom) / 2 - 40.dp
-                View(ride.pattern.path.at(along + (half.value * metresPerDp(15.6) / cos(42 * PI / 180)).coerceIn(0.0, 90.0)), 15.6, held, 42.0)
+                View(ride.pattern.path.at(pose.along).moved(pose.bearing, (half.value * metresPerDp(15.6) / cos(42 * PI / 180)).coerceIn(0.0, 90.0)), 15.6, pose.bearing, 42.0)
             }
         }
         Stage.ENDED -> ride?.pattern?.let { p -> remember(p, clear, width, height) { framing((0 until p.path.size).map(p.path::point), width, height, clear) } } ?: View(Centre, 12.0)

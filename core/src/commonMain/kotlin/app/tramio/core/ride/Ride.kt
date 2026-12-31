@@ -21,6 +21,8 @@ data class RideState(
     val clock: Double = 0.0,
     val guessing: Boolean = false,
     val offRoute: Boolean = false,
+    /** True while the vehicle stands. */
+    val stands: Boolean = false,
     val next: StopAhead? = null,
     /** Seconds to the terminus on a normal run. */
     val secondsLeft: Double = 0.0,
@@ -280,6 +282,7 @@ class Ride(
             clock = time,
             guessing = tracker.isGuessing(now),
             offRoute = tracker.awaySince?.let { now - it > STRAY } == true,
+            stands = tracker.speed < 0.5,
             next = along?.let { nextStop(it, time) },
             secondsLeft = pattern.seconds - time,
             speaking = speaking,
