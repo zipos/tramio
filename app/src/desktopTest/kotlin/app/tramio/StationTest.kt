@@ -1,6 +1,7 @@
 package app.tramio
 
 import app.tramio.core.network.NetworkFile
+import app.tramio.ui.callAt
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -25,6 +26,15 @@ class StationTest {
         assertEquals(network.stops.size, network.stations.sumOf { it.stops.size })
         assertTrue(network.stations.size < network.stops.size / 2, "${network.stations.size} of ${network.stops.size} posts")
         for (s in network.stops) assertTrue(s in network.station(s).stops)
+    }
+
+    /** Hundreds of routes call at a stop twice. Whoever taps the later call wants to know about that one. */
+    @Test fun ofTwoCallsAtAStopTheTappedOneCounts() {
+        val twice = network.patterns.filter { p -> p.stops.groupBy { network.station(it) }.any { it.value.size > 1 } }
+        assertTrue(twice.size > 100)
+        for (p in twice) for (i in p.stops.indices) assertEquals(i, p.callAt(network.station(p.stops[i]), p.path.at(p.stopAlong[i]), 0), "$p, stop $i")
+        val p = twice.first()
+        assertEquals(null, p.callAt(network.station(p.stops[0]), p.path.at(0.0), p.stops.size))
     }
 
     @Test fun onlyWaysThatGoOnLeadFromAStop() {

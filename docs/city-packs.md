@@ -48,7 +48,7 @@ The twelve topics are not Warsaw's. They stay in the app.
 - **Start of a ride:** all recordings of that route in the rider's language, those that come first at first. They have to be on the phone early, because a ride goes on in a pocket and through dead spots. A story whose recording has not come yet is not told, and another one takes its turn.
 - **The map** comes tile by tile from the server until the whole of it is on the phone. Photos come when they are first seen.
 - **The whole city:** 85 MB in one language. Over Wi-Fi it comes by itself, over mobile data only if the rider presses the button in the settings. There it can also be switched off and removed.
-- **A newer pack** is noticed when the app is opened, at most every three hours. Its lines and texts are fetched beside the old ones, and the app changes over at its next start, never during a ride.
+- **A newer pack** is noticed when the app is opened, at most every three hours. Its lines and texts are fetched beside the old ones, and the app changes over without a restart, as soon as it is back at looking for a line and tells no story; never during a ride.
 
 All of this is one class, [`Store`](../app/src/commonMain/kotlin/app/tramio/platform/Store.kt), with [its tests](../app/src/desktopTest/kotlin/app/tramio/StoreTest.kt). The list is not signed: https and the hashes say that a file is the server's, not that the server is honest.
 

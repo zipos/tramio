@@ -54,8 +54,8 @@ fun Lines(model: AppModel, top: Dp, bottom: Dp, first: Pair<String, Service>?, o
     else {
         var query by remember { mutableStateOf("") }
         val all = remember(model.network) { model.network.patterns.map { it.line to it.service }.distinct() }
-        val told = remember(model, model.taste.topics) { model.linesWithStories() }
-        val shown = remember(query) { all.filter { (line) -> line.trimStart { !it.isDigit() }.startsWith(query.trim()) || line.startsWith(query.trim(), ignoreCase = true) } }
+        val told = remember(model.network, model.library, model.taste.topics) { model.linesWithStories() }
+        val shown = remember(query, all) { all.filter { (line) -> line.trimStart { !it.isDigit() }.startsWith(query.trim()) || line.startsWith(query.trim(), ignoreCase = true) } }
         Tramio.look.Page(Tramio.text.chooseLine, top, null, onClose) {
             Box(Modifier.padding(horizontal = Edge)) { Tramio.look.SearchField(Tramio.text.searchLine, query) { query = it } }
             Text(Tramio.text.storyLines, Tramio.type.label, Tramio.colors.soft, Modifier.padding(start = Edge + 2.dp, top = 12.dp))
@@ -76,7 +76,7 @@ fun Lines(model: AppModel, top: Dp, bottom: Dp, first: Pair<String, Service>?, o
 @Composable
 private fun Directions(model: AppModel, line: String, service: Service, top: Dp, bottom: Dp, back: (() -> Unit)?, onClose: () -> Unit) {
     // One entry per destination: the run that is made most often.
-    val ways = remember(line) {
+    val ways = remember(line, model.network) {
         model.network.line(line).groupBy { it.headsign }.values
             .map { same -> same.maxBy { p -> p.starts.values.maxOfOrNull { it.size } ?: 0 } }
             .sortedByDescending { p -> p.starts.values.maxOfOrNull { it.size } ?: 0 }

@@ -136,6 +136,7 @@ class Layers(private val model: AppModel, private val scope: CoroutineScope, spr
         model.eye(v)
         wish = Wish.Way
         away = true
+        sight = null
         raise()
     }
 
@@ -200,6 +201,8 @@ class Layers(private val model: AppModel, private val scope: CoroutineScope, spr
     fun listen(story: Story) {
         model.listen(story)
         if (model.stage != Stage.RIDING) return
+        // Its recording is still on the way, or cannot be had, and only the card says so.
+        if (model.ride?.speaking?.story?.id != story.id) return
         close()
         scope.launchNow { base.to(Detent.FIT) }
     }

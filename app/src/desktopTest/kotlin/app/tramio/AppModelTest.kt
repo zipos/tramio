@@ -204,6 +204,24 @@ class AppModelTest {
         val at = model.here!!.at.toLatLon()
         for (secret in listOf("${at.lat}".take(6), "${at.lon}".take(6), "${phone.clock}".take(7))) assertFalse(secret in text, "$secret in $text")
         assertTrue(url.length < 2000)
+        // They notice it later, when the summary is gone.
+        val told = model.ride!!.told.last().story.id
+        model.stopRide()
+        model.again()
+        model.report()
+        val later = java.net.URLDecoder.decode(phone.opened.last().substringAfter("?body=").replace("+", "%2B"), "UTF-8")
+        assertTrue("523 → ${p.headsign}, stopped" in later && told in later, later)
+    }
+
+    /** Under ground a phone may still get positions, from masts far away. They say nothing, and the ride goes on by the timetable. */
+    @Test fun uselessPositionsDoNotHoldTheRideUp() = bench {
+        val p = route("523", "Bemowo")
+        model.begin(p)
+        drive(p, 300.0, 60)
+        val at = model.here!!
+        val along = model.ride!!.along!!
+        repeat(80) { second(); model.onFix(Fix(at.at, phone.clock, 400.0, null, null)) }
+        assertTrue(model.ride!!.along!! > along + 200, "$along ${model.ride!!.along}")
     }
 
     @Test fun aRideOnHoldStaysOnHoldWhenItTurnsRound() = bench {

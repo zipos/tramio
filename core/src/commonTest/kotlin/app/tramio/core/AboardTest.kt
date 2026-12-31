@@ -28,7 +28,7 @@ class AboardTest {
     }
 
     /** A phone that is at [at] in second t, among [buses], or without a network. [pocket]: with positions only as needed. */
-    private class Rider(val buses: List<Bus>?, known: String? = null, val pattern: Pattern = Sample.east, val pocket: Boolean = false, stories: Boolean = false) {
+    private class Rider(val buses: List<Bus>?, known: String? = null, val pattern: Pattern = Sample.east, val pocket: Boolean = false, stories: Boolean = false, val answers: (Double) -> Boolean = { true }) {
         val ride = Ride(pattern, if (stories) library(story("a", 1000.0, 40.0), story("b", 3000.0, -40.0)) else library(), Language.EN, vehicle = buses?.find { it.id == known }?.report(0.0))
         var t = 0.0
         val asked = mutableListOf<Double>()
@@ -47,7 +47,7 @@ class AboardTest {
                     ride.onFix(Fix(here, now, accuracy, speed, if (speed > 0.5) before!!.headingTo(here) else null), now)?.let { began += it.story.id; ride.onSpoken(now) }
                     if (pocket) due = t + ride.rest(now, seen = false)
                 }
-                if (ride.asks(now)) { asked += t; buses?.let { all -> ride.onVehicles(all.map { it.report(t) }, now) } }
+                if (ride.asks(now)) { asked += t; buses?.takeIf { answers(t) }?.let { all -> ride.onVehicles(all.map { it.report(t) }, now) } }
                 t += 1
             }
             return this
@@ -140,6 +140,39 @@ class AboardTest {
             assertEquals(emptyList(), r.asked, "nobody asks while they wait")
             assertFalse(r.ride.state.waiting, "they are at the stop")
         }
+    }
+
+    /** By metro, on a tram out of a side street, at a run, or just with a first position that is a street off. */
+    @Test fun howeverTheyComeToTheStopTheRideWaitsForItsVehicle() {
+        val bus = { t: Double -> Point((10 * (t - 900)).coerceAtLeast(-900.0), 0.0) }
+        val ways = mapOf<String, (Double) -> Point?>(
+            "metro" to { t -> if (t < 30) Point(-300.0, 4000.0) else if (t < 100) null else Point(0.0, maxOf(0.0, 80 - 1.3 * (t - 100))) },
+            "metro, up beside the route" to { t -> if (t < 30) Point(300.0, 4000.0) else if (t < 100) null else Point(0.0, maxOf(0.0, 250 - 1.3 * (t - 100))) },
+            "tram" to { t -> Point(0.0, maxOf(0.0, 1500 - 9 * t)) },
+            "run" to { t -> Point(maxOf(0.0, 180 - 4.0 * t), 5.0) },
+        )
+        for (known in listOf(null, "ours")) for (pocket in listOf(false, true)) for ((name, way) in ways) for (net in listOf(true, false)) {
+            val r = Rider(listOf(Bus("ours", at = bus)).takeIf { net }, known, pocket = pocket)
+            r.go(900.0, at = way)
+            assertNull(r.ended, "$name: over at ${r.t}")
+            r.go(1100.0, at = bus)
+            assertNull(r.ended, name)
+            if (net) assertEquals("ours", r.ride.vehicle?.id, name)
+        }
+        for (pocket in listOf(false, true)) {
+            val r = Rider(null, pocket = pocket).go(40.0, accuracy = 30.0) { Point(100.0, 90.0) }.go(900.0) { Point(0.0, 0.0) }
+            assertNull(r.ended, "vague: over at ${r.t}")
+        }
+    }
+
+    /** Nobody has answered for the first minutes. That says nothing about which vehicle is theirs, and they ask on. */
+    @Test fun aRequestWithoutAnAnswerIsNoSearch() {
+        val r = Rider(listOf(ours), answers = { it > 220 }).go(OFF, at = ::drive)
+        assertEquals("ours", r.ride.vehicle?.id)
+        assertOff(r.go(900.0) { walk(it, 1.0, 0.0) }, 150.0, "late answers")
+        // But not for ever: whoever searches wants more positions.
+        val alone = Rider(listOf(ours), answers = { false }).go(560.0) { Point(10 * it, 0.0) }
+        assertEquals(10, alone.asked.size)
     }
 
     @Test fun besideTheRouteTheyWaitForTheRideUntilItHasDriven() {

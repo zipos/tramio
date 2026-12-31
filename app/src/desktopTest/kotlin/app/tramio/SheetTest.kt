@@ -18,6 +18,7 @@ import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.unit.Density
 import app.tramio.core.Fix
+import app.tramio.core.live.Vehicle
 import app.tramio.core.recognise.Certainty
 import app.tramio.core.story.Story
 import app.tramio.model.AppModel
@@ -396,6 +397,14 @@ class SheetTest {
         then { layers.back() }
         assertEquals(Detent.TALL to Wish.City, base to layers.wish)
         assertEquals(row to all.size, row() to layers.free?.size)
+        // A vehicle that was tapped, and is lost when the network goes: the map is with the rider, and the old list is not back.
+        val way = model.network.line("523").first()
+        then { layers.eye(Vehicle("9415", way.line, way.mode, way.headsign, way.path.at(900.0), null, phone.clock, 0, emptyList(), "9415")) }
+        assertNotNull(model.eyed)
+        then { model.eye(null) }
+        assertNull(layers.free)
+        then { layers.city() }
+        then { sight!!(all) }
         // With the rider again everything is as before.
         then { layers.home() }
         assertNull(layers.free)

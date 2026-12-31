@@ -284,7 +284,8 @@ fun CityMap(phone: Phone, store: Store, scene: Scene, aim: Aim, clear: Clear, on
                 val on = port?.positionFromScreenLocation(finger)?.toPoint()
                 val about = (port?.metersPerDpAtCenter() ?: 0.0) * 80
                 val halts = stops.at(map.cameraPosition.zoom).filter { on != null && it.at.distanceTo(on) < about }
-                val named = stops.ours.filter { it.station.name == name }.map { it to NAMED }
+                // A route may pass a stop twice, and then its name stands there twice.
+                val named = near(stops.ours.filter { it.station.name == name }) { it.at }.minByOrNull { it.second }?.let { listOf(it.first to NAMED) }.orEmpty()
                 when (val hit = hit(near(places) { it.at }, near(halts) { it.at } + named)) {
                     is Hit.One -> picked(hit.story)
                     is Hit.Stop -> halted(hit.mark.station, hit.mark.at)

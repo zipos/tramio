@@ -140,7 +140,8 @@ class Ride(
         val most = if (aboard.searches) 10 else 20
         val next = state.upcoming.firstOrNull()?.takeIf { pausedAt == null } ?: return most
         val still = maxOf(left(now), (next.start - clock(along, now)) / next.cue.brisk - silent / 1000.0) - READY
-        return if (still >= 5) minOf(still.toInt(), most) else if (stood(now) > 20) 5 else 1
+        // In steps: every other number is a new request to the receiver.
+        return if (still >= 5) minOf(still.toInt() / 5 * 5, most) else if (stood(now) > 20) 5 else 1
     }
 
     /** Seconds for which it has been standing. */

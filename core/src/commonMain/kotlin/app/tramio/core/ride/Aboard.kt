@@ -24,6 +24,8 @@ internal class Aboard(private val pattern: Pattern, known: Vehicle?) {
     private var drivenAt = 0L
     private var drivenSince = 0L
     private var drivenFrom: Point? = null
+    /** The moment after the last position beside the route. */
+    private var besideAt: Long? = null
     /** True once the vehicle has driven: before that they are waiting, and nothing tells whether they have got off. */
     private var underWay = false
     /** The same for the whole ride, even if it was gone on with. */
@@ -41,18 +43,24 @@ internal class Aboard(private val pattern: Pattern, known: Vehicle?) {
     /** The vehicles of the line in the last answer, until somebody knows where the phone was at that time. */
     private var news: List<Vehicle> = emptyList()
     private var askedAt = 0L
-    /** How often somebody has asked to find out which vehicle is ours. */
+    /** How often somebody has asked to find out which vehicle is ours, with an answer and at all, and whether the last request was one of these. */
+    private var answered = 0
     private var asked = 0
+    private var searching = false
 
     fun onFix(fix: Fix, now: Long, beside: Long?) {
         if (fix.accuracy > ROUGH || track.isNotEmpty() && fix.time <= track.last().time) return
+        if (beside != null) besideAt = fix.time + 1
         drivenOver(fix)?.let { from ->
-            if (now - drivenAt > GAP) { drivenSince = now; drivenFrom = from.at }
+            // They may have come by metro, or on another line. The ride begins on its route, and at first it may only creep.
+            val there = hasDriven || from.time >= (besideAt ?: 0)
+            if (now - drivenAt > (if (hasDriven) GAP else CREEP) || !there) { drivenSince = now; drivenFrom = if (there) from.at else fix.at }
             drivenAt = now
             if (beside == null) alone = 0
         }
-        // One position far off looks like a drive for ten seconds. But the next ones are back where it began.
-        if (now - drivenAt < GAP && now - drivenSince > 12_000 && drivenFrom!!.distanceTo(fix.at) > 100) { underWay = true; hasDriven = true }
+        // One position far off looks like a drive for ten seconds. But the next ones are back where it began. And the first
+        // ones of all may be a street away from the truth.
+        if (now - drivenAt < GAP && now - drivenSince > 12_000 && drivenFrom!!.distanceTo(fix.at) > DRIVEN) { underWay = true; hasDriven = true }
         if (movedTo.let { it == null || it.distanceTo(fix.at) > 150 }) { movedAt = now; movedTo = fix.at }
         track.addLast(fix)
         while (track.first().time < fix.time - MEMORY) track.removeFirst()
@@ -72,6 +80,8 @@ internal class Aboard(private val pattern: Pattern, known: Vehicle?) {
     }
 
     fun onVehicles(all: List<Vehicle>, now: Long) {
+        if (searching) answered++
+        searching = false
         news = all.filter { it.line == pattern.line && it.mode == pattern.mode && it.time < now + CLOCKS }
         judge()
     }
@@ -135,16 +145,17 @@ internal class Aboard(private val pattern: Pattern, known: Vehicle?) {
     private fun doubt(beside: Long?) = if (underWay) minOf(drivenAt, beside ?: drivenAt) else null
 
     /** True while it is still to be found out which vehicle is ours. */
-    val searches get() = underWay && !sure && asked < SEARCHES
+    val searches get() = underWay && !sure && answered < SEARCHES && asked < TRIES
 
     /** True if live positions are worth a request now. It counts as made. */
     fun asks(now: Long, beside: Long?): Boolean {
         val doubted = now - (doubt(beside) ?: return false)
-        val searching = searches && now - drivenAt < 30_000
-        val pace = if (searching) 30_000 else if (vehicle == null || doubted < DOUBT) return false else if (doubted < 4 * 60_000) 15_000 else 60_000
+        val search = searches && now - drivenAt < 30_000
+        val pace = if (search) 30_000 else if (vehicle == null || doubted < DOUBT) return false else if (doubted < 4 * 60_000) 15_000 else 60_000
         if (now - askedAt < pace) return false
         askedAt = now
-        if (searching) asked++
+        searching = search
+        if (search) asked++
         return true
     }
 
@@ -162,7 +173,7 @@ internal class Aboard(private val pattern: Pattern, known: Vehicle?) {
 
     /** The rider says they are still aboard: what made it look otherwise must happen anew. If it was our vehicle, it is not ours. */
     fun again() {
-        if (alone >= 2) { vehicle = null; sure = false; asked = 0; met.clear() }
+        if (alone >= 2) { vehicle = null; sure = false; answered = 0; asked = 0; met.clear() }
         alone = 0
         underWay = false
         drivenAt = 0
@@ -181,6 +192,8 @@ internal class Aboard(private val pattern: Pattern, known: Vehicle?) {
         const val CLOCKS = 20_000L
         /** Two positions farther apart than this do not say where the phone was in between. */
         const val GAP = 45_000L
+        /** A stop between its first metres may last so long. */
+        const val CREEP = 3 * GAP
         /** Metres from the way of the phone at which a vehicle may be ours, is with it, is elsewhere, and has certainly left. */
         const val SIDE = 40.0
         const val TOGETHER = 60.0
@@ -189,6 +202,9 @@ internal class Aboard(private val pattern: Pattern, known: Vehicle?) {
         /** Metres that it has to come along. */
         const val ALONG = 300.0
         const val SEARCHES = 6
+        const val TRIES = 10
+        /** Metres on wheels that nobody runs, and no first position is off by. */
+        const val DRIVEN = 200.0
         /** Milliseconds without being driven, or beside the route, before anybody asks where the vehicle is. */
         const val DOUBT = 60_000L
         /** Not driven beside the route. A detour is driven. */

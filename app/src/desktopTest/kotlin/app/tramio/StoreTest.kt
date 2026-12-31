@@ -113,6 +113,35 @@ class StoreTest {
         assertNull(model.ride!!.speaking)
     }
 
+    /** In a pocket the phone sleeps from one position to the next, and only the clock on the wall goes on. */
+    @Test fun missingRecordingsAreTriedAgainByTheClock() = run {
+        val phone = phone()
+        val model = AppModel(phone, this)
+        model.load()
+        server.up = false
+        model.begin(model.network.line("13").first())
+        until { phone.logged.count { it.startsWith("no-recordings") } == 1 }
+        server.up = true
+        delay(2500)
+        assertTrue(phone.logged.none { it.startsWith("provided") }, "not before its time")
+        phone.clock += 16_000
+        until { phone.logged.any { it.startsWith("provided") } }
+    }
+
+    @Test fun theSameNetworkComingBackIsWorthATry() = run {
+        val phone = phone()
+        val model = AppModel(phone, this)
+        model.load()
+        server.up = false
+        model.begin(model.network.line("13").first())
+        until { phone.logged.any { it.startsWith("no-recordings") } }
+        phone.net.value = Net.NONE
+        delay(1500)
+        server.up = true
+        phone.net.value = Net.METERED
+        until { phone.logged.any { it.startsWith("provided") } }
+    }
+
     @Test fun ofTwoStoriesTappedTheLastOneIsTold() = run {
         val phone = phone()
         val model = AppModel(phone, this)

@@ -29,6 +29,7 @@ import app.tramio.core.ride.RideState
 import app.tramio.core.ride.Side
 import app.tramio.core.ride.Slot
 import app.tramio.core.ride.Taste
+import app.tramio.core.ride.Tracker
 import app.tramio.core.story.Language
 import app.tramio.core.story.Story
 import app.tramio.core.story.StoryLibrary
@@ -50,11 +51,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.Json
 import okio.Buffer
 
@@ -156,7 +155,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     private var misses = 0
     /** When, and where, the phone was last seen to have got anywhere. */
     private var restingAt: Pair<Long, Point>? = null
-    /** When the last position came. */
+    /** When the last position came that said anything. Under ground some come that do not. */
     private var cameAt = 0L
 
     fun start() {
@@ -170,6 +169,8 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
                 beginWanted()
             } }
             launch { phone.fixes.collect(::onFix) }
+            // Out of the tunnel: what had no answer there may have one now.
+            launch { phone.net.collect { if (it != Net.NONE && misses > 0) { misses = 0; lastPoll = 0 } } }
             tend()
             while (isActive) { tick(); delay(1000) }
         }
@@ -297,7 +298,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     internal fun onFix(fix: Fix) {
         if (demo != null) return
         val now = phone.now()
-        cameAt = now
+        if (fix.accuracy <= Tracker.USELESS) cameAt = now
         // The ride gets it like the map does. At a red light GPS wanders, and the ride must not creep on with it.
         val held = fix.heldAt(here)
         here = held
@@ -358,7 +359,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
      * news. And a service that does not answer is not helped by more questions.
      */
     private fun patience(now: Long) = when {
-        misses > 1 -> (POLL shl misses.coerceAtMost(4)).coerceAtMost(60_000)
+        misses > 1 -> if (stage == Stage.RIDING) (POLL shl misses.coerceAtMost(4)).coerceAtMost(60_000) else 3 * POLL
         certainty == Certainty.SURE || restingAt?.let { now - it.first > RESTING } == true -> SELDOM
         else -> POLL
     }
@@ -545,12 +546,24 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
                 } catch (e: Exception) {
                     phone.log("no-recordings", e.toString())
                 }
-                val net = phone.net.value
-                // Another network is worth trying at once. The same one is not, again and again for the whole ride.
-                val other = withTimeoutOrNull(wait) { phone.net.first { it != net && it != Net.NONE } }
-                wait = if (other != null) AGAIN else (wait * 2).coerceAtMost(300_000)
+                wait = if (networkComes(wait)) AGAIN else (wait * 2).coerceAtMost(if (r.state.missing > 0) 120_000 else 300_000)
             }
         }
+    }
+
+    /**
+     * True as soon as there is another network, or the same one again, which is worth a try at once. False after [wait] by
+     * the clock on the wall: any other stands still while the phone sleeps between two positions.
+     */
+    private suspend fun networkComes(wait: Long): Boolean {
+        val until = phone.now() + wait
+        var net = phone.net.value
+        while (phone.now() < until) {
+            delay(1000)
+            if (phone.net.value != net && phone.net.value != Net.NONE) return true
+            net = phone.net.value
+        }
+        return false
     }
 
     private fun step(cue: Cue?, r: Ride) {
@@ -742,6 +755,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         phone.voice.stop()
         phone.voice.show(null)
         past = Past(r, demo, vehicle)
+        last = r.state to (demo != null)
         // At the terminus a ride is over. Any other end may have been a mistake.
         unfinished = r.pattern.takeIf { r.state.ended != RideEnd.TERMINUS }
         endedAt = phone.now()
@@ -756,16 +770,20 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         if (r.state.ended == RideEnd.STOPPED && r.state.told.isEmpty()) again()
     }
 
+    /** The last ride as it ended, and whether it was a trial. Nobody notices a fault before they look at the phone again. */
+    private var last: Pair<RideState, Boolean>? = null
+
     /**
-     * Begins a report on GitHub with what helps to look into it. Everybody can read it there, so it says nothing about where
-     * and when, and the rider sees all of it before they send it.
+     * Begins a report on GitHub with what helps to look into it. Everybody can read it there, so it holds no position and no
+     * time of day, and the rider sees all of it before they send it.
      */
     fun report() {
+        val (state, trial) = ride?.let { it to isDemo } ?: last ?: (null to false)
         val about = listOfNotNull(
             "Tramio ${phone.version}, ${phone.device}",
             "Warszawa ${listOfNotNull(network.version.take(10), store.version).joinToString(" ")}, ${library.stories.size}",
-            ride?.let { "${it.pattern.line} → ${it.pattern.headsign}" + if (isDemo) " (trial)" else "" },
-            ride?.told?.takeLast(3)?.joinToString { it.story.id }?.ifEmpty { null },
+            state?.let { listOfNotNull("${it.pattern.line} → ${it.pattern.headsign}", "trial".takeIf { trial }, it.ended?.name?.lowercase()).joinToString() },
+            state?.told?.takeLast(3)?.joinToString { it.story.id }?.ifEmpty { null },
         )
         phone.open("$HOME/issues/new?body=" + escaped(strings(language).report + about.joinToString("\n")))
     }

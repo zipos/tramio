@@ -31,7 +31,7 @@ internal class Waking(context: Context, private val onLate: (Int) -> Unit) {
         if (!missing) onLate(every + GRACE)
         missing = true
         // From here on without a pause, until there is a position again.
-        ride.acquire((LOOK + GRACE) * 1000L)
+        stay((LOOK + GRACE) * 1000L)
         expect(LOOK)
     }
 
@@ -51,10 +51,13 @@ internal class Waking(context: Context, private val onLate: (Int) -> Unit) {
     fun onPosition() {
         if (need != Need.POSITIONS) return
         missing = false
-        ride.acquire(MOMENT)
+        stay(MOMENT)
         // Not with every position: half of the grace is left at least.
         if (rings - SystemClock.elapsedRealtime() < (every + GRACE / 2) * 1000L) expect(every + GRACE)
     }
+
+    /** With Battery Saver on Android holds back even alarms like this one, for up to an hour. Then nothing but staying awake helps. */
+    private fun stay(ms: Long) = ride.acquire(if (power.isPowerSaveMode) HOURS else ms)
 
     private fun quiet() {
         if (rings > 0) alarms.cancel(late)

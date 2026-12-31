@@ -191,12 +191,14 @@ class AndroidPhone(private val context: Context) : Phone {
         if (provider == null) return
         try {
             if (Build.VERSION.SDK_INT >= 31) {
-                val request = LocationRequest.Builder(every * 1000L).setQuality(LocationRequest.QUALITY_HIGH_ACCURACY).setMinUpdateIntervalMillis(every * 800L).build()
+                // The first answer after a rest may be a coarse one from the network. The good one that follows must get through.
+                val request = LocationRequest.Builder(every * 1000L).setQuality(LocationRequest.QUALITY_HIGH_ACCURACY).setMinUpdateIntervalMillis(800).build()
                 places.requestLocationUpdates(provider, request, context.mainExecutor, listener)
             } else places.requestLocationUpdates(provider, every * 1000L, 0f, listener, Looper.getMainLooper())
         } catch (e: Exception) {
             // No GPS in this device, or the permission has just been taken away.
             log("location-error", e.toString())
+            places.removeUpdates(listener)
             listeningTo = null
         }
     }

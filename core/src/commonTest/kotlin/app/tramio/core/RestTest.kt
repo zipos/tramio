@@ -36,7 +36,7 @@ class RestTest {
                     val speed = at(t - 1)?.distanceTo(here) ?: 0.0
                     ride.onFix(Fix(here, now, 8.0, speed, if (speed > 1) at(t - 1)!!.headingTo(here) else null), now)?.let { began[it.story.id] = here.x; spoken = t + it.seconds }
                     positions++
-                    ride.asks(now)
+                    if (ride.asks(now)) ride.onVehicles(emptyList(), now)
                     assertFalse(state.guessing && !state.offRoute, "in second $t")
                     due = t + rest().let { if (it >= 10) it + late else it }
                 } else if (t >= due) due = t + rest()
@@ -129,7 +129,7 @@ class RestTest {
 
     /** Half a minute without a position is nothing unusual then, and nothing moves on and jumps back. */
     @Test fun aLongRestIsNoTunnel() {
-        val r = Pocket(at = normal).go(200.0)
+        val r = Pocket(at = normal).go(240.0)
         assertTrue(r.ride.rest(r.now, seen = false) >= 10)
         val along = r.state.along
         val from = r.now

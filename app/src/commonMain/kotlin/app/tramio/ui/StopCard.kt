@@ -14,6 +14,9 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.tramio.core.geo.Point
+import app.tramio.core.network.Pattern
+import app.tramio.core.network.Station
 import app.tramio.model.AppModel
 import app.tramio.model.Stage
 import kotlin.math.roundToInt
@@ -54,13 +57,17 @@ fun StopCard(model: AppModel, layers: Layers, halt: About.Halt, room: Room, unde
     }
 }
 
+/** Which of its stops from [first] on is at [station]. Some routes call there twice, and then it is the one at [at]. */
+internal fun Pattern.callAt(station: Station, at: Point, first: Int): Int? =
+    (first until stops.size).filter { i -> station.stops.any { it.id == stops[i].id } }.minByOrNull { path.at(stopAlong[it]).distanceTo(at) }
+
 /** When the ride gets there, or else how far away it is. A line of its own: in a ride it is looked at every second. */
 @Composable
 private fun When(model: AppModel, halt: About.Halt) {
     val t = Tramio.text
     val ride = model.ride.takeIf { model.stage == Stage.RIDING }
     val p = ride?.pattern
-    val stop = if (p == null) null else (p.behind(ride.along) until p.stops.size).firstOrNull { i -> halt.station.stops.any { it.id == p.stops[i].id } }
+    val stop = p?.callAt(halt.station, halt.at, p.behind(ride.along))
     val far = model.here?.at?.takeIf { Limits.reach(null, it) }?.distanceTo(halt.at)
     Text(
         listOfNotNull(
