@@ -49,7 +49,7 @@ fun Lines(model: AppModel, top: Dp, bottom: Dp, first: Pair<String, Service>?, o
     if (chosen != null) Directions(model, chosen.first, chosen.second, top, bottom, { line = null }, onClose)
     else {
         var query by remember { mutableStateOf("") }
-        val all = remember(model) { model.network.patterns.map { it.line to it.service }.distinct() }
+        val all = remember(model.network) { model.network.patterns.map { it.line to it.service }.distinct() }
         val told = remember(model, model.taste.topics) { model.linesWithStories() }
         val shown = remember(query) { all.filter { (line) -> line.trimStart { !it.isDigit() }.startsWith(query.trim()) || line.startsWith(query.trim(), ignoreCase = true) } }
         Tramio.look.Page(Tramio.text.chooseLine, top, null, onClose) {
@@ -192,7 +192,8 @@ private fun ColumnScope.OnPhone(model: AppModel) {
     val action = Modifier.padding(top = 12.dp)
     if (store.filling) Text(t.fetchingAll, Tramio.type.strong, Tramio.colors.soft, action)
     else if (!done) Text(t.fetchNow, Tramio.type.strong, Tramio.colors.me, Modifier.press { model.fillNow() }.then(action))
-    else Text(t.removeDownloads, Tramio.type.strong, Tramio.colors.me, Modifier.press { model.clearCity() }.then(action))
+    // Also in the middle of a download, which it ends.
+    if (store.spare) Text(t.removeDownloads, Tramio.type.strong, Tramio.colors.me, Modifier.press { model.clearCity() }.then(action))
 }
 
 /** What to tell about, and how much of it. */
@@ -229,7 +230,7 @@ private fun Stories(model: AppModel, top: Dp, bottom: Dp, back: () -> Unit, onCl
 
 @Composable
 private fun Sources(model: AppModel, top: Dp, bottom: Dp, back: () -> Unit, licences: () -> Unit, onClose: () -> Unit) {
-    val photos = remember(model) { model.library.stories.flatMap { listOfNotNull(it.photo, it.then) }.distinctBy { it.source }.sortedBy { it.author } }
+    val photos = remember(model.library) { model.library.stories.flatMap { listOfNotNull(it.photo, it.then) }.distinctBy { it.source }.sortedBy { it.author } }
     Tramio.look.Page(Tramio.text.sources, top, back, onClose) {
         Cards(bottom) {
             item {

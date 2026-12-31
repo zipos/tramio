@@ -62,6 +62,8 @@ class LaptopServer(private val content: File) {
     var up = true
     /** What was asked for, by its name in the content. */
     val asked = mutableListOf<String>()
+    /** These cannot be had, though the rest can. */
+    val broken = mutableSetOf<String>()
     private val changed = mutableMapOf<String, ByteString>()
     private val listed = mutableMapOf<String, PackFile>()
 
@@ -75,6 +77,7 @@ class LaptopServer(private val content: File) {
             check(up) { "no network" }
             val f = listed.getValue(url.substringAfterLast('/'))
             asked += f.path
+            check(f.path !in broken) { "HTTP 404" }
             (changed[f.path] ?: File(content, f.path).readBytes().toByteString()).toByteArray()
         }
     }

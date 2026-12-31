@@ -68,7 +68,7 @@ fun Root(model: AppModel, look: Look, dark: Boolean? = null) {
 
 @Composable
 internal fun Screen(model: AppModel, layers: Layers, look: Look, dark: Boolean) = TramioTheme(model.language, look, dark) {
-    CompositionLocalProvider(LocalPictures provides remember(model) { Pictures(model.store::bytes) }) { Everything(model, layers) }
+    CompositionLocalProvider(LocalPictures provides remember(model, if (model.stage == Stage.LOADING) null else model.library) { Pictures(model.store::bytes) }) { Everything(model, layers) }
 }
 
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
@@ -223,8 +223,8 @@ private fun scene(model: AppModel, layers: Layers): Scene {
         if (model.stage == Stage.ENDED) ride?.told?.map { it.story.id }?.toSet().orEmpty() else pattern?.let(model::passes).orEmpty()
     }
     // Always the same order, or all photos would be dealt out anew with every story that is told.
-    val places = remember(ours) { model.library.stories.sortedWith(compareByDescending<app.tramio.core.story.Story> { it.id in ours }.thenByDescending { it.priority }.thenBy { it.id }) }
-    val off = remember(model.taste.topics) { model.library.stories.filterNot(model.taste::wants).map { it.id }.toSet() }
+    val places = remember(ours, model.library) { model.library.stories.sortedWith(compareByDescending<app.tramio.core.story.Story> { it.id in ours }.thenByDescending { it.priority }.thenBy { it.id }) }
+    val off = remember(model.taste.topics, model.library) { model.library.stories.filterNot(model.taste::wants).map { it.id }.toSet() }
     val chosen = layers.place.takeIf { layers.isOpen }
     val heard = model.heard.keys
     return when (model.stage) {

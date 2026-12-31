@@ -9,6 +9,7 @@ import androidx.compose.runtime.setValue
 import app.tramio.core.Fix
 import app.tramio.core.live.Vehicle
 import app.tramio.core.live.Zbiorkom
+import app.tramio.core.geo.Point
 import app.tramio.core.geo.turn
 import app.tramio.core.network.Network
 import app.tramio.core.network.NetworkFile
@@ -80,7 +81,7 @@ internal const val SPOT = 30.0
 @Stable
 class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     /** Everything the city is made of. */
-    val store = Store(phone, { lines, stories -> read(lines, stories) })
+    val store = Store(phone) { lines, stories -> come = read(lines, stories) }
     var stage by mutableStateOf(Stage.LOADING); private set
     var language by mutableStateOf(phone.read("language")?.let { code -> Language.entries.find { it.name == code } } ?: phone.language); private set
     var here by mutableStateOf<Fix?>(null); private set
@@ -120,8 +121,12 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         referentialEqualityPolicy(),
     ); private set
 
-    lateinit var network: Network; private set
-    lateinit var library: StoryLibrary; private set
+    private class City(val network: Network, val library: StoryLibrary)
+    private var city by mutableStateOf<City?>(null)
+    val network get() = city!!.network
+    val library get() = city!!.library
+    /** The city that has just been downloaded, read already to see whether it can be. */
+    private var come: City? = null
     private lateinit var recogniser: Recogniser
     private var active: Ride? = null
     private var demo: Demo? = null
@@ -139,6 +144,10 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     var returns by mutableIntStateOf(0); private set
     private var lastPoll = 0L
     private var lastSeen = 0L
+    /** Requests in a row that brought nothing. */
+    private var misses = 0
+    /** When, and where, the phone was last seen to have got anywhere. */
+    private var restingAt: Pair<Long, Point>? = null
 
     fun start() {
         scope.launch {
@@ -158,12 +167,14 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
 
     internal suspend fun load() {
         store.open()
-        val lines = store.bytes("network.bin")
-        val stories = store.bytes("library.json")
-        withContext(Dispatchers.Default) {
-            read(lines, stories).let { (n, l) -> network = n; library = l }
-            recogniser = Recogniser(network)
+        val city = come ?: run {
+            val lines = store.bytes("network.bin")
+            val stories = store.bytes("library.json")
+            withContext(Dispatchers.Default) { read(lines, stories) }
         }
+        come = null
+        this.city = city
+        recogniser = Recogniser(city.network).also { it.lag = phone.read("lag")?.toDoubleOrNull() ?: 0.0 }
         phone.voice.onEnd = ::spoken
         phone.voice.onHeld = ::onHeld
         phone.voice.onStopRide = ::stopRide
@@ -199,7 +210,25 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         scope.launch { store.clear(); active?.let(::provide) }
     }
 
-    private fun read(lines: ByteArray, stories: ByteArray) = NetworkFile.read(Buffer().write(lines)) to Json { ignoreUnknownKeys = true }.decodeFromString<StoryLibrary>(stories.decodeToString())
+    private fun read(lines: ByteArray, stories: ByteArray) = City(NetworkFile.read(Buffer().write(lines)), Json { ignoreUnknownKeys = true }.decodeFromString<StoryLibrary>(stories.decodeToString()))
+
+    /**
+     * A newer city has come. It takes over at once, or new stories would stay unknown for as long as the phone keeps the
+     * app alive, which may be weeks. Only a ride or a story goes on with the city it began in.
+     */
+    private fun renew() {
+        if (!store.waiting || listening != null || stage != Stage.LOOKING && stage != Stage.WELCOME) return
+        val newer = come ?: return
+        come = null
+        store.change()
+        city = newer
+        recogniser.network = newer.network
+        programmes.clear()
+        kept.clear()
+        eyed?.let { eye(it.vehicle) }
+        refreshOffers()
+        scope.launch { store.sweep() }
+    }
 
     /** The screen came to the front or went away. */
     fun onScreen(on: Boolean) {
@@ -249,6 +278,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     internal fun onFix(fix: Fix) {
         if (demo != null) return
         here = fix.heldAt(here)
+        if (restingAt.let { it == null || it.second.distanceTo(fix.at) > ANYWHERE }) restingAt = phone.now() to fix.at
         when (stage) {
             Stage.LOOKING -> recogniser.onFix(fix)
             Stage.RIDING -> active?.let { if (!turnsRound(fix, it)) step(it.onFix(fix, phone.now()), it) }
@@ -269,14 +299,16 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     internal fun tick() {
         val now = phone.now()
         expire(now)
+        renew()
         // Put on hold and forgotten, it would keep the phone awake for nothing.
         if (listening != null && held && now - heldAt > FORGOTTEN) hush()
         when (stage) {
             Stage.LOOKING -> {
-                if (onScreen && now - lastPoll > POLL) poll(now)
+                if (onScreen && now - lastPoll > patience(now)) poll(now)
                 // Without news the vehicles are somewhere else by now.
-                if (online && now - lastSeen > 3 * POLL) { online = false; vehicles = emptyList(); eye(null) }
-                refreshOffers()
+                if (online && now - lastSeen > OLD) { online = false; vehicles = emptyList(); eye(null) }
+                // Nobody reads the answer in a pocket, and nothing is lost: the positions are kept.
+                if (onScreen && now - guessedAt >= RETHINK) refreshOffers()
             }
             Stage.RIDING -> active?.let { r ->
                 val d = demo
@@ -288,6 +320,16 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
             }
             else -> {}
         }
+    }
+
+    /**
+     * How long to wait before the city is asked again. A line that is found, or a phone that lies on a table, needs less
+     * news. And a service that does not answer is not helped by more questions.
+     */
+    private fun patience(now: Long) = when {
+        misses > 1 -> (POLL shl misses.coerceAtMost(4)).coerceAtMost(60_000)
+        certainty == Certainty.SURE || restingAt?.let { now - it.first > RESTING } == true -> SELDOM
+        else -> POLL
     }
 
     private fun poll(now: Long) {
@@ -304,23 +346,31 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
                     val fast = answer.time?.let { if (it > got + 3000) got - it else if (it < asked - 3000) asked - it else 0L } ?: 0L
                     Zbiorkom.parse(answer.text).map { if (fast == 0L) it else it.copy(time = it.time + fast) }
                 }
-                recogniser.onVehicles(found, phone.now())
-                lastSeen = phone.now()
-                // Without a destination it carries nobody.
-                vehicles = found.filter { it.headsign != null }
+                val then = phone.now()
+                recogniser.onVehicles(found, then)
+                lastSeen = then
+                misses = 0
+                // Without a destination it carries nobody. A report is ten or twenty seconds old: each is shown where it should be by now.
+                vehicles = found.filter { it.headsign != null }.map { it.copy(at = recogniser.now(it, then)) }
                 online = true
                 eyed?.let { old -> vehicles.find { it.id == old.vehicle.id }?.let(::eye) }
+                refreshOffers()
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Throwable) {
                 // No signal, or the service is away. The road and the timetable still work.
+                misses++
             }
         }
     }
 
+    private var guess = Guess(emptyList(), Certainty.LOOKING, false)
+    private var guessedAt = 0L
+
     private fun refreshOffers() {
         if (stage != Stage.LOOKING || !::recogniser.isInitialized) return
-        val guess = recogniser.guess(phone.now())
+        guessedAt = phone.now()
+        guess = recogniser.guess(guessedAt)
         certainty = guess.certainty
         moving = guess.moving
         offers = offersFrom(guess)
@@ -336,12 +386,20 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         return out
     }
 
-    private fun offer(o: Option) = Offer(o, stories(o.pattern, o.along), o.vehicle != null)
+    /** The offers made last. What there is to hear on the way takes a while to work out, and a hundred metres do not change it. */
+    private val kept = LinkedHashMap<Any, Offer>()
+
+    private fun offer(o: Option): Offer {
+        val key = listOf(o.pattern, o.vehicle?.id, language, heard.size, taste)
+        kept[key]?.let { old -> if (abs(old.option.along - o.along) < 100) return old }
+        while (kept.size > 12) kept.remove(kept.keys.first())
+        return Offer(o, stories(o.pattern, o.along), o.vehicle != null).also { kept[key] = it }
+    }
 
     private var programmes = LinkedHashMap<List<Any>, Programme>()
 
     private fun programme(pattern: Pattern, taste: Taste = this.taste): Programme {
-        val p = programmes.getOrPut(listOf(pattern.id, language, heard.size, taste)) { Programme(pattern, library, language, heardLately(), taste) }
+        val p = programmes.getOrPut(listOf(pattern, language, heard.size, taste)) { Programme(pattern, library, language, heardLately(), taste) }
         while (programmes.size > 24) programmes.remove(programmes.keys.first())
         return p
     }
@@ -373,7 +431,14 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         return heard.filterValues { it >= since }.keys.toSet()
     }
 
-    fun begin(offer: Offer) = begin(offer.pattern, offer.option.vehicle, null)
+    fun begin(offer: Offer) {
+        // The rider says that it is this one. So the clocks differ by as much as it looked, and the next time it is known at once.
+        if (certainty == Certainty.SURE && offer == offers.firstOrNull()) guess.lag?.let { late ->
+            recogniser.lag = (recogniser.lag + (late - recogniser.lag) * 0.3).coerceIn(-15.0, 15.0)
+            phone.write("lag", recogniser.lag.toString())
+        }
+        begin(offer.pattern, offer.option.vehicle, null)
+    }
 
     /** Rides [pattern] from [along] without a vehicle, to see and hear what it is like. */
     fun rehearse(pattern: Pattern, along: Double = 0.0, pace: Double = 1.0) = begin(pattern, null, Demo(pattern, along, phone.now(), pace))
@@ -695,7 +760,16 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     }
 
     private companion object {
+        /** Milliseconds from one look at the live data to the next, and when there is less need of it. */
         const val POLL = 8_000L
+        const val SELDOM = 20_000L
+        /** News that is older than this says nothing about where anybody is. One answer may go missing. */
+        const val OLD = 45_000L
+        /** A phone that has not got [ANYWHERE], in metres, for so long is not in a vehicle that moves. */
+        const val RESTING = 2 * 60_000L
+        const val ANYWHERE = 80.0
+        /** Milliseconds between two guesses at the line. */
+        const val RETHINK = 2_000L
         const val WOMAN = "woman"
         /** Metres from the middle of the street that are still on it, for a position that is not quite right. */
         const val STREET = 45.0

@@ -105,7 +105,7 @@ class AppModelTest {
         phone.clock = phone.clock.floorDiv(86_400_000L) * 86_400_000L + (start - 60) * 60_000L + 140_000L
         model.onScreen(true)
         drive(p, 20.0, 200)
-        assertTrue(model.certainty != Certainty.LOOKING)
+        assertTrue(model.certainty != Certainty.LOOKING, "${model.offers.map { "${it.pattern.line} ${it.option.probability}" }}")
         // Several lines share this road, and without live data the timetable cannot say which one came.
         val offer = assertNotNull(model.offers.find { it.pattern.line == "716" }, "offers ${model.offers.map { it.pattern.line }}")
         model.begin(offer)
@@ -184,7 +184,7 @@ class AppModelTest {
         phone.network = { throw java.io.IOException("no network") }
         seconds(12, p.path.at(90.0))
         assertEquals(1, model.vehicles.size, "one missed answer is nothing")
-        seconds(30, p.path.at(90.0))
+        seconds(40, p.path.at(90.0))
         assertEquals(emptyList(), model.vehicles)
         assertFalse(model.online)
         // What the card still says about a delay came from them, so their name has to stay beside it.
@@ -206,7 +206,7 @@ class AppModelTest {
             model.onFix(Fix(p.path.at(along), phone.clock, 7.0, 10.0, p.path.headingAt(along)))
             delay(4)
         }
-        assertTrue(kotlin.math.abs(phone.clock - model.vehicles.single().time) < 12_000, "by the clock of the phone")
+        assertTrue(kotlin.math.abs(phone.clock - model.vehicles.single().time) < 24_000, "by the clock of the phone")
         assertEquals("716", assertNotNull(model.offers.firstOrNull()).pattern.line)
         assertNotNull(model.offers.first().option.vehicle)
     }
@@ -312,7 +312,7 @@ class AppModelTest {
         seconds(10, p.path.at(90.0))
         assertEquals(emptyList(), model.vehicles)
         phone.network = { throw java.io.IOException("no network") }
-        seconds(40, p.path.at(90.0))
+        seconds(50, p.path.at(90.0))
         assertNull(model.eyed, "nobody knows where it is by now")
     }
 

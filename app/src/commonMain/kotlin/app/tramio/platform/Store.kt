@@ -57,8 +57,8 @@ class Store(
 ) {
     private val source = phone.source
     private var pack: Pack? = null
-    private var paths = emptyMap<String, PackFile>()
-    /** A newer city that is on its way in. The app changes over to it at its next start. */
+    private var paths by mutableStateOf(emptyMap<String, PackFile>())
+    /** A newer city that has come. The app changes over to it when it suits, or else at its next start. */
     private var next: Pack? = null
     private val opened = CompletableDeferred<Unit>()
     /** The names of the files on the phone. */
@@ -79,6 +79,11 @@ class Store(
     private var urged = false
 
     val downloads get() = source != null
+    /** True if a newer city is here and waits to take over, see [change]. */
+    val waiting get() = next != null
+    /** True if there is anything on the phone that the app could do without. */
+    val spare get() = here.any { it !in base }
+    private val base get() = (pack?.base.orEmpty() + next?.base.orEmpty()).map { it.name }.toSet()
 
     private fun Source.at(f: PackFile) = folder / f.name
     private fun Source.url(f: PackFile) = "$server/f/${f.name}"
@@ -137,6 +142,27 @@ class Store(
     private fun use(pack: Pack) {
         this.pack = pack
         paths = pack.files.associateBy { it.path }
+    }
+
+    /** Changes over to the newer city, at once and without a word to anybody. What is left of the old one goes with [sweep]. */
+    fun change() {
+        use(next ?: return)
+        next = null
+        here = here intersect paths.values.map { it.name }.toSet()
+        phone.log("changed-over", pack!!.version)
+    }
+
+    /** Writes down that the city has changed, and throws away what no longer belongs to it. */
+    suspend fun sweep() {
+        val now = pack ?: return
+        val ours = now.files.map { it.name }.toSet()
+        withContext(Dispatchers.Default) {
+            source?.run {
+                files.atomicMove(folder / NEXT, folder / NOW)
+                // The map engine may still be reading the old map, and what is coming in is not here yet: that waits for the next start.
+                for (f in files.list(folder)) if (f.name !in ours && f.name != NOW && !f.name.endsWith(".pmtiles") && !f.name.endsWith(PART)) files.delete(f)
+            }
+        }
     }
 
     private suspend fun Source.first() {
@@ -227,15 +253,25 @@ class Store(
     /** Leaves only what the app cannot do without. */
     suspend fun clear() {
         val s = source ?: return
-        val base = (pack?.base.orEmpty() + next?.base.orEmpty()).map { it.name }.toSet()
         val gone = here - base
         here = here intersect base
         withContext(Dispatchers.Default) { for (name in gone) s.files.delete(s.folder / name) }
     }
 
-    private suspend fun all(files: List<PackFile>, lanes: Int) = coroutineScope {
-        val queue = files.filter { it.name !in here }.iterator()
-        repeat(lanes) { launch { while (queue.hasNext()) bring(queue.next()) } }
+    /** One that cannot be had does not keep the others from coming. Throws at the end if any is missing. */
+    private suspend fun all(files: List<PackFile>, lanes: Int) {
+        var failed: Exception? = null
+        coroutineScope {
+            val queue = files.filter { it.name !in here }.iterator()
+            repeat(lanes) {
+                launch {
+                    var failures = 0
+                    // Several in a row, and it is the network and not the file.
+                    while (queue.hasNext() && failures < 2) try { bring(queue.next()); failures = 0 } catch (e: CancellationException) { throw e } catch (e: Exception) { failed = e; failures++ }
+                }
+            }
+        }
+        failed?.let { throw it }
     }
 
     private suspend fun bring(f: PackFile) {

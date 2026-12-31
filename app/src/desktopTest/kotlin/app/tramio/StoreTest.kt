@@ -186,25 +186,79 @@ class StoreTest {
         until { phone.logged.any { it.startsWith("whole-city") } }
     }
 
-    @Test fun aNewerCityBeginsWithTheNextStart() = run {
-        val first = AppModel(phone(), this)
-        first.load()
-        val some = first.library.stories.first().let { "stories/${it.id}/pl.m4a" }
-        first.store.bring(listOf(some))
-        val old = File(first.store.place(some))
-        assertTrue(old.isFile)
+    /** Something new in the city: a story has another name, and a recording other words. */
+    private fun renewed(some: String) {
         server.change(some, "read anew".encodeUtf8())
         server.change("library.json", File(content, "library.json").readText().replaceFirst("\"name\":{\"pl\":\"", "\"name\":{\"pl\":\"Nowe: ").encodeUtf8())
-        first.store.tend(Net.METERED, Language.PL)
-        assertEquals(old, File(first.store.place(some)), "a ride goes on with the city it began in")
+    }
 
+    private val AppModel.isNew get() = library.stories.any { it.name.pl.startsWith("Nowe: ") }
+
+    @Test fun aNewerCityTakesOverAsSoonAsNobodyRides() = run {
         val phone = phone()
-        val second = AppModel(phone, this)
+        val model = AppModel(phone, this)
+        model.load()
+        val some = "stories/${model.library.stories.first().id}/pl.m4a"
+        model.store.bring(listOf(some))
+        val old = File(model.store.place(some))
+        assertTrue(old.isFile)
+        val p = model.network.line("716").first()
+        renewed(some)
+        model.rehearse(p)
+        model.store.tend(Net.METERED, Language.PL)
+        repeat(5) { model.tick() }
+        assertFalse(model.isNew, "a ride goes on with the city it began in")
+        assertEquals(old, File(model.store.place(some)))
+        model.stopRide()
+        model.again()
+        model.tick()
+        assertTrue(model.isNew)
+        assertFalse(model.store.waiting)
+        assertFalse(model.store.has(some))
+        assertEquals("read anew", model.store.bytes(some).decodeToString())
+        until { !old.exists() }
+        // A line looked at before, and the ride that can still be gone on with, belong to the old one. Both work.
+        assertTrue(model.stories(p).isNotEmpty())
+        model.goOn()
+        repeat(5) { phone.clock += 1000; model.tick() }
+        assertEquals(Stage.RIDING, model.stage)
+        // And it is the city of the next start.
+        server.up = false
+        val second = AppModel(phone(Net.NONE), this)
         second.load()
-        assertTrue(second.library.stories.any { it.name.pl.startsWith("Nowe: ") })
-        assertFalse(second.store.has(some))
-        assertFalse(old.exists(), "what no city needs is thrown away")
-        assertEquals("read anew", second.store.bytes(some).decodeToString())
+        assertTrue(second.isNew)
+    }
+
+    @Test fun aNewerCityThatCameLastTimeIsThereFromTheStart() = run {
+        val first = AppModel(phone(), this)
+        first.load()
+        renewed("stories/${first.library.stories.first().id}/pl.m4a")
+        first.store.tend(Net.METERED, Language.PL)
+        val second = AppModel(phone(), this)
+        second.load()
+        assertTrue(second.isNew)
+    }
+
+    @Test fun oneFileThatCannotBeHadDoesNotKeepTheOthersAway() = run {
+        val phone = phone()
+        val model = AppModel(phone, this)
+        model.load()
+        val files = model.library.stories.take(6).map { "stories/${it.id}/pl.m4a" }
+        server.broken += files[1]
+        assertTrue(runCatching { model.store.bring(files) }.isFailure)
+        assertEquals(files - files[1], files.filter(model.store::has))
+    }
+
+    @Test fun whatHasComeSoFarCanBeRemoved() = run {
+        val phone = phone()
+        val model = AppModel(phone, this)
+        model.load()
+        assertFalse(model.store.spare)
+        model.store.bring(listOf("stories/${model.library.stories.first().id}/pl.m4a"))
+        assertTrue(model.store.spare)
+        model.clearCity()
+        until { kept.size == 3 }
+        assertFalse(model.store.spare)
     }
 
     @Test fun aCityThatCannotBeReadIsNotLetIn() = run {

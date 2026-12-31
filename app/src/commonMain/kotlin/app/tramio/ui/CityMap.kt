@@ -204,7 +204,8 @@ fun CityMap(phone: Phone, store: Store, scene: Scene, aim: Aim, clear: Clear, on
     // As long as single tiles come from the server, the engine does not notice by itself that they can be had again, or that the whole map has come.
     val whole by remember(store) { derivedStateOf { store.has(MAP) } }
     val net by phone.net.collectAsState()
-    val style by produceState<String?>(null, dark, whole, whole || net != Net.NONE) {
+    // A newer city may bring another map.
+    val style by produceState<String?>(null, dark, store.place(MAP), whole, whole || net != Net.NONE) {
         // On a full phone the map cannot be unpacked. The ride and its stories need none.
         value = try { mapStyle(store, dark) } catch (e: CancellationException) { throw e } catch (e: Exception) { phone.log("map-error", e.toString()); null }
     }

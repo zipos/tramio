@@ -30,7 +30,8 @@ data class Option(
     val along: Double,
 )
 
-data class Guess(val options: List<Option>, val certainty: Certainty, val moving: Boolean) {
+/** [lag]: by how many seconds the clocks seem to differ if the best option is the right one, see [Recogniser.lag]. */
+data class Guess(val options: List<Option>, val certainty: Certainty, val moving: Boolean, val lag: Double? = null) {
     val best get() = options.firstOrNull()
 }
 
@@ -45,7 +46,15 @@ data class Guess(val options: List<Option>, val certainty: Certainty, val moving
  * Each candidate gets a likelihood compared with "just some vehicle nearby", so the numbers are
  * honest probabilities and "none of these" is always one of the answers.
  */
-class Recogniser(private val network: Network) {
+class Recogniser(network: Network) {
+    /** When a newer timetable takes the place of this one, what was seen on the street stays true. */
+    var network = network
+        set(value) {
+            field = value
+            patternOf.clear()
+            drove = null
+            shown = null
+        }
     private val track = ArrayDeque<Fix>()
     private val sightings = HashMap<String, ArrayDeque<Vehicle>>()
     private val patternOf = HashMap<String, Pattern?>()
@@ -95,6 +104,7 @@ class Recogniser(private val network: Network) {
         val weights = mutableListOf<Pair<Option, Double>>()
 
         val company = HashMap<Int, Double>()
+        val lags = HashMap<Int, Double>()
         val driven = steps.size >= 3 && track.any { (it.speed ?: 0.0) > DRIVEN }
         val fits = if (driven) fits(steps) else emptyMap()
         val bestFit = fits.values.maxOfOrNull { it.score } ?: 0.0
@@ -108,7 +118,7 @@ class Recogniser(private val network: Network) {
             if (score < -2) continue
             val pattern = patternOf.getOrPut(key(id, last)) { patternFor(last) } ?: continue
             val along = alongOn(pattern, here) ?: continue
-            company[pattern.id] = maxOf(company[pattern.id] ?: 0.0, together)
+            if (together >= (company[pattern.id] ?: 0.0)) { company[pattern.id] = together; lags[pattern.id] = c.lag }
             // Two that meet are side by side for a moment too, but they do not go the same way.
             val against = way != null && abs(turn(way, pattern.path.headingAt(along))) > OPPOSITE
             // A line that turned off where the phone went straight on is out, long before the next report says so.
@@ -134,10 +144,11 @@ class Recogniser(private val network: Network) {
         val together = company[best.pattern.id] ?: 0.0
         val certainty = when {
             sameLine > 0.8 && (together >= 150 || (best.vehicle == null && steps.size >= 6)) -> Certainty.SURE
-            best.probability > 0.4 -> Certainty.LIKELY
+            // Without live data several lines on one road stay equally likely, and naming three of them is better than none.
+            best.probability > (if (live) 0.4 else 0.3) -> Certainty.LIKELY
             else -> Certainty.LOOKING
         }
-        return Guess(options, certainty, moving)
+        return Guess(options, certainty, moving, lags[best.pattern.id])
     }
 
     private var shown: Pattern? = null
