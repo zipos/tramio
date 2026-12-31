@@ -25,8 +25,10 @@ data class RideState(
     /** Seconds to the terminus on a normal run. */
     val secondsLeft: Double = 0.0,
     val speaking: Cue? = null,
-    /** What comes after, in order. */
+    /** What comes after, in order. Only what can be told: its recording is here. */
     val upcoming: List<Slot> = emptyList(),
+    /** How many more it would be if their recordings were here. */
+    val missing: Int = 0,
     val told: List<Cue> = emptyList(),
     val ended: RideEnd? = null,
 )
@@ -72,7 +74,7 @@ class Ride(
     private var stop: Int? = null
     private var stopSince = 0L
 
-    var state = RideState(pattern, secondsLeft = pattern.seconds, upcoming = programme.plan())
+    var state = plan(0.0).let { (slots, missing) -> RideState(pattern, secondsLeft = pattern.seconds, upcoming = slots, missing = missing) }
         private set
 
     /** Every story this ride passes, told or not, by its id. The same from the first stop to the last. */
@@ -186,17 +188,20 @@ class Ride(
         val along = tracker.along
         backAt?.let { if (tracker.lastFix > it) mend(now) }
         checkEnd(now, along)
-        val time = along?.let { clock(it, now) } ?: 0.0
-        if (ended == null && backAt == null && along != null && tracker.awaySince == null && speaking == null && pausedAt == null && quiet(now, time) <= 0) {
-            val first = programme.plan(time, done).firstOrNull()?.takeIf { ready(it.cue.story) }
-                ?: programme.cues.map { it.story }.filterNot(ready).ifEmpty { null }?.let { missing -> programme.plan(time, done + missing.map { it.group }).firstOrNull() }
-            if (first != null && due(first, along, time, now)) {
-                begin(first.cue, now)
-                return first.cue
-            }
-        }
         refresh(now)
-        return null
+        val time = state.clock
+        if (ended != null || backAt != null || along == null || tracker.awaySince != null || speaking != null || pausedAt != null || quiet(now, time) > 0) return null
+        val first = state.upcoming.firstOrNull()?.takeIf { due(it, along, time, now) } ?: return null
+        begin(first.cue, now)
+        return first.cue
+    }
+
+    /** What can be told from [time] on, and how many better ones have no recording yet. */
+    private fun plan(time: Double): Pair<List<Slot>, Int> {
+        val best = programme.plan(time, done)
+        val missing = best.count { !ready(it.story) }
+        if (missing == 0) return best to 0
+        return programme.plan(time, done + programme.cues.map { it.story }.filterNot(ready).map { it.group }) to missing
     }
 
     /**
@@ -274,6 +279,7 @@ class Ride(
         val time = along?.let { clock(it, now) } ?: 0.0
         // What is told next has to wait for the end of this story, and for the silence after it.
         val busy = time + if (speaking != null) left(now) + programme.silence else quiet(now, time)
+        val (upcoming, missing) = if (ended == null) plan(busy) else emptyList<Slot>() to 0
         state = RideState(
             pattern = pattern,
             along = along,
@@ -283,7 +289,8 @@ class Ride(
             next = along?.let { nextStop(it, time) },
             secondsLeft = pattern.seconds - time,
             speaking = speaking,
-            upcoming = if (ended == null) programme.plan(busy, done) else emptyList(),
+            upcoming = upcoming,
+            missing = missing,
             told = told.toList(),
             ended = ended,
         )

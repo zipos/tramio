@@ -491,7 +491,8 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
      */
     private fun provide(r: Ride) {
         providing?.cancel()
-        val stories = (r.state.upcoming.map { it.cue.story } + programme(r.pattern).cues.map { it.story }).distinct()
+        // The ride itself only plans what is here already.
+        val stories = (stories(r.pattern, r.state.along ?: 0.0).map { it.story } + programme(r.pattern).cues.map { it.story }).distinct()
         val files = stories.map(::file)
         if (files.all(store::has)) return
         providing = scope.launch {

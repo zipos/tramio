@@ -76,6 +76,29 @@ class RideTest {
         assertTrue(r.ride.state.along!! >= at)
     }
 
+    /** Nobody may promise "in 3 min" what cannot be told, and what can be told moves up. */
+    @Test fun whatHasNoRecordingIsCountedAndNotPromised() {
+        val here = mutableSetOf("a", "c")
+        val ride = Ride(Sample.east, library, Language.PL, ready = { it.id in here })
+        assertEquals(listOf("a", "c"), ride.state.upcoming.map { it.story.id })
+        assertEquals(1, ride.state.missing)
+        val r = Rider(ride, Sample.east)
+        while (r.t < 200) r.second()
+        assertEquals(listOf("c"), ride.state.upcoming.map { it.story.id })
+        assertEquals(1, ride.state.missing)
+        here += "b"
+        r.second()
+        assertEquals(listOf("b", "c"), ride.state.upcoming.map { it.story.id })
+        assertEquals(0, ride.state.missing)
+        here.clear()
+        while (r.t < 280) r.second()
+        assertEquals(emptyList(), ride.state.upcoming)
+        assertEquals(2, ride.state.missing)
+        while (ride.state.ended == null && r.t < 900) r.second()
+        assertEquals(listOf("a"), r.began.map { it.first.story.id })
+        assertEquals(0, ride.state.missing, "what is behind is not missing any more")
+    }
+
     @Test fun gettingOffEndsTheRide() {
         val r = rider()
         while (r.t < 120) r.second()
