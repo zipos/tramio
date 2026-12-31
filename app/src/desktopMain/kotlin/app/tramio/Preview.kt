@@ -28,6 +28,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import app.tramio.core.Fix
@@ -37,6 +38,7 @@ import app.tramio.core.network.Pattern
 import app.tramio.core.ride.Amount
 import app.tramio.core.ride.Taste
 import app.tramio.core.story.Language
+import app.tramio.core.story.Story
 import app.tramio.core.story.Topic
 import app.tramio.model.AppModel
 import app.tramio.model.Stage
@@ -47,14 +49,18 @@ import app.tramio.platform.Source
 import app.tramio.platform.Store
 import app.tramio.ui.Aim
 import app.tramio.ui.AppleLook
+import app.tramio.ui.ChosenStop
 import app.tramio.ui.Clear
 import app.tramio.ui.LocalMapStandIn
 import app.tramio.ui.MapStandIn
+import app.tramio.ui.Marks
 import app.tramio.ui.MaterialLook
 import app.tramio.ui.Paint
 import app.tramio.ui.PlaceLayers
 import app.tramio.ui.Root
 import app.tramio.ui.RouteLayers
+import app.tramio.ui.StopLayers
+import app.tramio.ui.behind
 import app.tramio.ui.Scene
 import app.tramio.ui.Tramio
 import app.tramio.ui.View
@@ -174,12 +180,21 @@ private val shots = listOf(
     // The round button at the lower right of the map: everything there is to hear about.
     Shot("city", press = { tap(374f, 553f) }) { model.load(); drive(route("716", "Piastów"), 900.0, 90, live = true) },
     Shot("city-dark", dark = true, press = { tap(374f, 553f) }) { model.load(); drive(route("716", "Piastów"), 900.0, 90, live = true) },
+    // Nothing recognised, and somebody looks around: the sheet is about what the map shows.
+    Shot("free-city", press = { tap(374f, 565f) }) { model.load(); drive(route("716", "Piastów"), 40.0, 3, live = true) },
+    Shot("free", press = { tap(374f, 565f); drag(850f, 560f) }) { model.load(); drive(route("716", "Piastów"), 40.0, 3, live = true) },
+    Shot("free-tall", dark = true, language = Language.EN, press = { tap(374f, 565f); drag(850f, 560f); drag(560f, 160f); drag(700f, 500f) }) { model.load(); drive(route("716", "Piastów"), 40.0, 3, live = true) },
+    Shot("free-welcome", language = Language.EN, press = { tap(206f, 807f); drag(850f, 560f) }) { phone.access.value = LocationAccess.NOT_ALLOWED; model.load() },
+    Shot("free-welcome-low", language = Language.EN, press = { tap(206f, 807f) }) { phone.access.value = LocationAccess.NOT_ALLOWED; model.load() },
+    Shot("small-free", small = true, press = { tap(323f, 386f); drag(610f, 300f) }) { model.load(); drive(route("716", "Piastów"), 40.0, 3, live = false) },
+    Shot("small-free-low", small = true, press = { tap(323f, 386f) }) { model.load(); drive(route("716", "Piastów"), 40.0, 3, live = false) },
+    Shot("small-free-welcome", small = true, press = { tap(180f, 550f) }) { phone.access.value = LocationAccess.NOT_ALLOWED; model.load() },
     // A photo on the map leads to the card of the place.
-    Shot("place", press = { tap(215f, 167f) }) { phone.access.value = LocationAccess.NOT_ALLOWED; model.load() },
-    Shot("place-tall", press = { tap(215f, 167f); drag(640f, 160f) }) { phone.access.value = LocationAccess.NOT_ALLOWED; model.load() },
-    Shot("place-lines", press = { tap(215f, 167f); drag(640f, 160f); drag(800f, 200f); drag(800f, 200f) }) { phone.access.value = LocationAccess.NOT_ALLOWED; model.load() },
+    Shot("place", press = { tap(215f, 199f) }) { phone.access.value = LocationAccess.NOT_ALLOWED; model.load() },
+    Shot("place-tall", press = { tap(215f, 199f); drag(640f, 160f) }) { phone.access.value = LocationAccess.NOT_ALLOWED; model.load() },
+    Shot("place-lines", press = { tap(215f, 199f); drag(640f, 160f); drag(800f, 200f); drag(800f, 200f) }) { phone.access.value = LocationAccess.NOT_ALLOWED; model.load() },
     // Told without a ride, with the card out of the way.
-    Shot("place-told", press = { tap(215f, 167f); tap(206f, 850f); drag(560f, 780f); repeat(4) { second() }; settle() }) { phone.access.value = LocationAccess.NOT_ALLOWED; model.load() },
+    Shot("place-told", press = { tap(215f, 199f); tap(206f, 850f); drag(560f, 780f); repeat(4) { second() }; settle() }) { phone.access.value = LocationAccess.NOT_ALLOWED; model.load() },
     Shot("looking-tall", press = { drag(800f, 160f) }) { model.load(); model.heardLast(); drive(route("716", "Piastów"), 40.0, 3, live = false) },
     Shot("found-tall", press = { drag(700f, 160f) }) { model.load(); drive(route("716", "Piastów"), 900.0, 90, live = true) },
     Shot("found-low", press = { drag(620f, 900f) }) { model.load(); drive(route("716", "Piastów"), 900.0, 90, live = true) },
@@ -189,8 +204,8 @@ private val shots = listOf(
     Shot("riding") { ride("716", "Piastów", 150) },
     Shot("riding-city", press = { tap(374f, 449f) }) { ride("716", "Piastów", 150) },
     // A row of the route leads to the card of a place, and a second one pulls that up.
-    Shot("riding-place", press = { tap(200f, 795f) }) { ride("716", "Piastów", 150, quiet = true) },
-    Shot("riding-place-tall", press = { tap(200f, 795f); drag(560f, 160f) }) { ride("716", "Piastów", 150, quiet = true) },
+    Shot("riding-place", press = { tap(200f, 840f) }) { ride("716", "Piastów", 150, quiet = true) },
+    Shot("riding-place-tall", press = { tap(200f, 840f); drag(560f, 160f) }) { ride("716", "Piastów", 150, quiet = true) },
     Shot("riding-dark", dark = true) { ride("13", "Kawęczyńska", 420) },
     Shot("riding-mini", press = { drag(560f, 880f) }) { ride("716", "Piastów", 150) },
     Shot("riding-tall", press = { drag(720f, 160f) }) { ride("716", "Piastów", 150) },
@@ -203,6 +218,16 @@ private val shots = listOf(
     Shot("small-found", small = true) { model.load(); drive(route("13", "Kawęczyńska"), 900.0, 90, live = true) },
     Shot("small-riding", small = true) { ride("180", "Wilanów", 700) },
     Shot("huge-riding", small = true, font = 2.6f, press = { drag(500f, 200f); drag(500f, 200f) }) { ride("180", "Wilanów", 700) },
+    // Stops of the route with their names, and the others around them.
+    Shot("stops") { model.load(); drive(route("520", ""), 9000.0, 60, live = false) },
+    Shot("stops-dark", dark = true) { model.load(); drive(route("4", ""), 9000.0, 60, live = false) },
+    Shot("riding-centre") { ride("4", "", 900, quiet = true) },
+    // A tap on a stop in the list of the route: where it is, what is around it, and what else calls there.
+    Shot("riding-stop", press = { drag(720f, 160f); tap(200f, 685f) }) { ride("4", "", 900, quiet = true) },
+    Shot("riding-stop-tall", dark = true, language = Language.EN, press = { drag(720f, 160f); tap(200f, 685f); drag(560f, 160f) }) { ride("4", "", 900, quiet = true) },
+    Shot("riding-stop-line", dark = true, language = Language.EN, press = { drag(720f, 160f); tap(200f, 685f); drag(560f, 160f); tap(43f, 679f) }) { ride("4", "", 900, quiet = true) },
+    Shot("stop", language = Language.EN, press = { drag(700f, 160f); tap(200f, 714f) }) { model.load(); drive(route("520", ""), 9000.0, 60, live = false) },
+    Shot("small-riding-stop", small = true, press = { drag(500f, 60f); tap(180f, 584f) }) { ride("4", "", 900, quiet = true) },
     Shot("riding-long-name", press = { drag(720f, 160f) }) { ride("197", "Gwiaździsta", 130) },
     Shot("riding-video", press = { drag(720f, 160f) }) { ride("175", "Lotnisko", 0, story = "okecie") },
     Shot("ended-video", press = { drag(700f, 160f); repeat(3) { drag(800f, 100f) } }) { ride("175", "Lotnisko", 0, story = "okecie"); model.stopRide() },
@@ -305,21 +330,27 @@ private class Still(private val phone: LaptopPhone, private val store: Store, pr
     private var last = View(Point(0.0, 150.0), 12.4)
 
     @Composable
-    override fun Draw(scene: Scene, aim: Aim, clear: Clear, pins: @Composable (zoom: Double, bearing: Double, place: @Composable (Point) -> Modifier) -> Unit) = BoxWithConstraints(Modifier.fillMaxSize()) {
-        val view = when (aim) { is Aim.Look -> aim.view; is Aim.Near -> View(aim.at, maxOf(last.zoom, 15.0)); is Aim.Seen, Aim.Rest -> last }
+    override fun Draw(scene: Scene, aim: Aim, clear: Clear, onSight: ((List<Story>) -> Unit)?, pins: @Composable (zoom: Double, bearing: Double, place: @Composable (Point) -> Modifier) -> Unit) = BoxWithConstraints(Modifier.fillMaxSize()) {
+        val view = when (aim) { is Aim.Look -> aim.view; is Aim.Near -> last.copy(at = aim.at, zoom = maxOf(last.zoom, 15.0)); is Aim.Seen, Aim.Rest -> last }
         SideEffect { last = view }
         val focus = clear.middle(maxHeight)
+        LaunchedEffect(onSight != null, view, focus, scene.places) {
+            onSight?.invoke(scene.places.filter { s -> onScreen(s.at, view, focus, maxWidth.value, maxHeight.value).let { (x, y) -> x > 0 && x < maxWidth.value && y > clear.top.value && y < (maxHeight - clear.low).value } })
+        }
         val dark = Tramio.colors.dark
         val paint = Paint.now(scene)
         var image by remember { mutableStateOf(kept) }
         val density = LocalDensity.current
-        val key = listOf(view, focus, scene.route?.id, scene.ours, scene.heard, scene.off, dark)
+        val key = listOf(view, focus, scene.route?.id, scene.route?.behind(scene.along), scene.ours, scene.heard, scene.off, scene.halt, dark)
         LaunchedEffect(key) {
             drawing = true
             delay(120)
             // The map engine gives up now and then when several of these run side by side.
             for (attempt in 1..4) {
-                val shooter = maps.createSnapshotter(BaseStyle.Json(mapStyle(store, dark))) { RouteLayers(scene, paint); PlaceLayers(scene, paint) {} }
+                val shooter = maps.createSnapshotter(BaseStyle.Json(mapStyle(store, dark))) {
+                    val none = { _: DpOffset, _: String? -> }
+                    StopLayers(Marks(scene.network, scene.route), paint, none); RouteLayers(scene, paint, none); PlaceLayers(scene, paint, none); ChosenStop(scene, paint)
+                }
                 val taken = try {
                     shooter.capture(DpSize(maxWidth, maxHeight)) {
                         this.density = density

@@ -11,8 +11,11 @@ import app.tramio.core.story.StoryLibrary
 import app.tramio.ui.Clear
 import app.tramio.ui.Hit
 import app.tramio.ui.Limits
+import app.tramio.ui.Marks
 import app.tramio.ui.Scales
 import app.tramio.ui.View
+import app.tramio.ui.ahead
+import app.tramio.ui.behind
 import app.tramio.ui.framing
 import app.tramio.ui.hit
 import app.tramio.ui.metresPerDp
@@ -25,6 +28,9 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import okio.Buffer
 
 /** Where things are on the map, with the places and lines that are really there. */
@@ -120,6 +126,44 @@ class MapTest {
         // Two at one spot never part, however near the map comes.
         val (c, d) = stories.firstNotNullOf { s -> stories.find { it.id != s.id && it.at.distanceTo(s.at) < 30 }?.let { s to it } }
         assertEquals(Hit.One(d), hit(listOf(c to 9f, d to 8f)))
+    }
+
+    @Test fun aStopIsHitOnlyIfItIsClearlyNearerThanAnyPlace() {
+        val network = NetworkFile.read(Buffer().write(File(content, "network.bin").readBytes()))
+        val (stop, other) = Marks(network, null).others
+        val place = stories.first()
+        assertEquals(Hit.Stop(stop), hit(emptyList(), listOf(other to 15f, stop to 12f)))
+        assertEquals(Hit.None, hit(emptyList(), listOf(stop to 21f)))
+        assertEquals(Hit.One(place), hit(listOf(place to 9f), listOf(stop to 4f)))
+        assertEquals(Hit.Stop(stop), hit(listOf(place to 10f), listOf(stop to 4f)))
+        assertEquals(Hit.One(place), hit(listOf(place to 3f), listOf(stop to 3f)))
+    }
+
+    @Test fun noStopIsDrawnTwice() {
+        val network = NetworkFile.read(Buffer().write(File(content, "network.bin").readBytes()))
+        assertEquals(network.stations.size, Marks(network, null).others.size)
+        for (line in listOf("716", "523", "4", "13", "N31")) for (p in network.line(line)) {
+            val marks = Marks(network, p)
+            val on = marks.ours.map { it.station }.toSet()
+            assertEquals(p.stops.map { it.name }, marks.ours.map { it.station.name })
+            assertTrue(marks.others.none { it.station in on }, "$p")
+            assertEquals(network.stations.size, marks.others.size + on.size)
+        }
+    }
+
+    @Test fun theStopsAheadChangeOnlyAtAStop() {
+        val network = NetworkFile.read(Buffer().write(File(content, "network.bin").readBytes()))
+        val p = network.line("716").first { it.headsign.contains("Piast") }
+        fun at(along: Double?) = Json.parseToJsonElement(ahead(p, p.behind(along), along != null, turns = true)).jsonObject.getValue("features").jsonArray.map { it.jsonObject.getValue("properties").jsonObject }
+        val (a, b) = p.stopAlong[5] to p.stopAlong[6]
+        assertEquals(at(a), at(b - 16))
+        val names = at(a).map { it.getValue("name").jsonPrimitive.content }
+        assertEquals(p.stops.drop(6).map { it.name }, names)
+        assertEquals(names.drop(1), at(b).map { it.getValue("name").jsonPrimitive.content })
+        // The next one and the last one are large. As long as nobody knows where the vehicle is, only the last one.
+        assertEquals(listOf(0, names.lastIndex), at(a).withIndex().filter { "large" in it.value }.map { it.index })
+        assertEquals(listOf(p.stops.lastIndex), at(null).withIndex().filter { "large" in it.value }.map { it.index })
+        assertEquals(0, at(p.length + 100).size)
     }
 
     @Test fun photosHaveRoomAndEveryPlaceGetsOneInTheEnd() {

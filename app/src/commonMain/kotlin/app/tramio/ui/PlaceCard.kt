@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -23,6 +24,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.tramio.core.network.Mode
 import app.tramio.core.network.Service
 import app.tramio.core.story.Story
 import app.tramio.model.AppModel
@@ -84,7 +86,7 @@ fun PlaceCard(model: AppModel, layers: Layers, story: Story, room: Room, under: 
             }
         }
         reading(story, tint, model)
-        item(key = "lines ${story.id}") { Lines(model, story) { line, of -> if (ride == null) layers.page = Page.Lines(line to of) } }
+        item(key = "lines ${story.id}") { Plates(t.linesHere, remember(story, model.network) { model.linesPast(story) }) { line, of -> layers.page = Page.Lines(line to of) } }
         item(key = "under") { Spacer(Modifier.height(under)) }
     }
 }
@@ -106,15 +108,16 @@ private fun about(model: AppModel, story: Story): String {
     ).joinToString("  ·  ")
 }
 
-/** Up to sixty lines pass a place in the centre: the most frequent ones are enough at first. */
+/** Up to sixty lines pass a place in the centre: the first of them are enough at first. A tap leads to where one of them goes. */
 @Composable
-private fun Lines(model: AppModel, story: Story, onLine: (String, Service) -> Unit) {
-    val lines = remember(story) { model.linesPast(story) }
-    var all by remember(story) { mutableStateOf(false) }
+internal fun Plates(title: String, lines: List<Pair<String, Service>>, onLine: (String, Service) -> Unit) {
+    val t = Tramio.text
+    var all by remember(lines) { mutableStateOf(false) }
     if (lines.isEmpty()) return
-    Section(Tramio.text.linesHere)
-    FlowRow(Modifier.padding(horizontal = Edge), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
-        for ((line, service) in if (all) lines else lines.take(8)) if (model.stage == Stage.RIDING) Plate(line, service) else Plate(line, service, Modifier.press { onLine(line, service) }.padding(vertical = 4.dp))
+    Section(title)
+    FlowRow(Modifier.padding(horizontal = Edge), Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+        for ((line, service) in if (all) lines else lines.take(8))
+            Plate(line, service, Modifier.press(if (service.mode == Mode.TRAM) t.tram(line) else t.bus(line)) { onLine(line, service) }.padding(vertical = 8.dp).widthIn(min = 48.dp))
         if (!all && lines.size > 8) Tramio.look.TextChip("+${lines.size - 8}") { all = true }
     }
 }

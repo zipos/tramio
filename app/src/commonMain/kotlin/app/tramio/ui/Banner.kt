@@ -35,6 +35,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.tramio.core.network.Mode
 import app.tramio.core.ride.RideState
 
 /** What the banner says: two rows like in a timetable, a name and its time, and a line with the vehicle on it. */
@@ -59,6 +60,7 @@ internal fun signs(ride: RideState, trial: Boolean, t: Strings): Signs {
     val next = ride.next
     fun time(seconds: Double) = (if (ride.guessing && seconds >= 45) "~" else "") + t.time(seconds)
     return when {
+        ride.waiting -> Signs(if (p.mode == Mode.TRAM) t.waitingTram else t.waitingBus, second = p.headsign, towards = true, done = 0f)
         ride.offRoute -> Signs(t.offRoute, second = t.offRouteShort, done = 0f)
         along == null -> Signs(t.findingPlace, second = p.headsign, towards = true, done = 0f)
         next == null -> Signs(t.terminus, second = p.headsign, done = 1f, dot = Signs.Dot.SURE)

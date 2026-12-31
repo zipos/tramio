@@ -134,6 +134,62 @@ class AppModelTest {
         assertTrue(model.ride!!.told.map { it.story.id }.containsAll(told), "$told, then ${model.ride!!.told.map { it.story.id }}")
     }
 
+    /** A phone in a pocket gets a position only as often as the app has asked for one. */
+    private suspend fun Bench.pocket(seconds: Int, metres: (Int) -> Double, on: Pattern): Map<Int, Int> {
+        val asked = mutableMapOf<Int, Int>()
+        var last = 0
+        repeat(seconds) { i ->
+            second()
+            asked[phone.every] = (asked[phone.every] ?: 0) + 1
+            if (i - last < phone.every && i > 0) return@repeat
+            val speed = (metres(i) - metres(last)) / (i - last).coerceAtLeast(1)
+            last = i
+            val along = metres(i)
+            model.onFix(Fix(on.path.at(along), phone.clock, 7.0, speed, on.path.headingAt(along)))
+            delay(1)
+        }
+        return asked
+    }
+
+    @Test fun inAPocketThePhoneRestsAndTheStoriesComeAllTheSame() {
+        val told = mutableListOf<List<String>>()
+        for (dark in listOf(false, true)) bench {
+            val p = route("523", "Bemowo")
+            model.onScreen(true)
+            model.begin(p)
+            model.onScreen(!dark)
+            val asked = pocket(1500, { p.alongAt(120.0 + it) }, p)
+            if (dark) assertTrue((asked[1] ?: 0) < 900 && asked.filterKeys { it >= 5 }.values.sum() > 500, "$asked")
+            else assertTrue(asked.keys.max() <= 3, "$asked")
+            told += model.heard.keys.toList()
+        }
+        assertTrue(told[0].size > 5)
+        assertEquals(told[0], told[1])
+    }
+
+    @Test fun theRideIsOverWhenTheVehicleGoesOnWithoutThem() = bench {
+        val p = route("523", "Bemowo")
+        var requests = 0
+        var bus = 0.0
+        phone.network = { requests++; feed(p, bus, phone.clock) }
+        model.onScreen(true)
+        model.begin(p)
+        model.onScreen(false)
+        val start = p.stopAlong[2]
+        pocket(400, { bus = p.alongAt(p.timeAt(start) + it); bus }, p)
+        assertEquals(Stage.RIDING, model.stage)
+        assertNotNull(model.vehicle, "found by itself, though the line was picked by hand")
+        assertTrue(requests in 1..10, "$requests")
+        // They get off, wait a moment and walk on along the same street. The bus does not wait.
+        val off = bus
+        val from = p.timeAt(off)
+        pocket(300, { bus = p.alongAt(from + it); off + (it - 20).coerceAtLeast(0) * 1.3 }, p)
+        assertEquals(Stage.ENDED, model.stage)
+        assertEquals(p, model.unfinished, "if it was wrong, one tap brings it back")
+        assertTrue(requests < 25, "$requests")
+        assertEquals(Watch.OFF, phone.watching)
+    }
+
     @Test fun aReportSaysWhatButNotWhereOrWhen() = bench {
         val p = route("523", "Bemowo")
         model.begin(p)

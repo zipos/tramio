@@ -118,7 +118,7 @@ class StoreTest {
         val model = AppModel(phone, this)
         model.load()
         model.begin(model.network.line("13").first())
-        val (slow, quick) = model.ride!!.upcoming.map { it.cue.story.id }.take(2)
+        val (slow, quick) = model.stories(model.ride!!.pattern).map { it.story.id }.take(2)
         val serve = phone.server
         // Nothing has come when they are tapped, and the first one takes longer.
         var open = false

@@ -66,7 +66,9 @@ fun Riding(model: AppModel, ride: RideState, layers: Layers, room: Room, light: 
         ) { toggle() }
         else {
             val hidden = ride.told.isEmpty() && model.hiddenByTaste(ride.pattern, ride.along ?: 0.0)
-            Bar(room, if (ride.told.isEmpty() && !hidden) t.noStories else t.silence, if (ride.told.isNotEmpty()) t.lastStory else if (hidden) t.noneOfYours else t.noStoriesShort, raise)
+            // They are on the way, only their recordings are not here. Silence without a word looked as if there were none.
+            if (ride.missing > 0) Bar(room, t.stories(ride.missing), t.recordingsToCome, raise)
+            else Bar(room, if (ride.told.isEmpty() && !hidden) t.noStories else t.silence, if (ride.told.isNotEmpty()) t.lastStory else if (hidden) t.noneOfYours else t.noStoriesShort, raise)
         }
     }
     Rise(layers.base, room, bar, same = cue == null, photo = cue?.let { Growing(it.story, tint, width, tall, raise) }) {
@@ -90,7 +92,7 @@ fun Riding(model: AppModel, ride: RideState, layers: Layers, room: Room, light: 
             reading(cue.story, tint, model)
         }
         item(key = "route") { RouteHead(ride.pattern, model::stopRide) }
-        route(legs(ride.pattern, ride.along ?: 0.0, ride.upcoming, cue, ride.told), ride.pattern, ride.along, ride.clock.takeIf { ride.along != null }, light) { layers.open(it, listed = true) }
+        route(legs(ride.pattern, ride.along ?: 0.0, ride.upcoming, cue, ride.told), ride.pattern, ride.along, ride.clock.takeIf { ride.along != null }, light, { stop, at -> layers.open(model.network.station(stop), at, listed = true) }) { layers.open(it, listed = true) }
         if (ride.told.isNotEmpty()) {
             item(key = "told") { Section(t.told) }
             items(ride.told.reversed(), key = { "told ${it.story.id}" }) { StoryRow(it.story, it.story.topics.firstOrNull()?.let(t.topic), tint) { layers.open(it.story, listed = true) } }

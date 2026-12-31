@@ -105,6 +105,7 @@ private fun Everything(model: AppModel, layers: Layers) = BoxWithConstraints(Mod
     // Until the content of a new stage has been measured, that of the last one will do.
     var fit by remember { mutableStateOf(0.dp) }
     var fitCard by remember { mutableStateOf(0.dp) }
+    var more by remember { mutableStateOf(true) }
     var banner by remember { mutableStateOf(0.dp) }
     val ceiling = height - top - if (riding) banner + 16.dp else 56.dp
 
@@ -113,10 +114,10 @@ private fun Everything(model: AppModel, layers: Layers) = BoxWithConstraints(Mod
     val high = { maxOf(minOf(base.pixels, base.stop(Detent.FIT)), minOf(card.pixels, card.stop(Detent.FIT))) }
     val full = { maxOf(if (Detent.TALL in base.stops) base.progress(Detent.FIT, Detent.TALL) else 0f, if (Detent.TALL in card.stops) card.progress(Detent.FIT, Detent.TALL) else 0f) }
 
-    val clear = Clear(top + if (riding) banner + 16.dp else 16.dp, covered)
+    val clear = Clear(top + if (riding) banner + 16.dp else 16.dp, covered, low)
     val hidden by remember(layers) { derivedStateOf { layers.page != null || full() > 0.98f } }
     val sight = held(Sight(scene(model, layers, pose), aim(model, layers, pose, clear, maxWidth, height), clear), hidden)
-    CityMap(model.phone, model.store, sight.scene, sight.aim, sight.clear, layers::touched, { layers.open(it) }, layers::eye, layers::land)
+    CityMap(model.phone, model.store, sight.scene, sight.aim, sight.clear, if (layers.watches) layers::sees else null, layers::touched, { layers.open(it) }, { station, at -> layers.open(station, at) }, layers::eye, layers::land)
 
     if (stage != Stage.LOADING) Row(
         Modifier.align(Alignment.BottomCenter).fillMaxWidth().offset { IntOffset(0, -high().roundToInt()) }.graphicsLayer { alpha = (1 - full() * 3).coerceIn(0f, 1f) }.padding(start = 14.dp, end = 14.dp, bottom = 10.dp),
@@ -136,19 +137,19 @@ private fun Everything(model: AppModel, layers: Layers) = BoxWithConstraints(Mod
     val back = layers.canGoBack
     BackHandler(back) { layers.back() }
 
-    // In a ride the row of the ride stays in front of the card of a place: it is what tells and pauses.
+    val free = layers.free
+    // In a ride the row of the ride stays in front of the card of a place or a stop: it is what tells and pauses.
     Box(Modifier.matchParentSize()) {
         if (stage != Stage.LOADING) Sheet(
             base,
             mini = low.takeIf { stage != Stage.ENDED },
             // With the largest text on a small phone even the card fills the screen, and scrolls.
             fit = minOf(fit, ceiling - 60.dp),
-            tall = ceiling.takeIf { fit > ceiling - 60.dp || riding || stage == Stage.LOOKING && hasMore(model) || stage == Stage.ENDED && model.ride?.told?.isNotEmpty() == true },
+            tall = ceiling.takeIf { fit > ceiling - 60.dp || riding || (if (free != null) free.size > FIRST else stage == Stage.LOOKING && hasMore(model)) || stage == Stage.ENDED && model.ride?.told?.isNotEmpty() == true },
             height, Modifier.align(Alignment.BottomCenter).widthIn(max = WIDE).zIndex(if (riding) 1f else 0f),
             title = when (stage) {
                 Stage.RIDING, Stage.ENDED -> model.ride?.let { it.speaking?.story?.name?.get(model.language) ?: routeTitle(it.pattern) }
-                Stage.LOOKING -> (if (model.eyed != null) model.eyed?.offer else model.offers.firstOrNull()?.takeIf { model.certainty != Certainty.LOOKING })?.let { routeTitle(it.pattern) }
-                else -> null
+                else -> model.found?.let { routeTitle(it.pattern) } ?: free?.let { Tramio.text.onMap(it.size) }
             },
             onGone = if (stage == Stage.ENDED) model::again else null,
             edge = riding && layers.isOpen,
@@ -168,13 +169,19 @@ private fun Everything(model: AppModel, layers: Layers) = BoxWithConstraints(Mod
             }
         }
 
-        layers.place?.let { story ->
+        layers.about?.let { about ->
             // The row it goes on in stays a rest until it has gone, or the large photo would flash up in it on the way out.
-            val telling = model.listening == story || card.detent == Detent.MINI || card.detent == Detent.GONE && Detent.MINI in card.stops
+            val telling = model.listening != null && model.listening == layers.place || card.detent == Detent.MINI || card.detent == Detent.GONE && Detent.MINI in card.stops
             Sheet(
-                card, mini = low.takeIf { !riding && telling }, fit = minOf(fitCard, ceiling - 60.dp), tall = ceiling, height,
-                Modifier.align(Alignment.BottomCenter).widthIn(max = WIDE), title = story.name[model.language], onGone = layers::gone,
-            ) { PlaceCard(model, layers, story, room, if (riding) room.bar else 0.dp) { fitCard = it } }
+                card, mini = low.takeIf { !riding && telling }, fit = minOf(fitCard, ceiling - 60.dp), tall = ceiling.takeIf { more }, height,
+                Modifier.align(Alignment.BottomCenter).widthIn(max = WIDE), title = when (about) { is About.Place -> about.story.name[model.language]; is About.Halt -> about.station.name }, onGone = layers::gone,
+            ) {
+                val under = if (riding) room.bar else 0.dp
+                when (about) {
+                    is About.Place -> PlaceCard(model, layers, about.story, room, under) { fitCard = it; more = true }
+                    is About.Halt -> StopCard(model, layers, about, room, under) { fit, whole -> fitCard = fit; more = whole > fit }
+                }
+            }
         }
     }
 
@@ -234,6 +241,7 @@ private fun Credit(text: String, onClick: () -> Unit) = LocalDensity.current.let
 @Composable
 private fun scene(model: AppModel, layers: Layers, pose: Course.Pose?): Scene {
     if (model.stage == Stage.LOADING) return Scene()
+    val network = model.network
     val me = model.here
     val ride = model.ride
     val eyed = model.eyed
@@ -246,28 +254,30 @@ private fun scene(model: AppModel, layers: Layers, pose: Course.Pose?): Scene {
     val places = remember(ours, model.library) { model.library.stories.sortedWith(compareByDescending<app.tramio.core.story.Story> { it.id in ours }.thenByDescending { it.priority }.thenBy { it.id }) }
     val off = remember(model.taste.topics, model.library) { model.library.stories.filterNot(model.taste::wants).map { it.id }.toSet() }
     val chosen = layers.place.takeIf { layers.isOpen }
+    val halt = (layers.about as? About.Halt)?.at?.takeIf { layers.isOpen }
     val heard = model.heard.keys
     return when (model.stage) {
         Stage.RIDING -> ride?.let { r ->
             val along = pose?.along
             val on = along?.let(r.pattern.path::at)
             Scene(
-                route = r.pattern, along = along, places = places, ours = ours, heard = heard, off = off, current = r.speaking?.story, chosen = chosen,
-                few = !layers.away,
+                network, route = r.pattern, along = along, places = places, ours = ours, heard = heard, off = off, current = r.speaking?.story, chosen = chosen, halt = halt,
+                // Around a stop on the way somebody may want to get off.
+                few = !layers.away && halt == null,
                 // On the route the dot rides on the line, not beside it where GPS puts it.
                 me = if (r.offRoute || on == null) me?.at else on,
                 heading = along?.let { r.pattern.path.headingAt(it + 8) },
-                estimated = r.guessing,
+                estimated = r.guessing, turns = true,
             )
         } ?: Scene()
         Stage.LOOKING -> Scene(
-            route = best?.pattern, along = best?.option?.along, places = places, ours = ours, heard = heard, off = off, current = model.listening, chosen = chosen,
+            network, route = best?.pattern, along = best?.option?.along, places = places, ours = ours, heard = heard, off = off, current = model.listening, chosen = chosen, halt = halt,
             vehicles = me?.let { at -> model.vehicles.sortedBy { if (it.id == eyed?.vehicle?.id) 0.0 else it.at.distanceTo(at.at) }.take(28) }.orEmpty(), mine = best?.option?.vehicle?.id?.takeIf { eyed == null }, aboard = model.certainty == Certainty.SURE, eyed = eyed?.vehicle?.id,
             me = me?.at, heading = me?.heading?.takeIf { (me.speed ?: 0.0) > 1.5 },
         )
         // Told on this ride is what this map is about, and no reason to fade.
-        Stage.ENDED -> Scene(route = ride?.pattern, along = ride?.pattern?.length, places = places, ours = ours, heard = heard - ours, off = off, current = model.listening, chosen = chosen, few = !layers.away)
-        else -> Scene(places = places, heard = heard, off = off, current = model.listening, chosen = chosen, me = me?.at)
+        Stage.ENDED -> Scene(network, route = ride?.pattern, along = ride?.pattern?.length, places = places, ours = ours, heard = heard - ours, off = off, current = model.listening, chosen = chosen, halt = halt, few = !layers.away && halt == null)
+        else -> Scene(network, places = places, heard = heard, off = off, current = model.listening, chosen = chosen, halt = halt, me = me?.at)
     }
 }
 
@@ -306,8 +316,8 @@ private fun aim(model: AppModel, layers: Layers, pose: Course.Pose?, clear: Clea
     return when (val w = layers.wish) {
         Wish.Rider -> Aim.Look(own)
         Wish.City -> Aim.Look(remember(model.library, clear, width, height) { framing(model.library.stories.map { it.at }, width, height, clear) })
-        is Wish.Near -> Aim.Near(w.story.at)
-        is Wish.Seen -> Aim.Seen(w.story.at)
+        is Wish.Near -> Aim.Near(w.at)
+        is Wish.Seen -> Aim.Seen(w.at)
         Wish.Way -> {
             // Where it is when it is tapped, and all the way from there: following it would keep the map moving.
             val e = remember(model.eyed?.vehicle?.id, model.eyed?.offer?.pattern) { model.eyed }

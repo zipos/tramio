@@ -26,11 +26,15 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.tramio.core.geo.Point
 import app.tramio.core.network.Mode
 import app.tramio.core.network.Pattern
 import app.tramio.core.network.Service
+import app.tramio.core.network.Stop
 import app.tramio.core.ride.Cue
 import app.tramio.core.ride.Slot
 import app.tramio.core.story.Story
@@ -41,7 +45,7 @@ internal sealed interface Leg {
     /** Metres from the first stop. */
     val along: Double
 
-    data class Halt(val name: String, override val along: Double, val second: Double, val last: Boolean) : Leg
+    data class Halt(val stop: Stop, override val along: Double, val second: Double, val last: Boolean) : Leg
     data class Tale(val cue: Cue, override val along: Double, val state: State, val start: Double = 0.0) : Leg
     enum class State { PLANNED, NOW, TOLD }
 }
@@ -52,7 +56,7 @@ internal fun legs(p: Pattern, from: Double, planned: List<Slot>, now: Cue? = nul
     // Whatever stands at the last stop is told before it.
     fun at(cue: Cue) = minOf(cue.along, end - 1)
     return buildList {
-        for (i in p.stops.indices) if (p.stopAlong[i] > from + 15) add(Leg.Halt(p.stops[i].name, p.stopAlong[i], p.stopSeconds[i], i == p.stops.lastIndex))
+        for (i in p.stops.indices) if (p.stopAlong[i] > from + 15) add(Leg.Halt(p.stops[i], p.stopAlong[i], p.stopSeconds[i], i == p.stops.lastIndex))
         for (s in planned) add(Leg.Tale(s.cue, at(s.cue), Leg.State.PLANNED, s.start))
         if (now != null && now.along > from) add(Leg.Tale(now, at(now), Leg.State.NOW))
         for (c in told) if (c.along > from) add(Leg.Tale(c, at(c), Leg.State.TOLD))
@@ -86,8 +90,8 @@ internal fun step(legs: List<Leg>, p: Pattern, from: Double): Float {
 /**
  * The route as one line: the stops on it, and the stories where they belong. As in the bar above the map, what lies behind
  * is filled, what is ahead is pale, and an arrow moves towards the next stop. [clock] is how far a normal run would be, in seconds, or null as long as nobody knows where it is. */
-internal fun LazyListScope.route(legs: List<Leg>, p: Pattern, from: Double?, clock: Double?, light: State<Float>? = null, onStory: (Story) -> Unit) {
-    val behind = if (from == null) 0 else p.stopAlong.count { it <= from + 15 }
+internal fun LazyListScope.route(legs: List<Leg>, p: Pattern, from: Double?, clock: Double?, light: State<Float>? = null, onStop: (Stop, at: Point) -> Unit, onStory: (Story) -> Unit) {
+    val behind = p.behind(from)
     if (behind > 0) item(key = "behind", contentType = "behind") {
         Here(p.service, if (from == null) 0f else step(legs, p, from), last = legs.isEmpty(), light) { Text(Tramio.text.stopsBehind(behind), Tramio.type.label, Tramio.colors.soft, Modifier.weight(1f)) }
     }
@@ -95,18 +99,19 @@ internal fun LazyListScope.route(legs: List<Leg>, p: Pattern, from: Double?, clo
         val first = i == 0 && behind == 0
         val order = if (behind > 0) i + 1 else i
         when (leg) {
-            is Leg.Halt -> Halt(leg, p.service, first, next = from != null && legs.indexOfFirst { it is Leg.Halt } == i, clock, order, light)
+            is Leg.Halt -> Halt(leg, p.service, first, next = from != null && legs.indexOfFirst { it is Leg.Halt } == i, clock, order, light) { onStop(leg.stop, p.path.at(leg.along)) }
             is Leg.Tale -> Tale(leg, p.service, first, last = i == legs.lastIndex, clock, order, light) { onStory(leg.cue.story) }
         }
     }
 }
 
 @Composable
-private fun Halt(leg: Leg.Halt, service: Service, first: Boolean, next: Boolean, clock: Double?, order: Int, light: State<Float>?) {
+private fun Halt(leg: Leg.Halt, service: Service, first: Boolean, next: Boolean, clock: Double?, order: Int, light: State<Float>?, onClick: () -> Unit) {
     val c = Tramio.colors
     val line = c.of(service).ink
-    LegRow(null, service, first, leg.last, 40.dp, order, light, { if (leg.last) Spot(16.dp, line, line) else Spot(12.dp, c.sheet, line) }) {
-        Text(leg.name, if (leg.last || next) Tramio.type.strong else Tramio.type.label, if (leg.last || next) c.ink else c.soft, Modifier.weight(1f), lines = 2)
+    val says = Tramio.text.showOnMap
+    LegRow(Modifier.semantics { onClick(says, null) }.press(onClick = onClick), service, first, leg.last, 48.dp, order, light, { if (leg.last) Spot(16.dp, line, line) else Spot(12.dp, c.sheet, line) }) {
+        Text(leg.stop.name, if (leg.last || next) Tramio.type.strong else Tramio.type.label, if (leg.last || next) c.ink else c.soft, Modifier.weight(1f), lines = 2)
         if (clock != null) Text(Tramio.text.time(leg.second - clock), (if (next) Tramio.type.strong else Tramio.type.label).copy(fontFeatureSettings = "tnum"), if (next) c.ink else c.soft, lines = 1)
     }
 }
@@ -116,7 +121,7 @@ private fun Tale(leg: Leg.Tale, service: Service, first: Boolean, last: Boolean,
     val c = Tramio.colors
     val t = Tramio.text
     val line = c.of(service).ink
-    LegRow(onClick, service, first, last, 64.dp, order, light, {
+    LegRow(Modifier.press(onClick = onClick), service, first, last, 64.dp, order, light, {
         Box(Modifier.size(40.dp).background(line, CircleShape).padding(3.dp)) { Picture(leg.cue.story, line, Modifier.fillMaxSize().clip(CircleShape), small = true) }
     }) {
         Column(Modifier.weight(1f)) {
@@ -166,11 +171,11 @@ private fun Here(service: Service, step: Float, last: Boolean, light: State<Floa
 }
 
 @Composable
-private fun LegRow(onClick: (() -> Unit)?, service: Service, first: Boolean, last: Boolean, height: Dp, order: Int, light: State<Float>?, mark: @Composable () -> Unit, content: @Composable RowScope.() -> Unit) {
+private fun LegRow(modifier: Modifier, service: Service, first: Boolean, last: Boolean, height: Dp, order: Int, light: State<Float>?, mark: @Composable () -> Unit, content: @Composable RowScope.() -> Unit) {
     val line = Tramio.colors.of(service).ink
     val ahead = Tramio.colors.ahead(line)
     Row(
-        (if (onClick != null) Modifier.press(onClick = onClick) else Modifier).fillMaxWidth().heightIn(min = height).drawBehind {
+        modifier.fillMaxWidth().heightIn(min = height).drawBehind {
             val x = Track.toPx()
             val from = if (first) center.y else 0f
             val to = if (last) center.y else size.height

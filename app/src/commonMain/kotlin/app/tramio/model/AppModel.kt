@@ -15,6 +15,7 @@ import app.tramio.core.network.Network
 import app.tramio.core.network.NetworkFile
 import app.tramio.core.network.Pattern
 import app.tramio.core.network.Service
+import app.tramio.core.network.Station
 import app.tramio.core.recognise.Guess
 import app.tramio.core.recognise.Option
 import app.tramio.core.recognise.Certainty
@@ -254,14 +255,23 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         beginWanted()
     }
 
-    private fun watch() = phone.watch(
+    /** Seconds from one position to the next that are asked for now. */
+    private var every = 1
+
+    private fun watch() {
+        every = pace()
+        phone.watch(what(), speaking = listening != null, every)
+    }
+
+    /** A ride knows best when it needs the next position. */
+    private fun pace() = active?.takeIf { stage == Stage.RIDING && demo == null }?.rest(phone.now(), onScreen) ?: 1
+
+    private fun what() =
         when {
             stage == Stage.RIDING -> if (demo == null) Watch.RIDING else Watch.TRIAL
             stage == Stage.LOOKING && onScreen && phone.access.value == LocationAccess.ALLOWED -> Watch.LOOKING
             else -> Watch.OFF
-        },
-        speaking = listening != null,
-    )
+        }
 
     fun choose(language: Language) {
         this.language = language
@@ -302,6 +312,8 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     /** Picked the wrong way round: it is on the street of its route, but against it, and the same line has a run that fits. */
     private fun turnsRound(fix: Fix, r: Ride): Boolean {
         val heading = fix.heading?.takeIf { r.state.offRoute && (fix.speed ?: 0.0) > DRIVING } ?: return false
+        // Their own vehicle has gone on without them: they are on their way back on another one, and not on this ride.
+        if (r.elsewhere) return false
         fun Pattern.runs(turned: ClosedFloatingPointRange<Double>) = path.passes(fix.at, STREET).any { it.along < path.length - ENDING && abs(turn(heading, path.headingAt(it.along))) in turned }
         // On a detour, or round a corner, it is only beside its route.
         if (!r.state.pattern.runs(135.0..180.0)) return false
@@ -310,7 +322,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         // Out with the story of the other direction, and with its pause: the voice would keep that to itself.
         phone.voice.stop()
         phone.voice.show(null)
-        begin(back, null, null)
+        begin(back, r.vehicle, null)
         if (quiet) phone.voice.pause()
         return true
     }
@@ -360,15 +372,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         lastPoll = now
         polling = scope.launch {
             try {
-                val found = withContext(Dispatchers.Default) {
-                    val asked = phone.now()
-                    val answer = phone.fetch(Zbiorkom.url(at.at))
-                    val got = phone.now()
-                    // Who is where at which second only means something by one and the same clock. The
-                    // answer was written while the phone waited: a slow network is not a wrong clock.
-                    val fast = answer.time?.let { if (it > got + 3000) got - it else if (it < asked - 3000) asked - it else 0L } ?: 0L
-                    Zbiorkom.parse(answer.text).map { if (fast == 0L) it else it.copy(time = it.time + fast) }
-                }
+                val found = around(at.at)
                 val then = phone.now()
                 recogniser.onVehicles(found, then)
                 lastSeen = then
@@ -385,6 +389,17 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
                 misses++
             }
         }
+    }
+
+    /** The vehicles near [at], each with the second in which it was there. */
+    private suspend fun around(at: Point): List<Vehicle> = withContext(Dispatchers.Default) {
+        val asked = phone.now()
+        val answer = phone.fetch(Zbiorkom.url(at))
+        val got = phone.now()
+        // Who is where at which second only means something by one and the same clock. The
+        // answer was written while the phone waited: a slow network is not a wrong clock.
+        val fast = answer.time?.let { if (it > got + 3000) got - it else if (it < asked - 3000) asked - it else 0L } ?: 0L
+        Zbiorkom.parse(answer.text).map { if (fast == 0L) it else it.copy(time = it.time + fast) }
     }
 
     private var guess = Guess(emptyList(), Certainty.LOOKING, false)
@@ -495,7 +510,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         isDemo = demo != null
         this.vehicle = vehicle
         held = false
-        val r = Ride(pattern, library, language, heardLately(), taste, ::ready)
+        val r = Ride(pattern, library, language, heardLately(), taste, ::ready, vehicle)
         active = r
         ride = r.state
         stage = Stage.RIDING
@@ -541,7 +556,35 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     private fun step(cue: Cue?, r: Ride) {
         if (cue != null) speak(cue)
         ride = r.state
-        if (r.state.ended != null) finish()
+        vehicle = r.vehicle
+        if (r.state.ended != null) return finish()
+        if (demo != null) return
+        if (pace() != every) watch()
+        follow(r)
+    }
+
+    /**
+     * Asks the city about the vehicles around, but only when the ride wants to know: which of them is the rider's own, and
+     * later, while the phone is not being driven, whether that one has gone on without them.
+     */
+    private fun follow(r: Ride) {
+        val now = phone.now()
+        val at = here ?: return
+        if (polling?.isActive == true || misses > 1 && now - lastPoll < patience(now) || !r.asks(now)) return
+        lastPoll = now
+        polling = scope.launch {
+            try {
+                val found = around(at.at)
+                misses = 0
+                if (active !== r) return@launch
+                r.onVehicles(found, phone.now())
+                step(null, r)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Throwable) {
+                misses++
+            }
+        }
     }
 
     private fun speak(cue: Cue) {
@@ -563,6 +606,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         r.onSpoken(phone.now())
         ride = r.state
         showCard()
+        if (pace() != every) watch()
     }
 
     private fun onHeld(on: Boolean) {
@@ -571,6 +615,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         val r = active ?: return
         r.pause(on, phone.now())
         phone.log(if (on) "held" else "goes-on")
+        if (pace() != every) watch()
         val p = phone.voice.playback.value
         if (!on && p.busy && p.length - p.seconds > 8 && r.outlived()) {
             phone.log("dropped", r.state.speaking?.story?.id.orEmpty())
@@ -790,8 +835,22 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
     fun heardLast(): List<Story> = heard.keys.reversed().mapNotNull { id -> library.stories.find { it.id == id } }
 
     /** The lines from which a story can be told. Those that run most often come first. */
-    fun linesPast(story: Story): List<Pair<String, Service>> = network.near(story.at).filter { passes(it, story) }
-        .groupBy { it.line to it.service }.entries.sortedByDescending { (_, runs) -> runs.sumOf { p -> p.starts.values.maxOfOrNull { it.size } ?: 0 } }.map { it.key }
+    fun linesPast(story: Story): List<Pair<String, Service>> = lines(network.near(story.at).filter { passes(it, story) })
+
+    /** The lines to take from a stop. Those with something to hear on the way come first. */
+    fun linesFrom(station: Station): List<Pair<String, Service>> {
+        val ways = network.from(station)
+        val telling = buildSet {
+            for (s in library.stories.filter(taste::wants)) for (p in network.near(s.at)) {
+                val from = ways[p]
+                if (from != null && p.line !in this && (s.modes == null || p.mode in s.modes!!) && p.path.passes(s.at, s.reachM).any { it.along > from }) add(p.line)
+            }
+        }
+        return lines(ways.keys).sortedByDescending { it.first in telling }
+    }
+
+    private fun lines(ways: Collection<Pattern>) = ways.groupBy { it.line to it.service }.entries
+        .sortedByDescending { (_, runs) -> runs.sumOf { p -> p.starts.values.maxOfOrNull { it.size } ?: 0 } }.map { it.key }
 
     /** Other stories at the same spot. */
     fun sameSpot(story: Story): List<Story> = library.stories.filter { it.id != story.id && it.at.distanceTo(story.at) < SPOT }
