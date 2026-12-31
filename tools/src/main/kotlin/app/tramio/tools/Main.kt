@@ -32,9 +32,11 @@ fun main(args: Array<String>) {
         "due" -> due(args[1], args[2])
         "ride" -> plan(args[1], args.getOrElse(2) { "" })
         "timing" -> timing(args.getOrNull(1)?.let(::File))
+        "boarding" -> Boarding(loadNetwork(), File(args[1])).report(args.getOrNull(2)?.toInt() ?: 600, args.getOrNull(3)?.toDouble() ?: 8.0, args.getOrNull(4) == "known", args.getOrNull(5)?.split(",")?.map { it.toDouble() } ?: listOf(-10.0, 0.0, 12.0, 20.0))
+        "whereabouts" -> Boarding(loadNetwork(), File(args[1])).whereabouts()
         "mix" -> Riders(args.getOrNull(1)?.toInt() ?: 25).mix()
         "silence" -> Riders(args.getOrNull(1)?.toInt() ?: 25).silence()
-        else -> println("usage: network <warsaw-gtfs.zip> | content <folder> | pack <content> <folder> | simulate [rides] | ride <line> [headsign] | timing [positions.jsonl] | mix [minutes] | silence [minutes]")
+        else -> println("usage: network <warsaw-gtfs.zip> | content <folder> | pack <content> <folder> | simulate [rides] | ride <line> [headsign] | timing [positions.jsonl] | boarding <positions.jsonl> [rides] [seconds between two looks] | mix [minutes] | silence [minutes]")
     }
 }
 

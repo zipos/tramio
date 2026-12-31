@@ -29,12 +29,12 @@ object Timing {
     }
 
     /** Where a vehicle was at each second, however that is known. */
-    class Drive(val pattern: Pattern, val begins: Double, val ends: Double, val alongAt: (Double) -> Double)
+    class Drive(val pattern: Pattern, val begins: Double, val ends: Double, val name: String = "", val alongAt: (Double) -> Double)
 
     fun pretended(network: Network, seed: Int = 11): List<Drive> {
         val city = City(network, network.days.keys.min() + 1, Random(seed))
         return city.runs.filter { it.begins in 7 * 3600.0..20 * 3600.0 }.groupBy { it.pattern.id }.values.map { it[it.size / 2] }
-            .map { Drive(it.pattern, it.begins, it.ends, it::alongAt) }
+            .map { Drive(it.pattern, it.begins, it.ends, alongAt = it::alongAt) }
     }
 
     /** Rides that really took place: the positions of vehicles as written down by tooling/record_traces.py. */
@@ -62,7 +62,7 @@ object Timing {
                     val steady = along.map { it!! }.runningReduce(::maxOf)
                     if (steady.last() - steady.first() < 1500) null else p to steady
                 }.maxByOrNull { (p, _) -> p.starts.values.maxOf { it.size } }?.let { (p, along) ->
-                    Drive(p, part.first().at, part.last().at) { t ->
+                    Drive(p, part.first().at, part.last().at, key.first) { t ->
                         val i = part.indexOfLast { it.at <= t }.coerceIn(0, part.size - 2)
                         val f = ((t - part[i].at) / (part[i + 1].at - part[i].at)).coerceIn(0.0, 1.0)
                         along[i] + (along[i + 1] - along[i]) * f

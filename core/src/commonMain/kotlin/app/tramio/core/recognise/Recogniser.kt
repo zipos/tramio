@@ -51,7 +51,12 @@ class Recogniser(private val network: Network) {
     private val patternOf = HashMap<String, Pattern?>()
     private var lastFeed = 0L
 
+    /** Seconds by which the phone's clock runs behind the one of the city's reports, as far as earlier rides have shown. */
+    var lag = 0.0
+
     fun reset() {
+        drove = null
+        shown = null
         track.clear()
         sightings.clear()
         patternOf.clear()
@@ -90,24 +95,31 @@ class Recogniser(private val network: Network) {
         val weights = mutableListOf<Pair<Option, Double>>()
 
         val company = HashMap<Int, Double>()
+        val driven = steps.size >= 3 && track.any { (it.speed ?: 0.0) > DRIVEN }
+        val fits = if (driven) fits(steps) else emptyMap()
+        val bestFit = fits.values.maxOfOrNull { it.score } ?: 0.0
         val way = way()
         for ((id, seen) in sightings) {
             val last = seen.last()
-            if (last.at.distanceTo(here.at) > 1500) continue
-            val (score, together) = company(seen) ?: continue
+            if (seen.none { it.at.distanceTo(here.at) < REACH }) continue
+            val c = company(seen) ?: continue
+            val score = c.score
+            val together = c.together
             if (score < -2) continue
             val pattern = patternOf.getOrPut(key(id, last)) { patternFor(last) } ?: continue
             val along = alongOn(pattern, here) ?: continue
             company[pattern.id] = maxOf(company[pattern.id] ?: 0.0, together)
             // Two that meet are side by side for a moment too, but they do not go the same way.
             val against = way != null && abs(turn(way, pattern.path.headingAt(along))) > OPPOSITE
-            weights += Option(pattern, last, 0.0, along) to exp(if (against) score - 5 else score)
+            // A line that turned off where the phone went straight on is out, long before the next report says so.
+            val astray = if (driven) ((fits[pattern]?.score ?: -ASTRAY) - bestFit).coerceIn(-ASTRAY, 0.0) else 0.0
+            weights += Option(pattern, last, 0.0, along) to exp(score + astray * TRUST - if (against) 5 else 0)
         }
         // The road alone, once driven: people walk along it too. With fresh live data a vehicle nobody
         // sees is unlikely, though not impossible.
-        if (steps.size >= 3 && track.any { (it.speed ?: 0.0) > DRIVEN }) {
+        if (driven) {
             val doubt = if (live) 0.03 else 1.0
-            for ((option, score) in roads(steps, now)) weights += option to exp(score) * doubt
+            for ((option, score) in roads(fits, now)) weights += option to exp(score) * doubt
         }
         if (weights.isEmpty()) return Guess(emptyList(), Certainty.LOOKING, moving)
 
@@ -115,39 +127,84 @@ class Recogniser(private val network: Network) {
         val options = weights.groupBy { it.first.pattern.id }.map { (_, same) ->
             val best = same.maxWith(compareBy({ it.first.vehicle != null }, { it.second })).first
             best.copy(probability = same.sumOf { it.second } / total)
-        }.sortedByDescending { it.probability }.filter { it.probability > 0.02 }.take(5)
+        }.sortedByDescending { it.probability }.filter { it.probability > 0.02 }.take(5).let(::steady)
         val best = options.firstOrNull() ?: return Guess(emptyList(), Certainty.LOOKING, moving)
         // Several runs of one line to one place are one answer to the rider.
         val sameLine = options.filter { it.pattern.line == best.pattern.line && it.pattern.headsign == best.pattern.headsign }.sumOf { it.probability }
         val together = company[best.pattern.id] ?: 0.0
         val certainty = when {
-            sameLine > 0.85 && (together >= 120 || (best.vehicle == null && steps.size >= 6)) -> Certainty.SURE
-            best.probability > 0.3 -> Certainty.LIKELY
+            sameLine > 0.8 && (together >= 150 || (best.vehicle == null && steps.size >= 6)) -> Certainty.SURE
+            best.probability > 0.4 -> Certainty.LIKELY
             else -> Certainty.LOOKING
         }
         return Guess(options, certainty, moving)
     }
 
+    private var shown: Pattern? = null
+
+    /** What was the likeliest a second ago stays on top until something else is clearly better: a card that changes back and forth helps nobody. */
+    private fun steady(options: List<Option>): List<Option> {
+        val first = options.firstOrNull()
+        val old = shown?.let { p -> options.find { it.pattern.line == p.line && it.pattern.headsign == p.headsign } }
+        val top = if (old != null && first != null && old.probability * CLEARLY > first.probability) old else first
+        shown = top?.pattern
+        return if (top == null || top === first) options else listOf(top) + (options - top)
+    }
+
     private fun key(id: String, v: Vehicle) = "$id|${v.line}|${v.headsign}|${v.calls.firstOrNull()?.sequence?.div(8)}"
 
     /**
-     * How much better "I am in it" explains the sightings than "it is just near", as a logarithm,
-     * and how many metres the two have covered together.
+     * What one vehicle has going for it. [score]: how much better "I am in it" explains the sightings than "it is
+     * just near", as a logarithm. [together]: metres the two have covered side by side. [lag]: see [lag].
      */
-    private fun company(seen: ArrayDeque<Vehicle>): Pair<Double, Double>? {
+    private class Company(val score: Double, val together: Double, val lag: Double)
+
+    /**
+     * The phone and the city do not write down the same second for the same moment, and by how much they differ
+     * nobody says. So every difference is tried, the usual ones first of all: a bus fifteen seconds ahead is a
+     * worse guess than the one right here, but not out of the question.
+     */
+    private fun company(seen: ArrayDeque<Vehicle>): Company? {
+        val all = LAGS.mapNotNull { late -> side(seen, late)?.let { late to it } }
+        if (all.isEmpty()) return null
+        val weights = all.map { (late, it) -> usual(late) * exp(it.first) }
+        val total = weights.sum()
+        val best = all[weights.indices.maxBy { weights[it] }]
+        return Company(ln(total), best.second.second, all.indices.sumOf { all[it].first * weights[it] } / total)
+    }
+
+    /** How likely it is, before anything is seen, that the city's clock differs from the phone's by [late] seconds. */
+    private fun usual(late: Double): Double {
+        fun bell(width: Double) = exp(-square((late - lag) / width) / 2) / (width * 2.507) * LAG_STEP
+        return 0.75 * bell(4.0) + 0.25 * bell(12.0)
+    }
+
+    private fun bell(d2: Double, spread: Double) = exp(-d2 / (2 * spread)) / (2 * PI * spread)
+
+    /** The two of them side by side if the phone's clock is [late] seconds behind: score and metres together. */
+    private fun side(seen: ArrayDeque<Vehicle>, late: Double): Pair<Double, Double>? {
         var score = 0.0
         var together = 0.0
         var counted: Point? = null
         var pending: Double? = null
         var any = false
+        /** How far apart the two were at the report before. */
+        var apart: Point? = null
         for (v in seen) {
-            val mine = positionAt(v.time) ?: continue
+            val mine = positionAt(v.time + (late * 1000).toLong()) ?: continue
             any = true
             val spread = SIGHT * SIGHT + mine.speed * mine.speed * LAG * LAG + mine.age * mine.age * 25
-            val d2 = square(v.at.x - mine.at.x) + square(v.at.y - mine.at.y)
-            val same = 0.95 * exp(-d2 / (2 * spread)) / (2 * PI * spread) + 0.05 * ELSEWHERE / 4
-            val gain = ln(same / ELSEWHERE).coerceIn(-5.0, 3.0)
+            val now = Point(v.at.x - mine.at.x, v.at.y - mine.at.y)
+            val same = 0.95 * bell(square(now.x) + square(now.y), spread) + 0.05 * ELSEWHERE / 4
             val from = counted
+            val before = apart
+            // Another bus that was near a moment ago is still near. Only the way since then tells the two apart,
+            // so what counts is how far they have come together, and not how often one of them reports.
+            val other = if (from == null || before == null) ELSEWHERE else {
+                val drift = 10 + DRIFT * from.distanceTo(mine.at)
+                0.9 * bell(square(now.x - before.x) + square(now.y - before.y), spread + drift * drift) + 0.1 * ELSEWHERE
+            }
+            val gain = ln(same / other).coerceIn(-5.0, 3.0)
             if (from != null && from.distanceTo(mine.at) < 35) {
                 // Standing side by side says it once, however long it lasts. The worst moment counts.
                 pending = minOf(pending ?: gain, gain)
@@ -158,6 +215,7 @@ class Recogniser(private val network: Network) {
             if (from != null && gain > 0) together += from.distanceTo(mine.at) else if (gain < 0) together = 0.0
             score += gain
             counted = mine.at
+            apart = now
         }
         if (!any) return null
         return score + (pending?.let { minOf(it, 0.0) } ?: 0.0) to together
@@ -165,9 +223,17 @@ class Recogniser(private val network: Network) {
 
     private class Mine(val at: Point, val speed: Double, val age: Double)
 
+    /** The first position of the phone from [time] on, or -1. */
+    private fun firstSince(time: Long): Int {
+        var low = 0
+        var high = track.size
+        while (low < high) { val mid = (low + high) / 2; if (track[mid].time >= time) high = mid else low = mid + 1 }
+        return if (low == track.size) -1 else low
+    }
+
     /** Where the phone was at a moment in the past. */
     private fun positionAt(time: Long): Mine? {
-        val after = track.indexOfFirst { it.time >= time }
+        val after = firstSince(time)
         if (after == 0) return track.first().takeIf { it.time - time < 4000 }?.let { Mine(it.at, it.speed ?: 0.0, (it.time - time) / 1000.0) }
         if (after < 0) {
             val last = track.last()
@@ -196,27 +262,39 @@ class Recogniser(private val network: Network) {
         return out.takeLast(12)
     }
 
-    private fun roads(steps: List<Fix>, now: Long): List<Pair<Option, Double>> {
+    /** How well the way so far fits the road of a pattern, as a logarithm, and how far along it that is. */
+    private class Fit(val along: Double, val score: Double)
+
+    private var drove: Pair<List<Fix>, Map<Pattern, Fit>>? = null
+
+    /** The same answer until the vehicle has got on a little: looking through all roads is a lot of work. */
+    private fun fits(steps: List<Fix>): Map<Pattern, Fit> = drove?.takeIf { it.first == steps }?.second ?: search(steps).also { drove = steps to it }
+
+    private fun search(steps: List<Fix>): Map<Pattern, Fit> {
         val here = steps.last()
-        val (day, second) = WarsawTime.dayAndSecond(now)
-        val fits = network.near(here.at).mapNotNull { p ->
-            val end = p.path.passes(here.at, 60.0).minByOrNull { it.distance } ?: return@mapNotNull null
+        val out = HashMap<Pattern, Fit>()
+        for (p in network.near(here.at)) {
+            val end = p.path.passes(here.at, 60.0).minByOrNull { it.distance } ?: continue
             var score = 0.0
             var before = Double.NEGATIVE_INFINITY
-            var last = 0.0
             for (f in steps) {
                 val hit = p.path.project(f.at, end.along - 2500, end.along + 40)
                 val lateral = exp(-square(hit.offset / ROAD) / 2) / (ROAD * 2.507) + 1e-5
                 score += ln(lateral * 2 * BESIDE).coerceIn(-3.0, 1.6)
                 if (hit.along < before - 25) score -= 3
                 before = hit.along
-                last = hit.along
             }
-            if (score < 1) null else Triple(p, last, score)
+            out[p] = Fit(before, score)
         }
-        return fits.mapNotNull { (p, along, score) ->
-            val due = due(p, along, day, second)
-            if (due <= 0) null else Option(p, null, 0.0, along) to score.coerceAtMost(9.0) + ln(due)
+        return out
+    }
+
+    private fun roads(fits: Map<Pattern, Fit>, now: Long): List<Pair<Option, Double>> {
+        val (day, second) = WarsawTime.dayAndSecond(now)
+        return fits.mapNotNull { (p, fit) ->
+            if (fit.score < 1) return@mapNotNull null
+            val due = due(p, fit.along, day, second)
+            if (due <= 0) null else Option(p, null, 0.0, fit.along) to fit.score.coerceAtMost(9.0) + ln(due)
         }
     }
 
@@ -246,6 +324,23 @@ class Recogniser(private val network: Network) {
         p to score
     }.maxByOrNull { it.second }?.takeIf { it.second > 0 }?.first
 
+    /**
+     * Where a vehicle is at this moment. A report is ten to thirty seconds old, and a bus has gone 200 metres since. So it
+     * is moved on along its route, as fast as it was between its last two reports, but not past the next stop: there it
+     * may be standing, and nobody has said yet that it has left.
+     */
+    fun now(v: Vehicle, now: Long): Point {
+        val seen = sightings[v.id]?.takeIf { it.size > 1 && it.last().time == v.time } ?: return v.at
+        val pattern = patternOf.getOrPut(key(v.id, v)) { patternFor(v) } ?: return v.at
+        val here = pass(pattern, v)?.along ?: return v.at
+        val before = seen.lastOrNull { v.time - it.time >= 8_000 } ?: return v.at
+        val from = pattern.path.project(before.at, here - 900, here + 60).along
+        val pace = ((here - from) / ((v.time - before.time) / 1000.0)).coerceIn(0.0, 20.0)
+        val gone = pace * ((now - v.time) / 1000.0 - lag).coerceIn(0.0, FORESEEN)
+        val stop = pattern.stopAlong.firstOrNull { it > here + 15 } ?: pattern.length
+        return pattern.path.at(minOf(here + gone, stop))
+    }
+
     /** The run [v] is on and how far it has got, if the timetable knows a run to where it says it is going. */
     fun run(v: Vehicle): Option? = patternFor(v)?.takeIf { it.headsign.equals(v.headsign, ignoreCase = true) }?.let { p -> pass(p, v)?.let { Option(p, v, 1.0, it.along) } }
 
@@ -269,12 +364,25 @@ class Recogniser(private val network: Network) {
         private const val FRESH = 60_000L
         /** Metres: phone and vehicle GPS together. */
         private const val SIGHT = 24.0
-        /** Seconds by which the published time of a sighting may be wrong. */
-        private const val LAG = 3.0
+        /** Seconds by which a single report may be off, whatever the clocks do. */
+        private const val LAG = 1.5
+        private const val LAG_STEP = 3.0
+        /** The part of the way by which two buses in the same traffic draw apart or together. */
+        private const val DRIFT = 0.4
+        private val LAGS = List(17) { (it - 8) * LAG_STEP }
         /** Density of "some vehicle nearby": spread over a circle of 250 m. */
         private const val ELSEWHERE = 1 / (PI * 250 * 250)
-        private const val NONE_OF_THESE = 3.0
+        private const val NONE_OF_THESE = 1.0
+        /** How many times likelier another line has to be to take the place of the one that is shown. */
+        private const val CLEARLY = 1.8
         private const val STEP = 40.0
+        /** Metres: farther from the phone than this in all of its reports, it is not the one, however late they are. */
+        private const val REACH = 700.0
+        /** Seconds for which it is likely that a vehicle has gone on as before. */
+        private const val FORESEEN = 25.0
+        /** The most that a road which does not fit may count against a vehicle, and which part of it does. */
+        private const val ASTRAY = 16.0
+        private const val TRUST = 0.35
         /** Metres a second that nobody walks. */
         private const val DRIVEN = 4.0
         /** Metres: how far a phone strays from the middle of the road it is on. */
