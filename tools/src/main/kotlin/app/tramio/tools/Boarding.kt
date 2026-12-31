@@ -12,25 +12,29 @@ import java.io.File
 import java.util.stream.IntStream
 import kotlin.random.Random
 
+/** What the city answered at one moment, in seconds since 1970. */
+internal class Look(val at: Double, val vehicles: List<Vehicle>)
+
+/** Reads what tooling/record_traces.py has written down. */
+internal fun looks(network: Network, file: File): List<Look> = file.readLines().map { row ->
+    val (at, all) = Json.parseToJsonElement(row).jsonArray
+    Look(at.jsonPrimitive.long / 1000.0, all.jsonArray.map { it.jsonArray }.map { v ->
+        val line = v[1].jsonPrimitive.content
+        val mode = network.line(line).firstOrNull()?.mode ?: app.tramio.core.network.Mode.BUS
+        Vehicle(
+            v[0].jsonPrimitive.content, line, mode, v[2].jsonPrimitive.contentOrNull, LatLon(v[3].jsonPrimitive.double, v[4].jsonPrimitive.double).toPoint(),
+            v[6].jsonPrimitive.doubleOrNull, v[5].jsonPrimitive.long, (v[7].jsonPrimitive.double / 1000).toInt(),
+            v[8].jsonArray.map { Call(it.jsonArray[0].jsonPrimitive.int, it.jsonArray[1].jsonPrimitive.content) }, v[0].jsonPrimitive.content,
+        )
+    })
+}
+
 /**
  * Boards vehicles that really drove, among all others that were around, with every report arriving as late as it did.
  * The recording comes from tooling/record_traces.py.
  */
 class Boarding(private val network: Network, file: File) {
-    private class Look(val at: Double, val vehicles: List<Vehicle>)
-
-    private val looks: List<Look> = file.readLines().map { row ->
-        val (at, all) = Json.parseToJsonElement(row).jsonArray
-        Look(at.jsonPrimitive.long / 1000.0, all.jsonArray.map { it.jsonArray }.map { v ->
-            val line = v[1].jsonPrimitive.content
-            val mode = network.line(line).firstOrNull()?.mode ?: app.tramio.core.network.Mode.BUS
-            Vehicle(
-                v[0].jsonPrimitive.content, line, mode, v[2].jsonPrimitive.contentOrNull, LatLon(v[3].jsonPrimitive.double, v[4].jsonPrimitive.double).toPoint(),
-                v[6].jsonPrimitive.doubleOrNull, v[5].jsonPrimitive.long, (v[7].jsonPrimitive.double / 1000).toInt(),
-                v[8].jsonArray.map { Call(it.jsonArray[0].jsonPrimitive.int, it.jsonArray[1].jsonPrimitive.content) }, v[0].jsonPrimitive.content,
-            )
-        })
-    }
+    private val looks = looks(network, file)
     private val drives = Timing.recorded(network, file)
     private val city = City(network, network.days.keys.min() + 1, Random(1))
 

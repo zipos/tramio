@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-Writes down where the city's vehicles are, for `timing` to ride along with afterwards:
+Writes down where the city's vehicles are, for `timing` and `off` to ride along with afterwards:
 
   python3 tooling/record_traces.py 20.85,52.20,21.02,52.26 west.jsonl [minutes] [seconds between two looks]
-  ./gradlew :tools:run --args="timing west.jsonl"
+  ./gradlew :tools:run --args="timing west.jsonl"      how early or late the voice is
+  ./gradlew :tools:run --args="off west.jsonl"         how long a ride goes on once its rider has got off
 
 The box is west,south,east,north. The positions come from zbiorkom.live, whose terms
 (https://api.zbiorkom.live/api6-open/license) ask not to take more than is needed: keep the box
