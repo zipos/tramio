@@ -14,6 +14,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "0.4.1",
+          "buildVersion": "1",
+          "date": "2026-12-31T02:23:52Z",
+          "localizedDescription": "The Android app now works for anybody: its server is on the internet. It is also far easier on the battery, and shows where any bus or tram around you is going.",
+          "downloadURL": "https://github.com/zipos/tramio/releases/download/v0.4.1/Tramio-0.4.1.ipa",
+          "size": 125285951,
+          "sha256": "9363ed10023a649712ca6b985dd5b98f09189a0e57df0ad81b7b2133cc70bfdb",
+          "minOSVersion": "15.5"
+        },
+        {
           "version": "0.4.0",
           "buildVersion": "1",
           "date": "2026-12-30T19:54:57Z",
