@@ -51,6 +51,7 @@ import platform.Foundation.preferredLanguages
 import platform.Foundation.timeIntervalSince1970
 import platform.UIKit.UIApplication
 import platform.UIKit.UIApplicationOpenSettingsURLString
+import platform.UIKit.UIDevice
 import platform.darwin.NSObject
 import platform.posix.memcpy
 
@@ -64,6 +65,7 @@ class IosPhone : Phone {
     override val fixes = MutableSharedFlow<Fix>(extraBufferCapacity = 16)
     override val language = if ((NSLocale.preferredLanguages.firstOrNull() as? String)?.startsWith("pl") == true) Language.PL else Language.EN
     override val version = NSBundle.mainBundle.objectForInfoDictionaryKey("CFBundleShortVersionString") as? String ?: "?"
+    override val device get() = UIDevice.currentDevice.let { "${it.model}, ${it.systemName} ${it.systemVersion}" }
 
     private val httpDate = NSDateFormatter().apply {
         locale = NSLocale(localeIdentifier = "en_US_POSIX")

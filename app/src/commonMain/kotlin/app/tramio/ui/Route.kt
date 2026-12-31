@@ -59,23 +59,21 @@ internal fun legs(p: Pattern, from: Double, planned: List<Slot>, now: Cue? = nul
     }.sortedBy { it.along }
 }
 
-/** "Bus 716", and the number that is painted on this one. */
+/** "Bus 716". */
 @Composable
-internal fun routeTitle(p: Pattern, number: String?): String = Tramio.text.let { t ->
-    listOfNotNull(if (p.mode == Mode.TRAM) t.tram(p.line) else t.bus(p.line), number?.let(t.number)).joinToString("  ·  ")
-}
+internal fun routeTitle(p: Pattern): String = Tramio.text.let { t -> if (p.mode == Mode.TRAM) t.tram(p.line) else t.bus(p.line) }
 
 /** The route's name, where it goes, and on a ride the way out of it. */
 @Composable
-internal fun RouteHead(p: Pattern, number: String?, onEnd: (() -> Unit)? = null) = Row(Modifier.fillMaxWidth().padding(start = Edge + 2.dp, end = Edge - 6.dp, top = 22.dp, bottom = 6.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+internal fun RouteHead(p: Pattern, onEnd: (() -> Unit)? = null) = Row(Modifier.fillMaxWidth().padding(start = Edge + 2.dp, end = Edge, top = 22.dp, bottom = 8.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
     Column(Modifier.weight(1f)) {
-        Text(routeTitle(p, number), Tramio.type.heading, lines = 2)
+        Text(routeTitle(p), Tramio.type.heading, lines = 2)
         Row(Modifier.padding(top = 1.dp), Arrangement.spacedBy(5.dp), Alignment.CenterVertically) {
             Icon(Tramio.icons.right, Tramio.colors.soft, 14.dp)
             Text(p.headsign, Tramio.type.label, Tramio.colors.soft, lines = 2)
         }
     }
-    if (onEnd != null) Tramio.look.WordButton(Tramio.text.end, Modifier, onEnd)
+    if (onEnd != null) Tramio.look.ShortButton(Tramio.text.end, Purpose.ASIDE, null, onEnd)
 }
 
 /** How far the vehicle has come from the last stop to whatever is next, from 0 to 1. */

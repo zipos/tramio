@@ -37,6 +37,7 @@ import app.tramio.core.network.Pattern
 import app.tramio.core.story.Language
 import app.tramio.core.story.Photo
 import app.tramio.model.AppModel
+import app.tramio.model.HOME
 import kotlin.math.roundToInt
 
 /** Every line of the city, for riders who know better than the app, or who are at home. [first] is open already. */
@@ -143,10 +144,10 @@ private fun Menu(model: AppModel, top: Dp, bottom: Dp, open: (Inside) -> Unit, o
                     if (some < Topic.entries.size) t.someTopics(some, Topic.entries.size) else null,
                     if (model.taste.amount != Amount.ALL) t.amount(model.taste.amount).let { if (some < Topic.entries.size) it.lowercase() else it } else null,
                 ).joinToString("  ·  ").ifEmpty { t.everything }
-                Tramio.look.Door(t.whatToTell, detail, Place(0, 6)) { open(Inside.STORIES) }
+                Tramio.look.Door(t.whatToTell, detail, Place(0, 7)) { open(Inside.STORIES) }
             }
             item {
-                Tramio.look.Card(Place(1, 6)) {
+                Tramio.look.Card(Place(1, 7)) {
                     // With large letters the switch does not fit beside its name and goes below it.
                     FlowRow(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
                         Text(t.language, Tramio.type.strong)
@@ -156,7 +157,7 @@ private fun Menu(model: AppModel, top: Dp, bottom: Dp, open: (Inside) -> Unit, o
             }
             item {
                 val hers = model.library.stories.count { s -> s.readings.any { it.language == model.language } }
-                Tramio.look.Card(Place(2, 6)) {
+                Tramio.look.Card(Place(2, 7)) {
                     if (hers > 0) FlowRow(Modifier.fillMaxWidth().padding(bottom = 8.dp), Arrangement.SpaceBetween, Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
                         Text(t.voice, Tramio.type.strong)
                         Tramio.look.Switch(listOf(false to t.man, true to t.woman), model.woman) { model.choose(it) }
@@ -164,14 +165,15 @@ private fun Menu(model: AppModel, top: Dp, bottom: Dp, open: (Inside) -> Unit, o
                     Text(listOfNotNull(t.herStories(hers, model.library.stories.size).takeIf { hers > 0 && model.woman }, t.voiceNote(model.library.voice)).joinToString(" "), Tramio.type.label, Tramio.colors.soft)
                 }
             }
-            if (model.store.downloads) item { Tramio.look.Card(Place(3, 6)) { OnPhone(model) } }
+            if (model.store.downloads) item { Tramio.look.Card(Place(3, 7)) { OnPhone(model) } }
             item {
-                Tramio.look.Card(Place(4, 6)) {
+                Tramio.look.Card(Place(4, 7)) {
                     Text(t.heard(known), Tramio.type.body)
                     if (known > 0) Text(t.forget, Tramio.type.strong, Tramio.colors.me, Modifier.press { model.forgetHeard(); known = 0 }.padding(top = 10.dp))
                 }
             }
-            item { Tramio.look.Door(t.sources, null, Place(5, 6)) { open(Inside.SOURCES) } }
+            item { Tramio.look.Door(t.somethingOff, t.somethingOffNote, Place(5, 7)) { model.report() } }
+            item { Tramio.look.Door(t.sources, null, Place(6, 7)) { open(Inside.SOURCES) } }
         }
     }
 }
@@ -239,7 +241,7 @@ private fun Sources(model: AppModel, top: Dp, bottom: Dp, back: () -> Unit, lice
                     Source("© OpenStreetMap (ODbL), Protomaps", "https://www.openstreetmap.org/copyright", model)
                     Source("Zarząd Transportu Miejskiego w Warszawie, ${model.network.version.take(10)}", "https://www.wtp.waw.pl", model)
                     Source("GTFS: Mikołaj Kuranowski", "https://mkuran.pl/gtfs/", model)
-                    Source("Tramio ${model.phone.version}, AGPL-3.0", "https://github.com/zipos/tramio", model)
+                    Source("Tramio ${model.phone.version}, AGPL-3.0", HOME, model)
                 }
             }
             item { Tramio.look.Door(Tramio.text.licences, Tramio.text.licencesOf, Place(1, 2), licences) }

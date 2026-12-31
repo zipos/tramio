@@ -89,7 +89,7 @@ fun Riding(model: AppModel, ride: RideState, layers: Layers, room: Room, light: 
             }
             reading(cue.story, tint, model)
         }
-        item(key = "route") { RouteHead(ride.pattern, model.vehicle?.number, model::stopRide) }
+        item(key = "route") { RouteHead(ride.pattern, model::stopRide) }
         route(legs(ride.pattern, ride.along ?: 0.0, ride.upcoming, cue, ride.told), ride.pattern, ride.along, ride.clock.takeIf { ride.along != null }, light) { layers.open(it, listed = true) }
         if (ride.told.isNotEmpty()) {
             item(key = "told") { Section(t.told) }
@@ -122,6 +122,7 @@ fun Ended(model: AppModel, ride: RideState, layers: Layers, room: Room, onFit: (
                 }
                 Tramio.look.MainButton(t.again, Purpose.DONE, null, null, Modifier.fillMaxWidth().padding(top = 18.dp)) { model.again() }
                 model.unfinished?.let { p -> Tramio.look.WordButton(t.goOnWith(p.line), Modifier.fillMaxWidth().padding(top = 4.dp)) { model.goOn() } }
+                Tramio.look.WordButton(t.somethingOff, Modifier.fillMaxWidth().padding(top = 4.dp)) { model.report() }
             }
         }
         if (ride.told.isNotEmpty()) {

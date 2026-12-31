@@ -225,8 +225,8 @@ private val shots = listOf(
     // Letters twice as large, on a narrow phone.
     Shot("large-settings", wide = 360, font = 2f, press = { tap(36f, 30f) }) { model.load(); model.onScreen(true); model.tick() },
     Shot("large-topics", language = Language.EN, wide = 360, font = 2f, press = { tap(36f, 30f); tap(180f, 230f) }) { model.load(); model.onScreen(true); model.tick() },
-    Shot("sources", press = { tap(36f, 30f); tap(200f, 466f) }) { model.load(); model.onScreen(true); model.tick() },
-    Shot("licences", press = { tap(36f, 30f); tap(200f, 466f); tap(200f, 372f); settle() }) { model.load(); model.onScreen(true); model.tick() },
+    Shot("sources", press = { tap(36f, 30f); tap(200f, 610f) }) { model.load(); model.onScreen(true); model.tick() },
+    Shot("licences", press = { tap(36f, 30f); tap(200f, 610f); tap(200f, 372f); settle() }) { model.load(); model.onScreen(true); model.tick() },
     Shot("narrow", language = Language.EN, wide = 360) { model.load(); drive(route("13", "Kawęczyńska"), 900.0, 90, live = true) },
     Shot("narrow-lines", language = Language.EN, wide = 360, dark = true, press = { tap(180f, 880f); tap(140f, 300f) }) { model.load(); model.choose(Taste(setOf(Topic.WILD), Amount.ALL)); model.onScreen(true); model.tick() },
     Shot("hidden") { model.load(); model.choose(Taste(setOf(Topic.WILD), Amount.ALL)); drive(route("523", ""), 900.0, 90, live = true) },

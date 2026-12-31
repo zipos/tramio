@@ -134,6 +134,22 @@ class AppModelTest {
         assertTrue(model.ride!!.told.map { it.story.id }.containsAll(told), "$told, then ${model.ride!!.told.map { it.story.id }}")
     }
 
+    @Test fun aReportSaysWhatButNotWhereOrWhen() = bench {
+        val p = route("523", "Bemowo")
+        model.begin(p)
+        drive(p, 300.0, 600)
+        model.report()
+        val url = phone.opened.single()
+        assertTrue(url.all { it.code in 33..126 && it !in "\"<> #&" }, "an iPhone refuses anything else: $url")
+        val text = java.net.URLDecoder.decode(url.substringAfter("?body=").replace("+", "%2B"), "UTF-8")
+        assertTrue(text.startsWith("**Ta strona jest publiczna."), text)
+        assertTrue("523 → ${p.headsign}" in text, text)
+        assertTrue(model.ride!!.told.last().story.id in text, text)
+        val at = model.here!!.at.toLatLon()
+        for (secret in listOf("${at.lat}".take(6), "${at.lon}".take(6), "${phone.clock}".take(7))) assertFalse(secret in text, "$secret in $text")
+        assertTrue(url.length < 2000)
+    }
+
     @Test fun aRideOnHoldStaysOnHoldWhenItTurnsRound() = bench {
         val right = route("520", "Centralny")
         model.begin(route("520", "Marysin"))

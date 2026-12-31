@@ -146,8 +146,8 @@ private fun Everything(model: AppModel, layers: Layers) = BoxWithConstraints(Mod
             tall = ceiling.takeIf { fit > ceiling - 60.dp || riding || stage == Stage.LOOKING && hasMore(model) || stage == Stage.ENDED && model.ride?.told?.isNotEmpty() == true },
             height, Modifier.align(Alignment.BottomCenter).widthIn(max = WIDE).zIndex(if (riding) 1f else 0f),
             title = when (stage) {
-                Stage.RIDING, Stage.ENDED -> model.ride?.let { it.speaking?.story?.name?.get(model.language) ?: routeTitle(it.pattern, model.vehicle?.number) }
-                Stage.LOOKING -> (if (model.eyed != null) model.eyed?.offer else model.offers.firstOrNull()?.takeIf { model.certainty != Certainty.LOOKING })?.let { routeTitle(it.pattern, null) }
+                Stage.RIDING, Stage.ENDED -> model.ride?.let { it.speaking?.story?.name?.get(model.language) ?: routeTitle(it.pattern) }
+                Stage.LOOKING -> (if (model.eyed != null) model.eyed?.offer else model.offers.firstOrNull()?.takeIf { model.certainty != Certainty.LOOKING })?.let { routeTitle(it.pattern) }
                 else -> null
             },
             onGone = if (stage == Stage.ENDED) model::again else null,

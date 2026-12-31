@@ -76,6 +76,8 @@ interface Phone {
     val voice: Voice
     val language: Language
     val version: String
+    /** What kind of phone it is, and the version of its system. */
+    val device: String
 
     fun askForLocation()
     /**

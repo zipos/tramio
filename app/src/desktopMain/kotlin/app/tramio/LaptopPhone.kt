@@ -44,6 +44,7 @@ class LaptopPhone(private val content: File, override val language: Language = L
     override val fixes = MutableSharedFlow<Fix>(extraBufferCapacity = 8)
     override val voice = SilentVoice(content)
     override val version = "preview"
+    override val device = "Laptop"
 
     override fun askForLocation() { access.value = LocationAccess.ALLOWED }
     override fun watch(what: Watch, speaking: Boolean, every: Int) { watching = what; this.speaking = speaking; this.every = every }

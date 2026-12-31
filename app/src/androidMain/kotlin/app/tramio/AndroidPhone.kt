@@ -61,6 +61,8 @@ class AndroidPhone(private val context: Context) : Phone {
     override val language = if (Locale.getDefault().language == "pl") Language.PL else Language.EN
     override val version: String = context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "?"
 
+    override val device = "${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}"
+
     /** The address is written into the app when it is built: see androidApp/build.gradle.kts. */
     override val source = context.packageManager.getApplicationInfo(context.packageName, PackageManager.GET_META_DATA).metaData?.getString("app.tramio.server")?.ifEmpty { null }
         ?.let { Source(it, FileSystem.SYSTEM, File(context.filesDir, "city").toOkioPath()) }

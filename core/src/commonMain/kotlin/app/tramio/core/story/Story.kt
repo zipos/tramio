@@ -81,8 +81,9 @@ fun Wiki.link(language: Language): Article? {
     return article(language) ?: article(if (language == Language.PL) Language.EN else Language.PL)
 }
 
-private fun escaped(title: String) = buildString {
-    for (b in title.encodeToByteArray()) {
+/** [text] as a part of an address. */
+fun escaped(text: String) = buildString {
+    for (b in text.encodeToByteArray()) {
         val c = b.toInt().toChar()
         if (b > 0 && (c.isLetterOrDigit() || c in "-_.~()!*,:;@")) append(c) else append('%').append((b.toInt() and 0xFF).toString(16).uppercase().padStart(2, '0'))
     }

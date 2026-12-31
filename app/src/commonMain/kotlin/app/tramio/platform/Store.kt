@@ -81,6 +81,8 @@ class Store(
     private var lookedAt = 0L
 
     val downloads get() = source != null
+    /** Tells one state of the city from another, if it was downloaded. */
+    val version get() = pack?.version?.take(8)
     /** True if a newer city is here and waits to take over, see [change]. */
     val waiting get() = next != null
     /** True if there is anything on the phone that the app could do without. */

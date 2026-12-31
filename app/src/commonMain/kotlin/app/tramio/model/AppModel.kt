@@ -33,6 +33,7 @@ import app.tramio.core.story.Story
 import app.tramio.core.story.StoryLibrary
 import app.tramio.core.story.Topic
 import app.tramio.core.story.Video
+import app.tramio.core.story.escaped
 import app.tramio.platform.Card
 import app.tramio.platform.Clip
 import app.tramio.platform.LocationAccess
@@ -72,6 +73,9 @@ data class Offer(
 data class Eyed(val vehicle: Vehicle, val offer: Offer?)
 
 enum class Stage { LOADING, WELCOME, LOOKING, RIDING, ENDED }
+
+/** Where the app is made. */
+internal const val HOME = "https://github.com/zipos/tramio"
 
 /** Places so many metres apart are at the same spot: no map parts them. */
 internal const val SPOT = 30.0
@@ -704,6 +708,20 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         watch()
         // Ended by hand before anything was told: the wrong line, most likely. Back to the choice at once.
         if (r.state.ended == RideEnd.STOPPED && r.state.told.isEmpty()) again()
+    }
+
+    /**
+     * Begins a report on GitHub with what helps to look into it. Everybody can read it there, so it says nothing about where
+     * and when, and the rider sees all of it before they send it.
+     */
+    fun report() {
+        val about = listOfNotNull(
+            "Tramio ${phone.version}, ${phone.device}",
+            "Warszawa ${listOfNotNull(network.version.take(10), store.version).joinToString(" ")}, ${library.stories.size}",
+            ride?.let { "${it.pattern.line} → ${it.pattern.headsign}" + if (isDemo) " (trial)" else "" },
+            ride?.told?.takeLast(3)?.joinToString { it.story.id }?.ifEmpty { null },
+        )
+        phone.open("$HOME/issues/new?body=" + escaped(strings(language).report + about.joinToString("\n")))
     }
 
     private class Past(val ride: Ride, val demo: Demo?, val vehicle: Vehicle?)
