@@ -14,6 +14,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "0.5.0",
+          "buildVersion": "1",
+          "date": "2026-12-31T10:38:44Z",
+          "localizedDescription": "This version comes from one real ride with 0.4.1. The line is found where you are and not where you were, the ride ends when you get off, new stories arrive at once, and the phone rests in your pocket.",
+          "downloadURL": "https://github.com/zipos/tramio/releases/download/v0.5.0/Tramio-0.5.0.ipa",
+          "size": 125408885,
+          "sha256": "1e87ac6df9c41b29e48dc850f63bd010c599ae0e9103c5e01b7ca08261a23029",
+          "minOSVersion": "15.5"
+        },
+        {
           "version": "0.4.1",
           "buildVersion": "1",
           "date": "2026-12-31T02:23:52Z",
