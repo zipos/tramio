@@ -23,6 +23,9 @@ class Tracker(private val pattern: Pattern) {
     /** Metres a second, smoothed. */
     var speed: Double = 0.0
         private set
+    /** Since when it has been standing. A speed that flickers does not change that back and forth. */
+    var stoodSince: Long? = null
+        private set
     /** The last position that was on the route. */
     var lastAt: Point? = null
         private set
@@ -35,7 +38,6 @@ class Tracker(private val pattern: Pattern) {
     private var contraryAt: Long? = null
     /** Seen moving against the route. Standing still proves nothing until it moves the right way. */
     private var against = false
-
     fun onFix(fix: Fix) {
         if (fix.accuracy > USELESS || (lastFix != 0L && fix.time <= lastFix)) return
         val beside = NEAR + fix.accuracy.coerceAtMost(40.0)
@@ -71,6 +73,7 @@ class Tracker(private val pattern: Pattern) {
         val lost = awaySince?.let { fix.time - it > ASTRAY } == true
         val again = if (!unsure && (gap > 20 || strayAt != null)) entry(fix, beside)?.takeIf { lost || it > fixAlong - BACK } else null
         if (again != null) settle(again, fix) else away(fix.time)
+        if (awaySince != null) goes(fix.speed ?: speed, fix.time)
     }
 
     /** True if any part of the route near [at] runs the way [heading] points. */
@@ -91,10 +94,11 @@ class Tracker(private val pattern: Pattern) {
         val gap = (fix.time - lastFix) / 1000.0
         if (lastFix != 0L && gap > 0) {
             val v = fix.speed ?: ((s - fixAlong) / gap).coerceIn(0.0, TOP_SPEED)
-            speed += (v - speed) * (gap / 2.5).coerceAtMost(1.0)
-        } else speed = fix.speed ?: 0.0
+            goes(speed + (v - speed) * (gap / 2.5).coerceAtMost(1.0), fix.time)
+        } else goes(fix.speed ?: 0.0, fix.time)
         // Standing still, positions wander a few metres back and forth; the vehicle does not.
-        fixAlong = if (s < fixAlong && fixAlong - s < BACK && lastFix != 0L) fixAlong else s
+        val wanders = s - fixAlong > -BACK && s - fixAlong < if (stoodSince == null) 0.0 else fix.accuracy.coerceIn(15.0, 25.0)
+        if (!wanders || lastFix == 0L) fixAlong = s
         along = fixAlong
         lastFix = fix.time
         awaySince = null
@@ -102,6 +106,11 @@ class Tracker(private val pattern: Pattern) {
         contraryAt = null
         against = false
         doubted = null
+    }
+
+    private fun goes(now: Double, time: Long) {
+        speed = now
+        if (speed < STILL) stoodSince = stoodSince ?: time else if (speed > GOES) stoodSince = null
     }
 
     /** One bad position at the mouth of a tunnel is no reason to be off the route, nor is one at each end. */
@@ -114,14 +123,16 @@ class Tracker(private val pattern: Pattern) {
 
     /** Moves on by the timetable when positions stop coming. */
     fun onTick(now: Long) {
-        val gap = (now - lastFix) / 1000.0
-        if (along == null || awaySince != null || gap < SILENT) return
-        val blind = gap.coerceAtMost(SILENT + LOST)
+        if (awaySince != null || !drivesOn(now)) return
+        val blind = ((now - lastFix) / 1000.0).coerceAtMost(SILENT + LOST)
         along = pattern.alongAt(pattern.timeAt(fixAlong) + blind * 0.9).coerceAtLeast(fixAlong)
     }
 
     /** True while the position is an estimate. */
     fun isGuessing(now: Long) = along != null && now - lastFix > SILENT * 1000
+
+    /** It was moving when they stopped. Otherwise it is more likely that somebody has got off and gone down to the metro. */
+    fun drivesOn(now: Long) = isGuessing(now) && speed >= MOVING
 
     companion object {
         private const val NEAR = 45.0
@@ -137,10 +148,13 @@ class Tracker(private val pattern: Pattern) {
         private const val CONFIRMED = 5_000L
         /** Milliseconds between two positions beside the route that can still speak for each other. */
         private const val TOGETHER = 60_000L
-        /** Metres a second from which the direction of movement can be trusted. */
+        /** Metres a second from which the direction of movement can be trusted, and that nobody walks. */
         private const val MOVING = 2.5
+        /** Metres a second below which it stands, and above which it goes again. */
+        private const val STILL = 0.5
+        private const val GOES = 1.2
         /** Seconds without a position before the timetable takes over, and until it gives up. */
-        const val SILENT = 8.0
-        const val LOST = 150.0
+        private const val SILENT = 8.0
+        private const val LOST = 150.0
     }
 }

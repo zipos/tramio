@@ -76,6 +76,35 @@ class RideTest {
         assertTrue(r.ride.state.along!! >= at)
     }
 
+    /** In front of a red light for a minute and a half. What the phone reports meanwhile is no way driven, and nothing to draw anew. */
+    @Test fun atARedLightNothingMoves() {
+        val r = rider()
+        while (r.t < 100) r.second()
+        val at = r.pattern.alongAt(r.t)
+        repeat(8) { r.second(fix = Point(at, 3.0), speed = 0.0, heading = null) }
+        val before = r.ride.state
+        assertTrue(before.stands)
+        repeat(90) { i ->
+            r.second(fix = Point(at + (i * 7).mod(23) - 11, (i * 5).mod(13) - 6.0), speed = (i % 5) * 0.2, heading = null)
+            assertTrue(r.ride.state.stands)
+            assertEquals(before.along, r.ride.state.along)
+        }
+        repeat(4) { i -> r.second(fix = Point(at + 4 * i, 3.0), speed = 4.0) }
+        assertFalse(r.ride.state.stands)
+    }
+
+    /** The stop is in front of a tunnel. It has pulled away, and then there are no positions any more. */
+    @Test fun intoATunnelStraightFromTheStop() {
+        val r = rider()
+        while (r.t < 230) r.second()
+        repeat(40) { r.second(fix = Point(2500.0, 0.0), speed = 0.0, heading = null) }
+        repeat(5) { i -> r.second(fix = Point(2500.0 + i * i / 2.0, 0.0), speed = i.toDouble()) }
+        while (r.t < 360) r.second(fix = null)
+        assertTrue(r.ride.state.guessing)
+        assertTrue(assertNotNull(r.ride.state.along) > 3000)
+        assertTrue(r.began.any { it.first.story.id == "b" })
+    }
+
     /** Nobody may promise "in 3 min" what cannot be told, and what can be told moves up. */
     @Test fun whatHasNoRecordingIsCountedAndNotPromised() {
         val here = mutableSetOf("a", "c")

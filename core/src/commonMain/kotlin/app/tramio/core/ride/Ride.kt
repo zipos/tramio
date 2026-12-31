@@ -21,6 +21,8 @@ data class RideState(
     val clock: Double = 0.0,
     val guessing: Boolean = false,
     val offRoute: Boolean = false,
+    /** The vehicle is not moving. */
+    val stands: Boolean = false,
     val next: StopAhead? = null,
     /** Seconds to the terminus on a normal run. */
     val secondsLeft: Double = 0.0,
@@ -223,7 +225,7 @@ class Ride(
     private fun toGo(cue: Cue, along: Double, time: Double, now: Long): Double {
         val metres = cue.along - along
         if (metres <= 0) return 0.0
-        if (tracker.isGuessing(now)) return (cue.level - time) / cue.brisk
+        if (tracker.drivesOn(now)) return (cue.level - time) / cue.brisk
         // It will not stay as slow as it is while it pulls away. And if it stands, nobody knows for how long.
         val pace = if (tracker.speed < STANDS) CRAWL else 0.75 * tracker.speed + 0.25 * pattern.cruiseAt(along)
         return metres / pace + STOPS * pattern.stopsBetween(along + 20, minOf(cue.along - 10, pattern.stopAlong.last()))
@@ -286,6 +288,7 @@ class Ride(
             clock = time,
             guessing = tracker.isGuessing(now),
             offRoute = tracker.awaySince?.let { now - it > STRAY } == true,
+            stands = tracker.stoodSince != null,
             next = along?.let { nextStop(it, time) },
             secondsLeft = pattern.seconds - time,
             speaking = speaking,
