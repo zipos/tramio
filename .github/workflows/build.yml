@@ -181,7 +181,7 @@ jobs:
           done; done) &
           TEST_RUNNER_SHOTS="$SHOTS" xcodebuild test-without-building -project Tramio.xcodeproj -scheme Tramio -configuration Release \
             -destination "id=$id" -derivedDataPath build > ride.log 2>&1 && passed=true || passed=false
-          grep -E 'error:|Test Case|Executed|\*\* ' ride.log | cut -c1-600
+          grep -E 'error:|Test Case|Executed|Night in Warsaw|\*\* ' ride.log | cut -c1-600
           $passed
       - uses: actions/upload-artifact@v4
         if: always()

@@ -68,6 +68,14 @@ final class RideTest: XCTestCase {
         XCTFail("the ride does not begin:\n\(app.debugDescription.prefix(6000))")
     }
 
+    /// From the last trams to the first ones. The simulator has the clock of the Mac, which nobody sets.
+    private var night: Bool {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Europe/Warsaw")!
+        let now = calendar.dateComponents([.hour, .minute], from: Date())
+        return (10..<330).contains(now.hour! * 60 + now.minute!)
+    }
+
     func testRide() {
         app.launchArguments = ["-AppleLanguages", "(pl)", "-AppleLocale", "pl_PL"]
         app.launch()
@@ -77,8 +85,14 @@ final class RideTest: XCTestCase {
 
         // Moving along with the tram, the app must name some line by itself. Which one is up to the
         // city: the real trams and buses are on the map too, and none of them drives with this one.
-        _ = find("Start", 240)
-        sleep(2)
+        // At night the city sleeps: no line is due on this road, and the app is right to name none.
+        if night {
+            print("Night in Warsaw: whether the app finds a line by itself is not tested")
+            sleep(60)
+        } else {
+            _ = find("Start", 240)
+            sleep(2)
+        }
         shot("2-found")
         choose("13", towards: "Kawęczyńska - Bazylika")
         sleep(3)
