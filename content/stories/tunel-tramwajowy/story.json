@@ -1,0 +1,75 @@
+{
+  "id": "tunel-tramwajowy",
+  "group": "tunel-tramwajowy",
+  "name": {
+    "pl": "Tunel tramwajowy pod Alejami",
+    "en": "Tram tunnel under the avenue"
+  },
+  "place": {
+    "lat": 52.21785,
+    "lon": 20.9656
+  },
+  "pointsAt": false,
+  "reachM": 80,
+  "priority": 92,
+  "topics": [
+    "soon",
+    "how"
+  ],
+  "tone": "standard",
+  "text": {
+    "pl": "Pod tą ulicą biegnie tunel do pierwszego w Warszawie podziemnego przystanku tramwajowego! Gdy zabraknie prądu, tramwaj ma wyjechać na superkondensatorze, a gdyby ten zawiódł, wyciągnie go Unimog. Otwarcie zapowiedziano na {2027|dwa tysiące dwudziesty siódmy} rok.",
+    "en": "Under this road a tunnel leads to Warsaw's first underground tram stop! If the power fails, a tram is meant to drive out on energy stored on board. If that fails too, a truck pulls it out. Opening is announced for {2027|twenty twenty-seven}."
+  },
+  "claims": [
+    {
+      "id": "tunel-tramwajowy-1",
+      "text": "The tram tunnel passes under Aleje Jerozolimskie and joins the underground platform hall at Dworzec Zachodni",
+      "verdict": "confirmed",
+      "sourceUrl": "https://um.warszawa.pl/-/tunel-tramwajowy-na-ochocie-juz-polaczony-z-dworcem-zachodnim",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "tunel-tramwajowy-3",
+      "text": "Tested: whether a tram can leave the tunnel on emergency power when the supply fails",
+      "verdict": "confirmed",
+      "sourceUrl": "https://transinfo.pl/infotram/pierwszy-tramwaj-przejechal-tunelem-do-dworca-zachodniego-trzaskowski-pokazal-testy-na-facebooku/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "tunel-tramwajowy-4",
+      "text": "The emergency power is a supercapacitor on the tram",
+      "verdict": "confirmed",
+      "sourceUrl": "https://transinfo.pl/infotram/pierwszy-tramwaj-przejechal-tunelem-do-dworca-zachodniego-trzaskowski-pokazal-testy-na-facebooku/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "tunel-tramwajowy-5",
+      "text": "If that fails, a Unimog pulls the tram out",
+      "verdict": "confirmed",
+      "sourceUrl": "https://transinfo.pl/infotram/pierwszy-tramwaj-przejechal-tunelem-do-dworca-zachodniego-trzaskowski-pokazal-testy-na-facebooku/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "tunel-tramwajowy-7",
+      "text": "In December 2026 the acceptance tests were to take several more months, so the opening falls in 2027",
+      "verdict": "confirmed",
+      "sourceUrl": "https://architektura.muratorplus.pl/prezentacje/infrastruktura/kolejne-opoznienie-tramwaju-do-dworca-zachodniego-jeszcze-kilka-miesiecy-zajma-nam-odbiory-aa-yXoQ-nq5X-QK6G.html",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "tunel-tramwajowy-8",
+      "text": "Second source for 2027",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.polrails.net/pkp-warszawa-zachodnia-2026r/8377",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "tunel-tramwajowy-9",
+      "text": "It is the first underground tram stop in Warsaw",
+      "verdict": "confirmed",
+      "sourceUrl": "https://transinfo.pl/infotram/pierwszy-tramwaj-przejechal-tunelem-do-dworca-zachodniego-trzaskowski-pokazal-testy-na-facebooku/",
+      "checkedAt": "2026-12-31"
+    }
+  ]
+}

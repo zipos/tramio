@@ -1,0 +1,79 @@
+{
+  "id": "wisla-wodowskaz",
+  "group": "wisla-wodowskaz",
+  "name": {
+    "pl": "Wisła na minusie",
+    "en": "The Vistula below zero"
+  },
+  "place": {
+    "lat": 52.2252,
+    "lon": 21.0486
+  },
+  "pointsAt": false,
+  "reachM": 120,
+  "priority": 86,
+  "topics": [
+    "wild",
+    "how"
+  ],
+  "wiki": {
+    "pl": "https://pl.wikipedia.org/wiki/Wisła",
+    "en": "https://en.wikipedia.org/wiki/Vistula"
+  },
+  "tone": "standard",
+  "text": {
+    "pl": "We wrześniu {2026|dwa tysiące dwudziestego szóstego} roku wodowskaz przy bulwarach pokazał rekordowo niski stan Wisły: niecały metr. To nie głębokość, tylko wysokość wody nad umownym zerem. Dziesięć miesięcy wcześniej zero obniżono o metr. Na starej skali byłoby na minusie.",
+    "en": "In September {2026|twenty twenty-six} the Vistula gauge on Warsaw’s riverfront showed a record low: less than a metre. That is not the depth but the height above an agreed zero, lowered by a metre ten months earlier. On the old scale it would be below zero."
+  },
+  "claims": [
+    {
+      "id": "wisla-wodowskaz-1",
+      "text": "95 cm on the Warszawa-Bulwary gauge on 9 September 2026, a record low",
+      "verdict": "confirmed",
+      "sourceUrl": "https://strefabiznesu.pl/imgw-rekordowo-niski-pomiar-wisly/ar/c1p2-29338637",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "wisla-wodowskaz-2",
+      "text": "Already below a metre a week earlier: 98 cm, a record then (second source)",
+      "verdict": "confirmed",
+      "sourceUrl": "https://wiadomosci.wp.pl/wisla-w-warszawie-na-rekordowo-niskim-poziomie-91-ostrzezen-w-polsce-7325234569738336a",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "wisla-wodowskaz-3",
+      "text": "A gauge reading is a height above an agreed zero",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.gov.pl/web/wody-polskie-warszawa/rozpoczynamy-wraz-z-imgw-pib-kampanie-informacyjna-dot-zmiany-na-wodowskazie-warszawa-bulwary",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "wisla-wodowskaz-4",
+      "text": "A gauge reading is a height above a set zero, not the depth",
+      "verdict": "confirmed",
+      "sourceUrl": "https://architektura.muratorplus.pl/krytyka/wisla-w-warszawie-rekordowo-niska-czarny-wrzesien-na-wodowskazach-w-stolicy-aa-9N44-E1wx-gyo1.html",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "wisla-wodowskaz-5",
+      "text": "The zero was lowered by 100 cm on 1 November 2025",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.gov.pl/web/wody-polskie-warszawa/rozpoczynamy-wraz-z-imgw-pib-kampanie-informacyjna-dot-zmiany-na-wodowskazie-warszawa-bulwary",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "wisla-wodowskaz-6",
+      "text": "The zero was lowered by 100 cm on 1 November 2025",
+      "verdict": "confirmed",
+      "sourceUrl": "https://warszawa.naszemiasto.pl/wisla-bije-rekord-i-szoruje-po-dnie-mimo-deszczu-jest-coraz-gorzej-lepiej-juz-raczej-nie-bedzie/ar/c1p2-29257303",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "wisla-wodowskaz-7",
+      "text": "100 cm on the new scale is 0 on the old one, so anything less is below zero",
+      "verdict": "confirmed",
+      "sourceUrl": "https://kobieta.co.pl/wisla-w-warszawie-pobila-niechlubny-rekord-poziom-wody-jest-alarmujaco-niski-42119286.html",
+      "checkedAt": "2026-12-31"
+    }
+  ]
+}

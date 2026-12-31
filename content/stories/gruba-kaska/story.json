@@ -1,0 +1,92 @@
+{
+  "id": "gruba-kaska",
+  "group": "gruba-kaska",
+  "name": {
+    "pl": "Gruba Kaśka",
+    "en": "Gruba Kaśka"
+  },
+  "place": {
+    "lat": 52.22156,
+    "lon": 21.05685
+  },
+  "pointsAt": true,
+  "reachM": 700,
+  "priority": 92,
+  "topics": [
+    "how",
+    "wild"
+  ],
+  "wiki": {
+    "pl": "https://pl.wikipedia.org/wiki/Gruba_Kaśka"
+  },
+  "video": {
+    "id": "i0RkEs3Xwf0",
+    "by": "Tom Scott",
+    "title": "Is Poland's tap water really protected by clams?",
+    "views": 5143690,
+    "checkedAt": "2026-12-31"
+  },
+  "tone": "standard",
+  "text": {
+    "pl": "Zielona wieża w Wiśle to Gruba Kaśka, ujęcie wody dla Warszawy. Zbiera wodę spod dna rzeki, przesączoną przez piasek. Jakości pilnuje też osiem małży: gdy zamykają muszle, czujniki podnoszą alarm. Po trzech miesiącach przychodzi nowa zmiana.",
+    "en": "The green tower in the Vistula is {Gruba Kaśka|Grooba Kashka}, Fat Kathy. It draws water for the city from under the river bed, filtered through sand. Eight clams help guard the quality: if they shut, sensors raise the alarm. After three months, a new shift arrives."
+  },
+  "claims": [
+    {
+      "id": "gruba-kaska-1",
+      "text": "Gruba Kaśka draws water through perforated pipes buried about seven metres under the sandy river bed.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://mpwik.com.pl/download.php?id=597",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "gruba-kaska-2",
+      "text": "The sandy bed of the Vistula works as a natural filter for the water.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.national-geographic.pl/technologia/gruba-kaska-to-popis-polskiej-mysli-inzynieryjnej-od-60-lat-stoi-na-strazy-czystosci-wody-w-warszawie/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "gruba-kaska-3",
+      "text": "Eight clams (Unio tumidus) work in Gruba Kaśka as living detectors of pollution.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://warszawa.naszemiasto.pl/62-rocznica-otwarcia-grubej-kaski-warszawska-dama-wciaz-czerpie-wode-z-wisly/ar/c1p2-26801205",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "gruba-kaska-4",
+      "text": "The same, second source: the clams are kept inside the well itself.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.national-geographic.pl/technologia/gruba-kaska-to-popis-polskiej-mysli-inzynieryjnej-od-60-lat-stoi-na-strazy-czystosci-wody-w-warszawie/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "gruba-kaska-5",
+      "text": "When the clams close their shells, sensors pass on an alarm.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://warszawa.naszemiasto.pl/62-rocznica-otwarcia-grubej-kaski-warszawska-dama-wciaz-czerpie-wode-z-wisly/ar/c1p2-26801205",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "gruba-kaska-6",
+      "text": "Each group of eight works for about three months, then goes back to nature and is replaced.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://warszawa.naszemiasto.pl/62-rocznica-otwarcia-grubej-kaski-warszawska-dama-wciaz-czerpie-wode-z-wisly/ar/c1p2-26801205",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "gruba-kaska-7",
+      "text": "The clams really are there: Tom Scott saw them for his video.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.tomscott.com/newsletter/2022-10-31/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "gruba-kaska-8",
+      "text": "The clams are only one part of the protection, next to electronic sensors; filmed inside this very building.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.youtube.com/watch?v=i0RkEs3Xwf0",
+      "checkedAt": "2026-12-31"
+    }
+  ]
+}

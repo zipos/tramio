@@ -1,0 +1,65 @@
+{
+  "id": "riviera",
+  "group": "riviera",
+  "name": {
+    "pl": "Riviera",
+    "en": "Riviera"
+  },
+  "place": {
+    "lat": 52.21626,
+    "lon": 21.01627
+  },
+  "pointsAt": true,
+  "reachM": 190,
+  "priority": 87,
+  "topics": [
+    "screen",
+    "towers"
+  ],
+  "wiki": {
+    "pl": "https://pl.wikipedia.org/wiki/Dom_Studencki_„Riviera”_w_Warszawie",
+    "en": "https://en.wikipedia.org/wiki/Riviera_(Warsaw)"
+  },
+  "tone": "standard",
+  "text": {
+    "pl": "Ta niebieska wieża to akademik Politechniki, Riviera. Ma miejsca dla około {700|siedmiuset} osób i ponad {20|dwadzieścia} kondygnacji. W latach dziewięćdziesiątych z jej dachu nadawała piracka telewizja Top Canal, aż zamknęły ją prokuratura i policja.",
+    "en": "The blue tower is Riviera, a Warsaw University of Technology dormitory. It has more than {20|twenty} storeys and room for about {700|seven hundred} people. In the early nineties, the pirate television station Top Canal broadcast from its roof, until prosecutors and police shut it down."
+  },
+  "claims": [
+    {
+      "id": "riviera-1",
+      "text": "The tower has 22 levels above the ground (Wikipedia: 21 floors), so more than 20.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://akademiki.pw.edu.pl/akademiki/content/download/1842/11952/file/IBP%20Riviera.pdf",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "riviera-2",
+      "text": "It has about 700 places and stands at the corner of al. Armii Ludowej and Waryńskiego.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://akademiki.pw.edu.pl/akademiki_en/Dormitories-Guide/DS-Riviera",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "riviera-3",
+      "text": "From 1992 to 1994 the transmitter of the private station Top Canal stood on the building.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://iwaw.pl/obiekt.php?p=682251089",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "riviera-4",
+      "text": "The same, second source, a newspaper: Top Canal broadcast from the roof of the student house.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://web.archive.org/web/20210303093041/https://serwisy.gazetaprawna.pl/media/artykuly/811423,cwiercwiecze-telewizji-byl-monopol-jest-ostra-konkurencja.html",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "riviera-5",
+      "text": "In September 1994 the prosecutor, the radio agency and the police shut the illegal stations, Top Canal among them.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://archiwum.rp.pl/artykul/27647.html",
+      "checkedAt": "2026-12-31"
+    }
+  ]
+}

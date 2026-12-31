@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 958,
+    "year": 2021,
+    "caption": {
+      "pl": "Gruba Kaśka na Wiśle, 2021",
+      "en": "Gruba Kaśka in the Vistula, 2021"
+    },
+    "focus": [
+      0.45,
+      0.55
+    ],
+    "author": "Przemek Pietrak",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gruba_Ka%C5%9Bka_on_Vistula_in_Warsaw.jpg"
+  }
+}

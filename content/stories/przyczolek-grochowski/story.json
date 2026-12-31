@@ -1,0 +1,78 @@
+{
+  "id": "przyczolek-grochowski",
+  "group": "przyczolek-grochowski",
+  "name": {
+    "pl": "Przyczółek Grochowski",
+    "en": "Przyczółek Grochowski"
+  },
+  "place": {
+    "lat": 52.23381,
+    "lon": 21.07883
+  },
+  "pointsAt": true,
+  "reachM": 250,
+  "priority": 90,
+  "topics": [
+    "towers",
+    "how"
+  ],
+  "wiki": {
+    "pl": "https://pl.wikipedia.org/wiki/Przyczółek_Grochowski"
+  },
+  "tone": "standard",
+  "text": {
+    "pl": "Przyczółek Grochowski to jeden budynek, załamany wiele razy i długi na półtora kilometra. Do mieszkań wchodzi się z galerii. Miały prowadzić do następnej windy, gdy najbliższa się zepsuje. Lokatorzy na lata przegrodzili je kratami.",
+    "en": "{Przyczółek Grochowski|Pshichoowek Grohovski} is a single building. It bends many times and is a kilometre and a half long. The flats open onto outdoor galleries, meant to lead to the next lift when the nearest broke down. For years, residents kept them closed off with bars."
+  },
+  "claims": [
+    {
+      "id": "przyczolek-grochowski-1",
+      "text": "One building, bent many times, 1.5 km long",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.whitemad.pl/?p=211989",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "przyczolek-grochowski-2",
+      "text": "1.5 km long (second source)",
+      "verdict": "confirmed",
+      "sourceUrl": "https://warsawinsider.pl/building-utopia/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "przyczolek-grochowski-3",
+      "text": "Flats are entered directly from galleries",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.whitemad.pl/?p=211989",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "przyczolek-grochowski-4",
+      "text": "The galleries were meant to give a way round a broken lift",
+      "verdict": "confirmed",
+      "sourceUrl": "https://warsawinsider.pl/building-utopia/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "przyczolek-grochowski-5",
+      "text": "The galleries let people use another staircase when a lift failed (second source)",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.whitemad.pl/?p=211989",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "przyczolek-grochowski-6",
+      "text": "Galleries were later sealed and barred",
+      "verdict": "confirmed",
+      "sourceUrl": "https://warsawinsider.pl/building-utopia/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "przyczolek-grochowski-7",
+      "text": "Bars were put between the galleries at the residents’ initiative (second source)",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Przyczółek_Grochowski",
+      "checkedAt": "2026-12-31"
+    }
+  ]
+}

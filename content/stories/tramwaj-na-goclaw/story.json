@@ -1,0 +1,82 @@
+{
+  "id": "tramwaj-na-goclaw",
+  "group": "tramwaj-na-goclaw",
+  "name": {
+    "pl": "Tramwaj na Gocław",
+    "en": "The tram to Gocław"
+  },
+  "place": {
+    "lat": 52.2321,
+    "lon": 21.0735
+  },
+  "pointsAt": false,
+  "reachM": 120,
+  "priority": 88,
+  "topics": [
+    "soon",
+    "rails"
+  ],
+  "tone": "standard",
+  "text": {
+    "pl": "Tutaj tramwaj ma jeździć nad nami! Aleja ma zejść o poziom niżej, a na wiadukcie ma być przystanek linii na Gocław. Dziś to {60-tysięczne|sześćdziesięciotysięczne} osiedle ma tylko autobusy. Termin, koniec {2030|dwa tysiące trzydziestego} roku, wyznaczają unijne pieniądze.",
+    "en": "Trams are to run above us here! The avenue is to sink one level, under a viaduct with a stop on the new line to {Gocław|Gotswaff}. That estate of {60,000|sixty thousand} people now relies on buses. European money sets the deadline: the end of {2030|twenty thirty}."
+  },
+  "claims": [
+    {
+      "id": "tramwaj-na-goclaw-1",
+      "text": "The tram is to cross on a viaduct over the avenue, which is to be lowered by one level",
+      "verdict": "confirmed",
+      "sourceUrl": "https://warszawa.naszemiasto.pl/tramwaj-na-goclaw-ogloszono-przetarg-na-dokumentacje-trasy-sa-tez-nowe-wizualizacje/ar/c1p2-27406619",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "tramwaj-na-goclaw-2",
+      "text": "Viaduct over the avenue lowered to level -1 (second source, the city)",
+      "verdict": "confirmed",
+      "sourceUrl": "https://um.warszawa.pl/-/tramwaj-coraz-blizej-goclawia",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "tramwaj-na-goclaw-3",
+      "text": "A stop is to be on the viaduct over the avenue",
+      "verdict": "confirmed",
+      "sourceUrl": "https://forsal.pl/transport/artykuly/9779722,na-warszawski-goclaw-po-szynach-jedna-z-sypialni-stolicy-bedzie-miala.html",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "tramwaj-na-goclaw-4",
+      "text": "An interchange above the avenue is part of the chosen variant (second source for the stop)",
+      "verdict": "confirmed",
+      "sourceUrl": "https://demagog.org.pl/obietnice/tramwaj-na-goclaw/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "tramwaj-na-goclaw-5",
+      "text": "Gocław has about 60,000 people and only buses",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.se.pl/warszawa/tramwaj-na-goclaw-coraz-blizej-podpisano-wazna-umowe-przejazd-do-centrum-w-20-minut-aa-Ak3x-cU8P-eBDw.html",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "tramwaj-na-goclaw-6",
+      "text": "60,000 people, no efficient rail link (second source, the city)",
+      "verdict": "confirmed",
+      "sourceUrl": "https://um.warszawa.pl/-/tramwaj-coraz-blizej-goclawia",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "tramwaj-na-goclaw-7",
+      "text": "The money is from the EU-funded recovery plan (KPO), so the line must be finished by the end of 2030",
+      "verdict": "confirmed",
+      "sourceUrl": "https://architektura.muratorplus.pl/prezentacje/infrastruktura/warszawa-zbuduje-3-kluczowe-trasy-naraz-tramwajowa-ofensywa-rusza-w-2027-r-aa-5XXP-mkYx-Fucz.html",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "tramwaj-na-goclaw-8",
+      "text": "Confirmed by the city on 30 December 2026",
+      "verdict": "confirmed",
+      "sourceUrl": "https://um.warszawa.pl/-/warszawa-remontuje-tramwaje-i-zamawia-nowe-w-planach-budowa-kolejnych-tras",
+      "checkedAt": "2026-12-31"
+    }
+  ]
+}

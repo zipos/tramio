@@ -1,0 +1,65 @@
+{
+  "id": "metro-pod-trasa",
+  "group": "metro-pod-trasa",
+  "name": {
+    "pl": "Metro pod asfaltem",
+    "en": "The metro under the asphalt"
+  },
+  "place": {
+    "lat": 52.21706,
+    "lon": 21.01374
+  },
+  "pointsAt": false,
+  "reachM": 80,
+  "priority": 88,
+  "topics": [
+    "rails",
+    "how"
+  ],
+  "wiki": {
+    "pl": "https://pl.wikipedia.org/wiki/Politechnika_(stacja_metra)",
+    "en": "https://en.wikipedia.org/wiki/Politechnika_metro_station"
+  },
+  "tone": "standard",
+  "text": {
+    "pl": "Pod trasą przejeżdża tu metro, i to bardzo płytko. Według wykonawcy tunele wydrążono zaledwie {80|osiemdziesiąt} centymetrów pod asfaltem! To firma z Lubina, która zbudowała też ponad trzydzieści szybów w polskich kopalniach miedzi.",
+    "en": "The metro passes under the road here, very close to the surface. According to the builder, the tunnels were dug only {80|eighty} centimetres below the asphalt! It is a company from {Lubin|Loobin} that has also built more than thirty shafts for Poland's copper mines."
+  },
+  "claims": [
+    {
+      "id": "metro-pod-trasa-1",
+      "text": "Two metro tunnels were bored under the Trasa Łazienkowska only 80 cm below the asphalt.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://nbi.com.pl/content/uploads/assets/NBI-pdf/2005/3/05_3_2_pebeka.pdf",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "metro-pod-trasa-2",
+      "text": "The same in a mining and engineering journal of the AGH university, 2005 (the authors work for the builder).",
+      "verdict": "confirmed",
+      "sourceUrl": "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-article-AGH5-0003-0031/c/Kosmalski.pdf",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "metro-pod-trasa-3",
+      "text": "The tunnels were made by PeBeKa, a mine-building company from Lubin.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pebeka.pl/co-robimy/tunele-i-stacje-metra/tunele-metra-od-b12-13-do-b19",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "metro-pod-trasa-4",
+      "text": "That company, PeBeKa, built 31 shafts of the Polish copper mines.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pebeka.com.pl/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "metro-pod-trasa-5",
+      "text": "PeBeKa has its seat in Lubin.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://nbi.com.pl/content/uploads/assets/NBI-pdf/2005/3/05_3_2_pebeka.pdf",
+      "checkedAt": "2026-12-31"
+    }
+  ]
+}

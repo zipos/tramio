@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 771,
+    "year": 2021,
+    "caption": {
+      "pl": "Hala Kopińska z wieżą, 2021",
+      "en": "Kopińska Hall and its tower, 2021"
+    },
+    "focus": [
+      0.3,
+      0.55
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Hala_Kopi%C5%84ska_w_Warszawie_2021.jpg"
+  }
+}

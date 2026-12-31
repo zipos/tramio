@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 862,
+    "year": 2021,
+    "caption": {
+      "pl": "Łodzie w Porcie Czerniakowskim, 2021",
+      "en": "Boats in Port Czerniakowski, 2021"
+    },
+    "focus": [
+      0.6,
+      0.7
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Port_Czerniakowski_w_Warszawie_2021a.jpg"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2022,
+    "caption": {
+      "pl": "Most Łazienkowski i Wisła, 2022",
+      "en": "The Łazienkowski Bridge and the Vistula, 2022"
+    },
+    "focus": [
+      0.45,
+      0.5
+    ],
+    "author": "Emptywords",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Most_Lazienkowski_2022_Warsaw_aerial.jpg"
+  }
+}

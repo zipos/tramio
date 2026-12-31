@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 938,
+    "year": 2025,
+    "caption": {
+      "pl": "Budowa tunelu w Alejach Jerozolimskich, 2025",
+      "en": "Building the tunnel in the avenue, 2025"
+    },
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "author": "Wistula",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tunnel_construction_for_tram_section_West_Station-Gr%C3%B3jecka_Street_(20).jpg"
+  }
+}

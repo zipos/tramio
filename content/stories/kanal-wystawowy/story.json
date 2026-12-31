@@ -1,0 +1,78 @@
+{
+  "id": "kanal-wystawowy",
+  "group": "kanal-wystawowy",
+  "name": {
+    "pl": "Kanał Wystawowy",
+    "en": "The Exhibition Canal"
+  },
+  "place": {
+    "lat": 52.23262,
+    "lon": 21.07445
+  },
+  "pointsAt": false,
+  "reachM": 120,
+  "priority": 88,
+  "topics": [
+    "names",
+    "glitches"
+  ],
+  "wiki": {
+    "pl": "https://pl.wikipedia.org/wiki/Kana%C5%82_Wystawowy"
+  },
+  "tone": "standard",
+  "text": {
+    "pl": "Pod aleją płynie tu Kanał Wystawowy, nazwany od wystawy, która się nie odbyła. Planowano ją w tej okolicy na {1944|tysiąc dziewięćset czterdziesty czwarty} rok. Dziś kanał łączy dwa jeziora, a nad wodą zamiast pawilonów stoją altanki działkowców.",
+    "en": "Under the avenue here runs the Exhibition Canal, named after an exhibition that never took place. It was planned in this area for {1944|nineteen forty-four}. Today the canal links two lakes, and instead of pavilions its banks are lined with allotment sheds."
+  },
+  "claims": [
+    {
+      "id": "kanal-wystawowy-1",
+      "text": "The canal is named after the national exhibition whose next edition was planned in Warsaw, by the canal",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Kana%C5%82_Wystawowy",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "kanal-wystawowy-2",
+      "text": "The name is what is left of the exhibition plans (second source)",
+      "verdict": "confirmed",
+      "sourceUrl": "https://ipragapoludnie.pl/artykul/kanal-wystawowy/1509522",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "kanal-wystawowy-3",
+      "text": "The exhibition was announced for 1944",
+      "verdict": "confirmed",
+      "sourceUrl": "https://fundacja-hereditas.pl/wp-content/uploads/2024/01/poradnik_dobrych_praktyk_architektonicznych_saska_kepa_WCAG.pdf",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "kanal-wystawowy-4",
+      "text": "1944 as the year of the planned exhibition (second source, which calls it international)",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.rp.pl/literatura/art13586331-awangardowa-saska-kepa",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "kanal-wystawowy-5",
+      "text": "It did not take place; the canal’s name recalls the plans (third source)",
+      "verdict": "confirmed",
+      "sourceUrl": "http://otowarszawa.blogspot.com/2017/05/w-blokowiskach-saskiej-kepy-cz2-osiedle.html",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "kanal-wystawowy-6",
+      "text": "The canal carries water from Lake Gocławskie to Lake Kamionkowskie",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Kana%C5%82_Wystawowy",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "kanal-wystawowy-7",
+      "text": "Allotments lie along the canal",
+      "verdict": "confirmed",
+      "sourceUrl": "http://otowarszawa.blogspot.com/2017/05/w-blokowiskach-saskiej-kepy-cz2-osiedle.html",
+      "checkedAt": "2026-12-31"
+    }
+  ]
+}

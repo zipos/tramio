@@ -1,0 +1,100 @@
+{
+  "id": "dworzec-zachodni",
+  "group": "dworzec-zachodni",
+  "name": {
+    "pl": "Warszawa Zachodnia",
+    "en": "Warszawa Zachodnia Station"
+  },
+  "place": {
+    "lat": 52.21915,
+    "lon": 20.96591
+  },
+  "pointsAt": true,
+  "reachM": 180,
+  "priority": 90,
+  "topics": [
+    "rails",
+    "how"
+  ],
+  "wiki": {
+    "pl": "https://pl.wikipedia.org/wiki/Warszawa_Zachodnia",
+    "en": "https://en.wikipedia.org/wiki/Warszawa_Zachodnia_station"
+  },
+  "tone": "standard",
+  "text": {
+    "pl": "To Warszawa Zachodnia. Żadna polska stacja nie obsługuje tylu pociągów: około tysiąca dziennie! Dach nad peronami robi prąd: ma pokrywać do {30|trzydziestu} procent potrzeb dworca. Przejście pod torami jest szerokie mniej więcej jak skrzydła jumbo jeta.",
+    "en": "This is {Warszawa Zachodnia|Varshava Zahodnya}, Warsaw West. No Polish station handles more trains: about a thousand daily! The platform roof makes electricity, meant to cover up to {30|thirty} per cent of demand. The passage under the tracks is about as wide as a jumbo jet's wingspan."
+  },
+  "claims": [
+    {
+      "id": "dworzec-zachodni-1",
+      "text": "The Polish station with the most passenger trains",
+      "verdict": "confirmed",
+      "sourceUrl": "https://architektura.muratorplus.pl/realizacje/spektakularna-przemiana-warszawy-zachodniej-dobry-detal-i-nowoczesna-przestrzen-zaprojektowana-przez-dwaa-architekci-aa-h4z1-jMfK-SJ69.html",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "dworzec-zachodni-2",
+      "text": "About a thousand passenger trains a day",
+      "verdict": "confirmed",
+      "sourceUrl": "https://architektura.muratorplus.pl/realizacje/spektakularna-przemiana-warszawy-zachodniej-dobry-detal-i-nowoczesna-przestrzen-zaprojektowana-przez-dwaa-architekci-aa-h4z1-jMfK-SJ69.html",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "dworzec-zachodni-3",
+      "text": "Second source: the largest by number of trains",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.national-geographic.pl/traveler/porady/nowy-dworzec-warszawa-zachodnia-juz-dziala-obszerne-przejscia-moglyby-pomiescic-boeinga-747/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "dworzec-zachodni-4",
+      "text": "Second source: almost a thousand trains every day",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.national-geographic.pl/traveler/porady/nowy-dworzec-warszawa-zachodnia-juz-dziala-obszerne-przejscia-moglyby-pomiescic-boeinga-747/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "dworzec-zachodni-5",
+      "text": "The solar roof should cover 30 per cent of the station's demand",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.gramwzielone.pl/energia-sloneczna/20340466/dach-fotowoltaiczny-juz-zasila-dworzec-zachodni-w-warszawie",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "dworzec-zachodni-6",
+      "text": "The passage is up to 66 m wide, about the wingspan of a Boeing 747-400",
+      "verdict": "confirmed",
+      "sourceUrl": "https://inzynieria.com/tunele/wiadomosci/99103,najdluzsze-przejscie-podziemne-w-sieci-plk-otwarte",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "dworzec-zachodni-7",
+      "text": "Third source, the head of the railway company: the most passenger trains in the country, over 1,100 a day",
+      "verdict": "confirmed",
+      "sourceUrl": "https://tvn24.pl/tvnwarszawa/wola/warszawa-dworzec-zachodni-otwarty-w-calosci-st8776714",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "dworzec-zachodni-8",
+      "text": "Second source for the solar roof, after the city: up to 30 per cent",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.national-geographic.pl/traveler/porady/nowy-dworzec-warszawa-zachodnia-juz-dziala-obszerne-przejscia-moglyby-pomiescic-boeinga-747/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "dworzec-zachodni-9",
+      "text": "Second source for the passage: 64 m wide",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.national-geographic.pl/traveler/porady/nowy-dworzec-warszawa-zachodnia-juz-dziala-obszerne-przejscia-moglyby-pomiescic-boeinga-747/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "dworzec-zachodni-10",
+      "text": "Third source for the passage: about 60 m wide",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.rynek-kolejowy.pl/wiadomosci/warszawa-zachodnia-gotowa-dworzec-na-miare-ambicji-kolei-125731.html",
+      "checkedAt": "2026-12-31"
+    }
+  ]
+}

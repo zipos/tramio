@@ -1,0 +1,72 @@
+{
+  "id": "stadion-legii",
+  "group": "stadion-legii",
+  "name": {
+    "pl": "Stadion Legii",
+    "en": "Legia stadium"
+  },
+  "place": {
+    "lat": 52.22046,
+    "lon": 21.04076
+  },
+  "pointsAt": true,
+  "reachM": 350,
+  "priority": 82,
+  "topics": [
+    "towers",
+    "how"
+  ],
+  "wiki": {
+    "pl": "https://pl.wikipedia.org/wiki/Stadion_Wojska_Polskiego_w_Warszawie",
+    "en": "https://en.wikipedia.org/wiki/Polish_Army_Stadium"
+  },
+  "tone": "standard",
+  "text": {
+    "pl": "Ten biały, spiczasty dach to stadion Legii na {31|trzydzieści jeden} tysięcy widzów. Stary rozbierano etapami, więc drużyna grała tu przez całą budowę. Odtworzono przy tym fasadę głównej trybuny z {1930|tysiąc dziewięćset trzydziestego} roku.",
+    "en": "The white roof with the peaks is the stadium of {Legia|Legya} Warsaw, with {31,000|thirty-one thousand} seats. The old one came down in stages, so the team played here throughout. The front of the main stand, from {1930|nineteen thirty}, was partly knocked down, then restored."
+  },
+  "claims": [
+    {
+      "id": "stadion-legii-1",
+      "text": "The stadium has 31,103 seats.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://impuls.press/sport/stadion-legii/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "stadion-legii-2",
+      "text": "The same, second source: up to 31,000 fans.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://stadiumdb.com/stadiums/pol/stadion_wojska_polskiego",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "stadion-legii-3",
+      "text": "It was built in two phases, so Legia could use the ground during construction.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://stadiumdb.com/stadiums/pol/stadion_wojska_polskiego",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "stadion-legii-4",
+      "text": "The roof is covered with a membrane; the front of the main stand from 1930 was rebuilt after being partly destroyed during the works.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://stadiumdb.com/stadiums/pol/stadion_wojska_polskiego",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "stadion-legii-5",
+      "text": "The same, second source.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Stadion_Wojska_Polskiego_w_Warszawie",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "stadion-legii-6",
+      "text": "During the first stage one old stand with 5,976 seats stayed in use.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Stadion_Wojska_Polskiego_w_Warszawie",
+      "checkedAt": "2026-12-31"
+    }
+  ]
+}

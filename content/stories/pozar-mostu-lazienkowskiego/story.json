@@ -1,0 +1,71 @@
+{
+  "id": "pozar-mostu-lazienkowskiego",
+  "group": "pozar-mostu-lazienkowskiego",
+  "name": {
+    "pl": "Pożar mostu Łazienkowskiego",
+    "en": "The bridge fire"
+  },
+  "place": {
+    "lat": 52.22579,
+    "lon": 21.05151
+  },
+  "pointsAt": false,
+  "reachM": 110,
+  "priority": 92,
+  "topics": [
+    "how"
+  ],
+  "wiki": {
+    "pl": "https://pl.wikipedia.org/wiki/Most_Łazienkowski",
+    "en": "https://en.wikipedia.org/wiki/Łazienki_Bridge"
+  },
+  "tone": "standard",
+  "text": {
+    "pl": "Most Łazienkowski jest ze stali, a palił się dwa razy. Pod jezdnią miał drewniane pomosty techniczne. W lutym {2015|dwa tysiące piętnastego} roku właśnie wymieniano je na stalowe, gdy zapaliły się zdjęte deski. Nowa konstrukcja stoi na starych filarach.",
+    "en": "The {Łazienkowski|Wazhenkovski} Bridge here is made of steel, yet it has burned twice. Wooden walkways for maintenance ran under the road. In February {2015|twenty fifteen} they were being replaced with steel ones when the old planks caught fire. Today’s steel structure stands on the old piers."
+  },
+  "claims": [
+    {
+      "id": "pozar-mostu-lazienkowskiego-1",
+      "text": "Fire of 14 February 2015: a stack of planks taken from the walkways caught fire under the bridge",
+      "verdict": "confirmed",
+      "sourceUrl": "https://awarie.zut.edu.pl/files/ab2017/referaty/01/01-08%20-%20Zobel%20H,%20Al-Khafaji%20T,%20Karwowski%20W,%20Wrobel%20Marcin,%20Mossakowski%20Przemyslaw%20-%20Pozar%20Mostu%20Lazienkowskiego%20w%20Warszawie.pdf",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "pozar-mostu-lazienkowskiego-2",
+      "text": "The wooden walkways were being replaced with steel ones",
+      "verdict": "confirmed",
+      "sourceUrl": "https://awarie.zut.edu.pl/files/ab2017/referaty/01/01-08%20-%20Zobel%20H,%20Al-Khafaji%20T,%20Karwowski%20W,%20Wrobel%20Marcin,%20Mossakowski%20Przemyslaw%20-%20Pozar%20Mostu%20Lazienkowskiego%20w%20Warszawie.pdf",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "pozar-mostu-lazienkowskiego-3",
+      "text": "An earlier fire, in September 1975, also burned the wooden walkways",
+      "verdict": "confirmed",
+      "sourceUrl": "https://awarie.zut.edu.pl/files/ab2017/referaty/01/01-08%20-%20Zobel%20H,%20Al-Khafaji%20T,%20Karwowski%20W,%20Wrobel%20Marcin,%20Mossakowski%20Przemyslaw%20-%20Pozar%20Mostu%20Lazienkowskiego%20w%20Warszawie.pdf",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "pozar-mostu-lazienkowskiego-4",
+      "text": "The first fire in the 1970s (second source)",
+      "verdict": "confirmed",
+      "sourceUrl": "https://tvn24.pl/tvnwarszawa/najnowsze/torowisko-jak-podloga-most-gdanski-tez-latwopalny-ls159236",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "pozar-mostu-lazienkowskiego-5",
+      "text": "The new girders were set on the existing piers",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.inzynieriaibudownictwo.pl/images/artykuly/inzyn%2012-2016%20Doboszynski.pdf",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "pozar-mostu-lazienkowskiego-6",
+      "text": "Decision to replace the whole structure and use the old piers (second source)",
+      "verdict": "confirmed",
+      "sourceUrl": "https://conadrogach.pl/informacje/warszawa-nowa-konstrukcja-dla-mostu-lazienkowskiego.html",
+      "checkedAt": "2026-12-31"
+    }
+  ]
+}

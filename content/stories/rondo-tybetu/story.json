@@ -1,0 +1,72 @@
+{
+  "id": "rondo-tybetu",
+  "group": "rondo-tybetu",
+  "name": {
+    "pl": "Rondo Tybetu",
+    "en": "Tibet Roundabout"
+  },
+  "place": {
+    "lat": 52.22838,
+    "lon": 20.95717
+  },
+  "pointsAt": false,
+  "reachM": 90,
+  "priority": 87,
+  "topics": [
+    "names",
+    "walls"
+  ],
+  "wiki": {
+    "pl": "https://pl.wikipedia.org/wiki/Rondo_Tybetu_w_Warszawie",
+    "en": "https://en.wikipedia.org/wiki/Tibet_Roundabout"
+  },
+  "tone": "standard",
+  "text": {
+    "pl": "To rondo Tybetu, a malowidła na filarach to Galeria Tybetańska. Miało być rondem Wolnego Tybetu, ale zaprotestowała ambasada Chin. W {2010|dwa tysiące dziesiątym} roku radni skreślili jedno słowo. Na murze obok pełną nazwę namalowano rok wcześniej.",
+    "en": "This is Tibet Roundabout, with a Tibetan Gallery painted on its pillars. It was meant to be Free Tibet Roundabout, but the Chinese embassy objected, and in {2010|twenty ten} the council dropped the first word. The full name was already painted on a wall nearby."
+  },
+  "claims": [
+    {
+      "id": "rondo-tybetu-1",
+      "text": "The Tibetan Gallery: murals on the pillars of the flyover",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Rondo_Tybetu_w_Warszawie",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "rondo-tybetu-2",
+      "text": "Second source for the murals on the supports",
+      "verdict": "confirmed",
+      "sourceUrl": "https://mwfc.pl/lokacja/murale-przy-rondzie-tybetu-warszawa/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "rondo-tybetu-3",
+      "text": "The Chinese embassy came out against the name",
+      "verdict": "confirmed",
+      "sourceUrl": "https://publicystyka.ngo.pl/koniec-sporu-o-rondo-wolnego-tybetu",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "rondo-tybetu-4",
+      "text": "Second source: the Chinese side protested",
+      "verdict": "confirmed",
+      "sourceUrl": "https://wiadomosci.onet.pl/warszawa/tybet-czy-wolny-tybet-radni-zadecyduja/s10dzp9",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "rondo-tybetu-5",
+      "text": "On 13 May 2010 the council chose Tibet Roundabout, not Free Tibet Roundabout",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.money.pl/archiwum/wiadomosci_agencyjne/pap/artykul/w;stolicy;bedzie;rondo;tybetu;nie;zas;rondo;wolnego;tybetu,47,0,620079.html",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "rondo-tybetu-6",
+      "text": "The full name was painted on a nearby wall already in July 2009",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.money.pl/archiwum/wiadomosci_agencyjne/pap/artykul/w;stolicy;bedzie;rondo;tybetu;nie;zas;rondo;wolnego;tybetu,47,0,620079.html",
+      "checkedAt": "2026-12-31"
+    }
+  ]
+}

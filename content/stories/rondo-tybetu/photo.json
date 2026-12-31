@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 960,
+    "height": 1280,
+    "year": 2021,
+    "caption": {
+      "pl": "Galeria Tybetańska na filarach wiaduktu, 2021",
+      "en": "The Tibetan Gallery on the pillars of the flyover, 2021"
+    },
+    "focus": [
+      0.52,
+      0.47
+    ],
+    "author": "Qkiel",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Galeria_Tybeta%C5%84ska,_Warszawa_(44).jpg"
+  }
+}

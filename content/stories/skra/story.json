@@ -1,0 +1,92 @@
+{
+  "id": "skra",
+  "group": "skra",
+  "name": {
+    "pl": "Stadion Skry",
+    "en": "Skra Stadium"
+  },
+  "place": {
+    "lat": 52.215,
+    "lon": 20.99306
+  },
+  "pointsAt": true,
+  "reachM": 220,
+  "priority": 88,
+  "topics": [
+    "soon"
+  ],
+  "wiki": {
+    "pl": "https://pl.wikipedia.org/wiki/Stadion_RKS_Skra",
+    "en": "https://en.wikipedia.org/wiki/RKS_Skra_Stadium"
+  },
+  "tone": "standard",
+  "text": {
+    "pl": "To Skra: nowy stadion, a obok stary, który czeka na przebudowę. Na obu pobiegać może każdy. To na starym Irena Szewińska jako pierwsza kobieta na świecie przebiegła {400|czterysta} metrów poniżej {50|pięćdziesięciu} sekund! Biegła po pierwszym polskim tartanie.",
+    "en": "This is {Skra|Skrah}, and anyone can run here, at the new stadium or the old one, which is waiting to be rebuilt. There Irena {Szewińska|Shevinska} became the first woman to run {400|four hundred} metres in under {50|fifty} seconds, on Poland's first synthetic track!"
+  },
+  "claims": [
+    {
+      "id": "skra-1",
+      "text": "Szewińska was the first woman to run 400 m inside 50 seconds, at the Skra stadium in Warsaw, on 22 June 1974",
+      "verdict": "confirmed",
+      "sourceUrl": "https://worldathletics.org/heritage/news/irena-szewinska-poland-sub-50-400m-1974",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "skra-2",
+      "text": "She was the first woman under 50 seconds",
+      "verdict": "confirmed",
+      "sourceUrl": "https://worldathletics.org/heritage/news/irena-szewinska-poland-sub-50-400m-1974",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "skra-3",
+      "text": "Second source: world records were set at Skra, Szewińska's 400 m among them",
+      "verdict": "confirmed",
+      "sourceUrl": "https://bieganie.pl/lifestyle/skra-warszawa-czy-zobaczymy-jeszcze-rekordowe-biegi-w-stolicy/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "skra-4",
+      "text": "The first tartan track in Poland was laid here in 1969",
+      "verdict": "confirmed",
+      "sourceUrl": "https://sport.um.warszawa.pl/waw/aktywna-warszawa/-/otwarcie-terenow-rekreacyjno-sportowych-nowej-skry-1",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "skra-5",
+      "text": "Second source for the first tartan track",
+      "verdict": "confirmed",
+      "sourceUrl": "https://radaolimpijska.pl/odrodzona-skra/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "skra-6",
+      "text": "The main stadium is still to be modernised; only preparatory work so far",
+      "verdict": "confirmed",
+      "sourceUrl": "https://sport.um.warszawa.pl/waw/aktywna-warszawa/-/modernizacja-osrodka-nowa-skra",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "skra-7",
+      "text": "The new training stadium with a 400-metre track is built",
+      "verdict": "confirmed",
+      "sourceUrl": "https://sport.um.warszawa.pl/waw/aktywna-warszawa/-/modernizacja-osrodka-nowa-skra",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "skra-8",
+      "text": "The new part is open to everybody",
+      "verdict": "confirmed",
+      "sourceUrl": "https://sport.um.warszawa.pl/waw/aktywna-warszawa/-/modernizacja-osrodka-nowa-skra",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "skra-9",
+      "text": "Both tracks are open to runners: eight lanes in the old part, six lanes in the new one",
+      "verdict": "confirmed",
+      "sourceUrl": "https://sport.um.warszawa.pl/waw/aktywna-warszawa/bieznia-lekkoatletyczna",
+      "checkedAt": "2026-12-31"
+    }
+  ]
+}

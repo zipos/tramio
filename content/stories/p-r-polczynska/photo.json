@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2024,
+    "caption": {
+      "pl": "Parking P+R Połczyńska przed przebudową, 2024",
+      "en": "The car park before its rebuilding, 2024"
+    },
+    "focus": [
+      0.4,
+      0.5
+    ],
+    "author": "Panek",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Parking_p%2Br_po%C5%82czy%C5%84ska.jpg"
+  }
+}

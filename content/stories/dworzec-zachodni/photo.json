@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 850,
+    "year": 2026,
+    "caption": {
+      "pl": "Dach nad peronami Warszawy Zachodniej, 2026",
+      "en": "The roof over the platforms of Warsaw West, 2026"
+    },
+    "focus": [
+      0.45,
+      0.5
+    ],
+    "author": "Photographs by Radosław Drożdżewski (User:Zwiadowca21)",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Warszawa_-_Warszawa_Zachodnia_-_23.09.2026_09-55-03.jpg"
+  }
+}

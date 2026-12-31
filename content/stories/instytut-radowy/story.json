@@ -1,0 +1,92 @@
+{
+  "id": "instytut-radowy",
+  "group": "instytut-radowy",
+  "name": {
+    "pl": "Instytut Radowy",
+    "en": "Radium Institute"
+  },
+  "place": {
+    "lat": 52.21504,
+    "lon": 20.98363
+  },
+  "pointsAt": true,
+  "reachM": 160,
+  "priority": 86,
+  "topics": [
+    "history"
+  ],
+  "wiki": {
+    "pl": "https://pl.wikipedia.org/wiki/Narodowy_Instytut_Onkologii_im._Marii_Skłodowskiej-Curie_–_Państwowy_Instytut_Badawczy",
+    "en": "https://en.wikipedia.org/wiki/Maria_Skłodowska-Curie_National_Research_Institute_of_Oncology"
+  },
+  "tone": "standard",
+  "text": {
+    "pl": "To Instytut Onkologii, dawniej Radowy. Zaczynał od jednego grama radu! Pieniądze zbierała w Ameryce dziennikarka, a czek na {50 000|pięćdziesiąt tysięcy} dolarów wręczył Marii {Skłodowskiej-Curie|Skłodowskiej Kiri} prezydent. Na budowę sprzedano w Polsce półtora miliona cegiełek po dziesięć groszy.",
+    "en": "This cancer hospital began as the Radium Institute, with a single gram of radium! An American journalist raised the money, and the president himself handed Marie Curie a draft for {50,000|fifty thousand} dollars. Poles bought one and a half million paper bricks to build it."
+  },
+  "claims": [
+    {
+      "id": "instytut-radowy-1",
+      "text": "The old Radium Institute on Wawelska is today the second site of the National Institute of Oncology",
+      "verdict": "confirmed",
+      "sourceUrl": "https://nio.gov.pl/kontakt-nio-pib",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "instytut-radowy-2",
+      "text": "One gram of radium was the basis of its work",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.rynekzdrowia.pl/Serwis-Onkologia/Od-Instytutu-Radowego-do-CO-I-czyli-o-pionierach-polskiej-onkologii,137856,1013.amp",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "instytut-radowy-4",
+      "text": "President Hoover gave her a bank draft for 50,000 dollars for one gram",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.presidency.ucsb.edu/documents/remarks-ceremony-honoring-madame-marie-curie",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "instytut-radowy-5",
+      "text": "The radium was for the Warsaw institute",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.nist.gov/node/446051",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "instytut-radowy-6",
+      "text": "Bricks at 10 groszy, 1.5 million of them",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.rynekzdrowia.pl/Serwis-Onkologia/Od-Instytutu-Radowego-do-CO-I-czyli-o-pionierach-polskiej-onkologii,137856,1013.amp",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "instytut-radowy-7",
+      "text": "Second source for the 1.5 million bricks",
+      "verdict": "confirmed",
+      "sourceUrl": "https://nio.gov.pl/100-lecie-rozpoczecia-budowy-instytutu-radowego",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "instytut-radowy-9",
+      "text": "Second source for the draft of 50,000 dollars",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.nist.gov/node/446051",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "instytut-radowy-10",
+      "text": "The money was raised by the American journalist Marie Meloney",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.mmsc.waw.pl/90-lat-instytutu-radowego/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "instytut-radowy-11",
+      "text": "Second source: the journalist, and the money handed over by the President",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.journals.pan.pl//Content/127561/PDF/5_ACADEMIA_EN_4_32_2011_Gwiazdowska_Radium.pdf",
+      "checkedAt": "2026-12-31"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "port-czerniakowski",
+  "group": "port-czerniakowski",
+  "name": {
+    "pl": "Port Czerniakowski",
+    "en": "Port Czerniakowski"
+  },
+  "place": {
+    "lat": 52.22455,
+    "lon": 21.0456
+  },
+  "pointsAt": false,
+  "reachM": 100,
+  "priority": 84,
+  "topics": [
+    "how",
+    "glitches"
+  ],
+  "wiki": {
+    "pl": "https://pl.wikipedia.org/wiki/Port_Czerniakowski"
+  },
+  "tone": "standard",
+  "text": {
+    "pl": "Pod mostem przechodzi kanał Portu Czerniakowskiego, głównego portu Warszawy. Ma prawie {200|dwieście} miejsc dla łodzi. Gdy Wisła mocno wzbiera, zamyka się brama, która chroni Śródmieście przed powodzią. A przy niskiej wodzie trudno stąd wypłynąć.",
+    "en": "Under the bridge runs the channel of Port {Czerniakowski|Cherniakovski}, the main harbour of Warsaw. It has almost {200|two hundred} moorings. When the Vistula rises high, a gate closes and protects the city centre from flooding. When the river is low, boats have trouble getting out."
+  },
+  "claims": [
+    {
+      "id": "port-czerniakowski-1",
+      "text": "Port Czerniakowski is the main port of Warsaw.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://zzw.waw.pl/nasze-dzialania/dzielnica-wisla/port-czerniakowski/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "port-czerniakowski-2",
+      "text": "Its channel passes under the Łazienkowski Bridge.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://zzw.waw.pl/nasze-dzialania/dzielnica-wisla/port-czerniakowski/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "port-czerniakowski-3",
+      "text": "It has almost 200 places to moor.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://zzw.waw.pl/nasze-dzialania/dzielnica-wisla/port-czerniakowski/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "port-czerniakowski-4",
+      "text": "The port gate is closed when high water passes.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://zzw.waw.pl/nasze-dzialania/dzielnica-wisla/port-czerniakowski/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "port-czerniakowski-5",
+      "text": "The gate protects the Śródmieście district from floods.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://zzw.waw.pl/nasze-dzialania/dzielnica-wisla/port-czerniakowski/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "port-czerniakowski-6",
+      "text": "At low water it is hard to enter and leave the port.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://zzw.waw.pl/nasze-dzialania/dzielnica-wisla/port-czerniakowski/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "port-czerniakowski-7",
+      "text": "The same in practice, second source: in the high water of May 2019 the gate of the port was closed.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://wiadomosci.onet.pl/warszawa/fala-wezbraniowa-na-wisle-przeplywa-przez-warszawe-zobacz-zdjecia/29f0l6s",
+      "checkedAt": "2026-12-31"
+    }
+  ]
+}

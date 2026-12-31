@@ -1,0 +1,72 @@
+{
+  "id": "gus",
+  "group": "gus",
+  "name": {
+    "pl": "Główny Urząd Statystyczny",
+    "en": "Statistics Poland"
+  },
+  "place": {
+    "lat": 52.21663,
+    "lon": 21.00655
+  },
+  "pointsAt": true,
+  "reachM": 130,
+  "priority": 86,
+  "topics": [
+    "work",
+    "how"
+  ],
+  "wiki": {
+    "pl": "https://pl.wikipedia.org/wiki/Główny_Urząd_Statystyczny",
+    "en": "https://en.wikipedia.org/wiki/Statistics_Poland"
+  },
+  "tone": "standard",
+  "text": {
+    "pl": "Ten gmach z trzema skrzydłami to Główny Urząd Statystyczny. Co miesiąc ankieterzy notują ceny w kilkudziesięciu tysiącach punktów sprzedaży w całym kraju, a tu powstaje z nich wskaźnik inflacji. Owoce i warzywa sprawdzają dwa razy.",
+    "en": "The building with three wings is Statistics Poland, the national statistics office. Every month its people note prices in tens of thousands of shops across the country, and here they become the inflation figure. Most prices are checked once a month, fruit and vegetables twice."
+  },
+  "claims": [
+    {
+      "id": "gus-1",
+      "text": "The building has three joined wings and looks like the letter Y.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://iwaw.pl/obiekt.php?id=gmach-gus",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "gus-2",
+      "text": "The same, second source: a star with three arms.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://architektura.muratorplus.pl/realizacje/na-dole-prezydium-na-gorze-obieranie-ziemniakow-gmach-gus-u-w-warszawie-aa-dkSk-c3ri-UBfA.html",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "gus-3",
+      "text": "Every month prices are collected in several tens of thousands of points of sale all over the country.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://przemkow.pl/wp-content/uploads/2024/02/Ulotka-Badanie-cen-detalicznych_nowa.pdf",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "gus-4",
+      "text": "Prices are noted once a month, fruit and vegetables twice.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://przemkow.pl/wp-content/uploads/2024/02/Ulotka-Badanie-cen-detalicznych_nowa.pdf",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "gus-5",
+      "text": "GUS works out the consumer price index from them every month.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://przemkow.pl/wp-content/uploads/2024/02/Ulotka-Badanie-cen-detalicznych_nowa.pdf",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "gus-6",
+      "text": "The scale, second source (2017): about 35,000 points of sale in 208 areas.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://forsal.pl/artykuly/1007054,inflacja-metody-liczenia-jak-gus-wylicza-wzrost-cen.html",
+      "checkedAt": "2026-12-31"
+    }
+  ]
+}

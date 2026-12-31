@@ -1,0 +1,75 @@
+{
+  "id": "buspas-trasa-lazienkowska",
+  "group": "buspas-trasa-lazienkowska",
+  "name": {
+    "pl": "Buspas na Trasie Łazienkowskiej",
+    "en": "The Łazienkowska bus lane"
+  },
+  "place": {
+    "lat": 52.22965,
+    "lon": 21.06655
+  },
+  "pointsAt": false,
+  "reachM": 120,
+  "priority": 84,
+  "topics": [
+    "how",
+    "rails"
+  ],
+  "tone": "standard",
+  "text": {
+    "pl": "To najbardziej obciążony buspas w Warszawie: w szczycie autobus jedzie nim średnio co minutę. Zajmuje jeden pas z trzech, a przewozi ponad {50 tysięcy|pięćdziesiąt tysięcy} osób dziennie. Autobusy są tu szybsze niż przeciętny warszawski tramwaj.",
+    "en": "This is Warsaw’s busiest bus lane: at rush hour a bus goes by about once a minute each way. It is one lane out of three, and it carries more than {50,000|fifty thousand} people a day. On average, buses here are faster than the city’s trams."
+  },
+  "claims": [
+    {
+      "id": "buspas-trasa-lazienkowska-1",
+      "text": "The busiest bus lane in Warsaw",
+      "verdict": "confirmed",
+      "sourceUrl": "https://poland.cleancitiescampaign.org/wp-content/uploads/2025/03/Uwolnic_Autobusy_Raport_Clean_Cities_250324.pdf",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "buspas-trasa-lazienkowska-2",
+      "text": "Over 60 buses an hour in one direction between Saska and pl. Na Rozdrożu at rush hour",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.ztm.waw.pl/informacje-prasowe/2022/01/27/buspas-na-trasie-lazienkowskiej-najbardziej-efektywny-w-stolicy/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "buspas-trasa-lazienkowska-3",
+      "text": "The lane takes up a third of the road",
+      "verdict": "confirmed",
+      "sourceUrl": "https://poland.cleancitiescampaign.org/wp-content/uploads/2025/03/Uwolnic_Autobusy_Raport_Clean_Cities_250324.pdf",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "buspas-trasa-lazienkowska-4",
+      "text": "Over 55,000 passengers a day in both directions (January 2022)",
+      "verdict": "confirmed",
+      "sourceUrl": "https://um.warszawa.pl/-/buspas-na-trasie-lazienkowskiej-najbardziej-efektywny-w-stolicy",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "buspas-trasa-lazienkowska-5",
+      "text": "Average bus speed here rose to over 25 km/h",
+      "verdict": "confirmed",
+      "sourceUrl": "https://poland.cleancitiescampaign.org/wp-content/uploads/2025/03/Uwolnic_Autobusy_Raport_Clean_Cities_250324.pdf",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "buspas-trasa-lazienkowska-6",
+      "text": "Fast buses cover Saska to pl. Na Rozdrożu, 2.6 km, in about 5 minutes, even at rush hour",
+      "verdict": "confirmed",
+      "sourceUrl": "https://um.warszawa.pl/-/buspas-na-trasie-lazienkowskiej-najbardziej-efektywny-w-stolicy",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "buspas-trasa-lazienkowska-7",
+      "text": "Average speed of Warsaw trams is under 18 km/h",
+      "verdict": "confirmed",
+      "sourceUrl": "https://poland.cleancitiescampaign.org/wp-content/uploads/2025/03/Uwolnic_Autobusy_Raport_Clean_Cities_250324.pdf",
+      "checkedAt": "2026-12-31"
+    }
+  ]
+}

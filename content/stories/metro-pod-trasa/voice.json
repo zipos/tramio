@@ -1,0 +1,23 @@
+{
+  "pl": {
+    "seconds": 15.3,
+    "text": "2cfec387baaa8c46",
+    "voice": "zonos3-mini/man",
+    "label": "ZONOS3 Mini"
+  },
+  "en": {
+    "seconds": 16.6,
+    "text": "0280b369479c8ed4",
+    "voice": "supertonic-3/M2",
+    "label": "Supertonic 3"
+  },
+  "readings": [
+    {
+      "voice": "woman",
+      "language": "pl",
+      "seconds": 19.2,
+      "text": "2cfec387baaa8c46",
+      "label": "Supertonic 3 F1"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2020,
+    "caption": {
+      "pl": "Stacja Politechnika, tuż za tunelem pod trasą, 2020",
+      "en": "Politechnika station, just past the tunnel under the road, 2020"
+    },
+    "focus": [
+      0.4,
+      0.5
+    ],
+    "author": "Andrzej Barabasz (Chepry)",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Metro-Politechnika-2020-AB.jpg"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 720,
+    "year": 2020,
+    "caption": {
+      "pl": "Aleja Stanów Zjednoczonych, buspas po prawej, 2020",
+      "en": "The avenue, with the bus lane on the right, 2020"
+    },
+    "focus": [
+      0.75,
+      0.6
+    ],
+    "author": "Rmikke",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aleja_Stan%C3%B3w_Zjednoczonych_w_Warszawie_z_k%C5%82adki_przy_Afryka%C5%84skiej_na_wsch%C3%B3d_.jpg"
+  }
+}

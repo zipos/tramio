@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 854,
+    "year": 2019,
+    "caption": {
+      "pl": "Kanał Wystawowy przy alei Stanów Zjednoczonych, 2019",
+      "en": "The Exhibition Canal by the avenue, 2019"
+    },
+    "focus": [
+      0.45,
+      0.5
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Kana%C5%82_Wystawowowy_przy_al._Stan%C3%B3w_Zjednoczonych.jpg"
+  }
+}

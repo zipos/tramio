@@ -1,0 +1,78 @@
+{
+  "id": "hala-kopinska",
+  "group": "hala-kopinska",
+  "name": {
+    "pl": "Hala Kopińska",
+    "en": "Kopińska Market Hall"
+  },
+  "place": {
+    "lat": 52.21827,
+    "lon": 20.97717
+  },
+  "pointsAt": true,
+  "reachM": 110,
+  "priority": 82,
+  "topics": [
+    "food",
+    "towers"
+  ],
+  "wiki": {
+    "pl": "https://pl.wikipedia.org/wiki/Hala_Kopińska_w_Warszawie"
+  },
+  "tone": "standard",
+  "text": {
+    "pl": "To Hala Kopińska, targ pod dachem. W latach pięćdziesiątych prasa pisała o zaczarowanym szklanym pałacu, a przewodnik wymieniał ją obok Pałacu Kultury. W jej wieży były biura, a wjazd dla ciężarówek ukryto pod ziemią.",
+    "en": "This is {Kopińska|Kopinska} Hall, an indoor market. In the {1950s|nineteen fifties} the press called it an enchanted palace of glass, and a guidebook listed it with the Palace of Culture. The market's own tower held the offices, and the truck entrance was hidden underground."
+  },
+  "claims": [
+    {
+      "id": "hala-kopinska-1",
+      "text": "The hall is a market hall; it reopened in April 2025 after joining with Hale Banacha",
+      "verdict": "confirmed",
+      "sourceUrl": "https://iochota.pl/artykul/hala-kopinska-wraca-n1690415",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "hala-kopinska-2",
+      "text": "The press of the 1950s compared it to an enchanted glass palace",
+      "verdict": "confirmed",
+      "sourceUrl": "https://architektura.muratorplus.pl/realizacje/zaczarowany-palac-szklany-czyli-jak-hala-kopinska-zostala-ulubienica-prasy-w-latach-50-aa-oEnH-Acu6-Wf5Q.html",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "hala-kopinska-3",
+      "text": "A tourist guide put it on the map next to Sigismund's Column and the Palace of Culture",
+      "verdict": "confirmed",
+      "sourceUrl": "https://architektura.muratorplus.pl/realizacje/zaczarowany-palac-szklany-czyli-jak-hala-kopinska-zostala-ulubienica-prasy-w-latach-50-aa-oEnH-Acu6-Wf5Q.html",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "hala-kopinska-4",
+      "text": "The driveway for trucks was hidden underground",
+      "verdict": "confirmed",
+      "sourceUrl": "https://architektura.muratorplus.pl/realizacje/zaczarowany-palac-szklany-czyli-jak-hala-kopinska-zostala-ulubienica-prasy-w-latach-50-aa-oEnH-Acu6-Wf5Q.html",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "hala-kopinska-5",
+      "text": "Second source: separate ways for shoppers and deliveries, ramps down to the basement",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Hala_Kopi%C5%84ska_w_Warszawie",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "hala-kopinska-8",
+      "text": "Second source for the enchanted glass palace",
+      "verdict": "confirmed",
+      "sourceUrl": "https://fundacja-hereditas.pl/wp-content/uploads/2024/12/ochota_poradnik_dobrych_praktyk.pdf",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "hala-kopinska-9",
+      "text": "The free-standing tower held offices, moved into the hall since",
+      "verdict": "confirmed",
+      "sourceUrl": "https://fundacja-hereditas.pl/wp-content/uploads/2024/12/ochota_poradnik_dobrych_praktyk.pdf",
+      "checkedAt": "2026-12-31"
+    }
+  ]
+}

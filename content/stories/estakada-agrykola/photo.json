@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 854,
+    "year": 2022,
+    "caption": {
+      "pl": "Przebudowa wiaduktu: jednej połowy już nie ma, drugą jedzie się w obie strony, 2022",
+      "en": "The viaduct being replaced: one half is gone, the other carries traffic both ways, 2022"
+    },
+    "focus": [
+      0.45,
+      0.45
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Przebudowa_wiadukt%C3%B3w_Trasy_%C5%81azienkowskiej_2022.jpg"
+  }
+}

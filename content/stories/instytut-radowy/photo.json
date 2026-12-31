@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 853,
+    "year": 2011,
+    "caption": {
+      "pl": "Instytut Onkologii od strony Wawelskiej, 2011",
+      "en": "The Institute of Oncology, seen from Wawelska, 2011"
+    },
+    "focus": [
+      0.45,
+      0.5
+    ],
+    "author": "GoodLooking",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mural_COI_Wawelska_aut.K.Baginski.jpg"
+  }
+}

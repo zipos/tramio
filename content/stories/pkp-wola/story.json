@@ -1,0 +1,79 @@
+{
+  "id": "pkp-wola",
+  "group": "pkp-wola",
+  "name": {
+    "pl": "Przystanek Warszawa Wola",
+    "en": "Warszawa Wola Station"
+  },
+  "place": {
+    "lat": 52.2298,
+    "lon": 20.95783
+  },
+  "pointsAt": true,
+  "reachM": 170,
+  "priority": 83,
+  "topics": [
+    "rails",
+    "names"
+  ],
+  "wiki": {
+    "pl": "https://pl.wikipedia.org/wiki/Warszawa_Wola_(przystanek_kolejowy)",
+    "en": "https://en.wikipedia.org/wiki/Warszawa_Wola_railway_station"
+  },
+  "tone": "standard",
+  "text": {
+    "pl": "Ten przystanek kolejowy, Warszawa Wola, do {2018|dwa tysiące osiemnastego} roku nazywał się Warszawa Kasprzaka. Sąsiednie Koło zostało wtedy Młynowem, a Kołem nazwano nowy przystanek, jeszcze dalej. Dawniejsza Warszawa Wola też istnieje: to peron dziewiąty Dworca Zachodniego.",
+    "en": "The railway stop here is {Warszawa Wola|Varshava Vola}. Until {2018|twenty eighteen} it had a different name, and so did the next one up the line, which gave its old name to a new stop. The earlier {Warszawa Wola|Varshava Vola} still exists, as platform nine of Warsaw West."
+  },
+  "claims": [
+    {
+      "id": "pkp-wola-1",
+      "text": "Warszawa Kasprzaka became Warszawa Wola, Warszawa Koło became Warszawa Młynów",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.wnp.pl/logistyka/linia-obwodowa-w-warszawie-po-remoncie-na-tory-wroca-pociagi,332781_1_0_0.html",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "pkp-wola-2",
+      "text": "The new stop at Obozowa Street was named Warszawa Koło",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.wnp.pl/logistyka/linia-obwodowa-w-warszawie-po-remoncie-na-tory-wroca-pociagi,332781_1_0_0.html",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "pkp-wola-3",
+      "text": "Second source, October 2018",
+      "verdict": "confirmed",
+      "sourceUrl": "https://przegladwolski.pl/zamieszanie-z-nazwami-przystankow/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "pkp-wola-4",
+      "text": "The earlier Warszawa Wola became platform 8 of Warszawa Zachodnia in 2012, since 2021 platform 9",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Warszawa_Wola_(dawny_przystanek_kolejowy)",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "pkp-wola-5",
+      "text": "Second source: platform 8 was renumbered 9",
+      "verdict": "confirmed",
+      "sourceUrl": "https://nowawarszawa.pl/pierwszy-nowy-peron-na-warszawie-zachodniej/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "pkp-wola-6",
+      "text": "Third source: joined to Zachodnia in 2012 as platform 8, number 9 since 2021",
+      "verdict": "confirmed",
+      "sourceUrl": "https://wawa.pl/warszawa-wola-zmiany-na-peronie-9/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "pkp-wola-7",
+      "text": "Platform nine is still the one on the circular line, November 2025",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.rynek-kolejowy.pl/wiadomosci/warszawa-zachodnia-gotowa-dworzec-na-miare-ambicji-kolei-125731.html",
+      "checkedAt": "2026-12-31"
+    }
+  ]
+}

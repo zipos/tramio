@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 848,
+    "year": 2015,
+    "caption": {
+      "pl": "Most w czasie odbudowy, 2015",
+      "en": "The bridge being rebuilt, 2015"
+    },
+    "focus": [
+      0.5,
+      0.45
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Most_%C5%81azienkowski_wrzesie%C5%84_2015.JPG"
+  }
+}

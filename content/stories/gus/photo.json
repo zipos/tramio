@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 863,
+    "year": 2017,
+    "caption": {
+      "pl": "Gmach GUS od alei Niepodległości, 2017",
+      "en": "Statistics Poland from aleja Niepodległości, 2017"
+    },
+    "focus": [
+      0.4,
+      0.55
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:GUS_al._Niepodleg%C5%82o%C5%9Bci_2017c.jpg"
+  }
+}

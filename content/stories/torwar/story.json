@@ -1,0 +1,65 @@
+{
+  "id": "torwar",
+  "group": "torwar",
+  "name": {
+    "pl": "Torwar",
+    "en": "Torwar"
+  },
+  "place": {
+    "lat": 52.22243,
+    "lon": 21.04225
+  },
+  "pointsAt": true,
+  "reachM": 180,
+  "priority": 80,
+  "topics": [
+    "names",
+    "towers"
+  ],
+  "wiki": {
+    "pl": "https://pl.wikipedia.org/wiki/Hala_Torwar",
+    "en": "https://en.wikipedia.org/wiki/Arena_COS_Torwar"
+  },
+  "tone": "standard",
+  "text": {
+    "pl": "Nazwa tej hali, Torwar, łączy tor i Warszawę. W {1953|tysiąc dziewięćset pięćdziesiątym trzecim} roku otwarto tu sztuczne lodowisko. Dziś są tu koncerty i mecze, a lód przeniósł się obok. Leży tam dziesięć miesięcy w roku.",
+    "en": "The name of this hall, {Torwar|Torvar}, joins tor, Polish for a track, with the start of {Warszawa|Varshava}. It opened in {1953|nineteen fifty-three} as an artificial ice rink. Today it hosts concerts and matches. The ice is next door now, for ten months a year."
+  },
+  "claims": [
+    {
+      "id": "torwar-1",
+      "text": "The name joins TOR, a track, and WAR, from Warsaw.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://torwar.cos.pl/en/277/history-of-cos-torwar",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "torwar-2",
+      "text": "The rink was opened on 12 December 1953.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://torwar.cos.pl/en/277/history-of-cos-torwar",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "torwar-3",
+      "text": "The hall is now used for sports events and concerts.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://torwar.cos.pl/en/2853/cos-torwar",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "torwar-4",
+      "text": "The ice is now in a second building, Torwar II, joined to the old hall.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://torwar.cos.pl/en/277/history-of-cos-torwar",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "torwar-5",
+      "text": "The ice rink works ten months a year.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://torwar.cos.pl/en/2854/offer",
+      "checkedAt": "2026-12-31"
+    }
+  ]
+}

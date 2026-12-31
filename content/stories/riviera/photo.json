@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 778,
+    "height": 1280,
+    "year": 2015,
+    "caption": {
+      "pl": "Riviera, 2015",
+      "en": "Riviera, 2015"
+    },
+    "focus": [
+      0.5,
+      0.4
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Dom_Studencki_Riviera_2015.jpg"
+  }
+}

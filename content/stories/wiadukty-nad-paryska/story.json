@@ -1,0 +1,68 @@
+{
+  "id": "wiadukty-nad-paryska",
+  "group": "wiadukty-nad-paryska",
+  "name": {
+    "pl": "Wiadukty nad Paryską",
+    "en": "The Paryska viaducts"
+  },
+  "place": {
+    "lat": 52.22735,
+    "lon": 21.05835
+  },
+  "pointsAt": false,
+  "reachM": 100,
+  "priority": 85,
+  "topics": [
+    "how",
+    "soon"
+  ],
+  "tone": "standard",
+  "text": {
+    "pl": "Te dwa wiadukty nad Paryską są nowe. Budowano je po kolei: na czas budowy jednego ruch w obie strony przejmował sąsiedni. Drugi otwarto w maju {2026|dwa tysiące dwudziestego szóstego} roku. Mieszkańców chronią przed hałasem ekrany i cichszy asfalt.",
+    "en": "Both viaducts over {Paryska|Pariska} Street here are new. They were built in turn: while one was going up, the other carried traffic both ways. The second opened in May {2026|twenty twenty-six}. Noise screens and a quieter kind of asphalt protect the people living next to it."
+  },
+  "claims": [
+    {
+      "id": "wiadukty-nad-paryska-1",
+      "text": "The old viaducts were demolished and new ones built, the northern one first",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.rynekinfrastruktury.pl/wiadomosci/drogi-i-autostrady/latem-koniec-przebudowy-trasy-lazienkowskiej-na-saskiej-kepie-----97219.html",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "wiadukty-nad-paryska-2",
+      "text": "While the northern one was rebuilt, traffic used the southern one; then they changed over",
+      "verdict": "confirmed",
+      "sourceUrl": "https://warszawa.in/wiadomosci/pokaz/4986,otwarcie-nowego-wiaduktu-trasy-lazienkowskiej",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "wiadukty-nad-paryska-3",
+      "text": "The southern viaduct opened on 29 May 2026",
+      "verdict": "confirmed",
+      "sourceUrl": "https://radiokolor.pl/otwarcie-wiaduktu-trasy-lazienkowskiej-na-saskiej-kepie-autobusy-wroca-na-stare-trasy-ale-to-nie-koniec-utrudnien/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "wiadukty-nad-paryska-4",
+      "text": "Second viaduct opened on 29 May 2026 (second source, the city’s builder)",
+      "verdict": "confirmed",
+      "sourceUrl": "https://szrm.pl/aktualnosci/otwarcie-wiaduktu-trasy-lazienkowskiej-na-saskiej-kepie-2369/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "wiadukty-nad-paryska-5",
+      "text": "Noise screens and quiet asphalt were put in to protect residents",
+      "verdict": "confirmed",
+      "sourceUrl": "https://radiokolor.pl/otwarcie-wiaduktu-trasy-lazienkowskiej-na-saskiej-kepie-autobusy-wroca-na-stare-trasy-ale-to-nie-koniec-utrudnien/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "wiadukty-nad-paryska-6",
+      "text": "A special quiet surface was laid to calm the road (second source)",
+      "verdict": "confirmed",
+      "sourceUrl": "https://szrm.pl/aktualnosci/otwarcie-wiaduktu-trasy-lazienkowskiej-na-saskiej-kepie-2369/",
+      "checkedAt": "2026-12-31"
+    }
+  ]
+}

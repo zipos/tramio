@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 770,
+    "year": 2020,
+    "caption": {
+      "pl": "Hala Torwar od frontu, 2020",
+      "en": "The front of the Torwar hall, 2020"
+    },
+    "focus": [
+      0.5,
+      0.45
+    ],
+    "author": "Adrian Grycuk",
+    "licence": "CC BY-SA 3.0 pl",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Hala_Torwar_2020a.jpg"
+  }
+}

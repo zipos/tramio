@@ -1,0 +1,99 @@
+{
+  "id": "estakada-agrykola",
+  "group": "estakada-agrykola",
+  "name": {
+    "pl": "Wiadukt na skarpie",
+    "en": "The viaduct on the escarpment"
+  },
+  "place": {
+    "lat": 52.2215,
+    "lon": 21.0342
+  },
+  "pointsAt": false,
+  "reachM": 100,
+  "priority": 83,
+  "topics": [
+    "how",
+    "wild"
+  ],
+  "wiki": {
+    "pl": "https://pl.wikipedia.org/wiki/Skarpa_warszawska"
+  },
+  "tone": "standard",
+  "text": {
+    "pl": "Trasa pokonuje tu skarpę warszawską, krawędź doliny Wisły, wysoką na co najmniej {15|piętnaście} metrów. Długi na {400|czterysta} metrów wiadukt zbudowano od nowa, po połowie. Zanim otwarto pierwszą część, wjechało na nią sześć wywrotek z piaskiem, razem {200|dwieście} ton.",
+    "en": "Here the road crosses the Warsaw Escarpment, the edge of the Vistula valley, at least {15|fifteen} metres high. The viaduct, {400|four hundred} metres long, was replaced one half at a time. Before the first half opened, six trucks full of sand drove onto it, {200|two hundred} tonnes in all."
+  },
+  "claims": [
+    {
+      "id": "estakada-agrykola-1",
+      "text": "Between the river and Aleje Ujazdowskie the road cuts through the escarpment and runs on the viaduct over Agrykola park.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://repozytorium.biblos.pk.edu.pl/redo/resources/32537/file/suwFiles/RymszaJ_TrasaLazienkowa.pdf",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "estakada-agrykola-2",
+      "text": "Next to the road, by Ujazdów Castle, the escarpment is about 15 m high.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://u-jazdowski.pl/bip/zamowienia-publiczne/przetargi-nieograniczone/wykonanie-projektu-budowlanego-dla-magazynu-kolekcji-centrum-sztuki-wspolczesnej-/2018-10-zal-7a-do-nbsp-siwz-opinia-geotechniczna927",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "estakada-agrykola-3",
+      "text": "It is the high western slope of the Vistula valley.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://pl.wikipedia.org/wiki/Skarpa_Warszawska",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "estakada-agrykola-4",
+      "text": "The new viaduct is 400 m long.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.auto-swiat.pl/wiadomosci/aktualnosci/warszawa-trasa-lazienkowska-w-polowie-gotowa-nowy-wiadukt-od-stycznia/8ke2p9b",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "estakada-agrykola-5",
+      "text": "First the northern half was rebuilt while traffic used the southern one, then the other way round.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.rp.pl/wydarzenia/art18734281-wiadukty-trasy-lazienkowskiej-do-remontu-beda-utrudnienia",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "estakada-agrykola-7",
+      "text": "Both new viaducts are open.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://motoryzacja.interia.pl/polskie-drogi/news-nowy-wiadukt-trasy-lazienkowskiej-gotowy-drogowcy-zdazyli-pr,nId,7121061",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "estakada-agrykola-8",
+      "text": "State height model: the ground at the foot of the escarpment by the viaduct is at 87.5 m.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://services.gugik.gov.pl/nmt/?request=GetHByXY&x=485817.7&y=638802.3",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "estakada-agrykola-9",
+      "text": "State height model: the ground at the top by the road is at 103.6 m, so 16 m higher.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://services.gugik.gov.pl/nmt/?request=GetHByXY&x=485779.8&y=638639.4",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "estakada-agrykola-11",
+      "text": "In the second stage the new northern viaduct took over the role of the southern one completely.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.auto-swiat.pl/wiadomosci/aktualnosci/warszawa-trasa-lazienkowska-w-polowie-gotowa-nowy-wiadukt-od-stycznia/8ke2p9b",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "estakada-agrykola-12",
+      "text": "Before the northern half opened, six dump trucks with sand, 200 tonnes together, drove onto it.",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.auto-swiat.pl/wiadomosci/aktualnosci/warszawa-trasa-lazienkowska-w-polowie-gotowa-nowy-wiadukt-od-stycznia/8ke2p9b",
+      "checkedAt": "2026-12-31"
+    }
+  ]
+}

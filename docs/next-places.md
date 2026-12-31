@@ -1,6 +1,6 @@
 # Forty-two places that would even out the collection (29 December 2026)
 
-Proposals. None of these has been written, recorded or approved yet.
+Proposals. Three of them are in the app since 0.4.1: Przyczółek Grochowski, Gruba Kaśka, and Marie Curie's institute in Wawelska Street. None of the others has been written, recorded or approved yet.
 
 **Read this first.** The list was made to even out the subjects, not the map. Every second ride of 25 minutes across the city passes nothing to tell. All 42 places below would bring that to 33 %. One story at each of only eight stops would bring it to 29 %: Płowiecka, Osiedle Potok, Aleja Lotników, Ryżowa, Metro Kondratowicza, Polinezyjska, Conrada and Myśliborska. `./gradlew :tools:run --args="silence 25"` prints the stops as they stand now.
 

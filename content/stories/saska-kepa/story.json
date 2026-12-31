@@ -1,0 +1,85 @@
+{
+  "id": "saska-kepa",
+  "group": "saska-kepa",
+  "name": {
+    "pl": "Saska Kępa",
+    "en": "Saska Kępa"
+  },
+  "place": {
+    "lat": 52.22842,
+    "lon": 21.06184
+  },
+  "pointsAt": false,
+  "reachM": 150,
+  "priority": 82,
+  "topics": [
+    "history"
+  ],
+  "wiki": {
+    "pl": "https://pl.wikipedia.org/wiki/Saska_Kępa",
+    "en": "https://en.wikipedia.org/wiki/Saska_Kępa"
+  },
+  "tone": "standard",
+  "text": {
+    "pl": "Saska Kępa była wyspą i miała lokatora: króla Augusta Trzeciego, Sasa. W {1735|tysiąc siedemset trzydziestym piątym} roku wynajął ją od miasta na trzydzieści lat. Urządzał tu uczty, fajerwerki i strzelanie do tarczy. Saski dwór został na sześćdziesiąt.",
+    "en": "{Saska Kępa|Saska Kempa} means the Saxon river island. In {1735|seventeen thirty-five} King Augustus the Third, who came from Saxony, rented it from the city for thirty years. He gave open-air feasts here, with fireworks and target shooting. The Saxon court stayed for sixty."
+  },
+  "claims": [
+    {
+      "id": "saska-kepa-1",
+      "text": "In 1735 Augustus III leased the whole island from the city for 30 years",
+      "verdict": "confirmed",
+      "sourceUrl": "https://fundacja-hereditas.pl/wp-content/uploads/2024/01/poradnik_dobrych_praktyk_architektonicznych_saska_kepa_WCAG.pdf",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "saska-kepa-2",
+      "text": "Leased from the city on 1 October 1735 for 30 years (second source)",
+      "verdict": "confirmed",
+      "sourceUrl": "http://polskaniezwykla.pl/web/place/27577,warszawa-saska-kepa.html",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "saska-kepa-3",
+      "text": "The present name dates from the Saxon times, under Augustus III (second source)",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.rp.pl/literatura/art13586331-awangardowa-saska-kepa",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "saska-kepa-4",
+      "text": "The king gave open-air feasts and target shooting",
+      "verdict": "confirmed",
+      "sourceUrl": "https://fundacja-hereditas.pl/wp-content/uploads/2024/01/poradnik_dobrych_praktyk_architektonicznych_saska_kepa_WCAG.pdf",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "saska-kepa-5",
+      "text": "Picnics and feasts of the king (second source)",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.saskakepa.waw.pl/saska-kepa/historia?page=3",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "saska-kepa-6",
+      "text": "Fireworks were held there",
+      "verdict": "confirmed",
+      "sourceUrl": "https://fundacja-hereditas.pl/wp-content/uploads/2024/01/poradnik_dobrych_praktyk_architektonicznych_saska_kepa_WCAG.pdf",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "saska-kepa-7",
+      "text": "The Saxon court held the lease for 60 years, not 30",
+      "verdict": "confirmed",
+      "sourceUrl": "https://fundacja-hereditas.pl/wp-content/uploads/2024/01/poradnik_dobrych_praktyk_architektonicznych_saska_kepa_WCAG.pdf",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "saska-kepa-8",
+      "text": "Lease from 1735 to 1795 (second source)",
+      "verdict": "confirmed",
+      "sourceUrl": "https://mieszkaniec.pl/saska-kepa-w-warszawie/",
+      "checkedAt": "2026-12-31"
+    }
+  ]
+}

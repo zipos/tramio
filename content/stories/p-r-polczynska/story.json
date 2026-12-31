@@ -1,0 +1,82 @@
+{
+  "id": "p-r-polczynska",
+  "group": "p-r-polczynska",
+  "name": {
+    "pl": "Parking P+R Połczyńska",
+    "en": "Połczyńska Park and Ride"
+  },
+  "place": {
+    "lat": 52.22257,
+    "lon": 20.92225
+  },
+  "pointsAt": true,
+  "reachM": 130,
+  "priority": 84,
+  "topics": [
+    "how",
+    "soon"
+  ],
+  "tone": "standard",
+  "text": {
+    "pl": "Na tym parkingu auto stoi za darmo, jeśli przy wyjeździe pokażesz bilet, choćby dobowy. Bez biletu płacisz {150|sto pięćdziesiąt} złotych! W weekendy parking pustoszeje, więc po przebudowie około hektara ma wtedy służyć jako park.",
+    "en": "Parking here is free if you show a transit ticket on leaving, valid for a day or longer. Without one it costs {150|one hundred and fifty} zlotys! At weekends it empties, so after the rebuilding about a hectare is to become a weekend park."
+  },
+  "claims": [
+    {
+      "id": "p-r-polczynska-1",
+      "text": "Parking is free for those who show a valid ticket on leaving, a day ticket or longer",
+      "verdict": "confirmed",
+      "sourceUrl": "https://warszawa19115.pl/-/parkingi-p-r",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "p-r-polczynska-2",
+      "text": "Otherwise one pays 150 zlotys",
+      "verdict": "confirmed",
+      "sourceUrl": "https://warszawa19115.pl/-/parkingi-p-r",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "p-r-polczynska-3",
+      "text": "Second source for 150 zlotys",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.auto-swiat.pl/wiadomosci/aktualnosci/pan-wojciech-zaparkowal-na-godzine-mial-zaplacic-az-150-zl-parkingi-pr-w-warszawie/qytkxbs",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "p-r-polczynska-4",
+      "text": "At weekends the car park hardly serves its purpose",
+      "verdict": "confirmed",
+      "sourceUrl": "https://um.warszawa.pl/-/jest-pomysl-na-eko-parking-na-polczynskiej",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "p-r-polczynska-5",
+      "text": "At weekends about a hectare is to be an open city park; planned date 31 December 2027",
+      "verdict": "confirmed",
+      "sourceUrl": "https://um.warszawa.pl/-/kolejne-parkingi-parkuj-i-jedz-z-nowa-zielenia",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "p-r-polczynska-6",
+      "text": "The rebuilding of this car park is under way",
+      "verdict": "confirmed",
+      "sourceUrl": "https://um.warszawa.pl/-/kolejne-parkingi-parkuj-i-jedz-z-nowa-zielenia",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "p-r-polczynska-7",
+      "text": "Second source for the hectare",
+      "verdict": "confirmed",
+      "sourceUrl": "https://informacje.wp.pl/wiadomosci/wielkie-zazielenianie-warszawskich-parkingow-zmiany-w-pieciu-lokalizacjach-7342365354792992a",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "p-r-polczynska-8",
+      "text": "Third source for the hectare, the transport authority",
+      "verdict": "confirmed",
+      "sourceUrl": "https://www.ztm.waw.pl/informacje-prasowe/2026/09/22/zaczyna-sie-realizacja-ii-fazy-projektu-eko-pr-polczynska/",
+      "checkedAt": "2026-12-31"
+    }
+  ]
+}

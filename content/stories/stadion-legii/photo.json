@@ -1,0 +1,20 @@
+{
+  "photo": {
+    "file": "photo.webp",
+    "width": 1280,
+    "height": 960,
+    "year": 2026,
+    "caption": {
+      "pl": "Stadion Legii, 2026",
+      "en": "The Legia stadium, 2026"
+    },
+    "focus": [
+      0.45,
+      0.45
+    ],
+    "author": "Wistula",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Legia_Stadion_in_Warsaw.jpg"
+  }
+}
