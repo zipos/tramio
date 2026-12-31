@@ -324,6 +324,9 @@ def begin(vehicle: Vehicle) -> None:
     vehicle.go = True
     mark = len(events)
     if check(find("Start", 200) is not None, "the app finds a line by itself, without a network"):
+        # From here on it is about reading and tapping, and a slow emulator takes minutes for that. The bus waits, or half
+        # the stories are behind it.
+        vehicle.held = True
         # The screen moves while the card comes in, so it is read until the heading of the card is there.
         offered: list[dict] = []
         for _ in range(15):
@@ -350,12 +353,10 @@ def begin(vehicle: Vehicle) -> None:
             say(f"It says {best}, and offers 716 as another one")
             press(next(n for n in offered if n["text"] == "716"))
         else:
-            # On a slow emulator this takes minutes. The bus waits, or half the stories are behind it.
-            vehicle.held = True
             choose()
-            vehicle.held = False
     tap_until_gone("com.android.permissioncontroller:id/permission_allow_button", 15, optional=True)
     check(wait_for("ride", mark, 20) is not None, "the ride begins")
+    vehicle.held = False
     check(wait_for("service", mark, 20) is not None, "the ride service runs")
 
 
