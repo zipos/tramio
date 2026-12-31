@@ -52,10 +52,12 @@ class Ride(
     private val ready: (Story) -> Boolean = { true },
     /** The vehicle itself, if the live data has shown which one it is. */
     vehicle: Vehicle? = null,
+    /** True if the phone has been driven on this line already. Whoever only waits for it is not aboard before it has driven. */
+    driven: Boolean = false,
 ) {
     private var programme = Programme(pattern, library, language, heard, taste)
     private val tracker = Tracker(pattern)
-    private val aboard = Aboard(pattern, vehicle)
+    private val aboard = Aboard(pattern, vehicle, driven)
     private val done = mutableSetOf<String>()
     private val told = mutableListOf<Cue>()
     private var speaking: Cue? = null

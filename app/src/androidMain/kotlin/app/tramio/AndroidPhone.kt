@@ -30,6 +30,7 @@ import androidx.core.content.edit
 import app.tramio.core.Fix
 import app.tramio.core.geo.LatLon
 import app.tramio.core.geo.toPoint
+import app.tramio.core.ride.Tracker
 import app.tramio.core.story.Language
 import app.tramio.platform.Answer
 import app.tramio.platform.LocationAccess
@@ -167,7 +168,8 @@ class AndroidPhone(private val context: Context) : Phone {
                 speed = if (location.hasSpeed()) location.speed.toDouble() else null,
                 heading = if (location.hasBearing()) location.bearing.toDouble() else null,
             )
-            waking.onPosition()
+            // One from masts far away is as good as none: then the ride goes on by the timetable, and the phone has to stay awake.
+            if (fix.accuracy <= Tracker.USELESS) waking.onPosition()
             fixes.tryEmit(fix)
         }
         override fun onProviderEnabled(provider: String) = refresh()

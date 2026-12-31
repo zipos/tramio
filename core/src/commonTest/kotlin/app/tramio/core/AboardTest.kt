@@ -28,8 +28,8 @@ class AboardTest {
     }
 
     /** A phone that is at [at] in second t, among [buses], or without a network. [pocket]: with positions only as needed. */
-    private class Rider(val buses: List<Bus>?, known: String? = null, val pattern: Pattern = Sample.east, val pocket: Boolean = false, stories: Boolean = false, val answers: (Double) -> Boolean = { true }) {
-        val ride = Ride(pattern, if (stories) library(story("a", 1000.0, 40.0), story("b", 3000.0, -40.0)) else library(), Language.EN, vehicle = buses?.find { it.id == known }?.report(0.0))
+    private class Rider(val buses: List<Bus>?, known: String? = null, val pattern: Pattern = Sample.east, val pocket: Boolean = false, stories: Boolean = false, driven: Boolean = false, val answers: (Double) -> Boolean = { true }) {
+        val ride = Ride(pattern, if (stories) library(story("a", 1000.0, 40.0), story("b", 3000.0, -40.0)) else library(), Language.EN, vehicle = buses?.find { it.id == known }?.report(0.0), driven = driven)
         var t = 0.0
         val asked = mutableListOf<Double>()
         val began = mutableListOf<String>()
@@ -255,6 +255,41 @@ class AboardTest {
         val since = r.t
         r.go(since + 120) { drive(OFF) }.go(since + 200) { Point(10 * OFF + 10 * (it - since - 120), 0.0) }
         assertNull(r.ended)
+    }
+
+    /** They said they were still aboard, and get off at the next stop: that is a ride like any other. */
+    @Test fun goneOnWithAfterAJamItEndsAgain() {
+        for (pocket in listOf(false, true)) {
+            val r = Rider(null, pocket = pocket).go(2000.0) { drive(minOf(it, OFF)) }
+            assertEquals(RideEnd.LEFT_VEHICLE, r.ended)
+            r.ride.goOn(r.now)
+            val since = r.t
+            val on = { t: Double -> Point(10 * OFF + 10 * (t - since).coerceIn(0.0, 15.0), 0.0) }
+            r.go(since + 60, at = on).go(since + 1500) { t -> on(t).let { Point(it.x, 1.35 * (t - since - 60)) } }
+            assertEquals(RideEnd.LEFT_VEHICLE, r.ended)
+            assertTrue(r.t - since < 760, "over after ${r.t - since} s")
+        }
+    }
+
+    /** The app had seen for a while which line it was. So it need not see that again, on a detour or a minute before they get off. */
+    @Test fun whoeverIsKnownToBeAboardNeedNotDriveAnyFarther() {
+        for (pocket in listOf(false, true)) {
+            fun rider() = Rider(null, pocket = pocket, driven = true).also { it.t = OFF - 60 }
+            val r = rider().go(OFF, at = ::drive).go(2000.0) { walk(it, 0.0, 1.0) }
+            assertEquals(RideEnd.LEFT_VEHICLE, r.ended)
+            assertTrue(r.t - OFF < 630, "over after ${r.t - OFF} s")
+            val detour = rider().go(OFF - 20) { drive(it).let { at -> Point(at.x, 300.0) } }
+            assertTrue(detour.ride.state.offRoute && !detour.ride.state.waiting)
+        }
+    }
+
+    /** Two stops with another line on the same street, and then a long wait: the city shows that theirs is not here yet. */
+    @Test fun broughtByAnotherLineTheyWaitForTheirs() {
+        val way = { t: Double -> Point(10 * minOf(t, 120.0), 0.0) }
+        for (pocket in listOf(false, true)) {
+            val r = Rider(listOf(Bus("ours") { Point(-2500.0, 0.0) }), pocket = pocket).go(120.0 + 14 * 60, at = way)
+            assertNull(r.ended, "over at ${r.t}")
+        }
     }
 
     /** Between tall houses no position is good, but nobody walks a kilometre in two minutes. */

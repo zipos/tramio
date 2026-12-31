@@ -170,7 +170,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
             } }
             launch { phone.fixes.collect(::onFix) }
             // Out of the tunnel: what had no answer there may have one now.
-            launch { phone.net.collect { if (it != Net.NONE && misses > 0) { misses = 0; lastPoll = 0 } } }
+            launch { phone.net.collect { if (it != Net.NONE) misses = 0 } }
             tend()
             while (isActive) { tick(); delay(1000) }
         }
@@ -234,6 +234,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         store.change()
         city = newer
         recogniser.network = newer.network
+        wanted = wanted?.let { (p, at) -> newer.network.line(p.line).filter { it.headsign == p.headsign }.maxByOrNull { q -> q.starts.values.maxOfOrNull { it.size } ?: 0 }?.let { it to at } }
         programmes.clear()
         kept.clear()
         eyed?.let { eye(it.vehicle) }
@@ -323,7 +324,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         // Out with the story of the other direction, and with its pause: the voice would keep that to itself.
         phone.voice.stop()
         phone.voice.show(null)
-        begin(back, r.vehicle, null)
+        begin(back, r.vehicle, null, driven = true)
         if (quiet) phone.voice.pause()
         return true
     }
@@ -476,8 +477,11 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
             recogniser.lag = (recogniser.lag + (late - recogniser.lag) * 0.3).coerceIn(-15.0, 15.0)
             phone.write("lag", recogniser.lag.toString())
         }
-        begin(offer.pattern, offer.option.vehicle, null)
+        begin(offer.pattern, offer.option.vehicle, null, isSure(offer.pattern))
     }
+
+    /** True if the phone has been driven on this line and there is hardly a doubt about it. */
+    private fun isSure(p: Pattern) = stage == Stage.LOOKING && certainty == Certainty.SURE && guess.best?.pattern?.let { it.line == p.line && it.headsign == p.headsign } == true
 
     /** Rides [pattern] from [along] without a vehicle, to see and hear what it is like. */
     fun rehearse(pattern: Pattern, along: Double = 0.0, pace: Double = 1.0) = begin(pattern, null, Demo(pattern, along, phone.now(), pace))
@@ -487,7 +491,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
 
     /** Rides [pattern] for real, picked by hand. */
     fun begin(pattern: Pattern) {
-        if (phone.access.value == LocationAccess.ALLOWED) return begin(pattern, null, null)
+        if (phone.access.value == LocationAccess.ALLOWED) return begin(pattern, null, null, isSure(pattern))
         // Without positions there is nothing to go by. It begins as soon as they are allowed.
         wanted = pattern to phone.now()
         phone.askForLocation()
@@ -501,7 +505,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         if (phone.now() - at < PATIENCE && (stage == Stage.LOOKING || stage == Stage.WELCOME)) begin(pattern, null, null)
     }
 
-    private fun begin(pattern: Pattern, vehicle: Vehicle?, demo: Demo?) {
+    private fun begin(pattern: Pattern, vehicle: Vehicle?, demo: Demo?, driven: Boolean = false) {
         interrupt()
         forget()
         eye(null)
@@ -511,7 +515,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         isDemo = demo != null
         this.vehicle = vehicle
         held = false
-        val r = Ride(pattern, library, language, heardLately(), taste, ::ready, vehicle)
+        val r = Ride(pattern, library, language, heardLately(), taste, ::ready, vehicle, driven)
         active = r
         ride = r.state
         stage = Stage.RIDING
@@ -546,24 +550,25 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
                 } catch (e: Exception) {
                     phone.log("no-recordings", e.toString())
                 }
-                wait = if (networkComes(wait)) AGAIN else (wait * 2).coerceAtMost(if (r.state.missing > 0) 120_000 else 300_000)
+                networkComes(wait)
+                wait = (wait * 2).coerceAtMost(if (r.state.missing > 0) 120_000 else 300_000)
             }
         }
     }
 
     /**
-     * True as soon as there is another network, or the same one again, which is worth a try at once. False after [wait] by
-     * the clock on the wall: any other stands still while the phone sleeps between two positions.
+     * Waits for another network, or for the same one to come back, which is worth a try soon, but not each time if it only
+     * flickers. Or for [wait] by the clock on the wall: any other stands still while the phone sleeps between two positions.
      */
-    private suspend fun networkComes(wait: Long): Boolean {
-        val until = phone.now() + wait
+    private suspend fun networkComes(wait: Long) {
+        val from = phone.now()
         var net = phone.net.value
-        while (phone.now() < until) {
+        var came = false
+        while (phone.now() - from < if (came && net != Net.NONE) maxOf(SOON, wait / 4) else wait) {
             delay(1000)
-            if (phone.net.value != net && phone.net.value != Net.NONE) return true
+            if (phone.net.value != net && phone.net.value != Net.NONE) came = true
             net = phone.net.value
         }
-        return false
     }
 
     private fun step(cue: Cue?, r: Ride) {
@@ -667,6 +672,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         if (ready(story)) return tell()
         whenHere(listOf(file(story))) { came ->
             if (came) return@whenHere tell()
+            if (awaited == story) awaited = null
             lost = story
             if (listening == story) silent()
         }
@@ -725,16 +731,18 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         active?.onSeek(p.length - to, phone.now())
     }
 
-    private var asked: String? = null
+    /** A story picked in a ride whose recording is on its way. If there are two, it is the one that was tapped last. */
+    var awaited by mutableStateOf<Story?>(null); private set
 
     fun tell(storyId: String) {
         val r = active ?: return
-        // While two recordings are on their way, the one that was tapped last is the one to tell.
-        asked = storyId
-        if (r.state.speaking?.story?.id == storyId) return
+        val story = library.stories.find { it.id == storyId } ?: return
+        if (awaited == story) return
+        awaited = story.takeIf { r.state.speaking?.story?.id != storyId } ?: return
         lost = null
-        whenReady(library.stories.find { it.id == storyId } ?: return) {
-            if (active !== r || asked != storyId) return@whenReady
+        whenReady(story) {
+            if (active !== r || awaited != story) return@whenReady
+            awaited = null
             phone.voice.stop()
             held = false
             r.pause(false, phone.now())
@@ -760,6 +768,7 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         unfinished = r.pattern.takeIf { r.state.ended != RideEnd.TERMINUS }
         endedAt = phone.now()
         active = null
+        awaited = null
         // The position of a trial ride was made up.
         if (demo != null) here = null
         demo = null
@@ -909,6 +918,8 @@ class AppModel(val phone: Phone, private val scope: CoroutineScope) {
         const val NEWS = 3 * 3_600_000L
         /** Between two attempts to fetch what a ride needs. */
         const val AGAIN = 15_000L
+        /** The same when the network has come back in between. */
+        const val SOON = 8_000L
         /** How long the summary of a ride waits to be read. */
         const val STALE = 30 * 60_000L
         /** How long a ride that was ended can still be gone on with. */

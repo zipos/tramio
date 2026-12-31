@@ -4,6 +4,7 @@ import app.tramio.core.story.Language
 import app.tramio.model.AppModel
 import app.tramio.model.Stage
 import app.tramio.platform.Arrival
+import app.tramio.platform.LocationAccess
 import app.tramio.platform.Net
 import app.tramio.platform.Source
 import app.tramio.platform.Store
@@ -135,11 +136,38 @@ class StoreTest {
         server.up = false
         model.begin(model.network.line("13").first())
         until { phone.logged.any { it.startsWith("no-recordings") } }
-        phone.net.value = Net.NONE
-        delay(1500)
+        // It only flickers, and nobody asks again and again.
+        repeat(3) { phone.net.value = Net.NONE; delay(1100); phone.net.value = Net.METERED; delay(1100) }
+        assertEquals(1, phone.logged.count { it.startsWith("no-recordings") })
         server.up = true
-        phone.net.value = Net.METERED
+        phone.clock += 9_000
         until { phone.logged.any { it.startsWith("provided") } }
+    }
+
+    /** Tapped in a ride, a story says that it is on its way. A second tap changes nothing. */
+    @Test fun aStoryOnItsWaySaysSo() = run {
+        val phone = phone()
+        val model = AppModel(phone, this)
+        model.load()
+        model.begin(model.network.line("13").first())
+        val story = model.library.stories.last { !model.store.has("stories/${it.id}/pl.m4a") && it.id !in model.passes(model.ride!!.pattern) }
+        val serve = phone.server
+        var open = false
+        phone.server = { url -> val got = serve(url); if (server.asked.last().contains("/${story.id}/")) while (!open) delay(5); got }
+        repeat(2) { model.tell(story.id) }
+        delay(100)
+        assertEquals(story, model.awaited)
+        open = true
+        until { phone.voice.played.isNotEmpty() }
+        delay(100)
+        assertEquals(1, phone.voice.played.size)
+        assertNull(model.awaited)
+        // And one that cannot be had is not awaited for ever.
+        server.up = false
+        val other = model.library.stories.first { !model.store.has("stories/${it.id}/pl.m4a") }
+        model.tell(other.id)
+        until { model.lost == other }
+        assertNull(model.awaited)
     }
 
     @Test fun ofTwoStoriesTappedTheLastOneIsTold() = run {
@@ -276,6 +304,22 @@ class StoreTest {
         val second = AppModel(phone(Net.NONE), this)
         second.load()
         assertTrue(second.isNew)
+    }
+
+    @Test fun aLinePickedBeforeANewerCityCameIsRiddenInThatOne() = run {
+        val phone = phone().apply { access.value = LocationAccess.NOT_ALLOWED }
+        val model = AppModel(phone, this)
+        model.load()
+        model.begin(model.network.line("716").first())
+        val headsign = model.network.line("716").first().headsign
+        renewed("stories/${model.library.stories.first().id}/pl.m4a")
+        model.store.tend(Net.METERED, Language.PL)
+        model.tick()
+        assertTrue(model.isNew)
+        model.onScreen(true)
+        assertEquals(Stage.RIDING, model.stage)
+        assertEquals(headsign, model.ride!!.pattern.headsign)
+        assertTrue(model.network.patterns.any { it === model.ride!!.pattern })
     }
 
     @Test fun aNewerCityThatCameLastTimeIsThereFromTheStart() = run {

@@ -73,7 +73,7 @@ fun PlaceCard(model: AppModel, layers: Layers, story: Story, room: Room, under: 
                     if (telling) Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) { toggle(); Progress(playback, service, Modifier.weight(1f)) }
                     else look.MainButton("${t.listen}  ·  ${clock(story.seconds[model.language])}", if (ride != null) Purpose.GO else Purpose.DONE, service, look.icons.play, Modifier.fillMaxWidth()) { layers.listen(story) }
                 }
-                if (model.lost == story) Text(t.noRecording, Tramio.type.label, c.soft, Modifier.padding(top = 8.dp, start = 2.dp, end = 2.dp))
+                if (model.lost == story || model.awaited == story) Text(if (model.lost == story) t.noRecording else t.recordingComes, Tramio.type.label, c.soft, Modifier.padding(top = 8.dp, start = 2.dp, end = 2.dp))
                 val here = remember(story) { model.sameSpot(story) }
                 if (here.isNotEmpty()) FlowRow(Modifier.padding(top = 12.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                     Text(t.sameSpot, Tramio.type.label, c.soft)

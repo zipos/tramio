@@ -12,9 +12,10 @@ import app.tramio.core.network.Pattern
  * live positions are looked at, and without them a ride only ends after a good while. A ride that ends in a pocket by
  * mistake is worse than one that ends late.
  *
- * `beside` is always the moment since when positions have been beside the route, or null.
+ * `beside` is always the moment since when positions have been beside the route, or null. [driven]: the phone has been
+ * driven on this line already, before the ride began, so nobody has to wait for that.
  */
-internal class Aboard(private val pattern: Pattern, known: Vehicle?) {
+internal class Aboard(private val pattern: Pattern, known: Vehicle?, private var driven: Boolean) {
     /** The vehicle they are on, as last reported. One that was known from the start ends no ride before it has come along. */
     var vehicle: Vehicle? = known
         private set
@@ -39,7 +40,7 @@ internal class Aboard(private val pattern: Pattern, known: Vehicle?) {
     private var judgedAt = 0L
     /** Where a vehicle of the line was last seen side by side with the phone, and how far the two have come together. */
     private class Met(val at: Point, val metres: Double)
-    private val met = HashMap<String, Met>().apply { known?.let { put(it.id, Met(it.at, 0.0)) } }
+    private val met = HashMap<String, Met>().apply { known?.let { put(it.id, Met(it.at, if (driven) BEFORE else 0.0)) } }
     /** The vehicles of the line in the last answer, until somebody knows where the phone was at that time. */
     private var news: List<Vehicle> = emptyList()
     private var askedAt = 0L
@@ -51,16 +52,17 @@ internal class Aboard(private val pattern: Pattern, known: Vehicle?) {
     fun onFix(fix: Fix, now: Long, beside: Long?) {
         if (fix.accuracy > ROUGH || track.isNotEmpty() && fix.time <= track.last().time) return
         if (beside != null) besideAt = fix.time + 1
+        if (driven) { driven = false; underWay = true; hasDriven = true; drivenAt = now; drivenSince = now; drivenFrom = fix.at }
         drivenOver(fix)?.let { from ->
             // They may have come by metro, or on another line. The ride begins on its route, and at first it may only creep.
             val there = hasDriven || from.time >= (besideAt ?: 0)
-            if (now - drivenAt > (if (hasDriven) GAP else CREEP) || !there) { drivenSince = now; drivenFrom = if (there) from.at else fix.at }
+            if (now - drivenAt > (if (underWay) GAP else CREEP) || !there) { drivenSince = now; drivenFrom = if (there) from.at else fix.at }
             drivenAt = now
             if (beside == null) alone = 0
         }
         // One position far off looks like a drive for ten seconds. But the next ones are back where it began. And the first
         // ones of all may be a street away from the truth.
-        if (now - drivenAt < GAP && now - drivenSince > 12_000 && drivenFrom!!.distanceTo(fix.at) > DRIVEN) { underWay = true; hasDriven = true }
+        if (now - drivenAt < GAP && now - drivenSince > 12_000 && drivenFrom!!.distanceTo(fix.at) > (if (hasDriven) 100.0 else DRIVEN)) { underWay = true; hasDriven = true }
         if (movedTo.let { it == null || it.distanceTo(fix.at) > 150 }) { movedAt = now; movedTo = fix.at }
         track.addLast(fix)
         while (track.first().time < fix.time - MEMORY) track.removeFirst()
@@ -165,8 +167,11 @@ internal class Aboard(private val pattern: Pattern, known: Vehicle?) {
         val doubted = now - (doubt(beside) ?: return false)
         return sure && alone >= 2 && doubted > DOUBT ||
             beside != null && now - maxOf(beside, drivenAt) > GOT_OFF && now - metAt > COMPANY ||
-            now - maxOf(drivenAt, metAt) > NOT_DRIVEN
+            now - maxOf(drivenAt, metAt) > NOT_DRIVEN && !(beside == null && isElsewhere)
     }
+
+    /** Answers have come, and none had a vehicle of the line at the phone: they were driven here on another one, and wait. */
+    private val isElsewhere get() = !sure && answered >= 3 && met.isEmpty()
 
     /** True if our vehicle is known and nobody has seen it with the phone since that left the route, or at the last look. */
     fun elsewhere(beside: Long?) = sure && (alone > 0 || beside != null && metAt < beside)
@@ -201,6 +206,8 @@ internal class Aboard(private val pattern: Pattern, known: Vehicle?) {
         const val FAR = 250.0
         /** Metres that it has to come along. */
         const val ALONG = 300.0
+        /** As much of that as it has done already if it was known when the ride began. */
+        const val BEFORE = 150.0
         const val SEARCHES = 6
         const val TRIES = 10
         /** Metres on wheels that nobody runs, and no first position is off by. */
